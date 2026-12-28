@@ -1,0 +1,362 @@
+{
+ "steps": [
+  {
+   "no": 1,
+   "title": "바닥판에 웰드너트와 조절 다리",
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 60,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 2,
+   "title": "전기함과 SSR·릴레이·전원 부품",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 200,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 2.5,
+   "title": "전기함 뚜껑 (배선 후)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 3,
+   "title": "모터 받침",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 200,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 4,
+   "title": "모터를 받침 위에 얹고 클립",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 200,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 5,
+   "title": "모터 풀리",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 120,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 6,
+   "title": "아이들러 브래킷·암·풀리",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 200,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 7,
+   "title": "송풍기 하우징 (앞에서 밀어 모터 앞축을 뒷판 구멍에)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 60,
+   "bench": false,
+   "pre": [
+    [
+     0,
+     0,
+     -1
+    ],
+    300
+   ],
+   "allow": []
+  },
+  {
+   "no": 8,
+   "title": "임펠러 (하우징 앞에 내려놓고 축에 밀어 끼움)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 60,
+   "bench": false,
+   "pre": [
+    [
+     0,
+     0,
+     -1
+    ],
+    300
+   ],
+   "allow": []
+  },
+  {
+   "no": 9,
+   "title": "스크롤 덮개",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 60,
+   "bench": false,
+   "pre": [
+    [
+     0,
+     0,
+     -1
+    ],
+    300
+   ],
+   "allow": []
+  },
+  {
+   "no": 10,
+   "title": "흡입 개스킷과 린트 덕트 (위에서)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 11,
+   "title": "배기 덕트 (뒤에서 하우징 출구에 끼움)",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 200,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 12,
+   "title": "왼쪽 옆판",
+   "dir": [
+    1,
+    0,
+    0
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 13,
+   "title": "오른쪽 옆판",
+   "dir": [
+    -1,
+    0,
+    0
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 14,
+   "title": "뒤 칸막이 묶음 (베어링·흡기 플레넘·히터)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 900,
+   "bench": true,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 15,
+   "title": "드럼 묶음 (앞에서 밀어 축을 베어링에)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 600,
+   "bench": true,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 16,
+   "title": "축 뒤에 스냅링 (뒤판 없을 때 뒤에서, 플라이어로 벌려 끼움)",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 100,
+   "bench": false,
+   "pre": null,
+   "allow": [
+    [
+     "circlip_DIN471_20",
+     "drum_hub"
+    ]
+   ]
+  },
+  {
+   "no": 17,
+   "title": "벨트를 드럼·아이들러·모터 풀리에 걸기 (유연 부품, 경로 검사 제외)",
+   "dir": [
+    0,
+    0,
+    0
+   ],
+   "travel": 0,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 18,
+   "title": "앞 칸막이 묶음 (롤러·수분 센서·필터 하우징)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 300,
+   "bench": true,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 19,
+   "title": "뒤판 + 배기 칼라 + 전원 부싱",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 200,
+   "bench": true,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 20,
+   "title": "앞판 묶음 (경첩·도어 스위치·조작부)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 200,
+   "bench": true,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 21,
+   "title": "린트필터 서랍",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 22,
+   "title": "문 묶음 (경첩 핀은 위에서)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 150,
+   "bench": true,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 23,
+   "title": "경첩 핀",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  },
+  {
+   "no": 24,
+   "title": "윗판",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 100,
+   "bench": false,
+   "pre": null,
+   "allow": []
+  }
+ ],
+ "belt_length": 1845.9014567557506,
+ "belt_wraps": [
+  286.63471144874296,
+  79.10169375090489,
+  152.46698230216194
+ ],
+ "drum_rear_holes": 353
+}

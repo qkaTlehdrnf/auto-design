@@ -1,0 +1,15 @@
+old (창 손실 0, 비교 기준) lint 0.0 | 300m3h rpm 2638 dp 605.7 elec 115.0 | 고정rpm Q 299.9
+old (창 손실 0, 비교 기준) lint 0.5 | 300m3h rpm 2693 dp 634.6 elec 121.0 | 고정rpm Q 293.0
+old (창 손실 0, 비교 기준) lint 0.8 | 300m3h rpm 3106 dp 871.5 elec 172.6 | 고정rpm Q 250.2
+old 창 K1 24882 lint 0.0 | 300m3h rpm 2650 dp 611.7 elec 116.2 | 고정rpm Q 298.5
+old 창 K1 24882 lint 0.5 | 300m3h rpm 2704 dp 640.6 elec 122.3 | 고정rpm Q 291.6
+old 창 K1 24882 lint 0.8 | 300m3h rpm 3115 dp 877.5 elec 173.9 | 고정rpm Q 249.3
+new 창 K1 14163 lint 0.0 | 300m3h rpm 2673 dp 624.2 elec 118.8 | 고정rpm Q 295.4
+new 창 K1 14163 lint 0.5 | 300m3h rpm 2728 dp 653.1 elec 124.9 | 고정rpm Q 288.8
+new 창 K1 14163 lint 0.8 | 300m3h rpm 3135 dp 890.0 elec 176.8 | 고정rpm Q 247.6
+new 창 K1 + 필터면 0.57 lint 0.0 | 300m3h rpm 2683 dp 629.2 elec 119.9 | 고정rpm Q 294.2
+new 창 K1 + 필터면 0.57 lint 0.5 | 300m3h rpm 2778 dp 680.6 elec 130.7 | 고정rpm Q 282.9
+new 창 K1 + 필터면 0.57 lint 0.8 | 300m3h rpm 3458 dp 1101.7 elec 225.7 | 고정rpm Q 222.9
+new 창 K1.5 + 필터면 0.57 lint 0.0 | 300m3h rpm 2700 dp 638.4 elec 121.8 | 고정rpm Q 292.1
+new 창 K1.5 + 필터면 0.57 lint 0.5 | 300m3h rpm 2795 dp 689.8 elec 132.7 | 고정rpm Q 281.0
+new 창 K1.5 + 필터면 0.57 lint 0.8 | 300m3h rpm 3471 dp 1111.0 elec 227.9 | 고정rpm Q 222.0

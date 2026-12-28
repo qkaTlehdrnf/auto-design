@@ -1,0 +1,24 @@
+{
+ "D2 3 lb": {
+  "name": "D2 3 lb",
+  "load_kg": 1.4562700000000002,
+  "time_min": 38.5,
+  "energy_kWh": 0.344,
+  "kWh_per_kg_load": 0.236,
+  "water_removed_kg": 0.76,
+  "condensate_kg": 0.69,
+  "condensation_eff_pct": 90.7,
+  "SMER_kg_per_kWh": 2.21,
+  "max_drum_inlet_C": 52.5,
+  "max_cloth_C": 41.9,
+  "max_Tcond_C": 62.6,
+  "max_Tdis_C": 85.6,
+  "min_below_30pct_moisture": 18.6,
+  "end_moist_cond_pct": -4.9,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "55": 100.0
+  }
+ }
+}

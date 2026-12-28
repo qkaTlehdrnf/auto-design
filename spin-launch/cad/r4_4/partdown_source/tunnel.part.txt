@@ -1,0 +1,32 @@
+partdown 2
+part "진공 터널과 레일 받침 (잘라낸 모습)" {
+  material "Concrete" (density: 0.0024 g/mm3)
+  color "#b9b4a8"
+  made by cast
+  or made by "precast segments"
+  param bore: length = 6200 in 6000..7000 "안지름"
+  param t: length = 250 in 150..500 "벽 두께"
+  let mid = [-400, 1250]
+  let nx = 0.6488
+  let nz = 0.7610
+  sketch plan on xz {
+    ring = circle(r: bore / 2 + t, center: mid) - circle(r: bore / 2, center: mid)
+    // 안이 보이도록 바깥쪽을 잘라 그림
+    opening = rect(5000, 4300, center: [2400, 1250])
+    room = rect(1645, 5700, center: [-922.5, 1250])
+    core = circle(r: bore / 2 + 10, center: mid)
+    sill = core & rect(8000, 1000, center: [0, -2200])
+    block = rect(1710, 5800, center: [-2600, 1250])
+    // 앵커 받침판이 밖에서 닿을 자리
+    pad_room = rect(1000, 4500, center: [-3955, 1250])
+    // 비상 받침 레일의 기둥이 닿는 콘크리트 받침 (B 위, A 아래)
+    seat_b = polygon([[nx * 1340 - nz * 430, 2600 + nz * 1340 + nx * 430], [nx * 1340 - nz * 1030, 2600 + nz * 1340 + nx * 1030], [nx * 1800 - nz * 1030, 2600 + nz * 1800 + nx * 1030], [nx * 1800 - nz * 430, 2600 + nz * 1800 + nx * 430]])
+    seat_a = polygon([[nx * 1340 - nz * 430, -100 - nz * 1340 - nx * 430], [nx * 1340 - nz * 1030, -100 - nz * 1340 - nx * 1030], [nx * 1800 - nz * 1030, -100 - nz * 1800 - nx * 1030], [nx * 1800 - nz * 430, -100 - nz * 1800 - nx * 430]])
+    foot_room = polygon([[nx * 1290 - nz * 430, -100 - nz * 1290 - nx * 430], [nx * 1290 - nz * 1030, -100 - nz * 1290 - nx * 1030], [nx * 1340 - nz * 1030, -100 - nz * 1340 - nx * 1030], [nx * 1340 - nz * 430, -100 - nz * 1340 - nx * 430]])
+    lining = ring - opening - room + block + sill - pad_room - foot_room + (seat_b & core) + (seat_a & core)
+  }
+  wall = extrude(plan, 12000, both: true)
+  sketch anchor_plan on yz(-1700) { bores = repeat(circle(d: 44), at: grid(center: [0, 1250], count: [29, 11], step: [400, 400])) }
+  anchor_ways = cut(anchor_plan, depth: 1800)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

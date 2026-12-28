@@ -1,0 +1,210 @@
+diff -ruN a/hp_ctrl.c b/hp_ctrl.c
+--- a/hp_ctrl.c	2026-12-27 14:01:22.805077029 +0000
++++ b/hp_ctrl.c	2026-12-27 14:01:22.928081711 +0000
+@@ -100,6 +100,10 @@
+ static uint8_t s_fault_cool = 0;
+ static uint32_t s_hps_ms = 0;
+ static uint8_t s_hot = 0;
++#define ROOM_QUIET_MS 600000u   // 보조 팬이 멎고 이만큼 지나야 흡입 온도를 방 온도로 믿음 (잠정, 시제품에서 식는 시간 확인)
++static float s_room = NAN;       // 방 온도로 본 값. 틈이 좁으면 보조 응축기 바람이 흡입구로 되돌아와 센서가 방보다 뜨거움 (인증 12-27). 안내 H05·H06 에만 쓰고 감속은 흡입 온도 그대로
++static uint32_t s_auxon_t = 0; static uint8_t s_auxon = 0;   // 보조 팬이 마지막으로 돈 때
++static int room_quiet(uint32_t t) { return !s_auxon || t - s_auxon_t >= ROOM_QUIET_MS; }
+ static uint8_t s_damp = 0;   // 최대 시간에 끝났는데 젖음
+ static uint8_t s_comp_ran = 0;   // 이번 전원에서 압축기가 돈 적 있음
+ static uint8_t s_moist_open = 0, s_timed_chk = 0; static uint32_t s_timed_ms = 0;   // 전장 12-26: 전극 선 끊김, 시간 건조 (0 = 자동)
+@@ -113,7 +117,7 @@
+   c->state = ST_COOL; c->t_cool = t; s_fault_cool = 1;
+ }
+ #ifndef HZ_WARM_PT
+-#define HZ_WARM_PT 56.3f   // 데우기 점. QA·성능 12-27: 성능 재계산이 끝나면 55.7f 로 (점 창 55.7~57.0 의 아래 끝, 금지 대역 57 Hz 까지 1.3 Hz). 이 한 줄만 바꾸면 됨
++#define HZ_WARM_PT 55.7f   // 데우기 점. 성능 재계산, QA·인증 동의 12-27: 모든 시장 같음. 점 창 55.7~57.0 의 아래 끝, 금지 대역 57 Hz 까지 1.3 Hz. RX26T 수정 진동자 필수
+ #endif
+ #define HP_PARAM_7CC_PTS_INIT { 28.2f, HZ_WARM_PT, 45.0f, 60.0f, 57.0f, 78.6f, 35.0f, 45.0f, 32.6f, HZ_WARM_PT, {28.2f, 32.6f, 40.0f, 45.0f, 49.0f, HZ_WARM_PT} }
+ #ifdef HP_10KG   /* QA 12-26: 10 kg 빌드는 점 표가 기본 (빌드 검사 test_build10.c) */
+@@ -139,8 +143,6 @@
+ static uint8_t s_ntc_hold, s_ntc_blow;   // E54. s_ntc_blow: 이번 운전이 송풍만인 까닭이 s_ntc_hold
+ #define HB (s_heat_block || s_ntc_hold)
+ void hp_ntc_hold(uint8_t on) { s_ntc_hold = on ? 1 : 0; }
+-static float s_hz_cap;   // 지역 표 (hp_region)
+-void hp_hz_cap(float hz) { s_hz_cap = hz > 0.0f ? hz : 0.0f; }
+ void hp_ntc_fault(HpCtrl* c, uint32_t t) { if (c->state == ST_RUN || c->state == ST_CONFIRM) fault_soft(c, ERR_SENSOR, ERRD_NTC_MIXUP, t); }
+ void hp_heat_block(uint8_t on) { s_heat_block = on ? 1 : 0; }
+ void hp_aux_min(uint8_t on) { s_aux_min = on ? 1 : 0; }
+@@ -429,8 +431,9 @@
+     if (start_edge && isnan(in->t_hs)) { c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = C_NTC_IPM; start_edge = 0; }   // E18
+     if (start_edge && s_moist_open && !s_timed_ms && !s_svc_test) { c->err_detail = ERRD_MOIST; start_edge = 0; }   // E19: 자동 코스 거부, 시간 건조만 (QA 12-26). H61·E18 이 먼저
+     if (start_edge) { sus_take(); s_timed_chk = 0; s_alt = in->high_alt == 1; /* 255 = 모름 -> 평지 */ s_door_seen_open = 0; c->err_detail = ERRD_NONE; s_damp = 0; s_dry_ms = 0; s_lost = s_lost_n = s_lost_pwr_n = s_lost_ret = s_trip_on = 0; hp_log.shell_max = 0; hp_log.shell_ratio = 0; if (hp_body_only()) { hp_log.comp_trip = hp_log.shell_hot = 0; if (c->error == ERR_TIMEOUT) c->error = ERR_NONE; }   /* 예약·원격은 rl78_app 이 앞에서 막으므로 여기는 본체 누름만 */
+-      hp_log.amb_start = in->t_amb; hp_log.amb_max = in->t_amb;
+-      s_hot = (!isnan(in->t_amb) && in->t_amb > 35.0f) ? 5 : 0; if (s_hot) hp_log.hot5_n++;
++      if (room_quiet(t) || isnan(s_room) || in->t_amb < s_room) s_room = in->t_amb;   // 막 멈춘 뒤 다시 시작하면 앞서 본 방 온도와 지금 값 가운데 낮은 쪽
++      hp_log.amb_start = isnan(in->t_amb) ? in->t_amb : s_room; hp_log.amb_max = in->t_amb;   /* 둘의 차이가 크면 서비스는 설치 틈을 봄 */
++      s_hot = (!isnan(in->t_amb) && s_room > 35.0f) ? 5 : 0; if (s_hot) hp_log.hot5_n++;
+       if (fin == 255) c->warn_lint = hp_log.reed_fault ? 1 : 0;
+       else {
+         c->warn_lint = 0;   // 12-26: 필터를 뺀 기록으로 경고·송풍만 하지 않음 (법률·QA)
+@@ -584,7 +587,7 @@
+   // ---- 더운 방 (서비스 H05/H06, 안내만)
+   if (active && !isnan(in->t_amb)) {
+     if (in->t_amb > hp_log.amb_max) hp_log.amb_max = in->t_amb;
+-    if (s_hot == 0 && in->t_amb > 35.0f) { s_hot = 6; hp_log.hot6_n++; }
++    if (s_hot == 0 && in->t_amb > 35.0f && room_quiet(t)) { s_room = in->t_amb; s_hot = 6; hp_log.hot6_n++; }
+   }
+   // ---- 진행이 너무 느리면 필터 청소 경고 (90 분에 수분 40 % 넘게 남음)
+   if (c->state == ST_RUN && s_dry_ms >= slow_chk && in->moist_pct > SLOW_MOIST_PCT && !s_slow_log && !s_moist_open) { s_slow_log = 1; if (hp_log.svc_slow_n < 65535u) hp_log.svc_slow_n++; }   // QA 12-26: 느린 진행은 서비스 기록만
+@@ -630,7 +633,6 @@
+     if (in->t_drum_in > c->t_in_limit - 3.0f) { float w2 = base - (in->t_drum_in - (c->t_in_limit - 3.0f)) * 8.0f; if (w2 < want_hz) want_hz = w2; }
+     if (!isnan(in->t_hs) && in->t_hs > 95.0f) { want_hz = HZ_MIN; if (c->hz > HZ_MIN + 1.0f) hp_log.ipm_derate++; }   // QA 12-23: IPM 케이스 95 C 넘으면 감속
+     if (c->rpm_cap && want_hz > RPM_HZ_CAP) want_hz = RPM_HZ_CAP;   // 12-25: 필터 막힘 팬 3,400 rpm 초과
+-    if (s_hz_cap > 0.0f && !s_timed_ms && want_hz > s_hz_cap) want_hz = s_hz_cap;
+     if (isnan(in->v_in) || in->v_in < V_LOW_ON) s_v_low = 1; else if (in->v_in > V_LOW_OFF) s_v_low = 0;
+     { float vl = hp_param.hz_vlow > 0.0f ? hp_param.hz_vlow : SKIP_LO; if (s_v_low && want_hz > vl) want_hz = vl; }
+     if (isnan(in->t_amb)) {   // QA 12-26: 실내 NTC 고장이면 더운 방으로 봄, 오류 번호만 남기고 계속
+@@ -740,6 +742,7 @@
+   else if (c->state != ST_COOL || !(in->t_cond > AUX_MIN_OFF_C)) s_aux_hold = 0;
+   if (s_aux_min && !o->aux_fan && s_aux_hold) o->aux_fan = 1;
+   if (s_pb && c->state == ST_RUN) o->aux_fan = 0;   // 법률: 섞는 30 s 동안 보조 팬 끔 (E31 의 최대 환기는 운전 상태가 아니라 그대로)
++  if (o->aux_fan) { s_auxon = 1; s_auxon_t = t; }
+   o->fan_pct = (c->state == ST_RUN || c->state == ST_CONFIRM) ? 100 : ((c->state == ST_COOL || tank_cool) ? 60 : 0);
+   o->pump = (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL || c->state == ST_PAUSE_TANK) ? (((t / 1000u) % 120u) < 12u) : 0;
+   if (o->fan_pct && !s_pb) s_pb_off = t;
+diff -ruN a/hp_ctrl.h b/hp_ctrl.h
+--- a/hp_ctrl.h	2026-12-27 14:01:22.806543120 +0000
++++ b/hp_ctrl.h	2026-12-27 14:01:22.928149753 +0000
+@@ -87,8 +87,6 @@
+ // 후보값: QA 전체 조립 모달과 시제품 가속도계 스윕 뒤 확정. 쓰려면 hp_param = HP_PARAM_7CC_PTS
+ extern const HpParam HP_PARAM_7CC_PTS;    // 10 kg, 7 cc (12-26 채택)
+ extern const HpParam HP_PARAM_10CC;
+-// 성능·마케팅 12-26: 유럽·영국 eco 를 뺀 지역은 tc_warm_end 62 °C (45 Hz 로 내리는 문턱, 시간 −3~5 %). hp_region 이 지역에 따라 hp_param.tc_warm_end 에 넣음
+-#define TC_WARM_END_NON_EU 62.0f       // 10 cc (채택 안 함, 기록용)
+ // QA 12-23: 반품 분석용 EEPROM 기록 (펌웨어 쪽에서 변하면 저장)
+ typedef struct { uint8_t why, hz, amp10; uint16_t vbus; } CompRec;   // 까닭 (comp_guard.h CS_*, 0 = 기록 못 받음), Hz, 상전류 꼭지 0.1 A, 버스 V (0 = 모름)
+ typedef struct { uint32_t soft_hp_trips, hp_switch_trips, ipm_derate, ipm_trips, fire_trips; uint8_t fire_lock; float fan_rpm_ref, fan_rpm_last, ref_drift_pct, fan_rpm_first, first_sum; uint16_t runs_since_clean, first_n; uint8_t hi_start_runs, runs_since_filter_out, reed_seen_out, reed_fault;  uint8_t comp_hot; uint8_t door_mis_n; uint8_t hps_lock, hps_aux; float hps_tc, hps_hz, amb_start, amb_max; uint16_t hot5_n, hot6_n; uint16_t timeout_n; uint16_t soft_end_n;
+@@ -130,7 +128,6 @@
+ enum { LEAK_SENSOR = 1, LEAK_SERVICE = 2, LEAK_PRESTART = 3 };   // HpLog.leak 의 값 = 서비스 화면의 c01~c03 (QA·서비스 12-27). 가스 센서는 채택 전이라 지금은 2 만 나옴
+ void hp_leak(HpCtrl* c);            // 냉매 부족 판정 (지금은 자가 점검의 E31): 바로 압축기·송풍·드럼·펌프·예열 끔, 보조 팬 최대, 정전 뒤에도 이어짐 (QA 12-27). 부르는 쪽은 plock_set 과 stg_module_replaced 도 부르고 저장할 것
+ int  hp_service_clear_leak(uint8_t refrig_ok);   // 서비스 냉매 단계에서 냉매 점검이 합격한 뒤에만
+-void hp_hz_cap(float hz);           // 매 주기. 지역 표의 코스 회전수 상한 (0 = 없음). 시간 건조에는 쓰지 않음
+ void hp_ntc_fault(HpCtrl* c, uint32_t t);   // E54 운전 중: 압축기를 끄고 식힌 뒤 멈춤 (QA 12-27)
+ void hp_ntc_hold(uint8_t on);       // 매 주기. 1 = 온도 센서 자리를 아직 확인 못 함: 가열 없이 송풍만
+ void hp_heat_block(uint8_t on);      // 매 주기 lk_heat_ok 의 반대 값 (nv_lock.h). 화면은 E53. 제품 빌드는 1 에서 시작: 아무도 안 부르면 가열 금지
+diff -ruN a/hp_region.c b/hp_region.c
+--- a/hp_region.c	2026-12-27 14:01:22.808179044 +0000
++++ b/hp_region.c	2026-12-27 14:01:22.927043312 +0000
+@@ -5,10 +5,10 @@
+ #define H24 (24u * 3600u * 1000u)
+ // PRG_COTTON 은 에코 제어 (45 Hz 상한) 코스. 한국은 "표준" (출고 기본·효율 시험), EU·UK 는 금지 단어 없이 "Eco"
+ const RegionSpec region_spec[RG_N] = {
+-  { { "표준", "다림질", "섬세" }, 0, 0, MIN15, H24, "시간 건조", 0.0f },
+-  { { "Eco Cotton", "Iron Dry", "Delicates" }, 0, 0, MIN15, H24, "Timed Dry", ECO_HZ_MAX_EU },
+-  { { "Eco Cotton", "Iron Dry", "Delicates" }, 0, 0, MIN15, H24, "Timed Dry", ECO_HZ_MAX_EU },
+-  { { "Normal", "Iron Dry", "Delicates" }, 0, 0, MIN15, H24, "Timed Dry", 0.0f },   /* 인증 12-26: 북미 기본 코스 이름 Normal (DOE 시험 코스) */
++  { { "표준", "다림질", "섬세" }, 0, 0, MIN15, H24, "시간 건조" },
++  { { "Eco Cotton", "Iron Dry", "Delicates" }, 0, 0, MIN15, H24, "Timed Dry" },
++  { { "Eco Cotton", "Iron Dry", "Delicates" }, 0, 0, MIN15, H24, "Timed Dry" },
++  { { "Normal", "Iron Dry", "Delicates" }, 0, 0, MIN15, H24, "Timed Dry" },   /* 인증 12-26: 북미 기본 코스 이름 Normal (DOE 시험 코스) */
+ };
+ static const char* BAN[] = { "standard", "normal", "daily", "regular" };
+ int hp_region_name_ok(uint8_t region, const char* name, uint8_t is_eco) {
+diff -ruN a/hp_region.h b/hp_region.h
+--- a/hp_region.h	2026-12-27 14:01:22.808623360 +0000
++++ b/hp_region.h	2026-12-27 14:01:22.928193455 +0000
+@@ -15,11 +15,7 @@
+   uint32_t auto_off_ms;       // 조작 없을 때 전원 끔까지
+   uint32_t delay_max_ms;      // 예약 시작 최대
+   const char* timed;          // 설계 12-26: 시간 건조 코스 이름 (전장 PC_TIMED 로 분을 고름). 캐나다 프랑스어는 REGION_TIMED_FR_CA
+-  float eco_hz_max;           // 인증·QA 12-27: 기본 (에코) 코스의 압축기 회전수 상한 Hz, 0 = 없음. 값은 이 표에만. 사용자·앱·부하·방 온도·횟수로 바뀌지 않음. 보호 감속은 그 아래로 그대로 됨
+ } RegionSpec;
+-#ifndef ECO_HZ_MAX_EU
+-#define ECO_HZ_MAX_EU 0.0f    // 성능 재계산 뒤 49.0f 로 (인증 조건). 판 뒤에 바꿀 때는 표시한 등급·시간·전력량이 나빠지지 않는지 먼저 확인
+-#endif
+ extern const RegionSpec region_spec[RG_N];
+ #define REGION_TIMED_FR_CA "Séchage minuté"   /* 캐나다 (퀘벡 프랑스어 표시). 문구는 서비스·인증 확인 */
+ int hp_region_name_ok(uint8_t region, const char* name, uint8_t is_eco);   // EU·UK: 금지 단어 없음, "eco" 는 에코 코스에만 (덧붙임은 cotton 만)
+diff -ruN a/rl78_app.c b/rl78_app.c
+--- a/rl78_app.c	2026-12-27 14:01:22.887286928 +0000
++++ b/rl78_app.c	2026-12-27 14:01:22.928670954 +0000
+@@ -120,7 +120,6 @@
+     hp_ntc_hold(mix != NM_OK && !(mix == NM_WAIT && a->pass)); }
+   else hp_ntc_hold(0);
+   a->mix_last = mix;
+-  hp_hz_cap(a->m.c.program == region_spec[a->region].default_program ? region_spec[a->region].eco_hz_max : 0.0f);
+   hp_comp_supply(link && a->rx.v15_fan > 12.0f && a->rx.v15_comp < 5.0f && !a->in_low);
+   // ---- 송풍기: 모터 전원 (15 V) 이 실제로 있고 문이 닫힌 동안만. 처음부터 안 도는 것과 아주 느린 것까지 봄 (hp_tick 은 한 번 돈 뒤의 0 만 봄)
+   const uint8_t power = link && a->rx.v15_fan > 12.0f && in->door_a && in->door_b;
+diff -ruN a/test_all.sh b/test_all.sh
+--- a/test_all.sh	2026-12-27 14:01:22.897941587 +0000
++++ b/test_all.sh	2026-12-27 14:01:22.928957350 +0000
+@@ -53,7 +53,7 @@
+ ct "온도 센서 바꿔 꽂힘 E54" "" test_ntc_mix.c ntc_mix.c
+ ct "저장 층: 빈 기판, 시리얼 명령, 정전" "-DHP_10KG" test_appnv.c rl78_boot.c svc_inputs.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "물통에 물이 안 들어감, 송풍 먼저 30 s" "-DHP_10KG" test_tank.c hp_ctrl.c
+-ct "지역 회전수 상한 (유럽·영국 에코 49)" "-DHP_10KG -DECO_HZ_MAX_EU=49.0f" test_hzcap.c hp_ctrl.c hp_region.c
++ct "실내 센서와 되돌아온 바람 H05·H06" "-DHP_10KG" test_room.c hp_ctrl.c
+ ct "10 kg 빌드 기본값" "-DHP_10KG" test_build10.c hp_ctrl.c
+ for p in "대기압:test_press.c press.c" "점검 문지기:test_gate.c selftest_gate.c" "EEPROM 배치:test_eeprom.c" "압축기 전류 보호 (RX26T):test_prot.c comp_prot.c comp_guard.c" "차단 핀 읽기 (RX26T):test_sd.c sd_sense.c comp_guard.c rx_status.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c" "송풍 지령:test_blow.c blow_cmd.c" "보조 팬 늘 최소·팬 감시:test_aux.c aux_mon.c hp_ctrl.c" "잠금 기록 (비었음 = 가열 금지):test_nvlock.c nv_lock.c nv_map.c hp_ctrl.c" "잠금 상태 (인증):test_lock_states.c nv_lock.c nv_map.c hp_ctrl.c" "E50 해제 순서:test_unlock.c svc_unlock.c" "기록 자리 (데이터 플래시):test_nv.c nv_map.c" "보정 저장:test_cal.c cal_store.c" "예열 금지:test_plock.c preheat_lock.c" "조작 기판 명령:test_panel.c panel_cmd.c selftest_gate.c" "서비스 코드 보기:test_svc.c svc_codes.c" "토크 상수:test_ke.c ke_meas.c" "압축기 멈춤 감시:test_guard.c comp_guard.c" "점검 중 원격 막기:test_wifi_gate.c wifi_gate.c hp_region.c"; do
+   ct "${p%%:*}" "" ${p#*:}; done
+diff -ruN a/test_hzcap.c b/test_hzcap.c
+--- a/test_hzcap.c	2026-12-27 14:01:22.907343949 +0000
++++ b/test_hzcap.c	1970-01-01 00:00:00.000000000 +0000
+@@ -1,22 +0,0 @@
+-// 지역 표의 회전수 상한 (인증·QA 12-27). gcc -DHP_10KG -DECO_HZ_MAX_EU=49.0f 로 빌드
+-#include "hp_ctrl.h"
+-#include "hp_region.h"
+-#include <stdio.h>
+-#include <string.h>
+-static HpCtrl c; static HpIn in; static HpOut o; static uint32_t t; static int n, bad;
+-static void ck(const char* s, float v, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (%.1f)\n", s, v); } }
+-static float run(int rg, int prog, int timed, float amb, float cond, int sec) {   // 가장 높은 회전수
+-  memset(&in, 0, sizeof in); memset(&hp_log, 0, sizeof hp_log); hp_init(&c, (uint8_t)prog); if (timed) hp_set_timed(&c, 120);
+-  in.door2 = 255; in.hp_switch_ok = in.filter_in = 1; in.moist_pct = 60; in.t_drum_in = 40; in.t_cond = cond; in.t_dis = 60; in.t_drum_out = 30; in.t_hs = 50; in.t_amb = amb; in.v_in = 230; float mx = 0;
+-  for (int k = 0; k < sec; k += 2) { t += 2000; in.t_ms = t; in.door_closed = k > 4; in.start_pressed = k == 10; hp_hz_cap(prog == region_spec[rg].default_program ? region_spec[rg].eco_hz_max : 0.0f); hp_step(&c, &in, &o); if (o.comp && o.comp_hz > mx) mx = o.comp_hz; }
+-  return mx; }
+-int main(void) {
+-  hp_param = HP_PARAM_7CC_PTS; const float w = hp_param.hz_warm; float x;
+-  for (int r = RG_EU; r <= RG_UK; r++) {
+-    for (int a = 10; a <= 28; a += 6) { x = run(r, 0, 0, a, 45, 3600); ck("유럽·영국 에코: 49 를 넘지 않음", x, x > 48.9f && x <= 49.0f); }
+-    x = run(r, 1, 0, 23, 45, 3600); ck("  다른 코스는 그대로", x, x == w); x = run(r, 0, 1, 23, 45, 3600); ck("  시간 건조는 그대로", x, x == w);
+-    x = run(r, 0, 0, 23, 45, 600); run(r, 0, 0, 23, 45, 600); in.t_cond = 65; for (int k = 0; k < 30; k++) { t += 2000; in.t_ms = t; hp_step(&c, &in, &o); } ck("  보호 감속은 그대로 됨", o.comp_hz, o.comp_hz < 30);
+-    for (int k = 0; k < 20; k++) { x = run(r, 0, 0, 23, 45, 900); if (x > 49.0f) break; } ck("  20번 되풀이해도 같음", x, x == 49.0f); }
+-  x = run(RG_KR, 0, 0, 23, 45, 3600); ck("한국은 그대로", x, x == w); x = run(RG_NA, 0, 0, 23, 45, 3600); ck("북미는 그대로", x, x == w);
+-  ck("상한은 유럽·영국에만", 0, region_spec[RG_KR].eco_hz_max == 0 && region_spec[RG_NA].eco_hz_max == 0);
+-  printf("지역 회전수 상한 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+diff -ruN a/test_leak.c b/test_leak.c
+--- a/test_leak.c	2026-12-27 14:01:22.908699990 +0000
++++ b/test_leak.c	2026-12-27 14:01:22.929537225 +0000
+@@ -46,7 +46,7 @@
+   begin(); hp_aux_min(1); START; ck("팬이 돌면 표시 없음", 0, !o.aux_fault);
+   stuck = 1; go(20000, 1, 1, 0); ck("팬이 멎으면 E27 표시, 운전은 계속", 0, o.aux_fault && o.hp.comp && o.hp.error == ERR_NONE); ck("  더운 방이 아니면 H05 와 함께 안 띄움", 0, !o.aux_note);
+   resets = 0; go(60000, 0, 1, 0); go(500, 1, 1, 0); ck("정전 뒤에도 남음", 0, o.aux_fault); 
+-  tamb = 38; START; ck("35 C 넘는 방에서 시작하면 H05 와 함께 E27", 0, o.hp.warn_hot == 5 && o.aux_note && o.hp.comp);
++  go(800000, 1, 0, 0); /* 보조 팬이 멎고 10 분 넘게: 흡입 온도를 방 온도로 믿음 */ tamb = 38; START; ck("35 C 넘는 방에서 시작하면 H05 와 함께 E27", 0, o.hp.warn_hot == 5 && o.aux_note && o.hp.comp);
+   stuck = 0; go(30000, 1, 1, 0); ck("다시 돌면 지워짐", 0, !o.aux_fault && !o.aux_note); tamb = 23;
+ #ifndef HP_PRODUCT
+   begin(); fit = 0; stuck = 1; START; ck("신호 선 없는 판은 판정 안 함", 0, !o.aux_fault); fit = 1; stuck = 0;
+diff -ruN a/test_room.c b/test_room.c
+--- a/test_room.c	1970-01-01 00:00:00.000000000 +0000
++++ b/test_room.c	2026-12-27 14:01:22.927321955 +0000
+@@ -0,0 +1,23 @@
++// 틈이 좁은 설치: 보조 응축기 바람이 흡입구로 되돌아와 실내 센서가 방보다 뜨거울 때의 안내 H05·H06 (인증 12-27)
++#include "hp_ctrl.h"
++#include <stdio.h>
++#include <string.h>
++static HpCtrl c; static HpIn in; static HpOut o; static uint32_t t = 1000; static int n, bad;
++static float room, recirc, rise, tc, sens;   // rise: 되돌아온 바람 때문에 지금 오른 값 (시정수 2 분)
++static void go(uint32_t sec, int door, int start) {
++  for (uint32_t k = 0; k < sec * 2; k++) { t += 500; rise += ((o.aux_fan ? recirc : 0) - rise) * 0.5f / 120.0f; sens = room + rise;
++    memset(&in, 0, sizeof in); in.t_ms = t; in.t_drum_in = 45; in.t_cond = tc; in.t_dis = 70; in.t_hs = 50; in.v_in = 230; in.t_amb = sens; in.t_drum_out = 40; in.fan_rpm = 2800; in.filter_in = 255; in.hp_switch_ok = 1; in.moist_pct = 40;
++    in.door_closed = in.door2 = door; in.start_pressed = start && k < 4; hp_step(&c, &in, &o); } }
++static void begin(void) { hp_init(&c, PRG_COTTON); go(5, 0, 0); go(5, 1, 0); go(10, 1, 1); }
++static void ck(const char* s, int ok) { n++; if (!ok) bad++; printf("%s %s (방 %.0f, 센서 %.1f, 안내 %d, %.1f Hz, 보조 팬 %d)\n", ok ? "합격" : "불합격", s, room, sens, o.warn_hot, o.comp_hz, o.aux_fan); }
++int main(void) {
++  room = 26; recirc = 10; tc = 64; begin(); go(2400, 1, 0);
++  ck("26 C 방, 되돌아온 바람 +10 K: H06 안 뜸", o.comp && sens > 35 && o.warn_hot == 0); ck("  감속과 보조 팬은 흡입 온도대로", o.comp_hz < 32.7f && o.aux_fan == 2);
++  ck("  기록: 시작 26, 최고 35 넘음 (설치 틈 단서)", hp_log.amb_start < 27 && hp_log.amb_max > 35);
++  recirc = 14; go(900, 1, 0); go(2, 0, 0); begin(); recirc = 10; ck("바로 다시 시작: H05 안 뜸", hp_log.amb_max > 35 && o.warn_hot == 0); go(60, 1, 0);
++  room = 38; recirc = 0; tc = 50; go(5, 0, 0); go(900, 0, 0); begin(); ck("정말 38 C 방: H05", o.warn_hot == 5); go(1200, 1, 0); go(20, 0, 0); begin(); ck("  더운 날 바로 다시 시작: H05 그대로", o.warn_hot == 5);
++  go(5, 0, 0); room = 33; go(900, 0, 0); begin(); go(600, 1, 0); ck("33 C 방: 안내 없음", o.warn_hot == 0);
++  room = 37; go(120, 1, 0); ck("보조 팬이 꺼진 채 방이 37 C 로: H06", o.warn_hot == 6); go(600, 1, 0); go(20, 0, 0); begin(); ck("  바로 다시 시작: H05", o.warn_hot == 5);
++  go(5, 0, 0); room = 26; recirc = 10; tc = 64; go(900, 0, 0); begin(); go(2400, 1, 0); go(5, 0, 0); go(900, 0, 0); begin(); ck("10 분 넘게 쉰 뒤: 안내 없음", o.warn_hot == 0 && sens < 28);
++  go(2400, 1, 0); tc = 50; go(3600, 1, 0); printf("참고: 응축이 식은 뒤 1시간 %.1f Hz, 보조 팬 %d, 센서 %.1f\n", o.comp_hz, o.aux_fan, sens);
++  printf("전체 %d, 불합격 %d\n", n, bad); return bad != 0; }

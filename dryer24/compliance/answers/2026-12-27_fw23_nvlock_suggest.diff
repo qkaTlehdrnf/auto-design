@@ -1,0 +1,19 @@
+--- a/nv_lock.c	2026-12-27 01:49:50.608080889 +0000
++++ b/nv_lock.c	2026-12-27 01:49:50.621484109 +0000
+@@ -32,14 +32,14 @@
+   // QA·인증·서비스 12-27: 뜨거운 채 꺼졌거나 (c04) 기록이 깨지고 서로 다르면 (c07) 불이 아니었다고 증명할 수 없음 -> E50, E50 순서로만 해제. E53 은 두 벌과 표시가 모두 빈 새 기판만. 다음 lk_step 이 진짜 잠금으로 바꿔 씀
+   // 서비스·QA 12-27: 잠금 기록은 비었는데 출하 완료 표시가 있으면 새 기판이 아니라 기록이 지워진 제품 -> 역시 c07
+   if (m->st == NV_BLANK && lk_shipped(io)) m->st = NV_LOST;
+-  if ((m->hot || m->st == NV_LOST) && !h->fire_lock) { h->fire_lock = 1; s->fire_why = m->hot ? FW_MARK : FW_RECORD; }
++  if ((m->hot || m->st == NV_LOST) && !h->fire_lock) { h->fire_lock = 1; s->fire_why = m->hot && !m->flag ? FW_MARK : FW_RECORD; }
+   if (m->st == NV_OK && m->have.prov == 1) ship(io);   // "안 잠김" 을 쓴 직후 꺼져 표시를 못 남겼으면 지금
+   permit_off(m); }
+ uint8_t lk_heat_ok(const NvLockM* m) { return (m->ok == 0xA5u && m->ok_n == 0x5Au && !m->hot && m->st == NV_OK && m->have.prov == 1 && !m->have.lost) || permit_on(m); }
+ uint8_t lk_factory_mark(const NvLockM* m) { return permit_on(m); }
+ uint8_t lk_step(NvLockM* m, const NvIo* io, uint32_t t, HpLog* h, SafeLog* s) {
+   if (!permit_on(m) || t - m->t_permit >= LK_PERMIT_MS) permit_off(m);   // 두 벌이 다르면 끔
+-  NvLock now = collect(h, s); now.prov = m->have.prov == 1 && !(m->st == NV_LOST && !m->hot);   // c07: 사라진 잠금이 E31 일 수도 있으므로 (인증 12-27) E50 을 푼 뒤에도 기사 확인 (검지기, 송풍, 원인 점검, 단추) 을 마쳐야 가열
++  NvLock now = collect(h, s); now.prov = m->have.prov == 1 && !(m->st == NV_LOST && (m->flag || !m->hot));   // c07: 사라진 잠금이 E31 일 수도 있으므로 (인증 12-27) E50 을 푼 뒤에도 기사 확인 (검지기, 송풍, 원인 점검, 단추) 을 마쳐야 가열
+   now.lost = 0;   // lost 칸은 자리만
+   { NvLock a = now, b = m->have; a.lost = b.lost = 0; if (!memcmp(&a, &b, sizeof a)) { m->pend = 0; return 0; } }   // 깨진 기록은 새 잠금이 생기거나 풀릴 때만 다시 쓰고, 깨졌다는 표시 (lost) 를 함께 남김
+   if (m->fail_w && t - m->t_retry < (m->fail_w < 10u ? LK_RETRY_MS : 60u * LK_RETRY_MS)) { merge(&m->want, h, s); return 0; }

@@ -1,0 +1,15 @@
+partdown 2
+part "레일 암반 앵커" {
+  material "4340 steel" (density: 0.00785 g/mm3)
+  color "#a65f3a"
+  bought
+  // why: 자석이 레일을 바깥쪽으로 약 5 MN/m로 당긴다. 썰매가 어느 차로에 있어도 36 mm 강봉 5줄이 받도록 0.4 m 간격으로 11줄
+  let spots = grid(center: [0, 1250], count: [29, 11], step: [400, 400])
+  sketch rod_plan on yz(-1683) { rods = repeat(circle(d: 36), at: spots) }
+  rods = extrude(rod_plan, 1872, down: true)
+  sketch head_plan on yz(-1685) { heads = repeat(rect(60, 96, corner: 5), at: spots) }
+  heads = extrude(head_plan, 40)
+  sketch nut_plan on yz(-3455) { plate = rect(11800, 4400, center: [0, 1250], corner: 60) }
+  nuts = extrude(nut_plan, 50, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

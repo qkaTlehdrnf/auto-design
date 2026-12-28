@@ -1,0 +1,250 @@
+{
+ "응축수 펌프": {
+  "order": [
+   "앞판+문",
+   "펌프"
+  ],
+  "groups": 2,
+  "fasteners": 8,
+  "minutes": 5.5,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "주 기판": {
+  "order": [
+   "왼옆판",
+   "전기함덮개",
+   "방열팬",
+   "주기판"
+  ],
+  "groups": 4,
+  "fasteners": 21,
+  "minutes": 15.2,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "방열판 팬": {
+  "order": [
+   "왼옆판",
+   "전기함덮개",
+   "방열팬"
+  ],
+  "groups": 3,
+  "fasteners": 21,
+  "minutes": 10.7,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "조작부 기판·문 스위치": {
+  "order": [
+   "앞판+문"
+  ],
+  "groups": 1,
+  "fasteners": 6,
+  "minutes": 4.1,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "드럼 벨트": {
+  "order": [
+   "물통",
+   "윗판",
+   "앞판+문",
+   "앞칸막이"
+  ],
+  "groups": 4,
+  "fasteners": 26,
+  "minutes": 18.5,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "드럼 롤러 (2개)": {
+  "order": [
+   "물통",
+   "윗판",
+   "앞판+문",
+   "앞칸막이"
+  ],
+  "groups": 4,
+  "fasteners": 26,
+  "minutes": 20.0,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "드럼 모터": {
+  "order": [
+   "오른옆판",
+   "드럼모터"
+  ],
+  "groups": 2,
+  "fasteners": 23,
+  "minutes": 11.6,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "아이들러": {
+  "order": [
+   "오른옆판",
+   "아이들러"
+  ],
+  "groups": 2,
+  "fasteners": 20,
+  "minutes": 9.0,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "드럼 뒤 베어링": {
+  "order": [
+   "뒤판",
+   "스냅링"
+  ],
+  "groups": 2,
+  "fasteners": 14,
+  "minutes": 13.8,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "송풍기 모터·임펠러": {
+  "order": [
+   "물통",
+   "윗판",
+   "뒤판",
+   "왼옆판",
+   "앞판+문",
+   "앞칸막이",
+   "스냅링",
+   "홀센서",
+   "뒤덕트",
+   "드럼",
+   "뒤칸막이",
+   "송풍기"
+  ],
+  "groups": 12,
+  "fasteners": 57,
+  "minutes": 47.1,
+  "below": 3,
+  "arm_blocked_by_own": []
+ },
+ "보조 팬": {
+  "order": [
+   "오른옆판",
+   "보조팬"
+  ],
+  "groups": 2,
+  "fasteners": 23,
+  "minutes": 8.6,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "린트하우징·수분 전극·드럼 출구 NTC": {
+  "order": [
+   "물통",
+   "윗판",
+   "앞판+문",
+   "앞칸막이"
+  ],
+  "groups": 4,
+  "fasteners": 26,
+  "minutes": 17.5,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "드럼 입구 NTC": {
+  "order": [
+   "뒤판"
+  ],
+  "groups": 1,
+  "fasteners": 14,
+  "minutes": 6.2,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "앞 펠트 실": {
+  "order": [
+   "물통",
+   "윗판",
+   "앞판+문",
+   "앞칸막이"
+  ],
+  "groups": 4,
+  "fasteners": 26,
+  "minutes": 20.0,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "뒤 펠트 실": {
+  "order": [
+   "물통",
+   "윗판",
+   "앞판+문",
+   "앞칸막이",
+   "드럼"
+  ],
+  "groups": 5,
+  "fasteners": 26,
+  "minutes": 25.0,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "밀봉 히트펌프 모듈": {
+  "order": [
+   "물통",
+   "카세트",
+   "윗판",
+   "뒤판",
+   "왼옆판",
+   "앞판+문",
+   "앞칸막이",
+   "스냅링",
+   "홀센서",
+   "뒤덕트",
+   "펌프",
+   "드럼",
+   "뒤칸막이",
+   "송풍기",
+   "HP모듈"
+  ],
+  "groups": 15,
+  "fasteners": 76,
+  "minutes": 64.9,
+  "below": 3,
+  "arm_blocked_by_own": []
+ },
+ "물통 하우징": {
+  "order": [
+   "물통",
+   "윗판",
+   "앞판+문",
+   "앞칸막이"
+  ],
+  "groups": 4,
+  "fasteners": 26,
+  "minutes": 17.0,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "드럼 회전 센서": {
+  "order": [
+   "뒤판",
+   "홀센서"
+  ],
+  "groups": 2,
+  "fasteners": 14,
+  "minutes": 6.9,
+  "below": 0,
+  "arm_blocked_by_own": []
+ },
+ "온도 퓨즈·화재 NTC 한 벌": {
+  "order": [
+   "물통",
+   "윗판",
+   "앞판+문",
+   "앞칸막이"
+  ],
+  "groups": 4,
+  "fasteners": 26,
+  "minutes": 16.0,
+  "below": 0,
+  "arm_blocked_by_own": []
+ }
+}

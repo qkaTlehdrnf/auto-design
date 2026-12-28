@@ -1,0 +1,78 @@
+partdown 2
+part "썰매 요람 (상온, 닫힌 고리)" {
+  material "Ti-6Al-4V"
+  color "#8fa3b0"
+  made by machine then weld
+  // why: 두께는 반지름 3,200 m용 응력 해석 치수(r4.4). 뒤판은 비상 접촉 때의 좌굴이 정했다
+  param strap_t: length = 1.8 in 1.5..12 "띠 두께"
+  param more_t: length = 2.1 in 1.5..8 "띠 덧판 두께"
+  param rib_t: length = 6 in 4..20 "리브 두께"
+  param back_t: length = 6 in 3..10 "뒤판 두께"
+  param wing_t: length = 4 in 3..10 "리브 날개 두께"
+  // why: 발사체를 앞으로 놓아 무게중심을 자석 힘의 중심에 맞춘다
+  param ahead: length = 1650 in 0..2000 "발사체 앞쪽 이동"
+  let r_in = 405
+  let mid_z = r_in + strap_t / 2
+  let u_shape = formula(r, is: circle(r: r) + rect(610, 2 * r, center: [-305, 0]))
+
+  // why: 발사체가 바깥(+X)으로 미는 힘을 띠의 인장으로 뒤판에 넘긴다
+  sketch strap_plan on xz(5900) { band = u_shape(r_in + strap_t) - circle(r: r_in) - rect(700, 2 * r_in, center: [-350, 0]) }
+  strap = extrude(strap_plan, 9900, down: true)
+  // why: 덧판 범위는 썰매 좌표이고 응력 해석과 같다. 해석에서도 발사체를 앞으로 옮긴 뒤의 하중을 썼고, 띠의 단면 평균은 332 MPa(한도 585)였다
+  sketch doubler_plan on xz(4700) { band = u_shape(r_in + strap_t + more_t) - circle(r: mid_z) - rect(700, 2 * mid_z, center: [-350, 0]) }
+  doubler = extrude(doubler_plan, 2900, down: true)
+  // 링크가 붙는 뒤판. 진공 덮개가 닿도록 Z 728까지 올림
+  sketch back_plan on yz(-614) {
+    plate = rect(8436, 1456, center: [-182, 0])
+    tail = rect(1600, 816, center: [-5100, 0])
+  }
+  back_plate = extrude(back_plan, back_t + 0.5)
+
+  // 리브: 안쪽 살과 위아래 날개. 안쪽 모서리 반지름 80은 해석에서 꼭 필요했다
+  let half_web = formula(h, is: (polygon([[-612, -mid_z], [-150, -mid_z], [-310, -382], [-425, -330], [-425, 330], [-310, 382], [-150, mid_z], [-612, mid_z]], corner: [0, 0, 0, 80, 80, 0, 0, 0]) + polygon([[-612, mid_z], [-90, mid_z], [-90, 429], [-250, 459.3], [-530, 698], [-555, 728], [-612, 728]]) + polygon([[-612, -mid_z], [-90, -mid_z], [-90, -429], [-250, -459.3], [-530, -698], [-555, -728], [-612, -728]]) + ((u_shape(r_in + strap_t + 38) - circle(r: mid_z) - rect(700, 2 * mid_z, center: [-350, 0])) & rect(1000, 2000, center: [410, 0]))) & rect(3000, h))
+  sketch rib_plan on xz(3870 + rib_t / 2) { web = half_web(1600) }
+  first_rib = extrude(rib_plan, rib_t, down: true)
+  all_ribs = repeat(first_rib, count: 44, by: [0, 180, 0])
+  sketch end_rib_plan on xz(3989 + rib_t / 2) { web = half_web(1600) }
+  tail_rib = extrude(end_rib_plan, rib_t, down: true)
+  nose_rib = repeat(tail_rib, count: 2, by: [0, 7978, 0])
+  sketch flange_plan on yz(-430) { flanges = repeat(rect(40, 660), at: row(from: [-3870, 0], to: [3870, 0], count: 44)) }
+  flanges = extrude(flange_plan, wing_t)
+
+  // 뒤 연장부: 접힌 꼬리 스커트를 받침
+  sketch rear_plan on xz(5620 + rib_t / 2) { web = half_web(890) }
+  rear_rib = extrude(rear_plan, rib_t, down: true)
+  rear_ribs = repeat(rear_rib, count: 4, by: [0, 360, 0])
+  sketch last_plan on xz(4180 + rib_t / 2) { web = half_web(1600) }
+  last_rib = extrude(last_plan, rib_t, down: true)
+
+  // 발사체를 앞뒤로 잡는 자리: 뒤 받침(가속 때)과 앞으로 밀림을 막는 블록의 집
+  // why: 발사체 5.17 t x 3 g = 152 kN을 한 쌍이 나눠 받는다
+  sketch thrust_plan on xz(5852) {
+    top = rect(240, 166, center: [-180, 323]) - circle(r: 370)
+    both = top + mirror(top, across: x)
+  }
+  thrust_stop = extrude(thrust_plan, 40)
+  sketch hold_plan on xz(5612) { housings = repeat(rect(260, 30, center: [-120, 0]), at: [[0, 422], [0, -422]]) }
+  hold_housing = extrude(hold_plan, 280)
+  sketch hold_window on xy { window = rect(122, 92, center: [-120, -5745]) }
+  hold_ways = cut(hold_window, both: true)
+
+  // 접은 저속 바퀴의 다리. 바깥 쌍은 띠 아래, 안쪽 쌍은 자석 상자 앞뒤에 접힌다
+  sketch leg_plan on xz(3150 + 35) { leg = rect(14, 200, center: [243, -455]) - circle(r: mid_z) }
+  leg = extrude(leg_plan, 70, down: true)
+  nose_leg = repeat(leg, count: 2, by: [0, 6300, 0])
+  sketch hanger_plan on xy(-615) { hanger = polygon([[-704, 4110], [-704, 4190], [-600, 4190], [-600, 3990], [-612, 3990], [-612, 4110]]) }
+  hanger = extrude(hanger_plan, 30)
+  tail_hanger = mirror(hanger, across: xz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat = place(origin: [0, ahead, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // why: 차로 A의 중심이 0, B가 2500. 실제로는 A가 약 -100, B가 약 2600에서 멈춘다
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hold_top = place(origin: [0, -5745, 0], z: [0, 0, 1])
+  frame hold_low = place(origin: [0, -5745, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame wheel_1 = place(origin: [200, -3150, -510], z: [0, 0, 1])
+  frame wheel_2 = place(origin: [200, 3150, -510], z: [0, 0, 1])
+  frame wheel_3 = place(origin: [-740, -4150, -600], z: [0, 0, 1])
+  frame wheel_4 = place(origin: [-740, 4150, -600], z: [0, 0, 1])
+}

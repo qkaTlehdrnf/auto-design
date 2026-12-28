@@ -1,0 +1,18 @@
+partdown 2
+part "옆 줄 링크 핀과 귀" {
+  material "Ti-6Al-4V pins and ears" (density: 0.00443 g/mm3)
+  color "#5f7f86"
+  made by machine then weld
+  // rough: 핀과 귀를 한 덩어리로 그림. 구면 부시와 용접 모양은 생략
+  let ear = formula(r, is: circle(r: r, center: [-774, 0]) & rect(200, 200, center: [-707.6, 0]) + rect(33.6, 2 * r, center: [-790.8, 0]))
+  let warm_ear = formula(r, is: circle(r: r, center: [-654, 0]) & rect(200, 200, center: [-714.2, 0]) + rect(39.8, 2 * r, center: [-634.1, 0]))
+  let pins = formula(d, is: circle(d: d, center: [-774, 0]) + circle(d: d, center: [-654, 0]))
+  let side_rows = [[0, 124], [0, 597], [0, 694], [0, -124], [0, -597], [0, -694]]
+  sketch ear_plan on xz(3510 + 24) { ears = repeat(ear(23) + warm_ear(23), at: side_rows) }
+  small_ear = extrude(ear_plan, 8, down: true)
+  small_ear_2 = repeat(small_ear, count: 2, by: [0, 40, 0])
+  sketch pin_plan on xz(3510 + 24) { pins = repeat(pins(29.9), at: side_rows) }
+  small_pin = extrude(pin_plan, 48, down: true)
+  smalls = repeat(small_ear + small_ear_2 + small_pin, count: 40, by: [0, 180, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

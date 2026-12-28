@@ -1,0 +1,134 @@
+// hp2 (12-23 인버터 1종): 압축기 회전수 35~90 Hz, 57~64 Hz 금지 대역, 응축 64 C 이하 유지 (감속 먼저, 다음 보조 팬).
+// hp2 (12-23): 확인 회전 5분, SW 고압 24 bar(응축 67 °C) 자동 재기동, 드럼 출구 90 °C 화재 정지 잠금, 압축기-드럼 기동 3 s 분리
+// 히트펌프 건조기 제어 로직 (하드웨어와 분리된 순수 C). 펌웨어(.ino)와 HIL 시험이 같은 코드를 쓴다.
+// 하드와이어 보호 (이 코드와 무관하게 동작): 고압 스위치 26 bar 개방 -> 압축기 전원 차단,
+// 압축기 내부 OLP(과부하 보호기), 도어 스위치 -> 모터·압축기 전원 차단, 전원 퓨즈.
+#pragma once
+#include <stdint.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+enum { PRG_COTTON = 0, PRG_IRON = 1, PRG_DELICATE = 2 };
+enum { ST_IDLE = 0, ST_RUN, ST_COOL, ST_PAUSE_TANK, ST_PAUSE_DOOR, ST_DONE, ST_FAULT, ST_CONFIRM, ST_PREHEAT };   // 12-26: ST_PREHEAT = 시작 뒤 압축기가 차가워 기다림 (예열 또는 예열 없이 대기, 화면 "준비 중 {wait_min}분")
+enum { ERRD_COLD_ROOM = 61 };   // 12-26 QA·법률: H61. E18·E21 은 서비스 표 codes.h 의 C_NTC_IPM·C_PUMP_JAM 을 그대로 씀 (서비스 gen_codes FW 목록에 아직 없음)
+enum { ERR_NONE = 0, ERR_SENSOR = 1, ERR_HP = 2, ERR_TIMEOUT = 3, ERR_FIRE = 4, ERR_IPM = 5 };
+// 12-25 서비스: 세부 코드 (화면 번호 = 서비스 hp_diag.h 의 C 코드와 같게). ERR_SENSOR: 10 + 센서 번호, ERR_HP: 아래
+enum { ERRD_NONE = 0, ERRD_SOFT_HP_END = 4,   /* 서비스·QA 12-26: SW 고압 5 회로 끝남 -> H04 (error 3 과 함께) */ ERRD_SAFE_CIRCUIT = 44, ERRD_FIRE_TEST = 45, ERRD_SAFE_LOST = 46,   /* 전장 12-26: 안전 차단 회로 자체 점검 (hp_safety.c) */ ERRD_DOOR_MISMATCH = 29, ERRD_DOOR_NO_OPEN = 60,   /* 12-26 서비스 단일 코드표 (service/codes/codes.csv, gen_codes.py --check) */ ERRD_NTC_DRUM_IN = 10, ERRD_NTC_DRUM_OUT = 12, ERRD_NTC_COND = 15, ERRD_NTC_DIS = 16, ERRD_NTC_AMB = 17,   // 17: 실내 NTC 고장 (멈추지 않고 가장 낮은 회전수로 계속)
+      
+       ERRD_DIS_OVERHEAT = 34,   // 토출 과열 반복 (냉매 부족·모세관 막힘·필터 막힘 의심, 서비스 C31/C32 로 가려냄)
+       ERRD_HPS_WIRING = 36,     // 압축기가 돈 기록 없이 처음부터 (또는 정지 중) 고압 스위치 열림: 스위치·배선
+       ERRD_HPS_STUCK = 35,
+       ERRD_COMP_STOPS = 37,     // QA·서비스 12-26: 까닭 모르게 압축기가 멈춘 것이 한 운전에 5번 -> E37 (error 3 과 함께, 식힘 뒤 DONE). 3번 운전 연속이면 가열 잠금
+       ERRD_MOIST = 19,          // QA·서비스 12-26: 수분 전극 선 끊김 (오염은 아님). 대기 중 error 0, 운전 중 끝나면 error 3 과 함께
+       ERRD_COMP_TRIP = 39,      // 전장·QA 12-27: 하드웨어 느린 과전류 차단이 압축기 15 V 를 끊고 붙듦 -> 재시도 없이 식힘 뒤 끝냄 (error 3 과 함께). 본체 시작 누름으로만 풀림. 2번 연속이면 가열 잠금
+       ERRD_SHELL_HOT = 49,      // QA 12-27: 압축기 몸통 온도 비교기 (115 ±3 C) 가 압축기 15 V 를 끊음 -> 식힘 뒤 끝냄 (error 3). 몸통 80 C 아래 + 본체 시작 누름만 풂. 2번 연속이면 가열 잠금
+       ERRD_NTC_SHELL = 51,      // 압축기 몸통 NTC 단선·단락 (error 1). 하드웨어도 끄는 쪽. 고치면 풀림
+       ERRD_COMP_SWITCH = 52,    // 인증·QA 12-27: 끊겨야 할 압축기 15 V 가 살아 있음 (P-FET 2 단락 등). 공통 15 V 까지 끊고 바로 잠금 (error 1)
+       ERRD_POWER_UNSTABLE = 38, // 전원 끊김으로 멈춘 것이 한 운전에 10번을 넘음 -> H38 (error 3 과 함께). 고장 아님
+       ERRD_BELT = 22, ERRD_DRUM_JAM = 23, ERRD_DRUM_MOTOR = 24, ERRD_BLOWER = 25 };   // 전장 12-26: 드럼이나 바람이 멈추면 가열을 끔    // 운전 중 26 bar 고압 스위치 작동 (수동 복귀, 인증 12-26 확정). 첫 열림 0.5 s 에 잠금, EEPROM 유지, 스위치 복귀 + 서비스 모드 해제 둘 다
+
+// 12-26 QA·인증: 둘째 문 채널 (door2) 값의 뜻은 여기서만 정함. 1 닫힘, 0 열림, 254 홀 전원 꺼짐·안정 전, 255 채널 없음. 1 밖의 값은 모두 "닫힘 아님"
+#define DOOR2_UNK  254u
+#define DOOR2_NONE 255u
+static inline uint8_t door2_closed(uint8_t door1, uint8_t door2) { return door2 == DOOR2_NONE ? (door1 ? 1u : 0u) : (door2 == 1u ? 1u : 0u); }   // 254 = 열림으로 읽음
+static inline uint8_t door2_open(uint8_t door1, uint8_t door2) { return door2 == DOOR2_NONE ? (door1 ? 0u : 1u) : (door2 == 1u ? 0u : 1u); }
+typedef struct {
+  uint32_t t_ms;
+  float t_drum_in, t_cond, t_dis;   // C, NaN = 센서 고장
+  float t_hs;                       // IPM 내장 NTC (케이스) C
+  float v_in;                       // 입력 전압 실효값 V (PFC 측정)
+  float t_amb;                      // 실내 (보조 팬 흡입 NTC) C
+  float t_drum_out;                 // 드럼 출구 (린트 필터 앞) C, 화재 감시
+  float moist_pct;                  // 전극 추정 수분율 (표준 상태 무게 기준 %)
+  uint8_t door_closed, tank_full, hp_switch_ok, start_pressed;
+  float fan_rpm;                    // 12-25 성능·QA: 송풍기 실제 회전수 (RX26T 가 300 m³/h 정풍량 제어, 0 = 모름)
+  uint8_t door2;                    // 12-26 QA·인증: 문 감지 둘째 채널 (걸쇠 마이크로스위치 또는 둘째 홀 센서) 1 닫힘 0 열림 255 없음. 두 채널은 하드웨어 차단에 직렬, MCU 는 교차 확인
+  uint8_t filter_in;                // 12-25 QA (나): 린트 필터 리드 스위치 1 = 꽂힘, 0 = 빠짐, 255 = 센서 없음.
+                                    //   B접점 (자석 있으면 열림): 선 끊김·접점 열림 고장은 "꽂힘 (뺀 적 없음)" 으로 읽혀 경고·제한 쪽으로 고장
+  uint8_t mot_fault;                // 전장 12-26: RX26T 가 확정해 보낸 모터 고장. 0 없음, 22 벨트, 23 드럼 걸림, 24 드럼 모터, 25 송풍기 (codes.csv 번호). 켤 때 0 으로 둘 것
+  uint8_t press_bad;                // 전장·QA 12-26: 1 = 기압 센서 고장으로 해수면 값을 씀 -> H01·H09 판정 쉼 (정풍량 회전수가 믿을 수 없음)
+  uint8_t high_alt;                 // 전장·QA 12-26: 대기압 89.9 kPa 이하 (약 1,000 m 이상). 시작할 때 한 번만 읽어 최대 시간 x 1.1 (기압 센서 고장 + 저장값 없으면 0)
+  uint8_t sump_hi;                  // 12-26 QA: 바닥 물받이 플로트 1 = 물 높음, 0 = 정상, 255 = 없음. 5 s 걸러 씀
+  uint8_t preheat_ok;               // 12-26 전장: 1 = 권선 예열 가능 (plock_allow 와 공급사 승인 품번). 0 이면 예열 없는 길 (4 시간 기다림)
+} HpIn;
+
+typedef struct {
+  uint8_t comp, aux_fan, pump, drum_dir;   // aux_fan: 0 끔, 1 보통, 2 고속   // drum_dir: 0 정지, 1 정회전, 2 역회전
+  float comp_hz;
+  uint8_t ipm_fan;                         // 방열판 팬 켬/끔
+  uint8_t ipm_fan_pct;                     // 칩 12-24: 속도 (RX26T 에 전달). 198 V 이상·케이스 75 C 미만이면 감속 (1.5 CFM 아래로는 안 내림), 아니면 전속                           // 인버터 지령 (0 = 정지)
+  uint8_t fan_pct, buzzer, state, error, warn_filter;
+  uint8_t err_detail;                      // 12-25 서비스: 세부 코드 (ERRD_*)
+  uint8_t warn_lint, blow_only;            // 12-26: warn_lint 1 = 필터 스위치 고장 (매 기동), 2 = "필터를 넣어 주세요" (없이 기동 안 함). 운전 끝 (DONE) 에는 매번 1 (필터 비우기 그림). blow_only = H09
+                                           //   blow_only: 4회 안 뺌 -> 송풍만, 화면 "필터를 비우면 건조가 다시 됩니다". reed_fault 면 매 기동 warn_lint 1
+  uint8_t warn_sponge;                     // 12-25 성능: 기동 3~5분 회전수가 기준 +15 % 넘는 운전이 3회 이어짐 (린트 필터를 비워도 안 내려감) -> "바닥 스펀지 청소"
+  uint8_t warn_hot;                        // 12-26 서비스: 0 없음, 5 = 시작 때부터 실내 35 °C 초과 (H05), 6 = 운전 중 35 °C 넘음 (H06). 안내일 뿐 고장 아님
+  uint8_t alarm_fire;                      // 12-26 QA: 1 = 화재 정지 (E50) 전용 부저 계속, 소리 끄기 설정과 무관
+  uint8_t warn_damp;                       // 12-26 성능: 최대 시간에 닿았는데 전극이 아직 젖음. 기록·앱 전용 (서비스: 화면 문구는 code_show 결과 H07 만 씀)
+  uint8_t preheat;                         // 12-26: 1 = RX26T 에 압축기 권선 직류 예열 지령 (전류는 품번 고정값, 스위칭은 운전과 같은 6 kHz, 법률 조건)
+  uint16_t wait_min;                       // ST_PREHEAT 동안 남은 분 (상한 기준, 표시용). 0 = 모름
+} HpOut;
+
+// 공장·서비스 설정값 (EEPROM). 시제품 스윕 실측으로 금지 대역을 다시 정함 (QA 12-23)
+typedef struct {
+  float hz_min, hz_warm, hz_run, tc_warm_end;      // 성능 12-23 에코: 응축이 tc_warm_end 를 처음 넘을 때까지 hz_warm, 그 뒤 hz_run 상한
+  float skip_lo, skip_hi;                           // 금지 대역 (1배 57~64 + 2배 120~138 Hz 피하기 60~69 -> 57~69)
+  float amb_hi;                                     // 실내가 이 위면 보조 팬 고속
+  float hz_amb30, hz_amb35, hz_vlow;                // 12-26: 실내 30 C 초과 / 35 C 초과 / 입력 108 V 미만 회전수 상한 (0 = 안 씀)
+  float hz_pts[6];                                  // 12-26 QA: 머무를 수 있는 회전수 (오름차순, 남는 칸 0, [0] = 0 이면 안 씀). 1배와 2배가 뒤 구조 모드에서 5 % 이상 떨어진 점만
+} HpParam;
+extern HpParam hp_param;
+// 후보값: QA 전체 조립 모달과 시제품 가속도계 스윕 뒤 확정. 쓰려면 hp_param = HP_PARAM_7CC_PTS
+extern const HpParam HP_PARAM_7CC_PTS;    // 10 kg, 7 cc (12-26 채택)
+extern const HpParam HP_PARAM_10CC;
+// 성능·마케팅 12-26: 유럽·영국 eco 를 뺀 지역은 tc_warm_end 62 °C (45 Hz 로 내리는 문턱, 시간 −3~5 %). hp_region 이 지역에 따라 hp_param.tc_warm_end 에 넣음
+#define TC_WARM_END_NON_EU 62.0f       // 10 cc (채택 안 함, 기록용)
+// QA 12-23: 반품 분석용 EEPROM 기록 (펌웨어 쪽에서 변하면 저장)
+typedef struct { uint8_t why, hz, amp10; uint16_t vbus; } CompRec;   // 까닭 (comp_guard.h CS_*, 0 = 기록 못 받음), Hz, 상전류 꼭지 0.1 A, 버스 V (0 = 모름)
+typedef struct { uint32_t soft_hp_trips, hp_switch_trips, ipm_derate, ipm_trips, fire_trips; uint8_t fire_lock; float fan_rpm_ref, fan_rpm_last, ref_drift_pct, fan_rpm_first, first_sum; uint16_t runs_since_clean, first_n; uint8_t hi_start_runs, runs_since_filter_out, reed_seen_out, reed_fault;  uint8_t comp_hot; uint8_t door_mis_n; uint8_t hps_lock, hps_aux; float hps_tc, hps_hz, amb_start, amb_max; uint16_t hot5_n, hot6_n; uint16_t timeout_n; uint16_t soft_end_n;
+  float fan_ref_cool, fan_ref_still, fan_cool_last;   // 12-26 공장 기준 (식힘 송풍, 드럼 멈춤 송풍) 과 지난 식힘 끝 1분 값. 위 fan_rpm_ref·runs_since_filter_out 등은 안 씀
+  uint16_t coil_n; uint8_t cool_hi_n, h09_pend, warned, after_n, h04, coil_check;
+  uint8_t h09_max; uint16_t svc_dis3_n, svc_slow_n; uint16_t svc_ipm_nan; uint16_t comp_lost_n, comp_lost_pwr_n; uint8_t comp_end_run, comp_lock, comp_rec_i; CompRec comp_rec[5]; uint16_t comp_oc_n; uint8_t comp_trip, comp_trip_run; uint16_t comp_trip_n;
+  uint8_t shell_hot, shell_hot_run; uint16_t shell_hot_n; uint8_t comp_sw, shell_why; float shell_max, trip_shell, trip_dis, trip_amb; uint8_t shell_ratio; uint16_t shell_low_n; } HpLog;   // shell_ratio: 이번 (또는 지난) 운전에서 몸통 오름 / 토출관 오름의 최저 %, 0 = 못 잼. shell_low_n: 50 % 아래였던 운전 수. 서비스 모드 표시용, 멈추지 않음
+     // shell_*: E49 (같은 뜻), comp_sw: E52 (서비스 모드에서만 풂, 가열 잠금과 함께), shell_why: E51 까닭 (1 끊김, 2 단락, 3 몸통에서 떨어짐 의심), shell_max: 이번 운전 몸통 최고 (시제품에서 115 C 와 10 K 여유 확인용), trip_*: 마지막 E39·E49 때의 몸통·토출·실내 온도   // comp_trip: E39 붙듦 (EEPROM, 본체 누름으로 시작한 운전이 돌 때만 지움), comp_trip_run: 정상 운전 없이 이어진 E39 수, comp_trip_n: 모두   // comp_lost_n: 까닭 모르는 멈춤, _pwr_n: 전원 끊김 (정전으로 대기에 간 것은 safe_log.outage_n). comp_end_run: E37 로 끝난 운전이 이어진 수 (3 이상 = 서비스 기록 "반복"), comp_lock: 가열 잠금 (EEPROM), comp_oc_n: 과전류로 멈춘 적 (0 아니면 절연이 낮은 압축기를 다시 돌리지 말 것, QA; 압축기 모듈을 바꿀 때만 지움), comp_rec: 마지막 5번, comp_rec_i 가 가장 오래된 칸   /* svc_ipm_nan: 대기 중 IPM NTC 값 없음 (기록만) */
+void hp_service_clear_fire(void);
+void hp_factory_ref(float rpm_cool, float rpm_still);   // 12-26: 공장·서비스 기준 측정 (식힘 송풍 60 %, 드럼 멈춤 송풍 100 %). 판정 횟수를 모두 처음부터
+int hp_service_clear_hps(uint8_t switch_closed);   // 서비스 모드: 스위치를 손으로 복귀한 뒤 (닫힘) 에만 잠금을 풂. 풀어도 압축기는 새 시작 누름 전에는 안 돎   // 서비스 모드 (점검 후) 에서만 부름
+extern HpLog hp_log;
+static inline uint8_t hp_body_only(void) { return hp_log.comp_trip || hp_log.shell_hot; }   // 1 = 본체 시작 누름만 받음 (예약·원격 금지)
+
+typedef struct {
+  uint8_t program, state, error, comp, aux, warn_filter;
+  float hz;
+  uint32_t t_start, t_comp_change, t_dry_ok, t_cool, t_pause_comp, t_drum_phase;
+  uint8_t drum_dir, dis_trips;
+  float t_in_limit;
+  uint32_t t_confirm, t_resume; uint8_t confirm_n, soft_hp, warm_done, ipm_fan;
+  uint8_t err_detail;
+  uint32_t t_rpm_hi; uint8_t rpm_cap, rpm_booked, warn_sponge, warn_lint, blow_only; float rpm_run_min; uint32_t t_rpm_max;   // 12-25: 필터 막힘 (팬 +15 % 60 s -> 청소 표시, 3,400 rpm 넘으면 압축기 45 Hz 상한)
+} HpCtrl;
+
+void hp_init(HpCtrl* c, uint8_t program);
+void hp_fault_ext(HpCtrl* c, uint8_t detail);   // hp_safety.c 가 부름: 안전 회로(44)·화재 센서(12) 고장이면 바로 멈추고 잠금
+void hp_step(HpCtrl* c, const HpIn* in, HpOut* out);
+void hp_service_clear_comp(void);   // 서비스 모드에서만: E37 가열 잠금을 풂. 기록 (comp_rec, comp_oc_n) 은 남김. 화면은 다음 hp_init 에서 지워짐
+void hp_service_comp_replaced(void);   // 압축기 모듈 교체: 기록까지 지움
+int hp_service_comp_test(HpCtrl* c, uint8_t ok);   // 서비스 모드 압축기 시험: hp_init 뒤, 시작 누름을 넘기기 바로 앞에 부름. ok = selftest_gate 가 SI_TEST_COMP·SI_REFRIG_TEST 를 허락함 (문 닫힘, E70 꺼짐). E37 잠금만 비켜 가고 다른 보호는 그대로. 문을 열거나 끝나면 저절로 꺼짐, 최대 30분
+// 전장·QA 12-26 (fw_patch10): 수분 전극 선 끊김과 시간 건조. 구조체를 바꾸지 않으려고 함수로 둠 (HIL ctypes 와 맞음)
+#define E19_TIMED_MIN      150u     // 끊긴 채 시간 건조 상한 (QA 잠정)
+#define E19_TIMED_DEL_MIN  60u      // 섬세 코스
+void hp_moist_link(uint8_t open);   // 매 주기 hp_step 앞에서. 1 = 끊김 확정 (moist_link.c)
+uint16_t hp_set_timed(HpCtrl* c, uint16_t min);   // 코스를 고른 뒤 (hp_init 뒤) 대기에서만. 0 = 자동 코스로. 반환 = 받아들인 분 (0 = 거절이나 자동). 최대 시간·끊김 상한으로 자름
+uint8_t hp_timed_check(void);       // 1 = 끊긴 채 상한까지 돌고 끝남 -> "다 말랐는지 확인하세요". hp_init 에서 지워짐
+void hp_comp_rec(uint8_t id, uint8_t why, float hz, float amp, float vbus);   // 모터 칩이 보낸 멈춘 순간의 값
+int hp_start_refuse(HpCtrl* c);   // 시작 누름마다 자체 점검 앞: 1 = 거부 (E51 센서 고장, E49 몸통이 아직 뜨거움). 앞에서 막지 않으면 점검이 압축기 15 V 가 없다고 보아 E44 로 잠금
+uint8_t hp_comp_must_off(const HpCtrl* c);   // 1 = 하드웨어가 압축기 15 V 를 이미 끊었어야 하는 때 (고압 스위치는 hp_safety 가 따로 봄)
+void hp_shell(uint8_t fit, float t, uint8_t why);   // 매 주기 hp_step 앞: 압축기 몸통 온도 (NaN = 센서 고장, why 1 끊김 2 단락), fit 0 = 이 판에는 없음 (내장 보호기 압축기). HpIn 을 바꾸면 HIL 이 깨지므로 따로 받음
+void hp_comp_supply(uint8_t off);   // 매 주기 hp_step 앞: 1 = 문 닫힘·고압 스위치 정상·송풍 15 V 가 있는데 압축기 15 V 만 없음 (하드웨어 느린 차단이나 그 줄의 고장). E39
+void hp_comp_lost_power(HpCtrl* c, uint32_t t);   // 전원 끊김으로 설명되는 멈춤 (H38 쪽으로 셈)
+void hp_comp_lost(HpCtrl* c, uint32_t t);   // 까닭 모르는 멈춤 (E37 쪽으로 셈).   // 전장·QA 12-26: 압축기가 지령과 달리 멈춤 (모터 칩 알림, 정전). 지금부터 3 분을 셈. 꺼져 있으면 아무 일 없음
+
+#ifdef __cplusplus
+}
+#endif

@@ -1,0 +1,7 @@
+상태,번호,조건,화면_한국어,화면_영어,앱_한국어,앱_영어
+방이 추움,61,온도 센서 하나라도 5 °C 미만,(codes.csv 61 과 같음),(codes.csv 61 과 같음),(codes.csv 61 과 같음),(codes.csv 61 과 같음)
+녹이는 중,61,"모든 센서 5 °C 이상, 녹이는 시간이 남음 (시간은 시제품 20·10·5~6 °C 방에서 재어 정함)",얼음을 녹이는 중입니다. 약 {남은시간} 뒤 시작 가능,Thawing. Ready to start in about {REMAINING},(codes.csv 61 과 같음),(codes.csv 61 과 같음)
+녹음 확인,61,"모든 센서 5 °C 이상, 펌프를 짧게 한 번 돌려 확인하는 중. 안 되면 61 유지",펌프가 얼지 않았는지 확인하고 있습니다,Checking that the pump is not frozen,(codes.csv 61 과 같음),(codes.csv 61 과 같음)
+펌프 얼음으로 멈춤,61,추위 뒤 첫 30분 안에 바닥 물받이 수위가 높음,아직 얼어 있어 멈췄습니다. 빨래를 꺼내세요,Stopped: still frozen. Take laundry out,제품 안의 물이 아직 얼어 있어 건조기가 멈췄습니다. 젖은 빨래를 꺼내 널어 주세요. 5 °C 이상인 방에서 더 녹인 뒤 기계에서 다시 시작하세요.,"The dryer stopped because water inside is still frozen. Take the wet laundry out to dry. Let the dryer thaw longer in a room above 5 °C (41 °F), then start it again on the dryer."
+압축기 예열,없음 (고장 아님),토출관 온도가 실내 −5 K 보다 낮거나 10 °C 미만. 실내가 10 °C 미만이면 늘 20분 이상. 최대 120분,준비 중입니다. 약 {남은시간} 뒤 건조를 시작합니다,Getting ready. Drying starts in about {REMAINING},(알림 없음),(알림 없음)
+예열 불가,없음 (고장 아님),예열을 못 쓸 때. 5 °C 를 넘은 뒤 4시간이 지나고 토출관이 실내 −5 K 이상일 때까지,준비 중입니다. 약 {남은시간} 뒤 시작할 수 있습니다,Getting ready. You can start in about {REMAINING},(알림 없음),(알림 없음)

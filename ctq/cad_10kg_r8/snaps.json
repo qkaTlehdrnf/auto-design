@@ -1,0 +1,947 @@
+[
+ {
+  "name": "scr_top_L_100",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 29,
+  "p": [
+   8,
+   100,
+   850
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "side_panel_L",
+  "mates": [
+   "top_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_top_R_100",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 29,
+  "p": [
+   592,
+   100,
+   850
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "side_panel_R",
+  "mates": [
+   "top_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_top_L_320",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 29,
+  "p": [
+   8,
+   320,
+   850
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "side_panel_L",
+  "mates": [
+   "top_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_top_R_320",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 29,
+  "p": [
+   592,
+   320,
+   850
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "side_panel_R",
+  "mates": [
+   "top_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_top_L_540",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 29,
+  "p": [
+   8,
+   540,
+   850
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "side_panel_L",
+  "mates": [
+   "top_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_top_R_540",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 29,
+  "p": [
+   592,
+   540,
+   850
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "side_panel_R",
+  "mates": [
+   "top_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_fp_L_150",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 22,
+  "p": [
+   8,
+   0,
+   150
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "side_panel_L",
+  "mates": [
+   "front_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_fp_R_150",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 22,
+  "p": [
+   592,
+   0,
+   150
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "side_panel_R",
+  "mates": [
+   "front_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_fp_L_800",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 22,
+  "p": [
+   8,
+   0,
+   800
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "side_panel_L",
+  "mates": [
+   "front_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_fp_R_800",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 22,
+  "p": [
+   592,
+   0,
+   800
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "side_panel_R",
+  "mates": [
+   "front_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_fp_base_540",
+  "spec": "판금 걸림 탭 (스프링 탭 + 슬롯, 서비스 때 드라이버로 눌러 풂) - 이전: ST4.2x9.5 태핑",
+  "kind": "clinch",
+  "step": 22,
+  "p": [
+   540,
+   0,
+   30
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "base_pan",
+  "mates": [
+   "front_panel"
+  ],
+  "module": "M1"
+ },
+ {
+  "name": "scr_auxfan_472.5_82.5",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M4x30 나사",
+  "kind": "snap",
+  "step": 1.8,
+  "p": [
+   472.5,
+   563,
+   82.5
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "aux_fan_shroud",
+  "mates": [
+   "aux_fan_120"
+  ],
+  "module": "M3"
+ },
+ {
+  "name": "scr_auxfan_577.5_82.5",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M4x30 나사",
+  "kind": "snap",
+  "step": 1.8,
+  "p": [
+   577.5,
+   563,
+   82.5
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "aux_fan_shroud",
+  "mates": [
+   "aux_fan_120"
+  ],
+  "module": "M3"
+ },
+ {
+  "name": "scr_auxfan_472.5_187.5",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M4x30 나사",
+  "kind": "snap",
+  "step": 1.8,
+  "p": [
+   472.5,
+   563,
+   187.5
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "aux_fan_shroud",
+  "mates": [
+   "aux_fan_120"
+  ],
+  "module": "M3"
+ },
+ {
+  "name": "scr_auxfan_577.5_187.5",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M4x30 나사",
+  "kind": "snap",
+  "step": 1.8,
+  "p": [
+   577.5,
+   563,
+   187.5
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "aux_fan_shroud",
+  "mates": [
+   "aux_fan_120"
+  ],
+  "module": "M3"
+ },
+ {
+  "name": "scr_auxts_0",
+  "spec": "판금 클린칭 (TOX 둥근 점, 작업대 부분조립) - 이전: M4x6 나사",
+  "kind": "clinch",
+  "step": 1.8,
+  "p": [
+   469.0,
+   632,
+   26.2
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "aux_bracket",
+  "mates": [
+   "aux_condenser"
+  ],
+  "module": "M3"
+ },
+ {
+  "name": "scr_auxts_1",
+  "spec": "판금 클린칭 (TOX 둥근 점, 작업대 부분조립) - 이전: M4x6 나사",
+  "kind": "clinch",
+  "step": 1.8,
+  "p": [
+   577.0,
+   632,
+   26.2
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "aux_bracket",
+  "mates": [
+   "aux_condenser"
+  ],
+  "module": "M3"
+ },
+ {
+  "name": "scr_fan_225",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: PT 4x10 (바닥 아래에서, 지그 구멍)",
+  "kind": "snap",
+  "step": 8,
+  "p": [
+   225,
+   598,
+   20.0
+  ],
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "part": "fan_housing_rear",
+  "mates": [
+   "base_pan"
+  ],
+  "module": "M4"
+ },
+ {
+  "name": "scr_fan_290",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: PT 4x10 (바닥 아래에서, 지그 구멍)",
+  "kind": "snap",
+  "step": 8,
+  "p": [
+   290,
+   598,
+   20.0
+  ],
+  "axis": [
+   0,
+   0,
+   1
+  ],
+  "part": "fan_housing_rear",
+  "mates": [
+   "base_pan"
+  ],
+  "module": "M4"
+ },
+ {
+  "name": "scr_lint_141",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M4x8 나사",
+  "kind": "snap",
+  "step": 19,
+  "p": [
+   141,
+   59.8,
+   345
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "lint_housing",
+  "mates": [
+   "front_bulkhead"
+  ],
+  "module": "M4"
+ },
+ {
+  "name": "scr_lint_459",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø11.0) - 이전: M4x8 나사 + 평와셔 Ø15x1 (여유 구멍 Ø11.0)",
+  "kind": "snap",
+  "step": 19,
+  "p": [
+   459,
+   59.8,
+   345
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "lint_housing",
+  "mates": [
+   "front_bulkhead"
+  ],
+  "module": "M4"
+ },
+ {
+  "name": "scr_tankh_12",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M4x8 나사",
+  "kind": "snap",
+  "step": 19,
+  "p": [
+   12,
+   59.8,
+   700
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "tank_housing",
+  "mates": [
+   "front_bulkhead"
+  ],
+  "module": "M5"
+ },
+ {
+  "name": "scr_tankh_125",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M4x8 나사",
+  "kind": "snap",
+  "step": 19,
+  "p": [
+   125,
+   59.8,
+   760
+  ],
+  "axis": [
+   0,
+   1,
+   0
+  ],
+  "part": "tank_housing",
+  "mates": [
+   "front_bulkhead"
+  ],
+  "module": "M5"
+ },
+ {
+  "name": "scr_pump_106",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: PT 3x8",
+  "kind": "snap",
+  "step": 11,
+  "p": [
+   106,
+   326,
+   84.0
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "hp_module_lower",
+  "mates": [
+   "condensate_pump"
+  ],
+  "module": "M5"
+ },
+ {
+  "name": "scr_pump_144",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: PT 3x8",
+  "kind": "snap",
+  "step": 11,
+  "p": [
+   144,
+   354,
+   84.0
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "hp_module_lower",
+  "mates": [
+   "condensate_pump"
+  ],
+  "module": "M5"
+ },
+ {
+  "name": "scr_door_0",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.0) - 이전: M3.5x10 나사",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   483.0,
+   -5,
+   530.0
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_door_1",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M3.5x10 나사 + 평와셔 Ø9x1 (여유 구멍 Ø4.5)",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   429.4005409571382,
+   -5,
+   659.4005409571382
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_door_2",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø5.5) - 이전: M3.5x10 나사 + 평와셔 Ø10x1 (여유 구멍 Ø5.5)",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   300.0,
+   -5,
+   713.0
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_door_3",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø6.0) - 이전: M3.5x10 나사 + 평와셔 Ø10x1 (여유 구멍 Ø6.0)",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   170.5994590428618,
+   -5,
+   659.4005409571382
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_door_4",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø6.5) - 이전: M3.5x10 나사 + 평와셔 Ø11x1 (여유 구멍 Ø6.5)",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   117.0,
+   -5,
+   530.0
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_door_5",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø6.0) - 이전: M3.5x10 나사 + 평와셔 Ø10x1 (여유 구멍 Ø6.0)",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   170.59945904286178,
+   -5,
+   400.5994590428618
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_door_6",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø5.5) - 이전: M3.5x10 나사 + 평와셔 Ø10x1 (여유 구멍 Ø5.5)",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   299.99999999999994,
+   -5,
+   347.0
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_door_7",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.5) - 이전: M3.5x10 나사 + 평와셔 Ø9x1 (여유 구멍 Ø4.5)",
+  "kind": "snap",
+  "step": 26,
+  "p": [
+   429.40054095713816,
+   -5,
+   400.5994590428618
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "door_outer",
+  "mates": [
+   "door_inner_bowl"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_fascia_300",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: M3x8 나사",
+  "kind": "snap",
+  "step": 22,
+  "p": [
+   300,
+   0.8,
+   772
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "control_fascia",
+  "mates": [
+   "front_panel"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_fascia_500",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.9) - 이전: M3x8 나사 + 평와셔 Ø9x1 (여유 구멍 Ø4.9)",
+  "kind": "snap",
+  "step": 22,
+  "p": [
+   500,
+   0.8,
+   772
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "control_fascia",
+  "mates": [
+   "front_panel"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_pcb_250_780",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø2.9) - 이전: M2.5x5 나사",
+  "kind": "snap",
+  "step": 22,
+  "p": [
+   250,
+   -6.4,
+   780
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "control_fascia",
+  "mates": [
+   "controller_pcb"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_pcb_560_780",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.9) - 이전: M2.5x5 나사 + 평와셔 Ø9x1 (여유 구멍 Ø4.9)",
+  "kind": "snap",
+  "step": 22,
+  "p": [
+   560,
+   -6.4,
+   780
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "control_fascia",
+  "mates": [
+   "controller_pcb"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_pcb_250_812",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø2.9) - 이전: M2.5x5 나사",
+  "kind": "snap",
+  "step": 22,
+  "p": [
+   250,
+   -6.4,
+   812
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "control_fascia",
+  "mates": [
+   "controller_pcb"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_pcb_560_812",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø4.9) - 이전: M2.5x5 나사 + 평와셔 Ø9x1 (여유 구멍 Ø4.9)",
+  "kind": "snap",
+  "step": 22,
+  "p": [
+   560,
+   -6.4,
+   812
+  ],
+  "axis": [
+   0,
+   -1,
+   0
+  ],
+  "part": "control_fascia",
+  "mates": [
+   "controller_pcb"
+  ],
+  "module": "M6"
+ },
+ {
+  "name": "scr_mainpcb_30.25_52",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: M3x6 나사 (스탠드오프)",
+  "kind": "snap",
+  "step": 11.5,
+  "p": [
+   30.25,
+   52,
+   32.8
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "pcb_standoffs",
+  "mates": [
+   "main_pcb"
+  ],
+  "module": "M7"
+ },
+ {
+  "name": "scr_mainpcb_120.5_52",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: M3x6 나사 (스탠드오프)",
+  "kind": "snap",
+  "step": 11.5,
+  "p": [
+   120.5,
+   52,
+   32.8
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "pcb_standoffs",
+  "mates": [
+   "main_pcb"
+  ],
+  "module": "M7"
+ },
+ {
+  "name": "scr_mainpcb_30.25_165",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: M3x6 나사 (스탠드오프)",
+  "kind": "snap",
+  "step": 11.5,
+  "p": [
+   30.25,
+   165,
+   32.8
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "pcb_standoffs",
+  "mates": [
+   "main_pcb"
+  ],
+  "module": "M7"
+ },
+ {
+  "name": "scr_mainpcb_120.5_165",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: M3x6 나사 (스탠드오프)",
+  "kind": "snap",
+  "step": 11.5,
+  "p": [
+   120.5,
+   165,
+   32.8
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "pcb_standoffs",
+  "mates": [
+   "main_pcb"
+  ],
+  "module": "M7"
+ },
+ {
+  "name": "scr_mainpcb_30.25_280",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: M3x6 나사 (스탠드오프)",
+  "kind": "snap",
+  "step": 11.5,
+  "p": [
+   30.25,
+   280,
+   32.8
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "pcb_standoffs",
+  "mates": [
+   "main_pcb"
+  ],
+  "module": "M7"
+ },
+ {
+  "name": "scr_mainpcb_120.5_280",
+  "spec": "스냅 핀 (갈래 화살촉, 구멍 Ø3.4) - 이전: M3x6 나사 (스탠드오프)",
+  "kind": "snap",
+  "step": 11.5,
+  "p": [
+   120.5,
+   280,
+   32.8
+  ],
+  "axis": [
+   0,
+   0,
+   -1
+  ],
+  "part": "pcb_standoffs",
+  "mates": [
+   "main_pcb"
+  ],
+  "module": "M7"
+ }
+]

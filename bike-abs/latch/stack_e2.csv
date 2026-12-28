@@ -1,0 +1,10 @@
+name,nominal,plus,minus,direction,dist,cpk
+P2 pin hole height in rib (rel. tooth datum),58.00,0.03,0.03,1,normal,1.33
+P2 pin H7/g6 radial play,0.00,0.012,0.012,1,uniform,
+Plate hole-to-hole vertical offset,0.00,0.02,0.02,-1,normal,1.33
+R2 axle play,0.00,0.01,0.01,-1,uniform,
+R2 needle roller radial play,0.00,0.01,0.01,-1,uniform,
+Tail face x (sear2 rest angle; sens 1.45),0.00,0.03,0.03,1.45,normal,1.33
+R1 x position (sear2 rest angle; sens 1.45),0.00,0.04,0.04,1.45,normal,1.33
+Tooth face squareness 0.3deg (offset at P2),0.00,0.08,0.08,1,normal,1.0
+R2 force line height (roller centre),57.50,0.03,0.03,-1,normal,1.33

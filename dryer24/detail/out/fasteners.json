@@ -1,0 +1,1358 @@
+[
+ {
+  "name": "scr_heatsink_65",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "heatsink_SSR",
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_heatsink_175",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "heatsink_SSR",
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_ssr_99",
+  "spec": "M4x10 나사",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "heatsink_SSR",
+  "clamps": [
+   "SSR_25A"
+  ]
+ },
+ {
+  "name": "scr_ssr_149",
+  "spec": "M4x10 나사",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "heatsink_SSR",
+  "clamps": [
+   "SSR_25A"
+  ]
+ },
+ {
+  "name": "scr_relay_1",
+  "spec": "M2.5x6 나사",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "standoff_relay_1",
+  "clamps": [
+   "relay_board_K1K2"
+  ]
+ },
+ {
+  "name": "scr_relay_2",
+  "spec": "M2.5x6 나사",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "standoff_relay_2",
+  "clamps": [
+   "relay_board_K1K2"
+  ]
+ },
+ {
+  "name": "scr_relay_3",
+  "spec": "M2.5x6 나사",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "standoff_relay_3",
+  "clamps": [
+   "relay_board_K1K2"
+  ]
+ },
+ {
+  "name": "scr_relay_4",
+  "spec": "M2.5x6 나사",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "standoff_relay_4",
+  "clamps": [
+   "relay_board_K1K2"
+  ]
+ },
+ {
+  "name": "scr_lid_L",
+  "spec": "M4x6 나사",
+  "step": 2.5,
+  "kind": "screw",
+  "thread_into": "ebox",
+  "clamps": [
+   "ebox_lid"
+  ]
+ },
+ {
+  "name": "scr_lid_R",
+  "spec": "M4x6 나사",
+  "step": 2.5,
+  "kind": "screw",
+  "thread_into": "ebox",
+  "clamps": [
+   "ebox_lid"
+  ]
+ },
+ {
+  "name": "scr_ebox_63_476",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_ebox_217_476",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_ebox_63_584",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_ebox_219_520",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 2,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_cradle_338_170",
+  "spec": "M5x8 나사 (바닥판 파일럿)",
+  "step": 3,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "motor_cradle"
+  ]
+ },
+ {
+  "name": "scr_cradle_422_170",
+  "spec": "M5x8 나사 (바닥판 파일럿)",
+  "step": 3,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "motor_cradle"
+  ]
+ },
+ {
+  "name": "scr_cradle_338_300",
+  "spec": "M5x8 나사 (바닥판 파일럿)",
+  "step": 3,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "motor_cradle"
+  ]
+ },
+ {
+  "name": "scr_cradle_422_300",
+  "spec": "M5x8 나사 (바닥판 파일럿)",
+  "step": 3,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "motor_cradle"
+  ]
+ },
+ {
+  "name": "scr_idlerbr_352",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 6,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "idler_bracket"
+  ]
+ },
+ {
+  "name": "scr_idlerbr_368",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 6,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "idler_bracket"
+  ]
+ },
+ {
+  "name": "bolt_idler_pivot",
+  "spec": "M8x16 어깨볼트 + 나일록 너트 (뒤에서 끼움)",
+  "step": 6,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "idler_bracket",
+   "idler_arm"
+  ]
+ },
+ {
+  "name": "bolt_idler_pivot_nut",
+  "spec": "너트 M8",
+  "step": 6,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_blowerh_315",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 7,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "blower_housing"
+  ]
+ },
+ {
+  "name": "scr_blowerh_445",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 7,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "blower_housing"
+  ]
+ },
+ {
+  "name": "scr_blowerh_582.5",
+  "spec": "M4x8 나사 (바닥판 파일럿)",
+  "step": 7,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "blower_housing"
+  ]
+ },
+ {
+  "name": "scr_cover_20",
+  "spec": "M4x12 나사 (열압입 인서트)",
+  "step": 9,
+  "kind": "screw",
+  "thread_into": "blower_housing",
+  "clamps": [
+   "blower_cover"
+  ]
+ },
+ {
+  "name": "scr_cover_160",
+  "spec": "M4x12 나사 (열압입 인서트)",
+  "step": 9,
+  "kind": "screw",
+  "thread_into": "blower_housing",
+  "clamps": [
+   "blower_cover"
+  ]
+ },
+ {
+  "name": "scr_cover_200",
+  "spec": "M4x12 나사 (열압입 인서트)",
+  "step": 9,
+  "kind": "screw",
+  "thread_into": "blower_housing",
+  "clamps": [
+   "blower_cover"
+  ]
+ },
+ {
+  "name": "scr_cover_330",
+  "spec": "M4x12 나사 (열압입 인서트)",
+  "step": 9,
+  "kind": "screw",
+  "thread_into": "blower_housing",
+  "clamps": [
+   "blower_cover"
+  ]
+ },
+ {
+  "name": "scr_lintduct_210",
+  "spec": "M4x6 나사 (바닥판 파일럿)",
+  "step": 10,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "lint_duct"
+  ]
+ },
+ {
+  "name": "scr_lintduct_430",
+  "spec": "M4x6 나사 (바닥판 파일럿)",
+  "step": 10,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "lint_duct"
+  ]
+ },
+ {
+  "name": "scr_sideL_base_100",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 12,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_sideR_base_100",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 13,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_sideL_base_300",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 12,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_sideR_base_300",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 13,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_sideL_base_500",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 12,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_sideR_base_500",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 13,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "bolt_bh_1",
+  "spec": "M5x12 육각볼트 + 너트",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "rear_bulkhead",
+   "bearing_housing"
+  ]
+ },
+ {
+  "name": "bolt_bh_1_nut",
+  "spec": "너트 M5",
+  "step": 14,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "bolt_bh_2",
+  "spec": "M5x12 육각볼트 + 너트",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "rear_bulkhead",
+   "bearing_housing"
+  ]
+ },
+ {
+  "name": "bolt_bh_2_nut",
+  "spec": "너트 M5",
+  "step": 14,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "bolt_bh_3",
+  "spec": "M5x12 육각볼트 + 너트",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "rear_bulkhead",
+   "bearing_housing"
+  ]
+ },
+ {
+  "name": "bolt_bh_3_nut",
+  "spec": "너트 M5",
+  "step": 14,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_plenum_1",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_plenum_2",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_plenum_3",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_plenum_4",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_plenum_5",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_plenum_6",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_plenum_7",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_plenum_8",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "inlet_plenum"
+  ]
+ },
+ {
+  "name": "scr_heaterbox_113_553",
+  "spec": "M4x6 나사",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "inlet_plenum",
+  "clamps": [
+   "heater_box"
+  ]
+ },
+ {
+  "name": "scr_heaterbox_113_587",
+  "spec": "M4x6 나사",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "inlet_plenum",
+  "clamps": [
+   "heater_box"
+  ]
+ },
+ {
+  "name": "scr_heaterbox_487_553",
+  "spec": "M4x6 나사",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "inlet_plenum",
+  "clamps": [
+   "heater_box"
+  ]
+ },
+ {
+  "name": "scr_heaterbox_487_587",
+  "spec": "M4x6 나사",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "inlet_plenum",
+  "clamps": [
+   "heater_box"
+  ]
+ },
+ {
+  "name": "scr_ksd_490",
+  "spec": "M3x6 나사",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "inlet_plenum",
+  "clamps": [
+   "highlimit_thermostat"
+  ]
+ },
+ {
+  "name": "scr_ksd_520",
+  "spec": "M3x6 나사",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "inlet_plenum",
+  "clamps": [
+   "highlimit_thermostat"
+  ]
+ },
+ {
+  "name": "scr_fuseclip",
+  "spec": "M3x6 나사",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "inlet_plenum",
+  "clamps": [
+   "thermal_fuse_clip"
+  ]
+ },
+ {
+  "name": "scr_rbh_L_250",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbh_R_250",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_rbh_L_470",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbh_R_470",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_rbh_L_690",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbh_R_690",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 14,
+  "kind": "screw",
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "bolt_hub_1",
+  "spec": "M6x8 볼트 (허브 탭)",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_hub",
+  "clamps": [
+   "drum_rear_head"
+  ]
+ },
+ {
+  "name": "bolt_hub_2",
+  "spec": "M6x8 볼트 (허브 탭)",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_hub",
+  "clamps": [
+   "drum_rear_head"
+  ]
+ },
+ {
+  "name": "bolt_hub_3",
+  "spec": "M6x8 볼트 (허브 탭)",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_hub",
+  "clamps": [
+   "drum_rear_head"
+  ]
+ },
+ {
+  "name": "bolt_hub_4",
+  "spec": "M6x8 볼트 (허브 탭)",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_hub",
+  "clamps": [
+   "drum_rear_head"
+  ]
+ },
+ {
+  "name": "scr_lifter_90_150",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_90_295",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_90_470",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_210_150",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_210_295",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_210_470",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_330_150",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_330_295",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lifter_330_470",
+  "spec": "ST4.8x16 트러스 태핑",
+  "step": 15,
+  "kind": "screw",
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "bolt_roller_1",
+  "spec": "M8x60 육각구멍볼트 + 나일록",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "front_bulkhead",
+   "roller_spacer_1",
+   "roller_bearing_608_1",
+   "roller_washer_1"
+  ]
+ },
+ {
+  "name": "bolt_roller_1_nut",
+  "spec": "너트 M8",
+  "step": 18,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "bolt_roller_2",
+  "spec": "M8x60 육각구멍볼트 + 나일록",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "front_bulkhead",
+   "roller_spacer_2",
+   "roller_bearing_608_2",
+   "roller_washer_2"
+  ]
+ },
+ {
+  "name": "bolt_roller_2_nut",
+  "spec": "너트 M8",
+  "step": 18,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_moist_250",
+  "spec": "M4x8 나사",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "moisture_holder",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_moist_350",
+  "spec": "M4x8 나사",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "moisture_holder",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_fhous_190_180",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "filter_housing"
+  ]
+ },
+ {
+  "name": "scr_fhous_190_245",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "filter_housing"
+  ]
+ },
+ {
+  "name": "scr_fhous_410_180",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "filter_housing"
+  ]
+ },
+ {
+  "name": "scr_fhous_410_245",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "filter_housing"
+  ]
+ },
+ {
+  "name": "scr_fbh_L_250",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_fbh_R_250",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_fbh_L_470",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_fbh_R_470",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_fbh_L_690",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_fbh_R_690",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 18,
+  "kind": "screw",
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_collar_1",
+  "spec": "M4x6 나사",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "exhaust_collar",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_collar_2",
+  "spec": "M4x6 나사",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "exhaust_collar",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_collar_3",
+  "spec": "M4x6 나사",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "exhaust_collar",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_L_150",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_R_150",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_L_450",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_R_450",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_L_750",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_R_750",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_base_60",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_base_300",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 19,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_410",
+  "spec": "M4x10 나사 + 너트",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "hinge_frame_leaf",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_410_nut",
+  "spec": "너트 M4",
+  "step": 20,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "bolt_hinge_510",
+  "spec": "M4x10 나사 + 너트",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "hinge_frame_leaf",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_510_nut",
+  "spec": "너트 M4",
+  "step": 20,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_swb_452",
+  "spec": "M3x4 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "door_switch_bracket",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_swb_468",
+  "spec": "M3x4 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "door_switch_bracket",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_sw_480",
+  "spec": "M2.5x12 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "door_switch_bracket",
+  "clamps": [
+   "door_switch"
+  ]
+ },
+ {
+  "name": "scr_sw_492",
+  "spec": "M2.5x12 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "door_switch_bracket",
+  "clamps": [
+   "door_switch"
+  ]
+ },
+ {
+  "name": "scr_fascia_190",
+  "spec": "M3x8 나사 + 너트",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "control_fascia",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_fascia_190_nut",
+  "spec": "너트 M3",
+  "step": 20,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_fascia_410",
+  "spec": "M3x8 나사 + 너트",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": null,
+  "clamps": [
+   "control_fascia",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_fascia_410_nut",
+  "spec": "너트 M3",
+  "step": 20,
+  "kind": "nut",
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_pcb_1",
+  "spec": "M2.5x5 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "control_fascia",
+  "clamps": [
+   "controller_pcb"
+  ]
+ },
+ {
+  "name": "scr_pcb_2",
+  "spec": "M2.5x5 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "control_fascia",
+  "clamps": [
+   "controller_pcb"
+  ]
+ },
+ {
+  "name": "scr_pcb_3",
+  "spec": "M2.5x5 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "control_fascia",
+  "clamps": [
+   "controller_pcb"
+  ]
+ },
+ {
+  "name": "scr_pcb_4",
+  "spec": "M2.5x5 나사",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "control_fascia",
+  "clamps": [
+   "controller_pcb"
+  ]
+ },
+ {
+  "name": "scr_fp_L_120",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_fp_R_120",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_fp_L_790",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_fp_R_790",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_fp_base_100",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_fp_base_500",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 20,
+  "kind": "screw",
+  "thread_into": "base_pan",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_door_1",
+  "spec": "M3x10 나사",
+  "step": 22,
+  "kind": "screw",
+  "thread_into": "door_outer",
+  "clamps": [
+   "door_inner_bowl"
+  ]
+ },
+ {
+  "name": "scr_door_2",
+  "spec": "M3x10 나사",
+  "step": 22,
+  "kind": "screw",
+  "thread_into": "door_outer",
+  "clamps": [
+   "door_inner_bowl"
+  ]
+ },
+ {
+  "name": "scr_door_3",
+  "spec": "M3x10 나사",
+  "step": 22,
+  "kind": "screw",
+  "thread_into": "door_outer",
+  "clamps": [
+   "door_inner_bowl"
+  ]
+ },
+ {
+  "name": "scr_door_4",
+  "spec": "M3x10 나사",
+  "step": 22,
+  "kind": "screw",
+  "thread_into": "door_outer",
+  "clamps": [
+   "door_inner_bowl"
+  ]
+ },
+ {
+  "name": "scr_hingeleaf_452",
+  "spec": "M4x10 나사",
+  "step": 22,
+  "kind": "screw",
+  "thread_into": "door_outer",
+  "clamps": [
+   "hinge_door_leaf"
+  ]
+ },
+ {
+  "name": "scr_hingeleaf_468",
+  "spec": "M4x10 나사",
+  "step": 22,
+  "kind": "screw",
+  "thread_into": "door_outer",
+  "clamps": [
+   "hinge_door_leaf"
+  ]
+ },
+ {
+  "name": "scr_top_8_100",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 24,
+  "kind": "screw",
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "top_panel"
+  ]
+ },
+ {
+  "name": "scr_top_8_500",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 24,
+  "kind": "screw",
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "top_panel"
+  ]
+ },
+ {
+  "name": "scr_top_592_100",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 24,
+  "kind": "screw",
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "top_panel"
+  ]
+ },
+ {
+  "name": "scr_top_592_500",
+  "spec": "ST4.2x9.5 태핑",
+  "step": 24,
+  "kind": "screw",
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "top_panel"
+  ]
+ }
+]

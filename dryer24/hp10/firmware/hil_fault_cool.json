@@ -1,0 +1,97 @@
+[
+ {
+  "name": "응축 센서 고장 -> 압축기 끔, 식힘 송풍·드럼",
+  "pass_": true,
+  "state": "COOL",
+  "fan": 60,
+  "drum_moved": 1,
+  "error": 1,
+  "detail": 15
+ },
+ {
+  "name": "응축 센서 고장 -> 식힘 뒤 고장 정지",
+  "pass_": true,
+  "state": "FAULT"
+ },
+ {
+  "name": "토출 센서 고장 -> 압축기 끔, 식힘 송풍·드럼",
+  "pass_": true,
+  "state": "COOL",
+  "fan": 60,
+  "drum_moved": 1,
+  "error": 1,
+  "detail": 16
+ },
+ {
+  "name": "토출 센서 고장 -> 식힘 뒤 고장 정지",
+  "pass_": true,
+  "state": "FAULT"
+ },
+ {
+  "name": "식힘 중 문 열림 -> 바로 정지",
+  "pass_": true,
+  "state": "FAULT"
+ },
+ {
+  "name": "식힘 중 드럼 출구 95 °C -> 화재 정지, 전부 끔, 부저",
+  "pass_": true,
+  "state": "FAULT",
+  "alarm": 1
+ },
+ {
+  "name": "화재 95 °C -> 바로 전부 끔",
+  "pass_": true,
+  "state": "FAULT"
+ },
+ {
+  "name": "드럼 출구 센서 고장 -> 바로 전부 끔",
+  "pass_": true,
+  "state": "FAULT"
+ },
+ {
+  "name": "IPM 110 °C -> 바로 전부 끔",
+  "pass_": true,
+  "state": "FAULT"
+ },
+ {
+  "name": "운전 중 고압 스위치 열림 -> 4 s 안 잠금 (E35), 식힘",
+  "pass_": true,
+  "state": "COOL",
+  "lock": 1,
+  "tc": 45.0,
+  "hz": 55.0
+ },
+ {
+  "name": "전원 다시 넣음 -> 잠김 유지",
+  "pass_": true,
+  "state": "FAULT"
+ },
+ {
+  "name": "스위치 열린 채 서비스 해제 -> 거절",
+  "pass_": true,
+  "lock": 1
+ },
+ {
+  "name": "스위치 복귀 + 서비스 해제 -> 풀리지만 누르기 전에는 안 돎",
+  "pass_": true,
+  "state": "IDLE",
+  "moved": 0
+ },
+ {
+  "name": "처음부터 스위치 열림 -> 시작 거절 E36",
+  "pass_": true,
+  "state": "FAULT",
+  "detail": 36
+ },
+ {
+  "name": "시작부터 실내 38 °C -> H05 안내, 운전 계속",
+  "pass_": true,
+  "hot": 5
+ },
+ {
+  "name": "운전 중 센서 41 °C (방 36 °C 이상) -> H06",
+  "pass_": true,
+  "hot": 6,
+  "amb_max": 41.0
+ }
+]

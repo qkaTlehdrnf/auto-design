@@ -1,0 +1,113 @@
+{
+ "title": "가속 계산",
+ "about": "속도와 링 크기에 따른 하중과 코일 전류",
+ "show": "model",
+ "format": "3.154",
+ "headline": "옆으로 {side_g:0} g",
+ "note": "개념 단계 계산식입니다. 코일 전류는 간격 50 mm에서 철심 포화를 넣은 2차원 자기장 계산(1.3~1.7 MA·턴)에 맞춘 식입니다.",
+ "look": [
+  1,
+  -1,
+  0.7
+ ],
+ "faint": [
+  "tunnel",
+  "stator_top",
+  "stator_low"
+ ],
+ "let": {
+  "moving": "sled.grams + vessel.grams + coil_top.grams + coil_low.grams + filler_top.grams + filler_low.grams + plate_top.grams + plate_low.grams + 4 * wheel_1.grams + stage1.grams + tail_panels.grams + stage2.grams + satellite.grams + fairing.grams",
+  "accel": "v^2 / r",
+  "side_g": "accel / (9.80665 m/s2)",
+  "force": "moving * for_dynamics * accel",
+  "current_ma": "if(per_m < 0.64, sqrt(per_m / 4.306), (per_m + 0.64) / 3.32)",
+  "per_m": "force / (8.085 m) / (1000 kN/m)"
+ },
+ "rows": [
+  {
+   "name": "속도",
+   "slider": "v",
+   "range": [
+    "100 m/s",
+    "2500 m/s"
+   ],
+   "start": "2100 m/s",
+   "step": "50 m/s",
+   "shownAs": "speed (m/s)",
+   "value": "{v as speed (m/s):0}"
+  },
+  {
+   "name": "링 반지름",
+   "slider": "r",
+   "range": [
+    "500 m",
+    "2000 m"
+   ],
+   "start": "1000 m",
+   "step": "50 m",
+   "shownAs": "distance (m)",
+   "value": "{r as distance (m):0}"
+  },
+  {
+   "name": "한 바퀴",
+   "value": "{2 * pi * r / v / (1 s):1}초",
+   "color": "gray",
+   "parts": [
+    "stator_top",
+    "stator_low"
+   ]
+  },
+  {
+   "name": "원심력",
+   "value": "{force / (1000 kN):1} MN",
+   "color": "orange",
+   "parts": [
+    "stage1",
+    "stage2",
+    "fairing"
+   ]
+  },
+  {
+   "name": "코일 전류 (각)",
+   "value": "{current_ma:2} MA·turn",
+   "color": "blue",
+   "parts": [
+    "coil_top",
+    "coil_low"
+   ],
+   "warn": "current_ma - 1.9"
+  },
+  {
+   "name": "움직이는 질량",
+   "value": "{moving as mass}",
+   "parts": [
+    "sled"
+   ]
+  },
+  {
+   "name": "운동 에너지",
+   "value": "{moving * for_dynamics * v^2 / 2 / (1000 kWh):1} MWh",
+   "parts": [
+    "sled"
+   ]
+  }
+ ],
+ "charts": [
+  {
+   "name": "옆 가속 (g)",
+   "x": "v",
+   "label": "속도",
+   "lines": [
+    {
+     "name": "이 링",
+     "y": "side_g"
+    },
+    {
+     "name": "요람 기준 450 g",
+     "y": "450",
+     "dashed": true
+    }
+   ]
+  }
+ ]
+}

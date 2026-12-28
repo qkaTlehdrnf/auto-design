@@ -1,0 +1,757 @@
+[
+ {
+  "name": "base_pan",
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡 + 웰드너트",
+  "step": 1,
+  "mass_g": 4030,
+  "bbox": [
+   598.4,
+   638.4,
+   20.0
+  ],
+  "flat": {
+   "w": 634.2,
+   "h": 674.2,
+   "holes": 7,
+   "bends": 4
+  }
+ },
+ {
+  "name": "hp_module_lower",
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (수축률 1.0~1.3 % 반영 금형), 두께 3, 빼기구배 1.5°",
+  "step": 2,
+  "mass_g": 1302,
+  "bbox": [
+   290.0,
+   533.0,
+   223.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "module_seal_gasket",
+  "material": "EPDM 스펀지",
+  "process": "타발 가스켓",
+  "step": 2,
+  "mass_g": 2,
+  "bbox": [
+   290.0,
+   533.0,
+   1.5
+  ],
+  "flat": null
+ },
+ {
+  "name": "evaporator",
+  "material": "Cu Ø7 + Al 친수 코팅 핀",
+  "process": "3열 7단, 핀 간격 2.54 mm (린트 대비 넓게)",
+  "step": 4,
+  "mass_g": 2453,
+  "bbox": [
+   279.0,
+   58.6,
+   188.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "condenser",
+  "material": "Cu Ø7 + Al 핀",
+  "process": "4열 7단, 핀 간격 1.81 mm",
+  "step": 4,
+  "mass_g": 3215,
+  "bbox": [
+   279.0,
+   76.8,
+   188.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "hp_module_upper",
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (수축률 1.0~1.3 % 반영 금형), 진동 용착 대신 클립 + 가스켓 (분해 수리 가능)",
+  "step": 5,
+  "mass_g": 404,
+  "bbox": [
+   290.0,
+   533.0,
+   5.5
+  ],
+  "flat": null
+ },
+ {
+  "name": "pipe_suction",
+  "material": "Cu Ø9.52",
+  "process": "흡입관 (증발기 -> 어큐뮬레이터)",
+  "step": 10.5,
+  "mass_g": 12,
+  "bbox": [
+   102.5,
+   39.5,
+   43.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "pipe_discharge",
+  "material": "Cu Ø6.35",
+  "process": "토출관 (압축기 -> 응축기 뒤쪽 입구, 대향류)",
+  "step": 10.5,
+  "mass_g": 11,
+  "bbox": [
+   107.3,
+   198.4,
+   29.2
+  ],
+  "flat": null
+ },
+ {
+  "name": "pipe_liquid",
+  "material": "Cu Ø6.35",
+  "process": "액관 (응축기 -> 보조 응축기)",
+  "step": 10.5,
+  "mass_g": 16,
+  "bbox": [
+   44.4,
+   376.3,
+   66.2
+  ],
+  "flat": null
+ },
+ {
+  "name": "pipe_aux_out",
+  "material": "Cu Ø6.35",
+  "process": "보조 응축기 -> 드라이어",
+  "step": 10.5,
+  "mass_g": 10,
+  "bbox": [
+   6.3,
+   253.2,
+   62.2
+  ],
+  "flat": null
+ },
+ {
+  "name": "capillary_tube",
+  "material": "Cu Ø2.0/1.2",
+  "process": "모세관 (길이와 내경은 충전 후 과열도 5 K 로 맞춤)",
+  "step": 10.5,
+  "mass_g": 1,
+  "bbox": [
+   138.0,
+   58.0,
+   41.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_motor_cradle",
+  "material": "SPCC 2.0",
+  "process": "레이저 절단 + 절곡 (2장, 바닥판에 리벳)",
+  "step": 7,
+  "mass_g": 174,
+  "bbox": [
+   80.0,
+   95.0,
+   66.1
+  ],
+  "flat": null
+ },
+ {
+  "name": "idler_bracket",
+  "material": "SPCC 2.0",
+  "process": "레이저 절단 + 절곡, 축 스터드 용접",
+  "step": 8,
+  "mass_g": 591,
+  "bbox": [
+   95.0,
+   38.0,
+   250.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "fan_scroll_housing",
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (수축률 1.0~1.3 % 반영 금형) (2분할, 클립)",
+  "step": 9,
+  "mass_g": 374,
+  "bbox": [
+   67.0,
+   255.0,
+   250.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "fan_impeller_D170",
+  "material": "PP-G20",
+  "process": "사출, 전곡형 36날 Ø170 x 54",
+  "step": 9,
+  "mass_g": 367,
+  "bbox": [
+   54.0,
+   170.0,
+   170.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "fan_inlet_gasket",
+  "material": "EPDM 스펀지",
+  "process": "타발 링",
+  "step": 9,
+  "mass_g": 2,
+  "bbox": [
+   3.0,
+   132.0,
+   132.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "aux_condenser",
+  "material": "Cu Ø7 + Al 핀",
+  "process": "2열 6단 (넘치는 열 300~400 W 를 실내로)",
+  "step": 10,
+  "mass_g": 765,
+  "bbox": [
+   115.0,
+   35.0,
+   197.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "aux_bracket",
+  "material": "SPCC 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 10,
+  "mass_g": 428,
+  "bbox": [
+   124.0,
+   85.0,
+   190.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "condensate_sump",
+  "material": "PP",
+  "process": "사출",
+  "step": 11,
+  "mass_g": 58,
+  "bbox": [
+   90.0,
+   80.0,
+   58.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "ebox",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 11,
+  "mass_g": 834,
+  "bbox": [
+   122.0,
+   200.0,
+   128.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "main_pcb",
+  "material": "FR4",
+  "process": "제어 + 압축기 릴레이 + BLDC 드라이버",
+  "step": 11,
+  "mass_g": 58,
+  "bbox": [
+   108.0,
+   180.0,
+   1.6
+  ],
+  "flat": null
+ },
+ {
+  "name": "ebox_lid",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 11,
+  "mass_g": 192,
+  "bbox": [
+   122.0,
+   200.0,
+   1.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "side_panel_L",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 12,
+  "mass_g": 3480,
+  "bbox": [
+   15.8,
+   638.4,
+   829.2
+  ],
+  "flat": {
+   "w": 667.2,
+   "h": 843.6,
+   "holes": 0,
+   "bends": 3
+  }
+ },
+ {
+  "name": "side_panel_R",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 13,
+  "mass_g": 3480,
+  "bbox": [
+   15.8,
+   638.4,
+   829.2
+  ],
+  "flat": {
+   "w": 667.2,
+   "h": 843.6,
+   "holes": 0,
+   "bends": 3
+  }
+ },
+ {
+  "name": "rear_bulkhead",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 14,
+  "mass_g": 2450,
+  "bbox": [
+   598.4,
+   1.0,
+   593.0
+  ],
+  "flat": {
+   "w": 598.4,
+   "h": 593.0,
+   "holes": 13,
+   "bends": 0
+  }
+ },
+ {
+  "name": "bearing_housing",
+  "material": "ADC12",
+  "process": "다이캐스트 + 베어링 자리 가공",
+  "step": 14,
+  "mass_g": 94,
+  "bbox": [
+   110.0,
+   24.0,
+   110.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "rear_felt_seal",
+  "material": "내열 펠트",
+  "process": "띠 접착",
+  "step": 14,
+  "mass_g": 140,
+  "bbox": [
+   524.0,
+   19.5,
+   524.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "rear_duct",
+  "material": "PP (내열 110 C 등급)",
+  "process": "블로우/사출 2분할, 뒤 칸막이에 가스켓",
+  "step": 15,
+  "mass_g": 891,
+  "bbox": [
+   500.0,
+   58.0,
+   635.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_shell",
+  "material": "STS430 스테인리스 0.6",
+  "process": "롤 벤딩 + 심 용접 (엠보 패턴)",
+  "step": 16,
+  "mass_g": 3617,
+  "bbox": [
+   540.0,
+   459.0,
+   540.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_front_ring",
+  "material": "STS430 스테인리스 1.0",
+  "process": "프레스",
+  "step": 16,
+  "mass_g": 367,
+  "bbox": [
+   538.8,
+   15.0,
+   538.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_rear_head",
+  "material": "STS430 스테인리스 1.0",
+  "process": "천공 + 프레스",
+  "step": 16,
+  "mass_g": 1858,
+  "bbox": [
+   538.8,
+   14.0,
+   538.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_hub",
+  "material": "S45C",
+  "process": "선반 (축 Ø20 g6, 스냅링 홈)",
+  "step": 16,
+  "mass_g": 506,
+  "bbox": [
+   100.0,
+   51.0,
+   100.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_lifters_x3",
+  "material": "PP",
+  "process": "사출 (속 빈 리프터)",
+  "step": 16,
+  "mass_g": 1217,
+  "bbox": [
+   483.4,
+   420.0,
+   419.3
+  ],
+  "flat": null
+ },
+ {
+  "name": "front_bulkhead",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 19,
+  "mass_g": 1284,
+  "bbox": [
+   598.4,
+   1.0,
+   505.0
+  ],
+  "flat": {
+   "w": 598.4,
+   "h": 505.0,
+   "holes": 1,
+   "bends": 0
+  }
+ },
+ {
+  "name": "front_lip_ring",
+  "material": "STS430 스테인리스 0.8",
+  "process": "딥드로잉",
+  "step": 19,
+  "mass_g": 425,
+  "bbox": [
+   392.0,
+   20.0,
+   392.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "front_felt_seal",
+  "material": "내열 펠트",
+  "process": "띠 접착",
+  "step": 19,
+  "mass_g": 213,
+  "bbox": [
+   530.0,
+   33.5,
+   510.4
+  ],
+  "flat": null
+ },
+ {
+  "name": "roller_axle_1",
+  "material": "S45C",
+  "process": "선반 (볼트 축)",
+  "step": 19,
+  "mass_g": 60,
+  "bbox": [
+   16.0,
+   51.0,
+   16.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "roller_axle_2",
+  "material": "S45C",
+  "process": "선반 (볼트 축)",
+  "step": 19,
+  "mass_g": 60,
+  "bbox": [
+   16.0,
+   51.0,
+   16.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "lint_housing",
+  "material": "PP",
+  "process": "사출",
+  "step": 19,
+  "mass_g": 62,
+  "bbox": [
+   190.0,
+   29.5,
+   100.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "moisture_bars",
+  "material": "STS304",
+  "process": "프레스 (전극 2개)",
+  "step": 19,
+  "mass_g": 7,
+  "bbox": [
+   120.0,
+   2.0,
+   6.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "tank_housing",
+  "material": "PP",
+  "process": "사출 (물통 레일 + 넘침 배수)",
+  "step": 19,
+  "mass_g": 639,
+  "bbox": [
+   131.0,
+   422.0,
+   174.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "front_panel",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 20,
+  "mass_g": 1733,
+  "bbox": [
+   600.0,
+   0.8,
+   809.0
+  ],
+  "flat": {
+   "w": 600.0,
+   "h": 809.0,
+   "holes": 1,
+   "bends": 0
+  }
+ },
+ {
+  "name": "control_fascia",
+  "material": "ABS",
+  "process": "사출 + 인쇄",
+  "step": 20,
+  "mass_g": 99,
+  "bbox": [
+   358.0,
+   12.0,
+   60.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "controller_pcb",
+  "material": "FR4",
+  "process": "표시부 + ESP32",
+  "step": 20,
+  "mass_g": 43,
+  "bbox": [
+   330.0,
+   1.6,
+   44.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "hinge_frame_leaf",
+  "material": "SPCC 2.0 니켈",
+  "process": "레이저 + 절곡 + 컬링",
+  "step": 20,
+  "mass_g": 115,
+  "bbox": [
+   33.0,
+   16.0,
+   120.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "lint_filter",
+  "material": "PP + STS304 #80 망",
+  "process": "사출 인서트",
+  "step": 21,
+  "mass_g": 552,
+  "bbox": [
+   176.0,
+   23.5,
+   88.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "water_tank",
+  "material": "PP 투명",
+  "process": "블로우 성형 + 앞 손잡이 사출 (5.0 L, 만수 플로트 4.5 L)",
+  "step": 22,
+  "mass_g": 1229,
+  "bbox": [
+   123.0,
+   466.0,
+   166.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "plinth_filter_cassette",
+  "material": "PP + PU 스펀지 20 ppi",
+  "process": "사출 + 스펀지 (물세척)",
+  "step": 23,
+  "mass_g": 1117,
+  "bbox": [
+   278.0,
+   139.0,
+   199.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "door_outer",
+  "material": "ABS",
+  "process": "사출",
+  "step": 24,
+  "mass_g": 515,
+  "bbox": [
+   420.0,
+   22.0,
+   420.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "door_inner_bowl",
+  "material": "PC 투명",
+  "process": "사출",
+  "step": 24,
+  "mass_g": 592,
+  "bbox": [
+   414.0,
+   44.0,
+   414.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "door_gasket",
+  "material": "실리콘",
+  "process": "압출 링",
+  "step": 24,
+  "mass_g": 71,
+  "bbox": [
+   410.0,
+   4.0,
+   410.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "hinge_door_leaf",
+  "material": "SPCC 2.0 니켈",
+  "process": "레이저 + 절곡 + 컬링",
+  "step": 24,
+  "mass_g": 87,
+  "bbox": [
+   61.0,
+   30.0,
+   29.6
+  ],
+  "flat": null
+ },
+ {
+  "name": "hinge_pin",
+  "material": "STS304",
+  "process": "핀",
+  "step": 25,
+  "mass_g": 27,
+  "bbox": [
+   6.0,
+   6.0,
+   124.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "rear_panel",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 26,
+  "mass_g": 2975,
+  "bbox": [
+   600.0,
+   0.8,
+   809.0
+  ],
+  "flat": {
+   "w": 600.0,
+   "h": 809.0,
+   "holes": 1,
+   "bends": 0
+  }
+ },
+ {
+  "name": "top_panel",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 27,
+  "mass_g": 2487,
+  "bbox": [
+   600.0,
+   640.0,
+   20.8
+  ],
+  "flat": {
+   "w": 600.0,
+   "h": 659.4,
+   "holes": 0,
+   "bends": 1
+  }
+ }
+]

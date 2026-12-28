@@ -1,0 +1,12 @@
+partdown 2
+part "썰매 초전도 권선" {
+  material "REBCO winding pack" (density: 0.008 g/mm3)
+  color "#b8733a"
+  bought
+  param pack: length = 90 in 60..120 "권선 단면 한 변"
+  // why: 긴 다리 중심이 Z 75와 645에 와야 자기력 계산과 같다
+  sketch plan on yz(-660 - pack / 2) { track = rect(7830 + pack, 570 + pack, center: [0, 360], corner: 60 + pack) - rect(7830 - pack, 570 - pack, center: [0, 360], corner: 60) }
+  winding = extrude(plan, pack)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

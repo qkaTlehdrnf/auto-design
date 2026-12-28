@@ -1,0 +1,4 @@
+IPK=6.4 F=70: stmax 3.839990e-02 slope 2.267570e-02 
+IPK=6.4 F=2: stmax 3.839990e-02 slope 2.267570e-02 
+IPK=4.4 F=70: stmax 4.966310e+00 slope 3.138785e-03 
+IPK=3.82 F=144: stmax 4.966310e+00 slope 3.138785e-03 

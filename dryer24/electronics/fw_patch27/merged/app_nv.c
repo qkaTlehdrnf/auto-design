@@ -1,0 +1,65 @@
+#include "app_nv.h"
+#include "cmac.h"
+#include <string.h>
+#include <stdio.h>
+#define LOG_VER 1u
+static const AppNv* s_a;   // 열쇠를 읽는 mac() 용. 한 기판에 하나
+static void save_log(AppNv* a, uint32_t t) { NvLogRec r; memset(&r, 0, sizeof r); r.hp = hp_log; r.safe = safe_log; a->t_log = t; nv_save(a->io, NV_LOG, LOG_VER, &r, sizeof r); }
+// ---- 되풀이 고장 횟수 (E37 연속 3, E39·E49 연속 2): 운전 기록은 모터가 선 뒤에야 쓰이므로, 식히는 동안 플러그를 뽑아도 남게 바뀌는 주기에 1 바이트를 덧붙임
+// 한 기록 = 2 바이트: 값 (E37 0~3, E39 0~3, E49 0~3 각 2 비트, 의심 1 비트, 물통 까닭 c02 1 비트), 값 ^ 0x55. 둘 다 0xFF 는 나오지 않음. 맨 끝 기록이 지금 값. 쓰다 끊겨 짝이 안 맞으면 앞 값의 세 횟수에 1 씩 더해 큰 쪽으로 읽음
+static uint8_t r3(uint8_t x) { return x > 3u ? 3u : x; }
+static uint8_t run_now(void) { return (uint8_t)(r3(hp_log.comp_end_run) | r3(hp_log.comp_trip_run) << 2 | r3(hp_log.shell_hot_run) << 4 | (hp_log.comp_sus ? 64u : 0u) | (hp_log.tank_why == TW_BLOCK ? 128u : 0u)); }
+static uint8_t run_up(uint8_t v) { return (uint8_t)(r3((v & 3u) + 1u) | r3((v >> 2 & 3u) + 1u) << 2 | r3((v >> 4 & 3u) + 1u) << 4 | (v & 128u)); }
+static uint16_t run_len(const NvIo* io, uint8_t k, uint8_t* v, uint8_t* bad) {   // 쓴 바이트 수 (짝수), 맨 끝 값
+  uint8_t b[32]; uint16_t len = 0; *v = 0; *bad = 0;
+  for (uint16_t i = 0; i < NV_BLOCK; i += sizeof b) { io->read((uint16_t)(NV_RUN_OFF + k * NV_BLOCK + i), b, sizeof b);
+    for (unsigned j = 0; j < sizeof b; j += 2) if (b[j] != 0xFF || b[j + 1] != 0xFF) { len = (uint16_t)(i + j + 2u); *bad = (b[j] ^ 0x55u) != b[j + 1]; *v = *bad ? run_up(*v) : b[j]; } }
+  return len; }
+static void run_boot(AppNv* a) {
+  uint8_t v[2], bad[2]; const uint16_t n0 = run_len(a->io, 0, &v[0], &bad[0]), n1 = run_len(a->io, 1, &v[1], &bad[1]);
+  // 넘어갈 때는 비운 쪽 첫 칸에 쓰고, 꽉 찬 쪽은 나중에 지움 -> 둘 다 차 있으면 덜 찬 쪽이 새것
+  a->run_b = !n0 ? n1 != 0 : n1 && n1 < n0; a->run_i = a->run_b ? n1 : n0; a->run_v = v[a->run_b];
+  if (a->run_i) { const uint8_t q = a->run_v; hp_log.comp_sus = q >> 6 & 1u; hp_log.tank_why = q & 128u ? TW_BLOCK : TW_FULL; if (r3(hp_log.comp_end_run) != (q & 3u)) hp_log.comp_end_run = q & 3u; if (r3(hp_log.comp_trip_run) != (q >> 2 & 3u)) hp_log.comp_trip_run = q >> 2 & 3u; if (r3(hp_log.shell_hot_run) != (q >> 4 & 3u)) hp_log.shell_hot_run = q >> 4 & 3u; if (bad[a->run_b]) a->run_v = 0xFF; }
+  hp_comp_rep_check(); }
+static void run_step(AppNv* a, uint8_t still) {
+  const uint8_t v = run_now();
+  if (v != a->run_v) {
+    if (a->run_i >= NV_BLOCK) { a->run_b ^= 1u; a->run_i = 0; }   // 반대쪽은 이미 비어 있음 (아래)
+    const uint8_t e[2] = {v, (uint8_t)(v ^ 0x55u)}; uint8_t g[2]; const uint16_t at = (uint16_t)(NV_RUN_OFF + a->run_b * NV_BLOCK + a->run_i); a->run_i += 2; a->io->write(at, e, 2); a->io->read(at, g, 2); if (g[0] == e[0] && g[1] == e[1]) a->run_v = v; }   // 안 써졌으면 다음 주기에 다음 칸
+  else if (still && a->run_i >= NV_BLOCK / 2u) { uint8_t x, y; if (run_len(a->io, a->run_b ^ 1u, &x, &y)) a->io->erase((uint16_t)(NV_RUN_OFF + (a->run_b ^ 1u) * NV_BLOCK)); } }
+void anv_boot(AppNv* a, const NvIo* io, uint32_t unit) {
+  memset(a, 0, sizeof *a); a->io = io; a->unit = unit; NvLogRec r;
+  if (nv_load(io, NV_LOG, LOG_VER, &r, sizeof r) == NV_OK) { hp_log = r.hp; safe_log = r.safe; }
+  run_boot(a); lk_boot(&a->lk, io, &hp_log, &safe_log);
+a->ntc_prev = hp_log.ntc_ok; hp_heat_block(!lk_heat_ok(&a->lk)); }
+void anv_step(AppNv* a, uint32_t t, uint8_t st, float t_out, float t_fire) {
+  const uint8_t w = lk_step(&a->lk, a->io, t, &hp_log, &safe_log); lk_prearm(&a->lk, a->io, t, t_out, t_fire); hp_heat_block(!lk_heat_ok(&a->lk));
+  // 지우는 동안 (표의 최대가 0.26 s 급) 제어가 멈추므로, 운전 기록은 모터가 선 상태에서만 씀 (서비스·QA 12-27: E46 헛알림)
+  if (w || a->ntc_prev != hp_log.ntc_ok || (a->state_prev != st && (st == ST_DONE || st == ST_FAULT || st == ST_IDLE))) a->log_due = 1;
+  const uint8_t still = st == ST_IDLE || st == ST_DONE || st == ST_FAULT;
+  run_step(a, still && a->state_prev == st);
+  if (a->log_due && still && a->lk.st == NV_OK && a->state_prev == st && !w) { a->log_due = 0; save_log(a, t); }
+  a->state_prev = st; a->ntc_prev = hp_log.ntc_ok; }
+static void mac(uint8_t key, const uint8_t* m, uint8_t n, uint8_t out[8]) {
+  NvKeys k; uint8_t f[16]; if (nv_load(s_a->io, NV_KEYS, 1, &k, sizeof k) != NV_OK) memset(&k, 0, sizeof k);
+  aes_cmac(key == LK_CMD_PERMIT ? k.permit : k.factory, m, n, f); memcpy(out, f, 8); memset(&k, 0, sizeof k); }
+static uint8_t keys_ok(const AppNv* a) {   // 열쇠가 없거나 둘이 같거나 모두 같은 값이면 명령을 받지 않음
+  NvKeys k; if (nv_load(a->io, NV_KEYS, 1, &k, sizeof k) != NV_OK || !memcmp(k.permit, k.factory, 16)) return 0;
+  uint8_t p = 0, f = 0; for (int i = 1; i < 16; i++) { p |= k.permit[i] ^ k.permit[0]; f |= k.factory[i] ^ k.factory[0]; } return p && f; }
+static int hexv(char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; }
+static uint8_t hex8(const char* s, uint8_t o[8]) { for (int i = 0; i < 8; i++) { int a = hexv(s[2 * i]), b = a < 0 ? -1 : hexv(s[2 * i + 1]); if (b < 0) return 0; o[i] = (uint8_t)(a * 16 + b); } return s[16] == 0; }
+uint8_t anv_cause(const AppNv* a, uint8_t code) { return code == 50 ? safe_log.fire_why : code == ERRD_LOCK_BLANK ? lk_why(&a->lk) : code == 25 ? safe_log.wind_why : code == 31 ? hp_log.leak : code == 2 ? (hp_log.tank_why == TW_BLOCK ? TW_BLOCK : TW_FULL) : 0; }
+uint8_t anv_serial(AppNv* a, uint32_t t, uint8_t det, int ch, uint32_t rnd, char out[64]) {
+  static const char* SN[] = {"OK", "BLANK", "BAD"}; out[0] = 0; s_a = a;
+  if (!det) { a->det = 0; a->n = 0; a->over = 0; a->lk.nonce_on = 0; return 0; }
+  if (!a->det) { a->det = 1; a->t_det = t; }
+  if (t - a->t_det < ANV_DET_MS || ch < 0) return 0;
+  if (ch != '\r' && ch != '\n') { if (a->n < sizeof a->line - 1u) a->line[a->n++] = (char)ch; else a->over = 1; return 0; }
+  a->line[a->n] = 0; const uint8_t bad = a->over || !a->n, len = a->n; a->n = 0; a->over = 0; if (bad) return len ? (uint8_t)sprintf(out, "ERR 9\r\n") : 0;
+  const char* l = a->line; uint8_t m[8]; int r = 9;   // 9 = 모르는 명령
+  if (!strcmp(l, "LOCK?")) { const uint8_t* b = (const uint8_t*)&a->lk.have; int k = sprintf(out, "LOCK A=%s B=%s F=%u P=%u X=", SN[a->lk.slot[0]], SN[a->lk.slot[1]], a->lk.flag, lk_factory_mark(&a->lk)); for (unsigned i = 0; i < sizeof(NvLock); i++) k += sprintf(out + k, "%X", b[i] > 15 ? 15 : b[i]); const uint8_t e = hp_log.fire_lock ? 50 : lk_code(&a->lk); return (uint8_t)(k + sprintf(out + k, " E%u C%u H%u\r\n", e, anv_cause(a, e), a->lk.hot || a->lk.armed)); }
+  if (!strcmp(l, "NONCE")) { lk_challenge(&a->lk, t, rnd); return (uint8_t)sprintf(out, "N %08lX\r\n", (unsigned long)rnd); }
+  if (!strncmp(l, "PERMIT ", 7) && hex8(l + 7, m)) r = keys_ok(a) ? lk_permit(&a->lk, t, a->unit, m, mac) : LK_NO_AUTH;
+  else if (!strncmp(l, "FREE ", 5) && hex8(l + 5, m)) r = keys_ok(a) ? lk_factory_write(&a->lk, a->io, t, a->unit, m, mac) : LK_NO_AUTH;
+  hp_heat_block(!lk_heat_ok(&a->lk));
+  return (uint8_t)(r == LK_OK ? sprintf(out, "OK\r\n") : sprintf(out, "ERR %d\r\n", r)); }

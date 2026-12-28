@@ -1,0 +1,11 @@
+partdown 2
+part "저속 주행 레일" {
+  material "304 stainless"
+  color "#8b8f92"
+  bought
+  sketch plan on xz { beams = repeat(rect(80, 218, center: [0, -941]), at: [[-250, 0], [250, 0]]) }
+  beams = extrude(plan, 12020, both: true)
+  sketch tie_plan on xy(-1050) { ties = repeat(rect(500, 120), at: row(from: [0, -5750], to: [0, 5750], count: 24)) }
+  ties = extrude(tie_plan, 40)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

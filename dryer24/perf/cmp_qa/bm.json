@@ -1,0 +1,216 @@
+[
+ {
+  "name": "BM 고정부하 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "fan_pf": 0.6385068762278978,
+   "drum_motor_W": 50.0,
+   "ctrl_W": 4.0
+  },
+  "time_min": 253.9,
+  "energy_kWh": 2.039,
+  "final_moist": 0.02,
+  "hz_mean": 55.7,
+  "max_Tc": 54.2,
+  "Tc_first10": 44.5,
+  "Tc_mid": 53.9,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 46.2,
+  "max_Pc": 18.76,
+  "at20": {
+   "Tin": 39.96,
+   "Tout": 27.86,
+   "Tc": 47.43,
+   "W": 315.82,
+   "cond_gh": 1.29
+  },
+  "at10": {
+   "Tin": 37.7,
+   "Tout": 26.06,
+   "Tc": 45.03
+  }
+ },
+ {
+  "name": "BM 고정부하 5kg",
+  "L": 5.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "fan_pf": 0.6385068762278978,
+   "drum_motor_W": 50.0,
+   "ctrl_W": 4.0
+  },
+  "time_min": 143.8,
+  "energy_kWh": 1.128,
+  "final_moist": -0.32,
+  "hz_mean": 55.7,
+  "max_Tc": 53.3,
+  "Tc_first10": 46.6,
+  "Tc_mid": 52.8,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 45.5,
+  "max_Pc": 18.4,
+  "at20": {
+   "Tin": 40.61,
+   "Tout": 29.09,
+   "Tc": 48.11,
+   "W": 320.67,
+   "cond_gh": 1.23
+  },
+  "at10": {
+   "Tin": 38.43,
+   "Tout": 27.29,
+   "Tc": 45.22
+  }
+ },
+ {
+  "name": "BM 고정+덕트1.5 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "fan_pf": 0.6385068762278978,
+   "drum_motor_W": 50.0,
+   "ctrl_W": 4.0,
+   "UA_duct": 1.5
+  },
+  "time_min": 242.0,
+  "energy_kWh": 2.008,
+  "final_moist": -0.0,
+  "hz_mean": 55.7,
+  "max_Tc": 57.3,
+  "Tc_first10": 45.9,
+  "Tc_mid": 56.3,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 49.5,
+  "max_Pc": 20.03,
+  "at20": {
+   "Tin": 40.24,
+   "Tout": 27.92,
+   "Tc": 47.44,
+   "W": 315.89,
+   "cond_gh": 1.28
+  },
+  "at10": {
+   "Tin": 37.91,
+   "Tout": 26.24,
+   "Tc": 44.35
+  }
+ },
+ {
+  "name": "BM 고정+덕트1.5 5kg",
+  "L": 5.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "fan_pf": 0.6385068762278978,
+   "drum_motor_W": 50.0,
+   "ctrl_W": 4.0,
+   "UA_duct": 1.5
+  },
+  "time_min": 138.5,
+  "energy_kWh": 1.114,
+  "final_moist": -0.35,
+  "hz_mean": 55.7,
+  "max_Tc": 55.9,
+  "Tc_first10": 45.2,
+  "Tc_mid": 54.7,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 48.3,
+  "max_Pc": 19.44,
+  "at20": {
+   "Tin": 40.94,
+   "Tout": 29.2,
+   "Tc": 48.17,
+   "W": 321.11,
+   "cond_gh": 1.23
+  },
+  "at10": {
+   "Tin": 37.76,
+   "Tout": 26.92,
+   "Tc": 45.28
+  }
+ },
+ {
+  "name": "BM 고정+덕트+압축기0.75 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": 0.75,
+  "kw": {
+   "warm_gate": true,
+   "fan_pf": 0.6385068762278978,
+   "drum_motor_W": 50.0,
+   "ctrl_W": 4.0,
+   "UA_duct": 1.5
+  },
+  "time_min": 252.1,
+  "energy_kWh": 1.918,
+  "final_moist": 0.01,
+  "hz_mean": 55.7,
+  "max_Tc": 54.7,
+  "Tc_first10": 44.5,
+  "Tc_mid": 53.9,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 47.1,
+  "max_Pc": 18.94,
+  "at20": {
+   "Tin": 39.3,
+   "Tout": 27.41,
+   "Tc": 46.32,
+   "W": 285.83,
+   "cond_gh": 1.27
+  },
+  "at10": {
+   "Tin": 37.7,
+   "Tout": 26.09,
+   "Tc": 44.64
+  }
+ },
+ {
+  "name": "BM 고정+덕트+압축기0.75 5kg",
+  "L": 5.0,
+  "g": 140,
+  "eis_used": 0.75,
+  "kw": {
+   "warm_gate": true,
+   "fan_pf": 0.6385068762278978,
+   "drum_motor_W": 50.0,
+   "ctrl_W": 4.0,
+   "UA_duct": 1.5
+  },
+  "time_min": 141.9,
+  "energy_kWh": 1.06,
+  "final_moist": -0.29,
+  "hz_mean": 55.7,
+  "max_Tc": 53.7,
+  "Tc_first10": 45.8,
+  "Tc_mid": 52.9,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 46.3,
+  "max_Pc": 18.56,
+  "at20": {
+   "Tin": 40.73,
+   "Tout": 29.26,
+   "Tc": 47.82,
+   "W": 295.76,
+   "cond_gh": 1.24
+  },
+  "at10": {
+   "Tin": 38.96,
+   "Tout": 27.79,
+   "Tc": 45.99
+  }
+ }
+]

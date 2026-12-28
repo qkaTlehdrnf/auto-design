@@ -1,0 +1,25 @@
+{
+ "D2 8.45 lb": {
+  "name": "D2 8.45 lb",
+  "load_kg": 4.101310000000001,
+  "time_min": 91.7,
+  "energy_kWh": 0.85,
+  "kWh_per_kg_load": 0.207,
+  "water_removed_kg": 2.13,
+  "condensate_kg": 1.87,
+  "condensation_eff_pct": 87.9,
+  "SMER_kg_per_kWh": 2.5,
+  "max_drum_inlet_C": 53.9,
+  "max_cloth_C": 43.8,
+  "max_Tcond_C": 64.8,
+  "max_Tdis_C": 87.6,
+  "min_below_30pct_moisture": 46.6,
+  "end_moist_cond_pct": -4.7,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "45": 30.1,
+   "55": 69.9
+  }
+ }
+}

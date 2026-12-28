@@ -1,0 +1,648 @@
+{
+ "single": [
+  {
+   "case": "정상",
+   "want": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 드럼 입구 공기",
+   "want": [
+    10
+   ],
+   "got": [
+    10
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 드럼 출구 공기",
+   "want": [
+    11
+   ],
+   "got": [
+    11
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 화재 감지",
+   "want": [
+    12
+   ],
+   "got": [
+    12
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 증발기 입구 관",
+   "want": [
+    13
+   ],
+   "got": [
+    13
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 흡입관",
+   "want": [
+    14
+   ],
+   "got": [
+    14
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 응축기 출구 관",
+   "want": [
+    15
+   ],
+   "got": [
+    15
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 토출관",
+   "want": [
+    16
+   ],
+   "got": [
+    16
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 실내",
+   "want": [
+    17
+   ],
+   "got": [
+    17
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 단선: 구동 소자",
+   "want": [
+    18
+   ],
+   "got": [
+    18
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 드럼 입구 공기",
+   "want": [
+    10
+   ],
+   "got": [
+    10
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 드럼 출구 공기",
+   "want": [
+    11
+   ],
+   "got": [
+    11
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 화재 감지",
+   "want": [
+    12
+   ],
+   "got": [
+    12
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 증발기 입구 관",
+   "want": [
+    13
+   ],
+   "got": [
+    13
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 흡입관",
+   "want": [
+    14
+   ],
+   "got": [
+    14
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 응축기 출구 관",
+   "want": [
+    15
+   ],
+   "got": [
+    15
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 토출관",
+   "want": [
+    16
+   ],
+   "got": [
+    16
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 실내",
+   "want": [
+    17
+   ],
+   "got": [
+    17
+   ],
+   "ok": true
+  },
+  {
+   "case": "NTC 8 K 어긋남: 구동 소자",
+   "want": [
+    18
+   ],
+   "got": [
+    18
+   ],
+   "ok": true
+  },
+  {
+   "case": "전원 80 V",
+   "want": [
+    40
+   ],
+   "got": [
+    40
+   ],
+   "ok": true
+  },
+  {
+   "case": "문 스위치 열림",
+   "want": [
+    3
+   ],
+   "got": [
+    3
+   ],
+   "ok": true
+  },
+  {
+   "case": "구동 소자 고장",
+   "want": [
+    41
+   ],
+   "got": [
+    41
+   ],
+   "ok": true
+  },
+  {
+   "case": "물통 가득",
+   "want": [
+    2
+   ],
+   "got": [
+    2
+   ],
+   "ok": true
+  },
+  {
+   "case": "플로트 걸림",
+   "want": [
+    28
+   ],
+   "got": [
+    28
+   ],
+   "ok": true
+  },
+  {
+   "case": "수분 전극 오염(항상 젖음)",
+   "want": [
+    19
+   ],
+   "got": [
+    19
+   ],
+   "ok": true
+  },
+  {
+   "case": "수분 전극 단선",
+   "want": [
+    19
+   ],
+   "got": [
+    19
+   ],
+   "ok": true
+  },
+  {
+   "case": "펌프 단선",
+   "want": [
+    20
+   ],
+   "got": [
+    20
+   ],
+   "ok": true
+  },
+  {
+   "case": "펌프 걸림",
+   "want": [
+    21
+   ],
+   "got": [
+    21
+   ],
+   "ok": true
+  },
+  {
+   "case": "벨트 끊어짐",
+   "want": [
+    22
+   ],
+   "got": [
+    22
+   ],
+   "ok": true
+  },
+  {
+   "case": "드럼 회전 감지 고장",
+   "want": [
+    47
+   ],
+   "got": [
+    47
+   ],
+   "ok": true
+  },
+  {
+   "case": "닳은 펠트 빈 드럼 가속 46 %",
+   "want": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "case": "빈 드럼, 정속 전력만 낮음",
+   "want": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "case": "드럼 걸림",
+   "want": [
+    23
+   ],
+   "got": [
+    23
+   ],
+   "ok": true
+  },
+  {
+   "case": "드럼 모터 고장",
+   "want": [
+    24
+   ],
+   "got": [
+    24
+   ],
+   "ok": true
+  },
+  {
+   "case": "송풍기 고장",
+   "want": [
+    25
+   ],
+   "got": [
+    25
+   ],
+   "ok": true
+  },
+  {
+   "case": "방열판 팬 고장",
+   "want": [
+    26
+   ],
+   "got": [
+    26
+   ],
+   "ok": true
+  },
+  {
+   "case": "보조 팬 고장",
+   "want": [
+    27
+   ],
+   "got": [
+    27
+   ],
+   "ok": true
+  },
+  {
+   "case": "고압 스위치 열림 (운전 중 작동 기록)",
+   "want": [
+    35
+   ],
+   "got": [
+    35
+   ],
+   "ok": true
+  },
+  {
+   "case": "고압 스위치 열림 (기록 없음)",
+   "want": [
+    36
+   ],
+   "got": [
+    36
+   ],
+   "ok": true
+  },
+  {
+   "case": "압축기 안 돎",
+   "want": [
+    30
+   ],
+   "got": [
+    30
+   ],
+   "ok": true
+  },
+  {
+   "case": "송풍기 고장 + 압축기 정상",
+   "want": [
+    25
+   ],
+   "got": [
+    25
+   ],
+   "ok": true
+  }
+ ],
+ "refrigerant": [
+  {
+   "case": "정상",
+   "air": "실내 23",
+   "result": "계산 안 풀림"
+  },
+  {
+   "case": "정상",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 7.4,
+   "X": 10.5,
+   "dT": 3.9
+  },
+  {
+   "case": "정상 충전 +4%",
+   "air": "실내 23",
+   "result": "계산 안 풀림"
+  },
+  {
+   "case": "정상 충전 +4%",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 7.1,
+   "X": 10.5,
+   "dT": 3.9
+  },
+  {
+   "case": "정상 풍량 -10%",
+   "air": "실내 23",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 5.4,
+   "X": 9.4,
+   "dT": 3.8
+  },
+  {
+   "case": "정상 풍량 -10%",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 7.3,
+   "X": 11.1,
+   "dT": 4.8
+  },
+  {
+   "case": "냉매 -15%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [],
+   "corners_hit": 0,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 8.4,
+   "X": 8.8,
+   "dT": 3.0
+  },
+  {
+   "case": "냉매 -15%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [],
+   "corners_hit": 0,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 11.1,
+   "X": 10.3,
+   "dT": 3.8
+  },
+  {
+   "case": "냉매 -30%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [],
+   "corners_hit": 8,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 12.1,
+   "X": 8.4,
+   "dT": 2.7
+  },
+  {
+   "case": "냉매 -30%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 16.1,
+   "X": 9.8,
+   "dT": 3.7
+  },
+  {
+   "case": "냉매 -45%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 18.7,
+   "X": 8.1,
+   "dT": 2.8
+  },
+  {
+   "case": "냉매 -45%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 23.6,
+   "X": 9.3,
+   "dT": 4.0
+  },
+  {
+   "case": "모세관 막힘 (안지름 -10%)",
+   "air": "실내 23",
+   "want": 32,
+   "nominal": [],
+   "corners_hit": 0,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 6.7,
+   "X": 9.9,
+   "dT": 3.5
+  },
+  {
+   "case": "모세관 막힘 (안지름 -10%)",
+   "air": "실내 35",
+   "want": 32,
+   "nominal": [],
+   "corners_hit": 8,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 8.6,
+   "X": 12.0,
+   "dT": 4.7
+  },
+  {
+   "case": "모세관 막힘 (안지름 -20%)",
+   "air": "실내 23",
+   "want": 32,
+   "nominal": [
+    32
+   ],
+   "corners_hit": 24,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 8.9,
+   "X": 13.2,
+   "dT": 4.0
+  },
+  {
+   "case": "모세관 막힘 (안지름 -20%)",
+   "air": "실내 35",
+   "want": 32,
+   "nominal": [
+    32
+   ],
+   "corners_hit": 18,
+   "corners_wrong": 14,
+   "corners": 32,
+   "SH": 12.5,
+   "X": 16.3,
+   "dT": 5.4
+  },
+  {
+   "case": "풍량 -35%",
+   "air": "실내 23",
+   "want": 1,
+   "nominal": [
+    1
+   ],
+   "corners_hit": 24,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 4.5,
+   "X": 11.2,
+   "dT": 6.0
+  },
+  {
+   "case": "풍량 -35%",
+   "air": "실내 35",
+   "want": 1,
+   "nominal": [
+    1
+   ],
+   "corners_hit": 24,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 6.9,
+   "X": 13.5,
+   "dT": 7.7
+  },
+  {
+   "case": "풍량 -55%",
+   "air": "실내 23",
+   "want": 1,
+   "nominal": [
+    1
+   ],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 3.8,
+   "X": 13.5,
+   "dT": 9.0
+  },
+  {
+   "case": "풍량 -55%",
+   "air": "실내 35",
+   "want": 1,
+   "nominal": [
+    1
+   ],
+   "corners_hit": 32,
+   "corners_wrong": 0,
+   "corners": 32,
+   "SH": 6.5,
+   "X": 16.5,
+   "dT": 11.6
+  }
+ ]
+}

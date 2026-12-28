@@ -1,0 +1,30 @@
+partdown 2
+part "고정 구간 레일 (움직이지 않음)" {
+  material "Laminated electrical steel" (density: 0.00765 g/mm3)
+  color "#6f7f8c"
+  made by stamp then "stack and bond"
+  // rough: 직선 12 m만 그림. 앞면 0.1도 기울기(아래 차로로 치우치게 함)는 그리지 않음
+  param len: length = 12000 in 4000..16000 "그린 길이"
+  param groove: length = 24 in 0..40 "가운데 홈 깊이"
+  // why: 자석면(X -940)과 65 mm 간격. 분기 계산의 50 mm 간격 단면을 15 mm 안쪽으로 옮김
+  let face = -1005
+  let back = -1745
+  sketch plan on xz {
+    pole = rect(100, 4300, center: [face - 50, 1250])
+    yoke = rect(700, 5100, center: [face - 390, 1250])
+    // why: 홈이 두 차로 사이를 밀어내 썰매가 가까운 차로에 머물게 한다
+    dip = rect(2 * groove, 1300, center: [face, 1250])
+    section = pole + yoke - dip
+  }
+  bar = extrude(plan, len, both: true)
+  // rough: 벽 코일 홈의 크기와 자기 영향은 해석 전
+  sketch coil_slot_plan on xz {
+    slots = repeat(rect(60, 40, center: [face, 0]), at: [[0, -780], [0, -565], [0, -350], [0, -135], [0, 80], [0, 295], [0, 510], [0, 2015], [0, 2230], [0, 2445], [0, 2660], [0, 2875], [0, 3090], [0, 3305]])
+    deep = repeat(rect(60, 40, center: [face - groove, 0]), at: [[0, 725], [0, 940], [0, 1155], [0, 1370], [0, 1585], [0, 1800]])
+  }
+  coil_slots = cut(coil_slot_plan, both: true)
+  // 바깥쪽으로 당겨지는 힘을 받는 앵커 자리
+  sketch slot_plan on xz { slots = repeat(rect(62, 50, center: [back + 30, 0]) + rect(45, 100, center: [back + 82.5, 0]), at: row(from: [0, -750], to: [0, 3250], count: 11)) }
+  tee_slots = cut(slot_plan, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,95 @@
+{
+ "10kg c45": {
+  "name": "10kg c45",
+  "load_kg": 10.0,
+  "time_min": 265.1,
+  "energy_kWh": 2.103,
+  "kWh_per_kg_load": 0.21,
+  "water_removed_kg": 5.97,
+  "condensate_kg": 5.21,
+  "condensation_eff_pct": 87.2,
+  "SMER_kg_per_kWh": 2.84,
+  "max_drum_inlet_C": 48.9,
+  "max_cloth_C": 36.4,
+  "max_Tcond_C": 57.6,
+  "max_Tdis_C": 84.9,
+  "min_below_30pct_moisture": 86.3,
+  "end_moist_cond_pct": 0.3,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "45": 100.0
+  }
+ },
+ "10kg c55": {
+  "name": "10kg c55",
+  "load_kg": 10.0,
+  "time_min": 224.7,
+  "energy_kWh": 2.136,
+  "kWh_per_kg_load": 0.214,
+  "water_removed_kg": 5.98,
+  "condensate_kg": 5.14,
+  "condensation_eff_pct": 86.0,
+  "SMER_kg_per_kWh": 2.8,
+  "max_drum_inlet_C": 54.3,
+  "max_cloth_C": 39.5,
+  "max_Tcond_C": 64.8,
+  "max_Tdis_C": 92.9,
+  "min_below_30pct_moisture": 75.0,
+  "end_moist_cond_pct": 0.2,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "45": 35.3,
+   "55": 64.7
+  }
+ },
+ "10kg c72": {
+  "name": "10kg c72",
+  "load_kg": 10.0,
+  "time_min": 215.1,
+  "energy_kWh": 2.151,
+  "kWh_per_kg_load": 0.215,
+  "water_removed_kg": 5.98,
+  "condensate_kg": 5.12,
+  "condensation_eff_pct": 85.6,
+  "SMER_kg_per_kWh": 2.78,
+  "max_drum_inlet_C": 54.4,
+  "max_cloth_C": 39.5,
+  "max_Tcond_C": 64.8,
+  "max_Tdis_C": 94.2,
+  "min_below_30pct_moisture": 75.0,
+  "end_moist_cond_pct": 0.2,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "45": 43.0,
+   "55": 40.3,
+   "66": 2.6,
+   "72": 14.1
+  }
+ },
+ "5kg c55": {
+  "name": "5kg c55",
+  "load_kg": 5.0,
+  "time_min": 116.6,
+  "energy_kWh": 1.097,
+  "kWh_per_kg_load": 0.219,
+  "water_removed_kg": 3.0,
+  "condensate_kg": 2.6,
+  "condensation_eff_pct": 86.7,
+  "SMER_kg_per_kWh": 2.74,
+  "max_drum_inlet_C": 54.3,
+  "max_cloth_C": 40.1,
+  "max_Tcond_C": 64.7,
+  "max_Tdis_C": 92.9,
+  "min_below_30pct_moisture": 37.9,
+  "end_moist_cond_pct": -0.0,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "45": 27.0,
+   "55": 73.0
+  }
+ }
+}

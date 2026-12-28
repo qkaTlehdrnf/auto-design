@@ -1,0 +1,19 @@
+scr_mod_145_270 [(7.0, []), (10, ['hp_module_lower', 'hp_module_upper', 'module_seal_gasket']), (12, ['hp_module_lower', 'hp_module_upper', 'module_seal_gasket'])]
+scr_ebox_34_22 [(7.0, []), (10, []), (12, [])]
+scr_ebox_110_22 [(7.0, []), (10, []), (12, [])]
+scr_ebox_32_300 [(7.0, []), (10, []), (12, [])]
+scr_ebox_80_300 [(7.0, []), (10, []), (12, [])]
+scr_eboxlid_60 [(7.0, []), (10, []), (12, [])]
+scr_eboxlid_276 [(7.0, []), (10, []), (12, [])]
+전기함 먼저, 모듈 내리기 {}
+모듈 먼저, 전기함 위에서 {}
+step22 ['front_panel', 'hinge_reinf_1', 'hinge_reinf_spare_1', 'hinge_frame_leaf_1', 'hinge_reinf_2', 'hinge_reinf_spare_2', 'hinge_frame_leaf_2', 'spare_side_plugs', 'door_catch', 'label_rating', 'label_manual', 'door_hall', 'door_switch', 'control_fascia', 'fire_buzzer', 'controller_pcb', 'knob', 'button_cap_1', 'button_cap_2', 'button_cap_3', 'button_cap_4', 'display_lens', 'service_cap']
+앞판 {}
+캡 나사 ['scr_service_cap']
+serial_port [[53.0, 33.0, 89.0], [67.0, 40.0, 101.0]] 
+serial_sleeve [[48.0, 6.0, 83.0], [94.0, 33.0, 107.0]] 
+Traceback (most recent call last):
+  File "/root/mfg/k10/r27/eb2.py", line 26, in <module>
+    for n in('serial_port','serial_sleeve','e50_button','service_cap','bus_test_points','drum_hall_magnet','drum_hall_sensor','tank_full_reed','door_hall','fire_buzzer'):print(n,A[n].bounds.round(1).tolist(),P[n]['note'][:130])
+                                                                                                                                                                                  ~^^^
+KeyError: 'e50_button'

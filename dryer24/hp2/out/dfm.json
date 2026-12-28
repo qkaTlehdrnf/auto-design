@@ -1,0 +1,746 @@
+{
+ "sheet_metal": {
+  "base_pan": {
+   "t": 1.2,
+   "blank_mm": [
+    634.2,
+    674.2
+   ],
+   "fits_coil": true,
+   "utilization": 1.0,
+   "holes": 24,
+   "cutouts": 0,
+   "violations": [],
+   "rules": {
+    "min_d": 1.2,
+    "edge": 1.8,
+    "bend": 4.2,
+    "flange": 4.8,
+    "web": 2.4
+   }
+  },
+  "side_panel_L": {
+   "t": 0.8,
+   "blank_mm": [
+    667.2,
+    843.6
+   ],
+   "fits_coil": true,
+   "utilization": 1.0,
+   "holes": 10,
+   "cutouts": 0,
+   "violations": [],
+   "rules": {
+    "min_d": 0.8,
+    "edge": 1.2,
+    "bend": 2.8,
+    "flange": 3.2,
+    "web": 1.6
+   }
+  },
+  "side_panel_R": {
+   "t": 0.8,
+   "blank_mm": [
+    667.2,
+    843.6
+   ],
+   "fits_coil": true,
+   "utilization": 1.0,
+   "holes": 10,
+   "cutouts": 0,
+   "violations": [],
+   "rules": {
+    "min_d": 0.8,
+    "edge": 1.2,
+    "bend": 2.8,
+    "flange": 3.2,
+    "web": 1.6
+   }
+  },
+  "rear_bulkhead": {
+   "t": 1.2,
+   "blank_mm": [
+    634.2,
+    610.9
+   ],
+   "fits_coil": true,
+   "utilization": 0.99,
+   "holes": 23,
+   "cutouts": 1,
+   "violations": [],
+   "rules": {
+    "min_d": 1.2,
+    "edge": 1.8,
+    "bend": 4.2,
+    "flange": 4.8,
+    "web": 2.4
+   }
+  },
+  "front_bulkhead": {
+   "t": 1.2,
+   "blank_mm": [
+    634.2,
+    540.8
+   ],
+   "fits_coil": true,
+   "utilization": 0.97,
+   "holes": 11,
+   "cutouts": 2,
+   "violations": [
+    "구멍 사이 살 1.8 < 2.4"
+   ],
+   "rules": {
+    "min_d": 1.2,
+    "edge": 1.8,
+    "bend": 4.2,
+    "flange": 4.8,
+    "web": 2.4
+   }
+  },
+  "front_panel": {
+   "t": 0.8,
+   "blank_mm": [
+    600.0,
+    809.0
+   ],
+   "fits_coil": true,
+   "utilization": 1.0,
+   "holes": 19,
+   "cutouts": 4,
+   "violations": [],
+   "rules": {
+    "min_d": 0.8,
+    "edge": 1.2,
+    "bend": 2.8,
+    "flange": 3.2,
+    "web": 1.6
+   }
+  },
+  "rear_panel": {
+   "t": 0.8,
+   "blank_mm": [
+    600.0,
+    809.0
+   ],
+   "fits_coil": true,
+   "utilization": 1.0,
+   "holes": 12,
+   "cutouts": 8,
+   "violations": [],
+   "rules": {
+    "min_d": 0.8,
+    "edge": 1.2,
+    "bend": 2.8,
+    "flange": 3.2,
+    "web": 1.6
+   }
+  },
+  "top_panel": {
+   "t": 0.8,
+   "blank_mm": [
+    600.0,
+    659.4
+   ],
+   "fits_coil": true,
+   "utilization": 1.0,
+   "holes": 6,
+   "cutouts": 0,
+   "violations": [],
+   "rules": {
+    "min_d": 0.8,
+    "edge": 1.2,
+    "bend": 2.8,
+    "flange": 3.2,
+    "web": 1.6
+   }
+  }
+ },
+ "molded": {
+  "hp_module_lower": {
+   "material": "PP",
+   "pull": [
+    0,
+    0,
+    1
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 2.98,
+    "p90": 2.98,
+    "p98": 11.62,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 2.7
+   },
+   "zero_draft_area_cm2": 7557.2,
+   "zero_draft_pct": 68.6,
+   "undercut_area_cm2": 86.0,
+   "projected_cm2": 1673.0,
+   "clamp_t": 682.0,
+   "cooling_s": 10.9,
+   "shrink_dev_mm": 1.6,
+   "Lmax_mm": 533.0
+  },
+  "hp_module_upper": {
+   "material": "PP",
+   "pull": [
+    0,
+    0,
+    1
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 2.98,
+    "p90": 2.98,
+    "p98": 5.48,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 1.3
+   },
+   "zero_draft_area_cm2": 302.9,
+   "zero_draft_pct": 9.0,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 1540.0,
+   "clamp_t": 628.0,
+   "cooling_s": 10.9,
+   "shrink_dev_mm": 1.6,
+   "Lmax_mm": 533.0
+  },
+  "fan_housing_rear": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 2.98,
+    "median": 2.98,
+    "p90": 2.98,
+    "p98": 4.35,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 1.4
+   },
+   "zero_draft_area_cm2": 1656.1,
+   "zero_draft_pct": 60.9,
+   "undercut_area_cm2": 8.4,
+   "projected_cm2": 524.0,
+   "clamp_t": 214.0,
+   "cooling_s": 10.9,
+   "shrink_dev_mm": 1.01,
+   "Lmax_mm": 337.0
+  },
+  "fan_housing_front": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 2.98,
+    "median": 2.98,
+    "p90": 4.98,
+    "p98": 41.17,
+    "ratio": 1.67,
+    "thick_over_2x_pct": 4.4
+   },
+   "zero_draft_area_cm2": 60.9,
+   "zero_draft_pct": 6.9,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 413.0,
+   "clamp_t": 168.0,
+   "cooling_s": 30.4,
+   "shrink_dev_mm": 1.02,
+   "Lmax_mm": 339.0
+  },
+  "fan_impeller_FC170x80": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.18,
+    "median": 1.18,
+    "p90": 2.97,
+    "p98": 16.98,
+    "ratio": 2.51,
+    "thick_over_2x_pct": 15.0
+   },
+   "zero_draft_area_cm2": 1131.9,
+   "zero_draft_pct": 64.4,
+   "undercut_area_cm2": 170.0,
+   "projected_cm2": 210.0,
+   "clamp_t": 86.0,
+   "cooling_s": 10.8,
+   "shrink_dev_mm": 0.51,
+   "Lmax_mm": 171.0
+  },
+  "rear_duct": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 2.98,
+    "p90": 3.03,
+    "p98": 21.87,
+    "ratio": 1.02,
+    "thick_over_2x_pct": 2.7
+   },
+   "zero_draft_area_cm2": 2295.2,
+   "zero_draft_pct": 33.3,
+   "undercut_area_cm2": 130.5,
+   "projected_cm2": 2225.0,
+   "clamp_t": 907.0,
+   "cooling_s": 11.2,
+   "shrink_dev_mm": 1.65,
+   "Lmax_mm": 550.0
+  },
+  "lint_housing": {
+   "material": "PP",
+   "pull": [
+    0,
+    0,
+    1
+   ],
+   "thickness_mm": {
+    "p2": 2.48,
+    "median": 2.48,
+    "p90": 2.48,
+    "p98": 6.98,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 5.8
+   },
+   "zero_draft_area_cm2": 814.1,
+   "zero_draft_pct": 94.3,
+   "undercut_area_cm2": 14.8,
+   "projected_cm2": 17.0,
+   "clamp_t": 7.0,
+   "cooling_s": 7.5,
+   "shrink_dev_mm": 0.99,
+   "Lmax_mm": 330.0
+  },
+  "lint_filter": {
+   "material": "PP",
+   "pull": [
+    0,
+    0,
+    1
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 1.98,
+    "p90": 1.98,
+    "p98": 23.48,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 2.3
+   },
+   "zero_draft_area_cm2": 964.3,
+   "zero_draft_pct": 86.3,
+   "undercut_area_cm2": 7.8,
+   "projected_cm2": 69.0,
+   "clamp_t": 28.0,
+   "cooling_s": 4.8,
+   "shrink_dev_mm": 0.88,
+   "Lmax_mm": 293.0
+  },
+  "plinth_filter_cassette": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 1.98,
+    "p90": 3.98,
+    "p98": 3.98,
+    "ratio": 2.01,
+    "thick_over_2x_pct": 36.2
+   },
+   "zero_draft_area_cm2": 1963.9,
+   "zero_draft_pct": 56.7,
+   "undercut_area_cm2": 195.9,
+   "projected_cm2": 553.0,
+   "clamp_t": 226.0,
+   "cooling_s": 19.4,
+   "shrink_dev_mm": 0.83,
+   "Lmax_mm": 278.0
+  },
+  "tank_housing": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 2.98,
+    "p90": 2.98,
+    "p98": 2.98,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 0.7
+   },
+   "zero_draft_area_cm2": 4542.3,
+   "zero_draft_pct": 90.4,
+   "undercut_area_cm2": 10.2,
+   "projected_cm2": 235.0,
+   "clamp_t": 96.0,
+   "cooling_s": 10.9,
+   "shrink_dev_mm": 1.27,
+   "Lmax_mm": 423.0
+  },
+  "door_outer": {
+   "material": "ABS",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 2.84,
+    "median": 2.98,
+    "p90": 3.02,
+    "p98": 21.98,
+    "ratio": 1.01,
+    "thick_over_2x_pct": 3.9
+   },
+   "zero_draft_area_cm2": 400.7,
+   "zero_draft_pct": 12.0,
+   "undercut_area_cm2": 32.9,
+   "projected_cm2": 1379.0,
+   "clamp_t": 703.0,
+   "cooling_s": 11.3,
+   "shrink_dev_mm": 1.29,
+   "Lmax_mm": 429.0
+  },
+  "door_inner_bowl": {
+   "material": "PC",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.97,
+    "median": 2.98,
+    "p90": 2.98,
+    "p98": 33.82,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 3.4
+   },
+   "zero_draft_area_cm2": 937.0,
+   "zero_draft_pct": 26.0,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 1337.0,
+   "clamp_t": 817.0,
+   "cooling_s": 10.2,
+   "shrink_dev_mm": 1.25,
+   "Lmax_mm": 416.0
+  },
+  "control_fascia": {
+   "material": "ABS",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 2.98,
+    "median": 2.98,
+    "p90": 11.98,
+    "p98": 59.98,
+    "ratio": 4.02,
+    "thick_over_2x_pct": 18.8
+   },
+   "zero_draft_area_cm2": 189.2,
+   "zero_draft_pct": 34.6,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 179.0,
+   "clamp_t": 91.0,
+   "cooling_s": 178.2,
+   "shrink_dev_mm": 1.07,
+   "Lmax_mm": 358.0
+  },
+  "aux_fan_shroud": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 1.98,
+    "p90": 1.98,
+    "p98": 23.75,
+    "ratio": 1.0,
+    "thick_over_2x_pct": 4.0
+   },
+   "zero_draft_area_cm2": 20.9,
+   "zero_draft_pct": 6.7,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 146.0,
+   "clamp_t": 60.0,
+   "cooling_s": 4.8,
+   "shrink_dev_mm": 0.62,
+   "Lmax_mm": 207.0
+  },
+  "door_catch": {
+   "material": "PA66",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 2.98,
+    "median": 2.98,
+    "p90": 21.18,
+    "p98": 59.98,
+    "ratio": 7.11,
+    "thick_over_2x_pct": 14.7
+   },
+   "zero_draft_area_cm2": 96.8,
+   "zero_draft_pct": 57.5,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 36.0,
+   "clamp_t": 22.0,
+   "cooling_s": 336.6,
+   "shrink_dev_mm": 0.2,
+   "Lmax_mm": 65.0
+  },
+  "drum_lifters_x3": {
+   "material": "PP",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 2.42,
+    "p90": 2.71,
+    "p98": 12.83,
+    "ratio": 1.12,
+    "thick_over_2x_pct": 5.9
+   },
+   "zero_draft_area_cm2": 2583.9,
+   "zero_draft_pct": 89.3,
+   "undercut_area_cm2": 230.9,
+   "projected_cm2": 40.0,
+   "clamp_t": 16.0,
+   "cooling_s": 9.0,
+   "shrink_dev_mm": 1.45,
+   "Lmax_mm": 483.0
+  },
+  "bearing_housing": {
+   "material": "ADC12",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 1.98,
+    "median": 2.98,
+    "p90": 23.98,
+    "p98": 39.79,
+    "ratio": 8.05,
+    "thick_over_2x_pct": 42.9
+   },
+   "zero_draft_area_cm2": 126.7,
+   "zero_draft_pct": 42.4,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 86.0,
+   "clamp_t": 53.0,
+   "cooling_s": 8.0,
+   "shrink_dev_mm": 0.11,
+   "Lmax_mm": 111.0
+  },
+  "knob": {
+   "material": "ABS",
+   "pull": [
+    0,
+    1,
+    0
+   ],
+   "thickness_mm": {
+    "p2": 2.97,
+    "median": 2.98,
+    "p90": 17.98,
+    "p98": 41.78,
+    "ratio": 6.03,
+    "thick_over_2x_pct": 25.6
+   },
+   "zero_draft_area_cm2": 46.6,
+   "zero_draft_pct": 62.9,
+   "undercut_area_cm2": 0.0,
+   "projected_cm2": 14.0,
+   "clamp_t": 7.0,
+   "cooling_s": 401.4,
+   "shrink_dev_mm": 0.13,
+   "Lmax_mm": 42.0
+  }
+ },
+ "tolerance": {
+  "앞 펠트 압착량 (드럼 앞면 - 칸막이)": {
+   "nominal": 2.5,
+   "mean": 2.501,
+   "sd": 0.558,
+   "lo": 0.8,
+   "hi": 5.0,
+   "unit": "mm",
+   "fail_ppm": 1095,
+   "cpk": 1.02,
+   "contrib_pct": {
+    "뒤 칸막이 y 위치 (옆판 구멍·플랜지 굽힘)": 9.0,
+    "베어링 자리 깊이 (가공)": 0.1,
+    "드럼 길이 (용접 조립)": 22.9,
+    "허브 어깨 위치": 1.4,
+    "앞 칸막이 y 위치": 8.9,
+    "앞 칸막이 평면도": 12.8,
+    "드럼 앞면 축방향 흔들림": 35.6,
+    "펠트 두께": 8.9
+   },
+   "note": "펠트 자유 두께를 36.5 mm 로 정해 공칭 2.5 mm 압착 (CAD 는 압착 전 형상)"
+  },
+  "드럼 앞면 - 린트 하우징 틈": {
+   "nominal": 4.0,
+   "mean": 4.0,
+   "sd": 0.511,
+   "lo": 0.5,
+   "hi": null,
+   "unit": "mm",
+   "fail_ppm": 0,
+   "cpk": 2.28,
+   "contrib_pct": {
+    "뒤 칸막이 y 위치": 10.6,
+    "드럼 길이": 27.1,
+    "허브 어깨": 1.7,
+    "앞 칸막이 y 위치": 10.6,
+    "린트 하우징 깊이 (사출 수축 0.3 %)": 0.4,
+    "린트 하우징 휨": 6.8,
+    "드럼 흔들림": 42.5
+   },
+   "note": ""
+  },
+  "코일 - 모듈 옆벽 틈 (한쪽)": {
+   "nominal": 2.5,
+   "mean": 2.501,
+   "sd": 0.325,
+   "lo": 0.3,
+   "hi": null,
+   "unit": "mm",
+   "fail_ppm": 0,
+   "cpk": 2.26,
+   "contrib_pct": {
+    "모듈 안폭 299 수축 편차 (±0.3 %) / 2": 21.3,
+    "모듈 벽 휨": 26.4,
+    "코일 전장 (관 절단 + 벤드)": 26.1,
+    "코일 놓임 위치": 26.3
+   },
+   "note": ""
+  },
+  "임펠러 앞 - 벨마우스 축방향 틈 (현 설계 1.0)": {
+   "nominal": 1.0,
+   "mean": 1.0,
+   "sd": 0.198,
+   "lo": 0.3,
+   "hi": null,
+   "unit": "mm",
+   "fail_ppm": 200,
+   "cpk": 1.18,
+   "contrib_pct": {
+    "앞판 두께·위치 (사출)": 17.8,
+    "모터 플랜지 - 로터": 11.3,
+    "임펠러 허브 압입 위치": 25.5,
+    "하우징 깊이 87 수축": 13.8,
+    "임펠러 슈라우드 휨": 25.6,
+    "모터 축방향 유격": 6.4
+   },
+   "note": ""
+  },
+  "임펠러 앞 - 벨마우스 축방향 틈 (수정안 2.5)": {
+   "nominal": 2.5,
+   "mean": 2.5,
+   "sd": 0.199,
+   "lo": 0.3,
+   "hi": null,
+   "unit": "mm",
+   "fail_ppm": 0,
+   "cpk": 3.69,
+   "contrib_pct": {
+    "앞판 두께·위치 (사출)": 17.6,
+    "모터 플랜지 - 로터": 11.3,
+    "임펠러 허브 압입 위치": 25.3,
+    "하우징 깊이 87 수축": 13.6,
+    "임펠러 슈라우드 휨": 25.4,
+    "모터 축방향 유격": 6.3
+   },
+   "note": ""
+  },
+  "문 가스켓 압착량": {
+   "nominal": 1.5,
+   "mean": 1.499,
+   "sd": 0.33,
+   "lo": 0.4,
+   "hi": 3.0,
+   "unit": "mm",
+   "fail_ppm": 370,
+   "cpk": 1.11,
+   "contrib_pct": {
+    "경첩 위치 (볼트 구멍 유격, 지그 조립)": 9.2,
+    "경첩 날개 휨": 4.1,
+    "앞판 평면도 (0.8 mm 판)": 65.0,
+    "문 볼 플랜지 (사출 ±0.3 %)": 12.5,
+    "가스켓 두께": 9.1
+   },
+   "note": ""
+  },
+  "드럼 앞 중심 높이 (롤러 지지) - 뒤 베어링 중심": {
+   "nominal": 0.0,
+   "mean": -0.0,
+   "sd": 0.279,
+   "lo": -1.5,
+   "hi": 1.5,
+   "unit": "mm",
+   "fail_ppm": 0,
+   "cpk": 1.79,
+   "contrib_pct": {
+    "롤러 브래킷 축 구멍 (프레스)": 3.2,
+    "브래킷 - 칸막이 체결": 12.8,
+    "앞 칸막이 높이": 22.9,
+    "롤러 외경": 1.4,
+    "드럼 앞 링 진원도": 35.7,
+    "뒤 칸막이 높이": 22.8,
+    "베어링 하우징 위치": 1.4
+   },
+   "note": "1.5 mm 를 넘으면 펠트 압착이 둘레 방향으로 고르지 않아 누설 증가"
+  },
+  "벨트 중심거리 편차 (아이들러 흡수 한계 ±4)": {
+   "nominal": 0.0,
+   "mean": -0.005,
+   "sd": 1.44,
+   "lo": -4,
+   "hi": 4,
+   "unit": "mm",
+   "fail_ppm": 5560,
+   "cpk": 0.92,
+   "contrib_pct": {
+    "모터 앞 받침판 구멍": 0.2,
+    "받침판 - 바닥판": 1.3,
+    "뒤 칸막이 베어링 위치": 1.3,
+    "드럼 지름 (롤 벤딩)": 5.3,
+    "벨트 길이 (±0.4 %)": 91.9
+   },
+   "note": ""
+  }
+ }
+}

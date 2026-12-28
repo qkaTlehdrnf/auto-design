@@ -1,0 +1,45 @@
+{'name': '조용히40 140g 10kg', 'L': 10.0, 'g': 140, 'eis_used': '식(약 0.70)', 'kw': {'hz_warm': 40.0, 'hz_run': 40.0, 'warm_gate': True}, 'time_min': 348.2, 'energy_kWh': 2.203, 'final_moist': 0.12, 'hz_mean': 40.0, 'max_Tc': 43.7, 'Tc_first10': 39.4, 'Tc_mid': 43.7, 'trips': [], 'at20': {'Tin': 34.91, 'Tout': 25.87, 'Tc': 40.09, 'W': 183.93, 'cond_gh': 0.97}, 'at10': {'Tin': 33.3, 'Tout': 24.82, 'Tc': 39.0}}
+{'name': '조용히40 114g 0.66 10kg', 'L': 10.0, 'g': 114, 'eis_used': 0.66, 'kw': {'hz_warm': 40.0, 'hz_run': 40.0, 'warm_gate': True}, 'time_min': 351.4, 'energy_kWh': 2.271, 'final_moist': 0.15, 'hz_mean': 40.0, 'max_Tc': 43.4, 'Tc_first10': 38.5, 'Tc_mid': 43.3, 'trips': [], 'at20': {'Tin': 34.28, 'Tout': 25.55, 'Tc': 39.32, 'W': 189.23, 'cond_gh': 0.96}, 'at10': {'Tin': 33.55, 'Tout': 24.87, 'Tc': 38.61}}
+{'name': '조용히40 140g 5kg', 'L': 5.0, 'g': 140, 'eis_used': '식(약 0.70)', 'kw': {'hz_warm': 40.0, 'hz_run': 40.0, 'warm_gate': True}, 'time_min': 193.3, 'energy_kWh': 1.21, 'final_moist': -0.08, 'hz_mean': 40.0, 'max_Tc': 43.5, 'Tc_first10': 40.5, 'Tc_mid': 43.4, 'trips': [], 'at20': {'Tin': 35.38, 'Tout': 26.79, 'Tc': 40.59, 'W': 186.4, 'cond_gh': 0.93}, 'at10': {'Tin': 27.69, 'Tout': 24.57, 'Tc': 21.91}}
+{'name': '섬세40 140g 2kg', 'L': 2.0, 'g': 140, 'eis_used': '식(약 0.70)', 'kw': {'hz_warm': 40.0, 'hz_run': 40.0, 'warm_gate': True}, 'time_min': 91.2, 'energy_kWh': 0.564, 'final_moist': -0.55, 'hz_mean': 40.0, 'max_Tc': 42.7, 'Tc_first10': 41.4, 'Tc_mid': 42.7, 'trips': [], 'at20': {'Tin': 36.36, 'Tout': 28.52, 'Tc': 41.57, 'W': 191.49, 'cond_gh': 0.86}, 'at10': {'Tin': 35.37, 'Tout': 27.58, 'Tc': 40.6}}
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 255, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 204, in _process_chunk
+    return [fn(*args) for args in chunk]
+            ~~^^^^^^^
+  File "/mnt/attach/project-files/dryer24/perf/cmp_qa/batchC.py", line 21, in one
+    r, log = sim2.run(nm, **a)
+             ~~~~~~~~^^^^^^^^^
+  File "/mnt/project-files/dryer24/perf/cmp_qa/simq/sim2q.py", line 191, in run
+    ws_l = np.array([0.622 * a_w(xx - 0.0) * psat_w(tt) / (P_atm - a_w(xx) * psat_w(tt)) for xx, tt in zip(X - 0.0, Tl)])
+                                             ~~~~~~^^^^
+  File "/mnt/project-files/dryer24/hp10/hx2.py", line 50, in psat_w
+    return 610.94 * math.exp(17.625 * Tc / (Tc + 243.04))
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OverflowError: math range error
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/attach/project-files/dryer24/perf/cmp_qa/batchC.py", line 40, in <module>
+    for o in ex.map(one, C):
+             ~~~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/process.py", line 621, in _chain_from_iterable_of_lists
+    for element in iterable:
+                   ^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 453, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+OverflowError: math range error

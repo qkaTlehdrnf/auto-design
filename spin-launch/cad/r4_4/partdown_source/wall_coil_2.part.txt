@@ -1,0 +1,14 @@
+partdown 2
+part "벽 코일 2벌 (감시, 감쇠)" {
+  material "Copper coil block" (density: 0.006 g/mm3)
+  color "#e0a030"
+  bought
+  // rough: 한 구간 16 m의 곧은 다리만 자리로 그림. 끝 돌림은 그린 12 m 밖에 있음. 권선, 전원, 절연은 설계 전
+  param len: length = 12000 in 4000..16000 "그린 길이"
+  sketch plan on xz {
+    bars = repeat(rect(26, 34, center: [-1020, 0]), at: [[0, -565], [0, -135], [0, 295], [0, 2015], [0, 2445], [0, 2875], [0, 3305]])
+    deep = repeat(rect(26, 34, center: [-1044, 0]), at: [[0, 725], [0, 1155], [0, 1585]])
+  }
+  bars = extrude(plan, len, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

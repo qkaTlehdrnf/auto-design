@@ -1,0 +1,19 @@
+partdown 2
+part "저온 받침과 앞뒤 띠 (G10, 유리섬유)" {
+  material "G10" (density: 0.00185 g/mm3)
+  // why: 172 kg는 단열재와 제동 띠의 어림을 합친 값이라 그린 부피보다 무겁다
+  mass 172000 g
+  color "#5fa37a"
+  made by machine
+  // why: 밀리는 쪽 힘은 받침이 받고, 한쪽에 1 mm 틈을 두어 평소에는 열이 새지 않게 한다
+  sketch post_plan on yz(-807.7) { posts = repeat(rect(30, 30), at: grid(center: [0, 0], count: [43, 2], step: [180, 248])) + repeat(rect(30, 30), at: grid(center: [0, 0], count: [41, 2], step: [180, 1388])) }
+  posts = extrude(post_plan, 192.7)
+  // 제동 때 저온 상자를 앞뒤로 잡는 대각 띠
+  sketch strap_a_plan on xy(151) { straps = repeat(stroke([[-820, -109], [-601, 110]], width: 14), at: [[0, -450], [0, 150]]) & rect(193.4, 2000, center: [-711, 0]) }
+  strap_a = extrude(strap_a_plan, 75)
+  sketch strap_b_plan on xy(151) { straps = repeat(stroke([[-820, 109], [-601, -110]], width: 14), at: [[0, -150], [0, 450]]) & rect(193.4, 2000, center: [-711, 0]) }
+  strap_b = extrude(strap_b_plan, 75)
+  more_a = repeat(strap_a + strap_b, count: 4, by: [0, 0, 90])
+  low = mirror(strap_a + strap_b + more_a, across: xy)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

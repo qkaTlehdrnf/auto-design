@@ -1,0 +1,106 @@
+--- base.c	2026-12-26 14:19:56.676126240 +0000
++++ hp_ctrl.c	2026-12-26 14:19:56.692617186 +0000
+@@ -51,6 +51,11 @@
+ int hp_service_clear_hps(uint8_t switch_closed) { if (!switch_closed) return 0; hp_log.hps_lock = 0; return 1; }   // 스위치가 아직 열려 있으면 거절
+ /* 12-26 인증·QA: 화재·문 불일치·구동 소자 과열·드럼 출구/화재 센서 고장이 아닌 고장은 압축기만 끄고 식힘 (송풍 60 %, 드럼 회전) 뒤 멈춤.
+    뜨거운 빨래를 사람이 없어도 식힘 (IEC 60335-2-11 7.12 경고만으로는 부족). 식힘 중에도 화재 감지와 문 차단은 그대로. */
++#define SOFT_HP_PT_C 66.0f            // 성능 12-26: 점 표에서 SW 고압 제한 Tc 66 C (약 23.9 bar), 26 bar 스위치보다 먼저
++#define SOFT_HP_MAX  5u               // 인증·성능 12-26: 한 운전에서 이만큼 걸리면 식힘으로 끝냄 (횟수는 QA 확정 전 어림)
++#define MAX_RUN_PT_MS (330u * 60u * 1000u)   // 10 kg: QA 모델 23 C 242 분, 43 C 238 분이라 240 분이면 덜 마른 채 끝남. QA 확정 전 어림
++static uint8_t s_soft_n = 0;          // 이번 운전 SW 고압 정지 횟수
++static uint8_t s_mis_run = 0;         // 문 불일치가 운전 중에 시작됐나 (그때만 잠금)
+ static uint8_t s_fault_cool = 0;
+ static uint32_t s_hps_ms = 0;
+ static uint8_t s_hot = 0;
+@@ -92,7 +97,7 @@
+ void hp_init(HpCtrl* c, uint8_t program) {
+   c->program = program; c->state = ST_IDLE; c->error = ERR_NONE; c->comp = 0; c->aux = 0; c->warn_filter = 0;
+   c->t_start = c->t_comp_change = c->t_dry_ok = c->t_cool = c->t_pause_comp = c->t_drum_phase = 0;
+-  c->drum_dir = 0; c->dis_trips = 0; c->hz = 0; c->t_confirm = 0; c->t_resume = 0; c->confirm_n = 0; c->soft_hp = 0; c->warm_done = 0; c->ipm_fan = 0; s_v_low = 0; s_amb_lv = 0; s_pt_ms = 0; s_pt_wait = PT_UP_MS; s_pt_up_ms = 0; s_start_prev = 1; s_door_mis_ms = 0; s_mis_idle = 0; s_mis_open = 0; s_agree_ms = 0; s_fault_cool = 0; s_hps_ms = 0; s_hot = 0; c->t_rpm_hi = 0; c->rpm_cap = 0; c->rpm_booked = 0; c->rpm_run_min = 0.0f; c->t_rpm_max = 0; c->warn_lint = 0; c->blow_only = 0;
++  c->drum_dir = 0; c->dis_trips = 0; c->hz = 0; c->t_confirm = 0; c->t_resume = 0; c->confirm_n = 0; c->soft_hp = 0; c->warm_done = 0; c->ipm_fan = 0; s_v_low = 0; s_amb_lv = 0; s_pt_ms = 0; s_pt_wait = PT_UP_MS; s_pt_up_ms = 0; s_start_prev = 1; s_door_mis_ms = 0; s_mis_idle = 0; s_mis_open = 0; s_agree_ms = 0; s_fault_cool = 0; s_hps_ms = 0; s_hot = 0; s_mis_run = 0; s_soft_n = 0; c->t_rpm_hi = 0; c->rpm_cap = 0; c->rpm_booked = 0; c->rpm_run_min = 0.0f; c->t_rpm_max = 0; c->warn_lint = 0; c->blow_only = 0;
+   c->warn_sponge = (hp_log.hi_start_runs >= RPM_SPONGE_N) ? 1 : 0;
+  
+   c->t_in_limit = (program == PRG_DELICATE) ? 55.0f : 68.0f;   // 드럼 입구 공기 상한 (옷감 보호)
+@@ -116,16 +121,18 @@
+   uint8_t fin = hp_log.reed_fault ? 255 : in->filter_in;   // 스위치 고장이면 센서 없음으로 물러남 (매 기동 알림)
+   if (fin == 0) { hp_log.runs_since_filter_out = 0; hp_log.reed_seen_out = 1; }   // 12-25 QA: 필터를 뺐다 = 청소한 것으로 봄
+   if (fin == 0 && in->door_closed && (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL)) hp_log.reed_fault = 1;   // 문 닫힌 운전 중 "빠짐" = 스위치 고장
++  const uint32_t max_run = hp_param.hz_pts[0] > 0.0f ? MAX_RUN_PT_MS : MAX_RUN_MS;
++  const uint32_t slow_chk = hp_param.hz_pts[0] > 0.0f ? SLOW_CHECK_MS / 7u * 10u : SLOW_CHECK_MS;   // 10 kg 은 약 129 분에 판단
+   // ---- 문 두 채널 교차 확인과 시작 에지
+   uint8_t d1 = in->door_closed ? 1 : 0, d2 = (in->door2 == 255) ? d1 : (in->door2 ? 1 : 0);
+   uint8_t door_ok = d1 && d2;                 // 하드웨어와 같은 논리: 어느 하나라도 열림이면 열림
+-  if (d1 != d2) { if (s_door_mis_ms == 0) s_door_mis_ms = t ? t : 1; }
++  if (d1 != d2) { if (s_door_mis_ms == 0) { s_door_mis_ms = t ? t : 1; s_mis_run = (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL); } }
+   else s_door_mis_ms = 0;
+-  if (!door_ok) s_door_seen_open = 1;
++  s_door_seen_open |= (uint8_t)((d1 ? 0 : 1) | (d2 ? 0 : 2));   // 인증 12-26: 채널마다 "열림" 을 따로 봐야 함 (한 채널이 붙은 채 짧게 여닫은 경우)
+   uint8_t start_edge = (in->start_pressed && !s_start_prev && door_ok) ? 1 : 0;
+   s_start_prev = in->start_pressed ? 1 : 0;
+   if (s_door_mis_ms && t - s_door_mis_ms >= 2000u && c->state != ST_FAULT) {   // 2 s 넘게 두 채널이 다름
+-    if (c->state == ST_IDLE || c->state == ST_DONE) {   // QA 12-26: 대기 중 (문을 살짝 연 채 등) 은 잠그지 않음: 시작 거부 + 문 안내, 3 회 이어지면 서비스 고장
++    if (!s_mis_run) {   // QA 12-26: 대기 중 (문을 살짝 연 채 등) 은 잠그지 않음: 시작 거부 + 문 안내, 3 회 이어지면 서비스 고장
+       if (!s_mis_idle) { s_mis_idle = 1; s_mis_open = 0; if (hp_log.door_mis_n < 255u) hp_log.door_mis_n++; }
+       c->err_detail = ERRD_DOOR_MISMATCH;
+       if (hp_log.door_mis_n >= DOOR_MIS_N) { c->state = ST_FAULT; c->error = ERR_SENSOR; }
+@@ -137,7 +144,7 @@
+     if (s_mis_open && door_ok && s_agree_ms && t - s_agree_ms >= 2000u) { s_mis_idle = 0; s_mis_open = 0; if (c->err_detail == ERRD_DOOR_MISMATCH) c->err_detail = ERRD_NONE; }
+     else start_edge = 0;
+   }
+-  if (c->state == ST_IDLE && start_edge && !s_door_seen_open) { c->err_detail = ERRD_DOOR_NO_OPEN; start_edge = 0; }   // 문 열림을 못 봤으면 센서 붙음 의심 -> 시작 거부 (문을 열었다 닫으면 풀림)
++  if (c->state == ST_IDLE && start_edge && s_door_seen_open != 3) { c->err_detail = ERRD_DOOR_NO_OPEN; start_edge = 0; }   // 문 열림을 못 봤으면 센서 붙음 의심 -> 시작 거부 (문을 열었다 닫으면 풀림)
+   if (c->state == ST_IDLE && start_edge && fin == 0) c->warn_lint = 2;   // 필터 없이 압축기·팬 안 돌림
+   else if (c->state == ST_IDLE) {
+     if (start_edge && !in->hp_switch_ok) { c->state = ST_FAULT; c->error = ERR_HP; c->err_detail = ERRD_HPS_WIRING; start_edge = 0; }   // 처음부터 열림 = 스위치·배선 (E36)
+@@ -164,7 +171,8 @@
+       else fault_soft(c, ERR_SENSOR, isnan(in->t_drum_in) ? ERRD_NTC_DRUM_IN : isnan(in->t_cond) ? ERRD_NTC_COND : ERRD_NTC_DIS, t); }
+     else if (!door_ok && c->state != ST_PAUSE_DOOR) { c->state = ST_PAUSE_DOOR; }
+     else if (door_ok && c->state == ST_PAUSE_DOOR && in->tank_full) { c->state = ST_PAUSE_TANK; }
+-    else if (door_ok && c->state == ST_PAUSE_DOOR && start_edge) { s_door_seen_open = 0; c->state = ST_RUN; c->t_dry_ok = 0; c->t_resume = t; }   // 닫힌 뒤 새 누름만
++    else if (door_ok && c->state == ST_PAUSE_DOOR && start_edge && s_door_seen_open != 3) { c->err_detail = ERRD_DOOR_NO_OPEN; }   // 한 채널이 열림을 못 봄 -> 문을 다시 열었다 닫아야 함
++    else if (door_ok && c->state == ST_PAUSE_DOOR && start_edge) { c->err_detail = ERRD_NONE; s_door_seen_open = 0; c->state = ST_RUN; c->t_dry_ok = 0; c->t_resume = t; }   // 닫힌 뒤 새 누름만
+     if ((c->state == ST_RUN || c->state == ST_CONFIRM) && in->tank_full) c->state = ST_PAUSE_TANK;
+     if (c->state == ST_PAUSE_TANK && !in->tank_full && door_ok && start_edge) { c->state = ST_RUN; c->t_resume = t; }   // 물통 비운 뒤에도 새 누름만
+   }
+@@ -173,7 +181,8 @@
+   active = (c->state == ST_RUN || c->state == ST_CONFIRM);
+   if (active) {
+     want = c->comp;
+-    if (c->comp && in->t_cond >= SOFT_HP_C) { c->soft_hp = 1; c->comp = 0; c->t_comp_change = t; want = 0; hp_log.soft_hp_trips++; }   // SW 고압 제한: 고장 횟수에 넣지 않음
++    if (c->comp && in->t_cond >= (hp_param.hz_pts[0] > 0.0f ? SOFT_HP_PT_C : SOFT_HP_C)) { if (s_soft_n < 255u) s_soft_n++; c->soft_hp = 1; c->comp = 0; c->t_comp_change = t; want = 0; hp_log.soft_hp_trips++; }   // SW 고압 제한: 고장 횟수에 넣지 않음
++    if (hp_param.hz_pts[0] > 0.0f && s_soft_n >= SOFT_HP_MAX) { c->state = ST_COOL; c->t_cool = t; c->error = ERR_TIMEOUT; }   // H07, 더운 방이면 H05/H06
+     if (c->soft_hp && in->t_cond <= SOFT_HP_RE_C) c->soft_hp = 0;
+     // 12-26 인증 확정: 26 bar 스위치는 수동 복귀. 압축기 운전 중 0.5 s 열림이면 그 자리에서 잠금 (압축기는 하드웨어가 이미 끊음), 직전 상태 기록
+     if (c->comp && !in->hp_switch_ok) {
+@@ -212,7 +221,7 @@
+     if (s_hot == 0 && in->t_amb > 35.0f) { s_hot = 6; hp_log.hot6_n++; }
+   }
+   // ---- 진행이 너무 느리면 필터 청소 경고 (90 분에 수분 40 % 넘게 남음)
+-  if (c->state == ST_RUN && t - c->t_start >= SLOW_CHECK_MS && in->moist_pct > SLOW_MOIST_PCT) c->warn_filter = 1;
++  if (c->state == ST_RUN && t - c->t_start >= slow_chk && in->moist_pct > SLOW_MOIST_PCT) c->warn_filter = 1;
+   // ---- 12-25: 송풍기 회전수로 필터 막힘 감시 (정풍량이라 막히면 회전수가 오름)
+   if (c->state == ST_RUN && in->fan_rpm > 500.0f && t - c->t_start >= RPM_LEARN_MS) {
+     if (!c->rpm_booked) {
+@@ -293,6 +302,7 @@
+   int ptm = hp_param.hz_pts[0] > 0.0f;   // 점 표에서는 28.2·32.6 Hz 에서 62 C 부터 켜고 58 C 에서 끔 (칸을 옮길 때마다 팬이 꺼져 응축이 튀는 것 방지)
+   if (c->comp && c->hz <= (ptm ? hp_param.hz_pts[1] : HZ_MIN) + 0.5f && in->t_cond >= (ptm ? TC_TARGET - 2.0f : TC_TARGET)) c->aux = (in->t_amb > hp_param.amb_hi) ? 2 : 1;
+   else if (!c->comp || (in->t_cond <= (ptm ? 58.0f : AUX_OFF_C) && (!ptm || t - s_aux_ms >= PT_UP_MS))) c->aux = 0;
++  if (ptm && c->comp && s_amb_lv == 2) c->aux = 2;   // 성능 12-26: 35 C 넘는 방에서는 압축기가 도는 동안 보조 팬 고속 고정
+   if (c->aux && !aux_was) s_aux_ms = t;   // 점 표에서는 한 번 켜면 3 분 이상
+   if (c->aux == 1 && in->t_amb > hp_param.amb_hi) c->aux = 2;   // 성능 12-23: 실내 35 C 넘으면 보조 팬 고속 (43 C 에서 SW 정지 0 회 목표)
+   // ---- 건조 종료 판단
+@@ -304,12 +314,12 @@
+         else { c->state = ST_COOL; c->t_cool = t; }
+       }
+     } else c->t_dry_ok = 0;
+-    if (t - c->t_start >= MAX_RUN_MS) { c->state = ST_COOL; c->t_cool = t; c->error = ERR_TIMEOUT; }
++    if (t - c->t_start >= max_run) { c->state = ST_COOL; c->t_cool = t; c->error = ERR_TIMEOUT; }
+   } else if (c->state == ST_CONFIRM) {
+     // 확인 회전: 가열·송풍 그대로 5 분 더 돌리며 전극 재확인. 덩어리 속 젖은 빨래가 전극에 닿으면 다시 RUN
+     if (in->moist_pct > target_pct(c->program) + 2.0f) { c->state = ST_RUN; c->t_dry_ok = 0; }
+     else if (t - c->t_confirm >= confirm_ms(c->t_confirm - c->t_start) || in->moist_pct <= OVERDRY_PCT) { c->state = ST_COOL; c->t_cool = t; }
+-    if (t - c->t_start >= MAX_RUN_MS) { c->state = ST_COOL; c->t_cool = t; c->error = ERR_TIMEOUT; }
++    if (t - c->t_start >= max_run) { c->state = ST_COOL; c->t_cool = t; c->error = ERR_TIMEOUT; }
+   } else if (c->state == ST_COOL && t - c->t_cool >= COOL_MS) {
+     if (s_fault_cool) c->state = ST_FAULT; else { c->state = ST_DONE; hp_log.door_mis_n = 0; }
+   }

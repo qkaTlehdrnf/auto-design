@@ -1,0 +1,2914 @@
+{
+ "base_pan": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡 + 비드 프레스 + 웰드너트",
+  "kind": "custom",
+  "step": 1,
+  "note": "비드 6줄 위로 + 아래로 3줄(x150~330)·묶음 1줄 (12x3), 압축기 아래 2.0 · 드라이브 아래 1.5 보강판",
+  "volume_cm3": 569.0,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   598.4,
+   645.4,
+   23.0
+  ]
+ },
+ "base_doubler_cmp": {
+  "module": "M1",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "레이저 절단, 바닥판 밑에 스폿용접 8점",
+  "kind": "custom",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 48.03,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   147.0,
+   167.0,
+   2.1
+  ]
+ },
+ "base_doubler_drv": {
+  "module": "M1",
+  "material": "SPCC 냉연 강판 1.5",
+  "process": "레이저 절단, 바닥판 밑에 스폿용접 6점",
+  "kind": "custom",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 5.54,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   37.2,
+   100.0,
+   1.5
+  ]
+ },
+ "leveling_foot_1": {
+  "module": "M1",
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "weldnut_M10_1": {
+  "module": "M1",
+  "material": "강",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.11,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.6,
+   17.0,
+   6.5
+  ]
+ },
+ "leveling_foot_2": {
+  "module": "M1",
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "weldnut_M10_2": {
+  "module": "M1",
+  "material": "강",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.11,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.6,
+   17.0,
+   6.5
+  ]
+ },
+ "leveling_foot_3": {
+  "module": "M1",
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "weldnut_M10_3": {
+  "module": "M1",
+  "material": "강",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.11,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.6,
+   17.0,
+   6.5
+  ]
+ },
+ "leveling_foot_4": {
+  "module": "M1",
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "weldnut_M10_4": {
+  "module": "M1",
+  "material": "강",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.11,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.6,
+   17.0,
+   6.5
+  ]
+ },
+ "side_panel_L": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 12,
+  "note": "QA 12-22: 아래 모서리 (들 때 손) 헴 접음, 앞판·윗판보다 0.3~0.4 mm 안쪽 (면 맞춤), 접지는 기존 바닥·칸막이 나사 (톱니 와셔, 맨 금속 자리)",
+  "volume_cm3": 447.8,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   15.8,
+   645.4,
+   829.2
+  ]
+ },
+ "side_panel_R": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 13,
+  "note": "QA 12-22: 아래 모서리 (들 때 손) 헴 접음, 앞판·윗판보다 0.3~0.4 mm 안쪽 (면 맞춤), 접지는 기존 바닥·칸막이 나사 (톱니 와셔, 맨 금속 자리)",
+  "volume_cm3": 447.8,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   15.8,
+   645.4,
+   829.2
+  ]
+ },
+ "rear_bulkhead": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡 + 리브 프레스",
+  "kind": "custom",
+  "step": 14,
+  "note": "1.0 -> 1.2 mm, 세 변 20 mm 플랜지, 둘레 리브 (높이 2.5)",
+  "volume_cm3": 515.82,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   597.4,
+   20.1,
+   593.0
+  ]
+ },
+ "rear_bulkhead_leg": {
+  "module": "M1",
+  "material": "SPCC 냉연 강판 1.5",
+  "process": "레이저 절단 + 절곡 + 절곡 (L 단면 다리: 뒤로 20 mm 플랜지 전체 높이 (앞뒤 강성), 작업대에서 칸막이에 나사 2개 후 같이 내려 바닥판에 1개)",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 17.2,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   20.5,
+   21.0,
+   278.8
+  ]
+ },
+ "rb_corner_doubler": {
+  "module": "M1",
+  "material": "SPCC 냉연 강판 1.2",
+  "process": "레이저 절단, 칸막이 뒤면에 스폿용접 6점 (왼쪽 아래 플랜지 모서리)",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 6.44,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   65.5,
+   1.2,
+   84.0
+  ]
+ },
+ "bearing_doubler_rear": {
+  "module": "M1",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "레이저 절단, 칸막이 뒤면에 스폿용접 12점 (가운데는 베어링 하우징 자리 Ø116)",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 156.04,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   300.1,
+   2.3,
+   300.1
+  ]
+ },
+ "bearing_doubler": {
+  "module": "M1",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "프레스, 뒤 칸막이에 스폿용접",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 72.98,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   220.0,
+   2.6,
+   220.6
+  ]
+ },
+ "bearing_housing": {
+  "module": "M1",
+  "material": "ADC12",
+  "process": "다이캐스트 + 베어링 자리 가공 (H7), 뒤 통 일체 (뒤판까지)",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 136.17,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   114.0,
+   59.7,
+   114.3
+  ]
+ },
+ "bearing_6204": {
+  "module": "M1",
+  "material": "-",
+  "process": "표준품 6204-2RS",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 19.89,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   47.0,
+   14.1,
+   47.1
+  ]
+ },
+ "rear_felt_foam": {
+  "module": "M1",
+  "material": "펠트 예압 부재 (기본 STS 스프링, 대안 홈 PU 폼), 자유 13.3 / 설치 7 mm",
+  "process": "타발 링, 뒤 칸막이에 점착. 12-25 QA·생산기술: 실당 축력 3~15 N. 생산기술·QA 최종 (19:08): 실당 강성 1.5 N/mm, 기준 9.5 N, 눌림 6.3 mm (자유 13.3, 설치 7). 공차 앞 ±1.4, 뒤 ±1.0, 흔들림 1, 마모 1 mm, 뜨거운 드럼 앞으로 +0.4 mm 넣어 앞 4.4~12.6 N, 뒤 5.0~12.2 N. CAD 는 설치 자리 (두께 7 mm 링) 만, 스프링 형상 없음. 펠트 뒤 공기 길은 0.3 mm 실리콘 치마로 막음 (붙이고 뗄 수 있게, 비교 시험용). 대안: 1~1.5 kPa 폴리에테르 PU 폼에 둘레 방향 홈 (닿는 면적 1/3, 폴리에스터 PU 금지). QA 누설 대 축력 시험에 두 안 함께. 기본안 (뒤, 온전한 링): 1회전 평선 웨이브 스프링 Ø515 (중심), STS 17-7PH 6 x 0.35 mm, 10 파, 강성 어림 1.5 N/mm (생산기술 6 x 0.4 mm 10 파 1.4 N/mm 어림은 제 식 (Smalley) 으로 2.2 N/mm 라 0.35 mm 로), 12.6 N 에서 응력 약 208 MPa. 닿는 점 간격 약 160 mm 라 0.5 mm STS 받침 링으로 고르게",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 173.18,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   540.0,
+   8.5,
+   541.5
+  ]
+ },
+ "rear_felt_seal": {
+  "module": "M1",
+  "material": "내열 아라미드 펠트",
+  "process": "12-25 생산기술: 펠트 + 예압 스프링 띠 (뒤는 받침 링 포함) + 실리콘 치마를 공급사가 한 덩어리 링으로 붙여 옴 (라인은 한 번에 끼움, 0.2 mm 손가락 베임·휨 방지). 수입 검사: 링 평탄도, 스프링 힘 둘레 3곳. 띠 접착, 폼 받침 띠로 드럼 뒤 테에 축방향 예압 3 mm. 12-25 축력 사양 (성능 토크 상한 운전 1.2 N·m, 기동 2.0 N·m / 실, 평균 반지름 254.5 mm, 마찰 계수 운전 0.3·정지 0.4 가정): 3 mm 압축에서 실당 축력 15 N 이하 (약 0.6 kPa), 펠트 마모 2 mm 뒤에도 5 N 이상. 폼 후보: 폴리에테르 PU 10 mm, 폭 15 mm, CLD 30 % 0.5~0.6 kPa (EPDM 독립기포는 수십 kPa 라 탈락). 시제품: 빈 드럼 전류로 실 토크 확인. 누설 예산 펠트 합 1.2 %. PET 니들 펠트는 시제품 마모 시험에서 비교",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 239.98,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   540.0,
+   11.2,
+   541.5
+  ]
+ },
+ "front_bulkhead": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 19,
+  "note": "1.0 -> 1.2 mm, 네 변 플랜지, 롤러는 따로 브래킷",
+  "volume_cm3": 220.43,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   597.4,
+   20.5,
+   505.0
+  ]
+ },
+ "front_panel": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "펀칭·전단 (보이는 모서리) + 분체도장",
+  "kind": "custom",
+  "step": 22,
+  "note": "QA 12-22 안전: 문 구멍 Ø380 안쪽 버링 4 mm (빨래 넣을 때 팔), 옆 모서리 2 x 809 헴, 옆판보다 +0.3 mm 돌출. 접지: 경첩 볼트 1개에 톱니 와셔 + 맨 금속 자리 (IEC 60335-1 27절, 0.1 Ω 이하 전수 시험)",
+  "volume_cm3": 223.78,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   600.0,
+   5.9,
+   809.0
+  ]
+ },
+ "rb_standoff_1": {
+  "module": "M1",
+  "material": "강 (아연도금)",
+  "process": "표준품 스페이서 Ø12/Ø4.6 x 60.2 (뒤판 조립 때 끼움)",
+  "kind": "cots",
+  "step": 28,
+  "note": "",
+  "volume_cm3": 5.81,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   60.2,
+   12.0
+  ]
+ },
+ "rb_standoff_2": {
+  "module": "M1",
+  "material": "강 (아연도금)",
+  "process": "표준품 스페이서 Ø12/Ø4.6 x 60.2 (뒤판 조립 때 끼움)",
+  "kind": "cots",
+  "step": 28,
+  "note": "",
+  "volume_cm3": 5.81,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   60.2,
+   12.0
+  ]
+ },
+ "rb_standoff_3": {
+  "module": "M1",
+  "material": "강 (아연도금)",
+  "process": "표준품 스페이서 Ø12/Ø4.6 x 60.2 (뒤판 조립 때 끼움)",
+  "kind": "cots",
+  "step": 28,
+  "note": "",
+  "volume_cm3": 5.81,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   60.2,
+   12.0
+  ]
+ },
+ "rear_panel": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 28,
+  "note": "12-25 인증: 냉매 \"R290\" 와 가연성 경고 기호 (ISO 7010 W021), 충전량 g 을 지워지지 않게 (패드 인쇄 + 분체 위 투명 보호, 문지름 시험 IEC 60335-1 7.14) 정격 표시 옆에. 보조 응축기 배기 그릴, 스냅링 점검 구멍, 전원선·배수 호스 구멍. 12-22 구매: 정격·에너지·경고 표시를 분체도장 뒤 패드 인쇄 (x60~230, z560~780, 그릴·구멍·보강 채널 피함), 라인에서는 일련번호 라벨 1장만. 포장: 아래 받침 + 위에서 덮는 트레이 + 골판지 슬리브, 상자에 정격·에너지 문구 미리 인쇄",
+  "volume_cm3": 379.53,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   600.0,
+   1.0,
+   809.0
+  ]
+ },
+ "rear_panel_stiffener": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 1.6",
+  "process": "롤포밍 햇 채널 + 레이저, 뒤판에 스폿용접 16점 (뒤판 묶음), 뒤로 12 mm 튀어나옴",
+  "kind": "custom",
+  "step": 28,
+  "note": "",
+  "volume_cm3": 181.35,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   120.0,
+   12.1,
+   826.0
+  ]
+ },
+ "top_panel": {
+  "module": "M1",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "펀칭·전단 + 분체도장",
+  "kind": "custom",
+  "step": 29,
+  "note": "QA 12-22: 옆 모서리 2 x 640 헴, 옆판보다 +0.4 mm 돌출. 접지: 뒤 플랜지 나사 (scr_stf_top) 1개에 톱니 와셔 + 맨 금속 자리. 세탁기 위 설치는 적층 키트 필수 (넘어짐)",
+  "volume_cm3": 329.36,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   600.0,
+   647.0,
+   20.8
+  ]
+ },
+ "hp_module_lower": {
+  "module": "M3",
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출, 두께 3, 빼기구배 1.5°, 섬프 일체",
+  "kind": "custom",
+  "step": 2,
+  "note": "바닥 z36 은 섬프 쪽으로 1° 경사 (모델은 평면). 아래는 리브 격자. QA 12-23 북미 화재 봉쇄: PP-T20 2.27 kg + 폼 0.56 kg 이 R290 코일 둘레 (100 °C 에서 약 39 bar) -> 북미 변형은 V-0 PP-T20, 또는 바닥 린트 구역과 모듈 사이 강판 차열판 (둘 중 원가 낮은 쪽, 화재 시험으로 확정)",
+  "volume_cm3": 1618.65,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   372.0,
+   533.3,
+   223.8
+  ]
+ },
+ "module_seal_gasket": {
+  "module": "M3",
+  "material": "EPDM",
+  "process": "속 빈 D 프로파일 압출 가스켓, 모서리 접착 (자유 높이 4.0, 설치 1.5 = 압축 2.5 mm). 서버 rev12: 휨 0.77 mm 포함 압축 43~82 %. QA 12-22: 속 빈 D 는 약 70 % 에서 바닥 닿음 -> 공급사 하중-변위 곡선으로 82 % 에서 바닥 닿음 없음 확인 필수, 안 되면 설치 틈 2.0 + 자유 4.5 (38~73 %) 로 바꿈 (덮개 높이 +0.5)",
+  "kind": "custom",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 6.14,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   305.0,
+   533.0,
+   1.5
+  ]
+ },
+ "hp_pallet": {
+  "module": "M3",
+  "material": "SPCC 냉연 강판 2.0 (등뼈 1.5)",
+  "process": "레이저 절단 + 절곡 + 절곡 + 클린치 너트 M8 x3 (2.0 mm 판용, 토크 아웃·푸시 아웃 ≥ 체결 토크·3 g 하중 x1.5, 공급사 자료 첨부), M4 x3, 등뼈 스폿용접",
+  "kind": "custom",
+  "step": 1.7,
+  "note": "공급사 조립 단위, 공급사 전수 운전 시험 (압축기 전력, 코일 ΔT, 일련번호 기록). 본체와 냉매 이음 0 (전선·배수·공기 경로만). 운송 중 보조 응축기 쪽은 등뼈로 고정",
+  "volume_cm3": 85.98,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   141.5,
+   574.0,
+   267.8
+  ]
+ },
+ "compressor_R290": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 R290 인버터 BLDC 로터리 약 7 cc (어큐뮬레이터 일체, 같은 쉘·다리 자리). 사용자 12-23 결정: 전 세계 인버터 1종 (전압·주파수와 무관, 주 PCB DC 버스에서 구동). 운전 35~90 Hz, 에코 55 Hz (예전 8 cc 50 Hz 용량), 빠른 코스 66 Hz. 57~64 Hz 는 금지 대역 (뒤 조립체 가로 모드 60.2/60.4 Hz). 충전: 북미 외 140 g, 북미 114 g 이하 변형 (UL 3xLFL 보수 한도) -> 모세관은 성능 재정합. 북미 R290 판매 가능 여부 (EPA SNAP 건조기 용도) 는 확인 못 함 -> 인증 대행·UL 문의 필요. 구매 12-23: 압축기는 우리가 지정 구매해 모듈 공급사에 사급 (공급사 마진 제외, 대당 약 -6 $)",
+  "kind": "cots",
+  "step": 3,
+  "note": "후보: 가정용 건조기용 R290 8 cc 급 로터리. 중반 정상점 입력 약 0.48 kW (sim2 재정합)",
+  "volume_cm3": 1894.61,
+  "solids": 1,
+  "mass_kg": 8.0,
+  "bbox": [
+   135.0,
+   175.4,
+   215.4
+  ]
+ },
+ "cmp_grommet_1": {
+  "module": "M3",
+  "material": "NBR 50 Shore A",
+  "process": "표준품 방진고무 (아래 링 2 mm 낮춤: 받침판 위)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 6.97,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   26.1,
+   26.0,
+   19.4
+  ]
+ },
+ "cmp_sleeve_1": {
+  "module": "M3",
+  "material": "강",
+  "process": "표준품 슬리브 (고무 과압축 방지)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 0.95,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   12.0,
+   19.3
+  ]
+ },
+ "cmp_grommet_2": {
+  "module": "M3",
+  "material": "NBR 50 Shore A",
+  "process": "표준품 방진고무 (아래 링 2 mm 낮춤: 받침판 위)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 6.97,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   26.1,
+   26.0,
+   19.4
+  ]
+ },
+ "cmp_sleeve_2": {
+  "module": "M3",
+  "material": "강",
+  "process": "표준품 슬리브 (고무 과압축 방지)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 0.95,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   12.0,
+   19.3
+  ]
+ },
+ "cmp_grommet_3": {
+  "module": "M3",
+  "material": "NBR 50 Shore A",
+  "process": "표준품 방진고무 (아래 링 2 mm 낮춤: 받침판 위)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 6.97,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   26.1,
+   26.0,
+   19.4
+  ]
+ },
+ "cmp_sleeve_3": {
+  "module": "M3",
+  "material": "강",
+  "process": "표준품 슬리브 (고무 과압축 방지)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 0.95,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   12.0,
+   19.3
+  ]
+ },
+ "cmp_terminal_cover": {
+  "module": "M3",
+  "material": "PBT V0",
+  "process": "단자 덮개만, PBT V-0 (12-26 전장·QA·구매: 인버터라 PTC 기동기·몸통 밖 OLP 없음, 몸통 밖 보호기는 R290 점화원이라 금지)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 36.17,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   20.0,
+   44.0,
+   45.1
+  ]
+ },
+ "evaporator": {
+  "module": "M3",
+  "material": "Cu Ø7x0.25 내면홈관 + Al 친수 코팅 핀 0.11",
+  "process": "3열 8단, 핀 간격 2.54 mm",
+  "kind": "custom",
+  "step": 4,
+  "note": "냉매: 위 뒤(열2) 들어와 아래 앞(열0) 나감 (대향류). 관 24개, 핀 100장, U벤드 23개",
+  "volume_cm3": 145.46,
+  "solids": 151,
+  "mass_kg": null,
+  "bbox": [
+   291.8,
+   69.4,
+   190.0
+  ]
+ },
+ "condenser": {
+  "module": "M3",
+  "material": "Cu Ø5x0.2 내면홈관 + Al 핀 0.11",
+  "process": "4열 7단, 핀 간격 1.81 mm",
+  "kind": "custom",
+  "step": 4,
+  "note": "냉매: 뒤 열 위로 들어와 앞 열 위로 나감 (대향류). 관 28개, 핀 141장, U벤드 27개",
+  "volume_cm3": 223.57,
+  "solids": 200,
+  "mass_kg": null,
+  "bbox": [
+   292.0,
+   77.5,
+   190.0
+  ]
+ },
+ "evap_side_foam_1": {
+  "module": "M3",
+  "material": "EPDM 독립기포 폼 (난연 UL94 HF-1)",
+  "process": "타발 블록, 마지막 열 뒤 관 없는 자리 (옆 바이패스 30 m³/h 막음)",
+  "kind": "cots",
+  "step": 4.5,
+  "note": "",
+  "volume_cm3": 22.65,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.7,
+   5.5,
+   209.0
+  ]
+ },
+ "evap_side_foam_2": {
+  "module": "M3",
+  "material": "EPDM 독립기포 폼 (난연 UL94 HF-1)",
+  "process": "타발 블록, 마지막 열 뒤 관 없는 자리 (옆 바이패스 30 m³/h 막음)",
+  "kind": "cots",
+  "step": 4.5,
+  "note": "",
+  "volume_cm3": 22.65,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.7,
+   5.5,
+   209.0
+  ]
+ },
+ "evap_top_foam": {
+  "module": "M3",
+  "material": "EPDM 독립기포 폼 (난연 UL94 HF-1)",
+  "process": "타발 블록, 코일 윗면 전체 (덮개가 눌러 고정, 누름 리브 자리 홈)",
+  "kind": "cots",
+  "step": 4.5,
+  "note": "",
+  "volume_cm3": 381.88,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   256.0,
+   58.6,
+   26.5
+  ]
+ },
+ "cond_top_foam": {
+  "module": "M3",
+  "material": "EPDM 독립기포 폼 (내열 100 C, 난연 UL94 HF-1)",
+  "process": "타발 블록, 응축기 윗면 전체 (서버 CFD: 응축기 위 바이패스 16.5 m³/h)",
+  "kind": "cots",
+  "step": 4.5,
+  "note": "",
+  "volume_cm3": 505.35,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   256.0,
+   76.8,
+   26.5
+  ]
+ },
+ "hp_module_upper": {
+  "module": "M3",
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출, 나사 8개 + 가스켓 (분해 수리 가능), 윗면 격자 리브 1.8x6.5 (피치 65~70)",
+  "kind": "custom",
+  "step": 5,
+  "note": "",
+  "volume_cm3": 538.98,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   305.0,
+   533.0,
+   36.5
+  ]
+ },
+ "pipe_grommet_1": {
+  "module": "M3",
+  "material": "EPDM",
+  "process": "표준품 관 그로밋",
+  "kind": "cots",
+  "step": 5,
+  "note": "",
+  "volume_cm3": 0.35,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   14.0,
+   3.0
+  ]
+ },
+ "pipe_grommet_2": {
+  "module": "M3",
+  "material": "EPDM",
+  "process": "표준품 관 그로밋",
+  "kind": "cots",
+  "step": 5,
+  "note": "",
+  "volume_cm3": 0.35,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   14.0,
+   3.0
+  ]
+ },
+ "pipe_grommet_3": {
+  "module": "M3",
+  "material": "EPDM",
+  "process": "표준품 관 그로밋",
+  "kind": "cots",
+  "step": 5,
+  "note": "",
+  "volume_cm3": 0.35,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   14.0,
+   3.0
+  ]
+ },
+ "pipe_grommet_4": {
+  "module": "M3",
+  "material": "EPDM",
+  "process": "표준품 관 그로밋",
+  "kind": "cots",
+  "step": 5,
+  "note": "",
+  "volume_cm3": 0.35,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   14.0,
+   3.0
+  ]
+ },
+ "aux_bracket": {
+  "module": "M3",
+  "material": "SPCC 냉연 강판 1.5",
+  "process": "레이저 절단 + 절곡 (받침판 등뼈 발 자리)",
+  "kind": "custom",
+  "step": 1.8,
+  "note": "",
+  "volume_cm3": 12.97,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   150.0,
+   50.0,
+   18.8
+  ]
+ },
+ "aux_condenser": {
+  "module": "M3",
+  "material": "Cu Ø7 + Al 핀 2.0",
+  "process": "2열 8단, 넘치는 열 300~400 W 를 실내로",
+  "kind": "custom",
+  "step": 1.8,
+  "note": "",
+  "volume_cm3": 44.32,
+  "solids": 81,
+  "mass_kg": null,
+  "bbox": [
+   132.3,
+   37.0,
+   217.3
+  ]
+ },
+ "aux_fan_shroud": {
+  "module": "M3",
+  "material": "PP",
+  "process": "사출",
+  "kind": "custom",
+  "step": 1.8,
+  "note": "",
+  "volume_cm3": 29.69,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   118.0,
+   31.2,
+   207.3
+  ]
+ },
+ "aux_fan_120": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 DC 24 V 120x25 축류팬, 고속형 (전장 12-24: 24 V 보조 전원 하나로 통일, 성능 12-22: 실내 35 °C 넘으면 고속)",
+  "kind": "cots",
+  "step": 1.8,
+  "note": "",
+  "volume_cm3": 113.74,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   120.0,
+   25.6,
+   120.0
+  ]
+ },
+ "drive_bracket": {
+  "module": "M2",
+  "material": "SPCC 냉연 강판 3.0",
+  "process": "레이저 절단 + 절곡 + 절곡 (모터 앞면 + 아이들러 피벗)",
+  "kind": "custom",
+  "step": 1.3,
+  "note": "",
+  "volume_cm3": 120.14,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   119.5,
+   102.0,
+   268.8
+  ]
+ },
+ "drum_motor": {
+  "module": "M2",
+  "material": "-",
+  "process": "표준품 내전형 BLDC 75 W 310 V DC (센서리스, 정역·속도 가변 600~1800 rpm, 회전자 균형 G6.3 이상: QA 12-22), 3상 커넥터 위. 구동은 메인 PCB 인버터 단 (IPM 1개). 12-25 성능: 공급사에 열 확인 요청 (76 W 40분 뒤 64 W 130분, 주위 60 °C, 권선 등급 여유). 실패하면 같은 프레임 90 W (70 W 부하 효율이 75 W 이상)",
+  "kind": "cots",
+  "step": 1.4,
+  "note": "",
+  "volume_cm3": 738.55,
+  "solids": 1,
+  "mass_kg": 2.1,
+  "bbox": [
+   100.0,
+   122.2,
+   113.1
+  ]
+ },
+ "drum_motor_pulley": {
+  "module": "M2",
+  "material": "Al",
+  "process": "4PJ 풀리 유효 Ø15, 축에 압입",
+  "kind": "cots",
+  "step": 1.4,
+  "note": "",
+  "volume_cm3": 1.84,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   15.2,
+   14.0,
+   15.2
+  ]
+ },
+ "drum_motor_cradle": {
+  "module": "M2",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "레이저 절단 + 절곡 + 절곡",
+  "kind": "custom",
+  "step": 1.3,
+  "note": "",
+  "volume_cm3": 10.95,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   80.3,
+   18.1,
+   64.8
+  ]
+ },
+ "idler_arm": {
+  "module": "M2",
+  "material": "SPCC 냉연 강판 2.5",
+  "process": "레이저 + 스터드 용접",
+  "kind": "custom",
+  "step": 7,
+  "note": "",
+  "volume_cm3": 6.54,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   62.0,
+   15.5,
+   91.4
+  ]
+ },
+ "idler_pulley": {
+  "module": "M2",
+  "material": "PA66 + 6001ZZ",
+  "process": "표준품 아이들러 Ø50",
+  "kind": "cots",
+  "step": 7,
+  "note": "",
+  "volume_cm3": 20.35,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   50.0,
+   11.1,
+   50.1
+  ]
+ },
+ "idler_stop_pin": {
+  "module": "M2",
+  "material": "강",
+  "process": "표준품 리벳 스터드 Ø6 (팔에 코킹), 받침판 호 슬롯 안에서 움직이고 슬롯 끝이 멈춤 턱 (늘어남 +16° = 벨트 1.6 %, 느슨 -13°)",
+  "kind": "cots",
+  "step": 7,
+  "note": "",
+  "volume_cm3": 0.24,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   9.0,
+   6.0
+  ]
+ },
+ "idler_torsion_spring": {
+  "module": "M2",
+  "material": "스프링강 Ø2",
+  "process": "비틀림 스프링 (벨트 장력 약 100 N)",
+  "kind": "cots",
+  "step": 7,
+  "note": "",
+  "volume_cm3": 0.69,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   26.0,
+   2.6,
+   26.1
+  ]
+ },
+ "drum_shell": {
+  "module": "M2",
+  "material": "STS430 스테인리스 0.6",
+  "process": "롤 벤딩 + 심 용접 (엠보)",
+  "kind": "custom",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 490.91,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   556.0,
+   470.6,
+   557.6
+  ]
+ },
+ "drum_front_ring": {
+  "module": "M2",
+  "material": "STS430 스테인리스 1.0",
+  "process": "프레스",
+  "kind": "custom",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 48.8,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   554.8,
+   16.6,
+   556.4
+  ]
+ },
+ "drum_rear_head": {
+  "module": "M2",
+  "material": "STS430 스테인리스 1.5",
+  "process": "천공 + 프레스",
+  "kind": "custom",
+  "step": 16,
+  "note": "1.0 -> 1.5 mm, 흡기 구멍 Ø6 x 704 (r150~225, 스파이더 테두리에서 40 mm 띄움)",
+  "volume_cm3": 365.36,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   554.8,
+   15.6,
+   556.4
+  ]
+ },
+ "drum_spider": {
+  "module": "M2",
+  "material": "SPCC 냉연 강판 3.0 (아연 니켈 도금)",
+  "process": "프레스 + 리브 6개, 뒷판에 프로젝션 용접 12점",
+  "kind": "custom",
+  "step": 16,
+  "note": "서버 피로 해석 지적 반영: 허브 하중을 Ø220 까지 퍼뜨림",
+  "volume_cm3": 131.4,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   220.0,
+   8.3,
+   220.6
+  ]
+ },
+ "drum_hub": {
+  "module": "M2",
+  "material": "S45C",
+  "process": "선반 (축 Ø20 g6, 스냅링 홈, 12-25 생산기술: 축 끝 모따기 1.5 x 15° + 센터 구멍 A2 (베어링 압입 안내)), 스파이더에 용접",
+  "kind": "custom",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 35.26,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   60.0,
+   48.1,
+   60.2
+  ]
+ },
+ "drum_lifters_x3": {
+  "module": "M2",
+  "material": "PP",
+  "process": "사출 (속 빈 리프터, 나사 보스)",
+  "kind": "custom",
+  "step": 16,
+  "note": "QA 12-23 북미 화재 봉쇄: PP 308 g 이 드럼 안 연료 -> 북미 변형 STS430 0.6 프레스 리프터 (같은 나사 자리) 검토, 원가 구매 확인",
+  "volume_cm3": 345.43,
+  "solids": 9,
+  "mass_kg": null,
+  "bbox": [
+   497.3,
+   430.0,
+   431.3
+  ]
+ },
+ "drum_roller_1": {
+  "module": "M2",
+  "material": "PA66 + 608ZZ",
+  "process": "표준품 드럼 롤러",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 12.06,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   40.0,
+   10.1,
+   40.1
+  ]
+ },
+ "roller_spacer_f_1": {
+  "module": "M2",
+  "material": "강",
+  "process": "표준품 스페이서",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 3.16,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   35.0,
+   14.0
+  ]
+ },
+ "roller_spacer_r_1": {
+  "module": "M2",
+  "material": "강",
+  "process": "표준품 스페이서",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 0.36,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   4.0,
+   14.0
+  ]
+ },
+ "roller_bracket_1": {
+  "module": "M2",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "프로그레시브 프레스 (U 굽힘, 버링 탭 M5)",
+  "kind": "custom",
+  "step": 19,
+  "note": "롤러 축 양쪽 지지 (기존 외팔보 42 mm 대체)",
+  "volume_cm3": 35.09,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   145.7,
+   53.0,
+   91.2
+  ]
+ },
+ "drum_roller_2": {
+  "module": "M2",
+  "material": "PA66 + 608ZZ",
+  "process": "표준품 드럼 롤러",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 12.06,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   40.0,
+   10.1,
+   40.1
+  ]
+ },
+ "roller_spacer_f_2": {
+  "module": "M2",
+  "material": "강",
+  "process": "표준품 스페이서",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 3.16,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   35.0,
+   14.0
+  ]
+ },
+ "roller_spacer_r_2": {
+  "module": "M2",
+  "material": "강",
+  "process": "표준품 스페이서",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 0.36,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   4.0,
+   14.0
+  ]
+ },
+ "roller_bracket_2": {
+  "module": "M2",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "프로그레시브 프레스 (U 굽힘, 버링 탭 M5)",
+  "kind": "custom",
+  "step": 19,
+  "note": "롤러 축 양쪽 지지 (기존 외팔보 42 mm 대체)",
+  "volume_cm3": 35.09,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   145.7,
+   53.0,
+   91.2
+  ]
+ },
+ "front_lip_ring": {
+  "module": "M2",
+  "material": "STS430 스테인리스 0.8",
+  "process": "딥드로잉",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 54.3,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   392.0,
+   20.9,
+   393.1
+  ]
+ },
+ "front_felt_foam": {
+  "module": "M2",
+  "material": "펠트 예압 부재 (기본 STS 스프링, 대안 홈 PU 폼), 자유 13.3 / 설치 7 mm",
+  "process": "타발 링, 앞 칸막이에 점착. 12-25 QA·생산기술: 실당 축력 3~15 N. 생산기술·QA 최종 (19:08): 실당 강성 1.5 N/mm, 기준 9.5 N, 눌림 6.3 mm (자유 13.3, 설치 7). 공차 앞 ±1.4, 뒤 ±1.0, 흔들림 1, 마모 1 mm, 뜨거운 드럼 앞으로 +0.4 mm 넣어 앞 4.4~12.6 N, 뒤 5.0~12.2 N. CAD 는 설치 자리 (두께 7 mm 링) 만, 스프링 형상 없음. 펠트 뒤 공기 길은 0.3 mm 실리콘 치마로 막음 (붙이고 뗄 수 있게, 비교 시험용). 대안: 1~1.5 kPa 폴리에테르 PU 폼에 둘레 방향 홈 (닿는 면적 1/3, 폴리에스터 PU 금지). QA 누설 대 축력 시험에 두 안 함께. 앞 링 견적값: 282° 링 약 7 N (실당 약 1.1 N/mm), 다리 띠 2.6 N 과 합쳐 앞 실 약 9.6 N (공차 넣어 4.6~13.8 N). 기본안 (앞, 아래 78° 는 린트 하우징 다리 띠): 호 모양 STS 17-7PH 0.2 mm 띠 (282°) 에 손가락 10개 (폭 8, 길이 30, 간격 약 28°), 손가락당 0.114 N/mm, 최대 휨 응력 약 541 MPa (17-7PH 필요, 301 은 부족)",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 137.5,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   547.0,
+   8.5,
+   491.2
+  ]
+ },
+ "front_felt_seal": {
+  "module": "M2",
+  "material": "내열 아라미드 펠트",
+  "process": "12-25 생산기술: 펠트 + 예압 스프링 띠 (뒤는 받침 링 포함) + 실리콘 치마를 공급사가 한 덩어리 링으로 붙여 옴 (라인은 한 번에 끼움, 0.2 mm 손가락 베임·휨 방지). 수입 검사: 링 평탄도, 스프링 힘 둘레 3곳. 띠 접착, 폼 받침 띠로 드럼 앞 테에 축방향 예압 3 mm. 12-25 축력 사양 (성능 토크 상한 운전 1.2 N·m, 기동 2.0 N·m / 실, 평균 반지름 257.5 mm, 마찰 계수 운전 0.3·정지 0.4 가정): 3 mm 압축에서 실당 축력 15 N 이하 (약 0.6 kPa), 펠트 마모 2 mm 뒤에도 5 N 이상. 폼 후보: 폴리에테르 PU 10 mm, 폭 15 mm, CLD 30 % 0.5~0.6 kPa (EPDM 독립기포는 수십 kPa 라 탈락). 시제품: 빈 드럼 전류로 실 토크 확인. 누설 예산 펠트 합 1.2 %. PET 니들 펠트는 시제품 마모 시험에서 비교",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 532.78,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   548.2,
+   29.6,
+   504.2
+  ]
+ },
+ "circlip_DIN471_20": {
+  "module": "M2",
+  "material": "스프링강",
+  "process": "표준품 DIN 471 Ø20",
+  "kind": "cots",
+  "step": 17,
+  "note": "",
+  "volume_cm3": 0.32,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   27.1,
+   1.3,
+   26.7
+  ]
+ },
+ "drum_belt": {
+  "module": "M2",
+  "material": "EPDM 폴리V",
+  "process": "표준품 4PJ 2180",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 87.28,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   564.3,
+   10.0,
+   706.8
+  ]
+ },
+ "pipe_discharge": {
+  "module": "M3",
+  "material": "Cu Ø6.35x0.8",
+  "process": "토출관 (압축기 -> 보조 응축기 = 과열 제거기)",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 10.48,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   118.4,
+   495.4,
+   63.2
+  ]
+ },
+ "pipe_suction": {
+  "module": "M3",
+  "material": "Cu Ø9.52x0.8",
+  "process": "흡입관 (증발기 -> 어큐뮬레이터)",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 5.14,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   91.6,
+   56.7,
+   65.9
+  ]
+ },
+ "pipe_aux_out": {
+  "module": "M3",
+  "material": "Cu Ø6.35x0.8",
+  "process": "보조 응축기 -> 응축기 뒤 열 (Ø5 꼭지에 축관 경납)",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 8.48,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   151.4,
+   324.2,
+   31.2
+  ]
+ },
+ "pipe_liquid": {
+  "module": "M3",
+  "material": "Cu Ø4.76x0.75",
+  "process": "액관 (응축기 -> 드라이어, 가는 관으로 냉매량 줄임)",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 1.61,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   121.8,
+   27.8,
+   42.4
+  ]
+ },
+ "filter_drier": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 필터 드라이어 15 g (분자체 XH-9, 앞쪽 y255 로 들어와 뒤쪽 y350 으로 나감)",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 26.94,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.0,
+   95.1,
+   19.1
+  ]
+ },
+ "capillary_tube": {
+  "module": "M3",
+  "material": "Cu Ø2.0/1.4",
+  "process": "모세관 안지름 1.4 x 1.8 m (12-24 7 cc 인버터 45/55 Hz 재정합, 과열도 6.9~11.9 K. 남는 길이는 코일로 감음)",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 0.97,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   119.0,
+   158.2,
+   41.0
+  ]
+ },
+ "hp_switch": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 고압 스위치 26 bar 개방 (자동 복귀 아님), 밀폐형 접점 (IEC 60079-15 nC, R290 점화원 방지)",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 8.42,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   26.9,
+   20.0,
+   20.1
+  ]
+ },
+ "service_port": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 슈레더 서비스 밸브 (R290 전용 나사)",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 1.51,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   10.0,
+   10.0,
+   19.2
+  ]
+ },
+ "ntc_discharge": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 NTC 10k 파이프 클립형",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 0.45,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   6.0,
+   16.0
+  ]
+ },
+ "ntc_cond_out": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 NTC 10k 파이프 클립형. 12-25 서비스·QA: 응축기 출구 관 -> 응축기 중간 패스 (14번째 리턴 벤드 근처, 두 상 구간) 로 옮김, 공급사 도면에 위치 표시. CAD 위치는 아직 출구 관 자리. 출구 관보다 약 1.5~2 K 높게 읽음 (문턱 60/64/67 °C 그대로)",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 0.45,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   6.0,
+   16.0
+  ]
+ },
+ "ntc_evap_in": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 NTC 10k 파이프 클립형",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 0.45,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   6.0,
+   16.0
+  ]
+ },
+ "ntc_suction": {
+  "module": "M3",
+  "material": "-",
+  "process": "표준품 NTC 10k 파이프 클립형",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 0.45,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   6.0,
+   16.0
+  ]
+ },
+ "dis_pclip_1": {
+  "module": "M3",
+  "material": "STS304 + EPDM 라이닝 (공급사 장착)",
+  "process": "표준품 P 클립 Ø6.35 폭 6 (고무 라이닝 1 mm, 관 외경 압축 고정). 받침판에서 앞·뒤로 뻗은 탭 위 (QA: 클립 강성 약 130 N/mm 면 배관 2.5 N/mm 의 50배)",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 0.54,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.7,
+   6.0,
+   15.7
+  ]
+ },
+ "dis_pclip_2": {
+  "module": "M3",
+  "material": "STS304 + EPDM 라이닝",
+  "process": "표준품 P 클립 Ø6.35 폭 6 (고무 라이닝 1 mm, 관 외경 압축 고정). 받침판에서 앞·뒤로 뻗은 탭 위 (QA: 클립 강성 약 130 N/mm 면 배관 2.5 N/mm 의 50배)",
+  "kind": "cots",
+  "step": 10.5,
+  "note": "",
+  "volume_cm3": 0.54,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.7,
+   6.0,
+   15.7
+  ]
+ },
+ "fan_housing_rear": {
+  "module": "M4",
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (로그 나선 스크롤 + 확산부, 두께 3)",
+  "kind": "custom",
+  "step": 8,
+  "note": "혀 반지름 93, 나선 계수 0.0593 (3.4°), 목 42 x 80",
+  "volume_cm3": 400.23,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   336.8,
+   87.0,
+   243.7
+  ]
+ },
+ "fan_housing_front": {
+  "module": "M4",
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (흡입 벨마우스 일체)",
+  "kind": "custom",
+  "step": 8,
+  "note": "",
+  "volume_cm3": 129.83,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   338.8,
+   5.4,
+   241.0
+  ]
+ },
+ "fan_impeller_FC170x80": {
+  "module": "M4",
+  "material": "PP-G20",
+  "process": "사출, 전곡형 36날 Ø170 x 80, 정적 밸런싱 G6.3. 12-22 구매: 모터 공급사가 외장 로터에 장착·밸런싱까지 해서 모터+임펠러 묶음으로 납품",
+  "kind": "custom",
+  "step": 8,
+  "note": "",
+  "volume_cm3": 130.71,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   170.0,
+   76.0,
+   170.5
+  ]
+ },
+ "fan_motor_extrotor": {
+  "module": "M4",
+  "material": "-",
+  "process": "표준품 외장 로터 BLDC 310 V 120 W (센서리스, 외장 드라이버)",
+  "kind": "cots",
+  "step": 8,
+  "note": "",
+  "volume_cm3": 167.29,
+  "solids": 1,
+  "mass_kg": 0.9,
+  "bbox": [
+   80.0,
+   37.2,
+   80.2
+  ]
+ },
+ "fan_inlet_gasket": {
+  "module": "M4",
+  "material": "EPDM 스펀지",
+  "process": "타발 링",
+  "kind": "custom",
+  "step": 8,
+  "note": "",
+  "volume_cm3": 25.33,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   134.0,
+   8.4,
+   134.4
+  ]
+ },
+ "rear_duct": {
+  "module": "M4",
+  "material": "PP-T20 (탤크 20 %) 내열 등급 (열팽창: PP 1.5e-4 -> 8e-5)",
+  "process": "사출 2분할 + 진동 용착 (QA 12-23 북미: 드럼 인접 구역 V-0 등급 또는 금속 라이너), 뒤 칸막이에 EPDM 스펀지 가스켓 (공칭 압축 2.0 mm, 휨 1.06 mm 흡수)",
+  "kind": "custom",
+  "step": 15,
+  "note": "세움관 139 x 49 mm",
+  "volume_cm3": 1027.01,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   560.7,
+   58.6,
+   565.8
+  ]
+ },
+ "rear_duct_foam": {
+  "module": "M4",
+  "material": "난연 PE 폼 5 mm (UL 94 HF-1 이상, 사용 80 °C)",
+  "process": "타발 + 아크릴 점착, 덕트 공급사 선부착",
+  "kind": "custom",
+  "step": 15,
+  "note": "플레넘 둘레 + 세움관 양옆 5 mm, 뒤판 쪽 면은 3 mm (뒤판까지 틈 4 mm, 1 mm 남김, 베어링 하우징 둘레 Ø140 피함). sim2 덕트 공기 최고 47 °C. 구매 추정 약 1.0 $",
+  "volume_cm3": 1014.38,
+  "solids": 2,
+  "mass_kg": null,
+  "bbox": [
+   534.3,
+   57.5,
+   549.7
+  ]
+ },
+ "lint_bridge_spring": {
+  "module": "M4",
+  "material": "STS 17-7PH 0.2 mm 손가락 띠 (자리 표시)",
+  "process": "12-25 L2: 다리 띠 예압. 손가락 3~4개 (앞 링과 같은 폭 8 길이 30), 합 약 0.4 N/mm, 공칭 2.6 N, 눌림 6.3 mm. 앞 링 282° 는 약 7 N 으로 줄여 앞 실 합 약 9.6 N (가장 조일 때 15 N 아래). 다리 띠 + 스프링 + 치마는 린트 하우징 공급사 일체 부착",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 21.41,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   295.4,
+   6.9,
+   59.3
+  ]
+ },
+ "lint_felt_bridge": {
+  "module": "M4",
+  "material": "내열 아라미드 펠트",
+  "process": "12-25 L3: 하우징 홈 (r251~265.5, y85~91) 안, 띠 폭 r251.5~265 (앞 펠트보다 안쪽 1.5 mm 좁음) 손가락 띠 위에 떠서 움직임. 양 끝은 앞 펠트 끝 (x150, x450) 과 맞대기 (틈 0), 실리콘 치마가 두 이음매를 20 mm 이상 덮음 (앞 펠트·하우징 공급사가 달라 이음매는 조립 때 맞춰짐, 누설 시험에서 두 이음매 따로). 12-25 QA: 앞 펠트 링의 아래 78° (린트 하우징 자리) 를 잇는 다리 띠. 하우징 뒷벽 (r250~265 막힌 벽) 에 점착, 드럼 앞 테에 접촉. 끝은 앞 펠트 끝과 맞대기, 하우징 옆벽 바깥 16 mm 자리도 이제 앞 펠트가 채움 (오른쪽은 드럼 출구·화재 NTC 자리 y68~80 만 홈). 예압 없음 (닿기만). QA 시험: 다리 띠만의 누설을 50·150 Pa, 공칭과 가장 느슨한 틈 (+1.4 mm, 마모 +1 mm) 에서. 열리면 스프링 손가락이나 폼 패드로 가벼운 예압 추가",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 15.06,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   301.4,
+   4.9,
+   62.6
+  ]
+ },
+ "lint_reed_switch": {
+  "module": "M4",
+  "material": "-",
+  "process": "표준품 오버몰드 밀폐 리드 스위치 (B접점: 자석 있으면 열림, 선 끊김은 필터 꽂힘으로 읽혀 경고·제한 쪽으로 고장), 70 °C·습기·린트용, 2선 약 0.6 m 주 PCB 로. 12-25 QA (나), 구매 어림 대당 약 0.65 $ (자석·배선·조립 포함)",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 0.66,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   5.5,
+   8.0,
+   15.0
+  ]
+ },
+ "lint_housing": {
+  "module": "M4",
+  "material": "PP",
+  "process": "사출",
+  "kind": "custom",
+  "step": 19,
+  "note": "QA 12-23 북미 화재 봉쇄: 드럼 인접 구역 -> 북미 변형 PP V-0 등급 (린트 필터 프레임 포함). 12-25 L3 (패키지 20:1x UTC): 막힌 벽 드럼 쪽 면은 드럼 입 테와 같은 면 (y91, 단차 0), 입구 r246 (약 13,250 mm², 홈 안벽과 살 5 mm 남기려고 r249 에서 줄임), 창 가장자리 R3 (드럼 쪽) / R0.8 (뒤) CAD 반영, 벽 뒤 다리 띠 예압 홈 r251~265.5 y85~91 (펠트가 덮음), 홈 둘레 벽 뒤는 45° 원뿔, 필터 망면까지 퍼짐 공간 7.5 mm (창 안), 띠 아래는 4 mm. L2 (45° 원뿔 목) 는 목이 좁아 +0.005~0.007 kWh 라 버림",
+  "volume_cm3": 183.57,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   330.0,
+   33.1,
+   101.0
+  ]
+ },
+ "moisture_bars": {
+  "module": "M4",
+  "material": "STS304",
+  "process": "프레스 (전극 2개)",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 0.96,
+  "solids": 2,
+  "mass_kg": null,
+  "bbox": [
+   120.0,
+   2.0,
+   6.0
+  ]
+ },
+ "lint_filter": {
+  "module": "M4",
+  "material": "PP + STS304 #80 망 (2겹, 경첩 프레임)",
+  "process": "사출 인서트",
+  "kind": "custom",
+  "step": 23,
+  "note": "12-25 QA (나): 왼쪽 틀 (x153.5~155.5, y72~80, z290~305) 에 페라이트 자석 오버몰드 (완전히 감쌈, 열린 주머니 접착 금지, 네오디뮴 쓰지 않음). 70 °C 습열 노화 뒤 뽑힘 50 N 이상, 1 m 모서리 낙하 10회. 금형 수정 약 0.3만 $. L3 뒤 망면 y79.5, 깊이 15 mm",
+  "volume_cm3": 104.5,
+  "solids": 2,
+  "mass_kg": null,
+  "bbox": [
+   293.0,
+   18.7,
+   88.0
+  ]
+ },
+ "plinth_filter_cassette": {
+  "module": "M4",
+  "material": "PP-T20",
+  "process": "사출 (스펀지 받침 격자, 앞면 문양 깊이 0.025 mm, 옆벽 구배 1.5° 이상: 문양 0.025 mm 당 1.5°)",
+  "kind": "custom",
+  "step": 25,
+  "note": "QA 12-22 수락 (휨 62만 절점: ΔT 3 K 0.75 mm 합격, 10 K 2.48 불합격). 금형 사양: 캐비티/코어 ΔT 3 K 이하, 앞면 아래 코어 쪽 냉각 배플, 수축 1.1 % 금형 보정 (278 mm 에서 약 3 mm, 틈 2.0 유지). 첫 사출품 앞면 평탄도 1.0 mm 이하 측정. 면 맞춤 -1.5 ±1.0 mm. 별도 덮개 없음",
+  "volume_cm3": 326.48,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   278.0,
+   138.5,
+   197.0
+  ]
+ },
+ "plinth_sponge": {
+  "module": "M4",
+  "material": "PU 스펀지 20 ppi",
+  "process": "표준품 재단 스펀지 (물세척, 소모품)",
+  "kind": "cots",
+  "step": 25,
+  "note": "",
+  "volume_cm3": 836.16,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   268.0,
+   16.0,
+   195.0
+  ]
+ },
+ "plinth_cassette_seal": {
+  "module": "M4",
+  "material": "EPDM 스펀지",
+  "process": "타발 테두리 실 (모듈 안쪽에 접착, 카세트가 구멍으로 끼워짐, 둘레 바이패스 막음)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 53.44,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   299.0,
+   6.0,
+   209.0
+  ]
+ },
+ "condensate_pump": {
+  "module": "M5",
+  "material": "-",
+  "process": "표준품 응축수 펌프 DC 24 V 12 W 브러시 없는 (BLDC 또는 동기 모터, 정류자 불꽃 없음, 12-26 전장·QA R290) (전 세계 공통, 주 PCB 24 V 공급), 플로트 스위치 밀폐 리드형 (R290 점화원 방지), 양정 1.2 m, 섬프 플로트 스위치 포함. 흡입구 z30 (긴 흡입 몸통, 섬프 바닥과 틈 5.3 mm, 옆 슬롯 컵 거름망으로 린트·침전물 막힘 방지), 정지 수위 z34 (모듈 바닥 z36 아래라 증발기 밑에 물이 고이지 않음, QA 12-20)",
+  "kind": "cots",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 83.04,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   46.0,
+   40.0,
+   75.1
+  ]
+ },
+ "hose_fill": {
+  "module": "M5",
+  "material": "실리콘 Ø8/5",
+  "process": "물통 급수 호스 (약 1.2 m)",
+  "kind": "cots",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 30.89,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   122.1,
+   108.1,
+   742.1
+  ]
+ },
+ "hose_overflow": {
+  "module": "M5",
+  "material": "실리콘 Ø8/5",
+  "process": "넘침 귀환 호스 (끝은 섬프 물 위. 물봉은 섬프 흡입 압력 209~362 Pa 를 못 버텨 QA·성능·구매 합의로 뺌, 열린 호스 누설 0.18~0.24 %)",
+  "kind": "cots",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 0.4,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.0,
+   8.0,
+   13.1
+  ]
+ },
+ "tank_housing": {
+  "module": "M5",
+  "material": "PP",
+  "process": "사출 (레일 + 넘침 배출, 리드 스위치 자리)",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 833.52,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   159.0,
+   501.4,
+   202.0
+  ]
+ },
+ "tank_full_reed": {
+  "module": "M5",
+  "material": "-",
+  "process": "표준품 오버몰드 밀폐 리드 스위치 (12-26 QA·전장·구매 +0.40 $): 물통 가득 신호. 물통 안 자석 플로트가 만수 높이에서 올라오면 접점이 열림 (선이 끊겨도 '가득' 으로 읽혀 멈춤 쪽). 하우징 바닥 아래 왼쪽 (드럼 밖 x8~18), 하우징 살 2 mm 너머로 감지. 플로트 높이 = 만수 정지 수위 (4.5 L 목표)",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 1.4,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   10.0,
+   14.0,
+   10.0
+  ]
+ },
+ "water_tank": {
+  "module": "M5",
+  "material": "PP 투명",
+  "process": "블로우 + 손잡이 사출 (자석 플로트)",
+  "kind": "custom",
+  "step": 24,
+  "note": "",
+  "volume_cm3": 1417.18,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   123.0,
+   542.0,
+   166.0
+  ]
+ },
+ "hinge_reinf_1": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5",
+  "process": "프로그레시브 프레스 + 클린치 너트 M5 x4, 앞판에 스폿용접",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 13.87,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   70.0,
+   2.5,
+   80.0
+  ]
+ },
+ "hinge_reinf_spare_1": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5",
+  "process": "프로그레시브 프레스 + 클린치 너트 M5 x4, 앞판에 스폿용접 (12-26 생산기술: 좌우 모두 미리 붙임, 기사 전환 때 앞판을 떼지 않고 경첩만 옮김)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 14.0,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   70.0,
+   2.5,
+   80.0
+  ]
+ },
+ "hinge_frame_leaf_1": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)",
+  "process": "프로그레시브 프레스 (관절은 판에서 이어진 컬링 + 브리지)",
+  "kind": "custom",
+  "step": 22,
+  "note": "서버 해석 지적 반영: 관절-판 연결, 경첩 2개로 모멘트를 짝힘으로. 12-26 디자인·QA: 관절 안 끝 멈춤 105° (부품 오차로 113° 에서 문 테·팔 닿음) + 멈춤 자리 100° (볼 디텐트, 필터 빼는 자리), 끝 멈춤 시험 15 kg 걸기·1.5 m/s 1,000번. 아래 경첩에 회전 오일 댐퍼 자리 (마지막 15° 문 끝 0.3 m/s 이하, 2만 회, 오일이 빨래에 안 닿는 관절 안). 형상은 D2 앞면 (디자인 step_d2) 과 함께",
+  "volume_cm3": 12.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   46.0,
+   19.0,
+   60.0
+  ]
+ },
+ "hinge_reinf_2": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5",
+  "process": "프로그레시브 프레스 + 클린치 너트 M5 x4, 앞판에 스폿용접",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 13.87,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   70.0,
+   2.5,
+   80.0
+  ]
+ },
+ "hinge_reinf_spare_2": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5",
+  "process": "프로그레시브 프레스 + 클린치 너트 M5 x4, 앞판에 스폿용접 (12-26 생산기술: 좌우 모두 미리 붙임, 기사 전환 때 앞판을 떼지 않고 경첩만 옮김)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 14.0,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   70.0,
+   2.5,
+   80.0
+  ]
+ },
+ "hinge_frame_leaf_2": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)",
+  "process": "프로그레시브 프레스 (관절은 판에서 이어진 컬링 + 브리지)",
+  "kind": "custom",
+  "step": 22,
+  "note": "서버 해석 지적 반영: 관절-판 연결, 경첩 2개로 모멘트를 짝힘으로. 12-26 디자인·QA: 관절 안 끝 멈춤 105° (부품 오차로 113° 에서 문 테·팔 닿음) + 멈춤 자리 100° (볼 디텐트, 필터 빼는 자리), 끝 멈춤 시험 15 kg 걸기·1.5 m/s 1,000번. 아래 경첩에 회전 오일 댐퍼 자리 (마지막 15° 문 끝 0.3 m/s 이하, 2만 회, 오일이 빨래에 안 닿는 관절 안). 형상은 D2 앞면 (디자인 step_d2) 과 함께",
+  "volume_cm3": 12.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   46.0,
+   19.0,
+   60.0
+  ]
+ },
+ "spare_side_plugs": {
+  "module": "M6",
+  "material": "PA66 흰색 (앞판 색)",
+  "process": "사출 스냅 마개 8 + 걸쇠 구멍 마개 1 (걸쇠 마개 머리는 문 쪽으로 0.5 mm 만: 가스켓 r205. 12-26 QA: 앞면 단차 0.3 mm, 시험 손가락·5.6 mm 탐침이 안 들어감, 공구 없이 빠지지 않는 스냅). 기사 전환 키트에 반대쪽용 같은 마개",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.49,
+  "solids": 9,
+  "mass_kg": null,
+  "bbox": [
+   465.5,
+   1.1,
+   228.0
+  ]
+ },
+ "door_catch": {
+  "module": "M6",
+  "material": "PA66",
+  "process": "사출 (볼 디텐트: 밖에서 25~40 N, 안에서 60 N 이하로 열림, 어린이 갇힘 70 N 기준. 문 열림 감지 1 s 안에 드럼 BLDC 제동 정지)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 23.71,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   65.0,
+   21.2,
+   60.0
+  ]
+ },
+ "drum_hall_mag_holder_1": {
+  "module": "M6",
+  "material": "PA66 GF30 (내열 150 °C)",
+  "process": "사출 안장 (자석 오버몰드, 두 개 같은 부품. QA 12-26 최종: 극 구분 없음). 양면 고정 + 리벳 1 (드럼 공급사 장착). 12-26 생산기술: 높이 5 -> 2.5 mm (r278.1~280.6, 송풍기 하우징과 틈 2.4 -> 약 4.8 mm). 앞으로 옮기는 안은 모듈 윗면 (드럼 틈 2.0) 과 겹쳐 버림",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.34,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   11.7,
+   14.0,
+   11.7
+  ]
+ },
+ "drum_hall_magnet_1": {
+  "module": "M6",
+  "material": "NdFeB N35SH 8 x 8 x 2 니켈 도금 (150 °C, 반지름 방향 자화, 안장에 오버몰드)",
+  "process": "12-26 QA·전장 필수: 드럼 회전 자석 1/2 (180° 마주, 한 바퀴 2 펄스)",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.13,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   7.1,
+   8.0,
+   7.1
+  ]
+ },
+ "drum_hall_mag_holder_2": {
+  "module": "M6",
+  "material": "PA66 GF30 (내열 150 °C)",
+  "process": "사출 안장 (자석 오버몰드, 두 개 같은 부품. QA 12-26 최종: 극 구분 없음). 양면 고정 + 리벳 1 (드럼 공급사 장착). 12-26 생산기술: 높이 5 -> 2.5 mm (r278.1~280.6, 송풍기 하우징과 틈 2.4 -> 약 4.8 mm). 앞으로 옮기는 안은 모듈 윗면 (드럼 틈 2.0) 과 겹쳐 버림",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.34,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   11.7,
+   14.0,
+   11.7
+  ]
+ },
+ "drum_hall_magnet_2": {
+  "module": "M6",
+  "material": "NdFeB N35SH 8 x 8 x 2 니켈 도금 (150 °C, 반지름 방향 자화, 안장에 오버몰드)",
+  "process": "12-26 QA·전장 필수: 드럼 회전 자석 2/2 (180° 마주, 한 바퀴 2 펄스)",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.13,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   7.1,
+   8.0,
+   7.1
+  ]
+ },
+ "drum_hall_carrier": {
+  "module": "M6",
+  "material": "PA66 GF30 V-0",
+  "process": "사출 센서 받침: 뒤 칸막이 구멍 Ø21 (축 r293) 에 뒤에서 꽂아 1/8 돌려 잠금. 드럼 쪽 면은 r284.6 에서 평평하게 자름 (자석함과 틈 4.0) (스냅 2), 플랜지 Ø26 (바깥쪽으로 0.5 치우침, 뒤 덕트와 틈 약 2.5 mm, 구멍 테 겹침 2 mm 이상) 가 칸막이 뒤. 공구 없이 교체",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 12.49,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   26.0,
+   41.1,
+   26.1
+  ]
+ },
+ "drum_hall_sensor": {
+  "module": "M6",
+  "material": "-",
+  "process": "폭 5 mm 작은 기판에 올린 표준품 홀 센서 (17:4x 서비스·생산기술: 받침째 구멍 통과, 모서리가 받침 축에서 8.5 mm) (문 둘째 채널과 같은 부품, RL78 핀 42/58), 받침에 묻힘. 늘 읽는 형 3.5 mT 급 (전장). 판정은 간격 검사 (QA 12-26 최종: 1배 ±35 % 정상, 2배 ±30 % 자석 하나 빠짐 기록, 그 밖 신호 없음). 자석과 틈 4.8 mm (자석 면 r280.1 -> 센서 면 r284.9, 드럼 흔들림 ±1 포함 3.8~5.8, 전장 범위): 운전 중 드럼 회전 3 s 안 보이면 압축기 끔 + 식힘 뒤 E22/E23 (hp_main.c)",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.34,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.8,
+   9.0,
+   8.8
+  ]
+ },
+ "drum_hall_conn": {
+  "module": "M6",
+  "material": "PA66 (2핀 + 래치)",
+  "process": "센서 꼬리선 커넥터 (받침 뒤, 뒤판만 열면 닿음). 본체 쪽 선은 드럼 홀 전용 가지 (문 홀 센서 가지와 따로, 다른 키 모양)",
+  "kind": "cots",
+  "step": 28,
+  "note": "",
+  "volume_cm3": 1.56,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   15.6,
+   13.0,
+   15.6
+  ]
+ },
+ "label_rating": {
+  "module": "M6",
+  "material": "PET 라벨 0.2 (UL 969)",
+  "process": "정격 라벨 + 모델명 + W021 가연성 냉매 기호 20 mm (정격 옆). 인증은 문 안쪽 테두리를 원했으나 가스켓 바깥 테두리 폭이 7 mm (r204~211) 라 15 mm 기호가 안 들어감 -> 앞면 오른쪽 아래 (플린스 필터 옆) 로 둠, 인증·디자인 확인 필요",
+  "kind": "cots",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 1.3,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   120.0,
+   0.2,
+   54.0
+  ]
+ },
+ "label_manual": {
+  "module": "M6",
+  "material": "PET 라벨 0.2 (UL 969)",
+  "process": "설명서 읽기 기호 ISO 7000-0790 높이 18 mm, 문을 닫은 채 보이는 앞면, E50 서비스 마개 (60,95)·(86,95) 옆",
+  "kind": "cots",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.08,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   20.0,
+   0.2,
+   20.0
+  ]
+ },
+ "label_w021_rear": {
+  "module": "M6",
+  "material": "PET 라벨 0.2 (UL 969)",
+  "process": "W021 가연성 냉매 기호 24 mm (압축기 쪽 뒤판 안쪽, 뒤판을 열면 보임) + R290 충전량 g",
+  "kind": "cots",
+  "step": 28,
+  "note": "",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   30.0,
+   0.3,
+   28.0
+  ]
+ },
+ "door_hall": {
+  "module": "M6",
+  "material": "-",
+  "process": "표준품 홀 센서 (문 둘째 채널, 12-26 전장·QA: 걸쇠 스위치와 하드웨어 직렬 + RL78 이 따로 읽음). 문 안쪽 자석과 짝",
+  "kind": "cots",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 3.31,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   23.0,
+   12.0,
+   12.0
+  ]
+ },
+ "door_switch": {
+  "module": "M6",
+  "material": "-",
+  "process": "표준품 도어 스위치 (마이크로 스위치 16 A)",
+  "kind": "cots",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 4.42,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   23.0,
+   12.0,
+   16.0
+  ]
+ },
+ "control_fascia": {
+  "module": "M6",
+  "material": "ABS (UV 안정)",
+  "process": "사출 + 인쇄",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 56.36,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   358.0,
+   14.0,
+   60.0
+  ]
+ },
+ "fire_buzzer": {
+  "module": "M6",
+  "material": "-",
+  "process": "표준품 압전 부저 Ø12 (12-26 QA: 화재 E50 전용 경보, 소리 끄기 설정과 무관, 조작 기판에 실장)",
+  "kind": "cots",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.54,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   4.8,
+   12.0
+  ]
+ },
+ "controller_pcb": {
+  "module": "M6",
+  "material": "FR4 1.6",
+  "process": "표시부 (LCD 드라이버·버튼·로터리 엔코더, 주 PCB 의 RL78/G23 과 UART). 전장 12-24: ESP32-S3 는 화면·Wi-Fi 전용 (안전 기능 없음), 주 PCB 의 RL78/G23 과 UART (강화 절연 옵토 2개). 건조 제어 hp_ctrl.c 는 RL78/G23 에서 실행 (아래 변 774 -> 776: 조작 패널 나사 보스 z772 와 틈 1 mm)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 21.42,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   320.0,
+   1.6,
+   42.0
+  ]
+ },
+ "knob": {
+  "module": "M6",
+  "material": "ABS + 크롬 도금",
+  "process": "사출 (윗판·치마 벽 2.1~2.2 균일, 바깥 모서리 R1.5, 치마 안팎 구배 0.6° (QA 12-22: 구배 0 이면 취출 자국이 크롬에 보임), 허브 관 벽 1.8: QA 12-22 크롬 A면 싱크 비 1.3 이하, 축 구멍 Ø6.1 D컷)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 7.5,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   42.4,
+   18.3,
+   42.5
+  ]
+ },
+ "button_cap_1": {
+  "module": "M6",
+  "material": "PC",
+  "process": "사출 (속 빈 캡, 벽 1.5)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   13.0,
+   5.0,
+   9.0
+  ]
+ },
+ "button_cap_2": {
+  "module": "M6",
+  "material": "PC",
+  "process": "사출 (속 빈 캡, 벽 1.5)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   13.0,
+   5.0,
+   9.0
+  ]
+ },
+ "button_cap_3": {
+  "module": "M6",
+  "material": "PC",
+  "process": "사출 (속 빈 캡, 벽 1.5)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   13.0,
+   5.0,
+   9.0
+  ]
+ },
+ "button_cap_4": {
+  "module": "M6",
+  "material": "PC",
+  "process": "사출 (속 빈 캡, 벽 1.5)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   13.0,
+   5.0,
+   9.0
+  ]
+ },
+ "display_lens": {
+  "module": "M6",
+  "material": "PMMA",
+  "process": "사출 (하드코팅)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 10.37,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   78.0,
+   3.5,
+   38.0
+  ]
+ },
+ "door_outer": {
+  "module": "M6",
+  "material": "ABS + 도장 (래치 훅 일체)",
+  "process": "사출",
+  "kind": "custom",
+  "step": 26,
+  "note": "",
+  "volume_cm3": 465.34,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   422.8,
+   43.0,
+   422.1
+  ]
+ },
+ "door_magnet": {
+  "module": "M6",
+  "material": "페라이트 (오버몰드)",
+  "process": "문 쪽 자석 Ø8 x 3 (홀 센서 door_hall 짝, 문 외판 안쪽 보스에 압입)",
+  "kind": "cots",
+  "step": 26,
+  "note": "",
+  "volume_cm3": 0.15,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.0,
+   3.0,
+   8.0
+  ]
+ },
+ "door_inner_bowl": {
+  "module": "M6",
+  "material": "PC 투명",
+  "process": "사출",
+  "kind": "custom",
+  "step": 26,
+  "note": "QA 12-23 북미 UL 2158 화재 봉쇄: PC 는 약 145 °C 에서 물러 문이 열릴 수 있음 -> 북미 변형은 강화유리 안쪽 문 (같은 바깥 치수, 원가 구매 확인), 화재 시험으로 확정",
+  "volume_cm3": 492.95,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   414.0,
+   45.1,
+   415.2
+  ]
+ },
+ "door_gasket": {
+  "module": "M6",
+  "material": "실리콘",
+  "process": "압출 속 빈 벌브 링 (자유 6, 공칭 압축 2.5 mm: 서버 휨 문 볼 플랜지 0.69 mm 흡수)",
+  "kind": "custom",
+  "step": 26,
+  "note": "",
+  "volume_cm3": 64.86,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   410.0,
+   5.1,
+   411.1
+  ]
+ },
+ "hinge_door_leaf_1": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)",
+  "process": "프로그레시브 프레스",
+  "kind": "custom",
+  "step": 26,
+  "note": "",
+  "volume_cm3": 6.96,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   92.0,
+   19.0,
+   19.0
+  ]
+ },
+ "hinge_door_leaf_2": {
+  "module": "M6",
+  "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)",
+  "process": "프로그레시브 프레스",
+  "kind": "custom",
+  "step": 26,
+  "note": "",
+  "volume_cm3": 6.96,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   92.0,
+   19.0,
+   19.0
+  ]
+ },
+ "hinge_pin_1": {
+  "module": "M6",
+  "material": "STS304",
+  "process": "헤딩 핀 Ø8 + E링 홈",
+  "kind": "cots",
+  "step": 27,
+  "note": "",
+  "volume_cm3": 3.46,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   12.0,
+   65.0
+  ]
+ },
+ "hinge_pin_2": {
+  "module": "M6",
+  "material": "STS304",
+  "process": "헤딩 핀 Ø8 + E링 홈",
+  "kind": "cots",
+  "step": 27,
+  "note": "",
+  "volume_cm3": 3.46,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   12.0,
+   65.0
+  ]
+ },
+ "ebox": {
+  "module": "M7",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡 + 모서리 스폿용접 (전선 구멍 부싱)",
+  "kind": "custom",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 118.89,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   112.5,
+   292.0,
+   129.8
+  ]
+ },
+ "ebox_grommet_hv": {
+  "module": "M7",
+  "material": "EPDM 60 쇼어 A (UL 94 HB 이상, 불꽃 시험 대상)",
+  "process": "표준품 막힌 그로밋 + 칼집 (전선 지름에 맞춰 뚫음, 구멍 둘레 밀봉 IPX4). 바깥 쪽 혀에 케이블 타이로 묶어 당김 100 N 이 안쪽 커넥터에 안 감 (QA 12-26). 밖 전선은 구멍보다 아래로 처졌다 올라오는 물빼기 고리",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 2.61,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   27.0,
+   6.6,
+   27.1
+  ]
+ },
+ "ebox_grommet_lv": {
+  "module": "M7",
+  "material": "EPDM 60 쇼어 A (UL 94 HB 이상, 불꽃 시험 대상)",
+  "process": "표준품 막힌 그로밋 + 칼집 (전선 지름에 맞춰 뚫음, 구멍 둘레 밀봉 IPX4). 바깥 쪽 혀에 케이블 타이로 묶어 당김 100 N 이 안쪽 커넥터에 안 감 (QA 12-26). 밖 전선은 구멍보다 아래로 처졌다 올라오는 물빼기 고리",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 2.61,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   27.0,
+   6.6,
+   27.1
+  ]
+ },
+ "ebox_strain_clamp": {
+  "module": "M7",
+  "material": "PA66 V-0",
+  "process": "안쪽 전선 고정 (그로밋 아래 12 mm, 걸쇠 커넥터 앞). 앞벽 안면에 반쯤 박는 클립 2개",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 0.48,
+  "solids": 2,
+  "mass_kg": null,
+  "bbox": [
+   98.0,
+   3.0,
+   4.0
+  ]
+ },
+ "ebox_hood": {
+  "module": "M7",
+  "material": "PP V-0",
+  "process": "사출. 12-26 인증·QA IPX4: 방열판 출구 루버 앞 아래로 열린 갓 (위·앞 물 튐이 루버로 바로 못 들어감). 바람 3 CFM 이상 유지 (전장 확인)",
+  "kind": "custom",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 4.9,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   104.0,
+   9.0,
+   34.0
+  ]
+ },
+ "ebox_drip_lip": {
+  "module": "M7",
+  "material": "SECC 1.0",
+  "process": "전기함 안 루버 아래 물받이 턱 (17:4x 서비스: 기판 앞을 덮던 2 mm 를 줄여 y43.5 까지, 기판 y44 와 0.5 틈 -> 기판이 위로 바로 빠짐. 기판 앞 가장자리 앞, 들어온 물을 옆 벽으로 -> 바닥 물 빠짐 긴 구멍 20 x 4 x2 (x24~28·124~128, y42~62, 꺾은 혀는 판금 공정, 모델은 구멍만))",
+  "kind": "custom",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 0.39,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   104.0,
+   2.5,
+   1.5
+  ]
+ },
+ "serial_port": {
+  "module": "M7",
+  "material": "-",
+  "process": "표준품 매립형 4핀 시리얼 단자 (12-26 생산기술·전장 serial_port.md): 절연된 안전 저압 쪽, 버스와 강화 절연. 완성품 시험·예열 금지 풀기·E50 기록 읽기",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 1.18,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   7.0,
+   12.0
+  ]
+ },
+ "serial_sleeve": {
+  "module": "M7",
+  "material": "PP V-0",
+  "process": "사출. 앞판 구멍 Ø20·Ø12 에서 단자·버튼까지 안쪽 막이 (시험 손가락 12 mm 가 다른 회로·날카로운 모서리에 안 닿음). 아래로 2° 기울여 물 빠짐 (모델은 수평)",
+  "kind": "custom",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 4.71,
+  "solids": 2,
+  "mass_kg": null,
+  "bbox": [
+   46.0,
+   27.1,
+   24.1
+  ]
+ },
+ "e50_button": {
+  "module": "M7",
+  "material": "-",
+  "process": "표준품 저압 누름 버튼, 밀봉형 접점 (IP67 급, 60079-15 nC 성적서품 우선; 12-26 전장·QA R290: 바닥 높이 91~99 mm). (12-26 QA·서비스·인증: E50 해제는 앞면 조합 + 이 버튼 + 온도 정상 + 화재 비교기 자가 시험). 마개를 풀지 않고는 닿지 않음",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 0.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.0,
+   6.0,
+   8.0
+  ]
+ },
+ "service_cap": {
+  "module": "M7",
+  "material": "PC/ABS 흰색",
+  "process": "사출 + EPDM 패킹. T20 나사 1개로 고정 (22.11 고정력 시험 대상), 앞판과 단차 0.3 mm 이하 (D2 에서는 아래 여닫이 판 뒤)",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 3.68,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   54.0,
+   5.6,
+   24.0
+  ]
+ },
+ "ebox_lid": {
+  "module": "M7",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡. 12-26 전장·QA: 버스 측정 구멍 Ø4 x2 (손가락 안 닿음, 덮개 위에서 프로브) + 표시등 창 8x12 (LED 2개). 바깥에 경고 문구 '고전압: 표시등이 꺼진 뒤 측정 단자로 60 V 아래 확인' (라벨). 뒤판만 열어서는 밀봉 모듈 뒤라 안 보임 -> 윗판을 열고 위에서 (QA 확인 요청)",
+  "kind": "custom",
+  "step": 11.6,
+  "note": "",
+  "volume_cm3": 39.3,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   114.5,
+   252.0,
+   22.0
+  ]
+ },
+ "bus_test_points": {
+  "module": "M7",
+  "material": "PA66 GF V-0",
+  "process": "표준품 덮개형 측정 소켓 2개 (Ø2 프로브, 손가락 탐침 막음) + LED 2개 받침 (전장 discharge.md, 기판 x84~124·y212~224, BUS+ (92,218), BUS− (116,218), 중간 (104,242), 위쪽 Ø12 비움 (전장 12-26), 방전 칩은 방열판에서 떨어뜨림, 배치 때 확정)",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 1.39,
+  "solids": 4,
+  "mass_kg": null,
+  "bbox": [
+   31.0,
+   31.0,
+   17.2
+  ]
+ },
+ "pcb_standoffs": {
+  "module": "M7",
+  "material": "PA66 V-0 x5 + 황동 x1",
+  "process": "표준품 M3 육각 스탠드오프 9 mm x6. 12-26 인증·QA·전장: 접지 1개 (30.25, 52) 만 황동, 나머지 5개 PA66 V-0 (나사 둘레 8 mm 안에는 다른 전위 구리 없음, 기판 도면 주석). 나사도 같은 재질 짝",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 1.48,
+  "solids": 6,
+  "mass_kg": null,
+  "bbox": [
+   96.3,
+   234.0,
+   11.8
+  ]
+ },
+ "ipm_heatsink": {
+  "module": "M7",
+  "material": "AL6063",
+  "process": "압출 핀 방열판 100x60x28 (핀 24장 1.0 t, 틈 3.1 mm 이상: 보풀). IPM 윗면을 방열 그리스로 붙이고 IPM 핀은 PCB 에 납땜, 방열판은 PCB 에 M3 스탠드오프 2개 (작업대 PCB 묶음). QA 12-24 재해석: 열 부하 41 W (98 V / 750 W), 방열판 통과 3 CFM 에서 0.68 K/W (목표 0.74), IPM 케이스 캐비닛 45 °C 에서 약 86 °C (QA 12-24: 바닥 열 퍼짐 0.15~0.19 K/W 포함, 스카이빙 24 x 1.0 은 0.72 K/W). 압출 대안은 22 x 1.3 + 4 CFM 또는 20 x 1.5 + 5 CFM 일 때만 허용. 시제품: 팬 곡선 동작점, 팬 고장, 보풀·먼지 노출, 35 °C 열전대 시험",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 54.0,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   100.2,
+   60.0,
+   28.0
+  ]
+ },
+ "ipm_fan_duct": {
+  "module": "M7",
+  "material": "PP V-0 (12-26 전장)",
+  "process": "사출 (팬 40x40 -> 방열판 입구 100x25 확산 덕트, 모델은 직선 상자)",
+  "kind": "custom",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 11.62,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   104.0,
+   22.0,
+   32.0
+  ]
+ },
+ "ipm_fan": {
+  "module": "M7",
+  "material": "-",
+  "process": "표준품 DC 24 V 40x40x10 볼 베어링 PWM 속도 조절 팬 (4선), 50 °C L10 40,000 h. 방열판 통과 3 CFM 이상 (덕트·방열판 압력 손실 포함 동작점 확인). 속도 규칙 (칩 12-24, QA 값 역산 추정): 입력 198 V 이상이고 IPM 케이스 75 °C 미만이면 감속 (1.5 CFM 아래로는 안 내림, 약 0.6 W), 75 °C 이상이거나 198 V 미만이면 전속 3 CFM. 0.6 W 에서 1.5 CFM 이상 통과는 공급사 팬 곡선으로 확인. 원가 절감 후보 (12-24 기록만): 압출 22 x 1.3 + 40x20 팬 4 CFM, 대당 약 -0.45 $, 팬 1.5 W 이하·QA 소음·수명 인정 조건. 흡입은 전기함 덮개 통풍구 (캐비닛 앞 왼쪽 위 공기, 린트 필터·문 쪽 아님)",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 7.36,
+  "solids": 2,
+  "mass_kg": null,
+  "bbox": [
+   40.0,
+   10.1,
+   40.0
+  ]
+ },
+ "main_pcb": {
+  "module": "M7",
+  "material": "FR4 1.6",
+  "process": "주 제어 (전장 12-24: RL78/G23 은 건조 제어·안전 (hp_ctrl.c), RX26T 는 압축기·송풍기·드럼 모터 3개 구동, 모터 DC 버스 380 V (전장 12-26: 385 V 는 리플 포함 약 402 V 라 400 V 경계를 넘어 낮춤). 연면·공간 거리는 500 V 급으로 설계 (QA 필수): 기판 가장자리와 전기함 금속 벽 사이 공기 틈 3.0 mm (앞뒤좌우), 버스 구리는 기판 가장자리에서 5 mm 이상, 금속 받침 나사 (PCB_SO) 둘레 5.5 mm 금지 구역 (IEC 60335-1 표 17, 오염도 2, IIIa, 500 V 기본 절연 5.0 mm + 여유). 전장이 3 mm 공기 틈을 모자라다고 보면 벽에 PC 절연 필름 0.4 mm. 하드웨어 차단 (12-26 전장 안전 회로 2판, electronics/safety/safety_circuit.md): 두 갈래. 문·시작 래치·화재 비교기는 모터 셋 (압축기·송풍기·드럼) 의 구동 15 V 를 끊고, 26 bar 고압 스위치는 압축기 IPM 15 V 만 끊음 (E35 뒤 식힘 송풍 유지). 고압 스위치 상태는 문 줄과 따로 읽음. 시작 전 자체 점검 (15 V 차단 확인 E44, 화재 비교기 자가 시험 E45, 운전 중 15 V 상실 E46, hp_safety.c). 예비: PTC 히터 밀폐 릴레이 2개 자리·6.3 mm 단자 2개 (6~8 cm²), 버스 콘덴서 능동 방전·버스 전압 표시등·측정 단자 (치수 전장 확정 대기). 소프트웨어 무관, IEC 60335-1 부속서 R 대응. 전 세계 공통: 입력 100~240 V 50/60 Hz, PFC + DC 버스 → 드럼 BLDC 드라이버·24 V 보조 전원 (펌프·보조 팬·센서). 북미 115 V 변형 (12-23 구매 권장 출시안 115 V 60 Hz + 220 V 60 Hz): 압축기와 드럼 모터 기동을 3 s 어긋나게 (115 V 압축기 기동 전류 약 25~30 A 가정과 드럼 기동이 겹치지 않게, 15 A 회로), 접지 누설 0.5 mA 이하 (UL 코드 연결 기기 기준, GFCI 콘센트 오동작 방지) 가 되도록 EMI Y 커패시터 합계 제한, 운전 약 650 W 6 A. 화재 규칙 (QA 12-23, 전 세계 공통): 드럼 출구 온도 90 °C 초과 시 송풍기·드럼·압축기·보조 팬 전부 정지하고 재기동 잠금 (서비스 리셋). 98 V (115 V 의 85 %) 에서 기동 보증. 조작 잠금 (어린이) 기능. 제어 규칙 (성능 12-22): 소프트웨어 고압 제한 24 bar (응축 약 67 °C) 넘으면 압축기 정지, 압력 내려가면 3분 뒤 자동 재기동 (26 bar 수동 복귀 스위치는 마지막 안전장치), 정격 실내 5~35 °C. 압축기 인버터 (IPM 600 V 15 A, 센서리스 FOC, 방열판 전체 열 (IPM·정류·PFC) 98 V 입력에서 최대 약 41 W 를 핀 방열판 + 40 mm 팬으로 강제 공랭 (전기함 오른쪽 벽 루버로 배출)) 로 압축기 릴레이 삭제 (R290 점화원 접점 하나 줄어듦). 기동은 소프트 스타트라 기동 전류 문제 없음. 드럼 역회전 릴레이 삭제 (BLDC 가 전자식으로 역회전))",
+  "kind": "custom",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 40.38,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   104.5,
+   242.0,
+   1.6
+  ]
+ },
+ "pcb_components": {
+  "module": "M7",
+  "material": "-",
+  "process": "IPM·PFC·전해 콘덴서·EMI (부피 표현, 압축기 릴레이 없음, IPM 방열은 ipm_heatsink). 12-26 전장: 기판 108 x 242 = 261 cm² (필요 약 180~210 + EMI 30~40)",
+  "kind": "cots",
+  "step": 11.5,
+  "note": "",
+  "volume_cm3": 265.48,
+  "solids": 6,
+  "mass_kg": null,
+  "bbox": [
+   91.0,
+   196.0,
+   47.2
+  ]
+ },
+ "harness_ui": {
+  "module": "M7",
+  "material": "-",
+  "process": "조작부 하네스 (8선 + 도어 스위치 2선). 12-26: 전기함 앞벽 저압 그로밋 (36, z128) 에서 나와 z108 까지 처졌다 (물빼기 고리) 왼쪽 벽으로",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 85.24,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   246.1,
+   42.0,
+   740.1
+  ]
+ },
+ "harness_drive": {
+  "module": "M7",
+  "material": "-",
+  "process": "구동 하네스 (압축기·드럼 모터·팬·보조 팬·센서; 12-26: 전기함 앞벽 고압 그로밋 (114, z128) 에서 물빼기 고리 z108, x131~148 틈으로 내려감. 고압·저압 나눔과 경로는 harness/route.py 다음 판)",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 60.94,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   488.1,
+   597.0,
+   98.6
+  ]
+ },
+ "power_cord": {
+  "module": "M7",
+  "material": "-",
+  "process": "전원선 지역별 코드 세트 (EU·KR CEE 7/7, UK BS 1363, US·CA NEMA 5-15 3x16 AWG SJT, JP 2핀 + 접지선, AU AS/NZS 3112, CN GB 1002; 기기 쪽 스트레인 릴리프·뒤판 구멍 공통) 1.8 m",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 18.55,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.0,
+   369.0,
+   8.0
+  ]
+ },
+ "ntc_air_out": {
+  "module": "M7",
+  "material": "-",
+  "process": "표준품 NTC 10k (드럼 출구 공기)",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 0.34,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   6.0,
+   6.0
+  ]
+ },
+ "ntc_fire": {
+  "module": "M7",
+  "material": "-",
+  "process": "표준품 NTC 10k 화재 전용, 최고 사용 125 °C 이상 (전장 12-24·12-26: 제어용과 분리. 펌웨어 90 °C 잠금, 하드웨어 비교기 공칭 96 °C (최악 92.5~99.7, 91 °C 복귀) 로 모터 셋 구동 15 V 를 직접 끊고 시작 래치도 지움, MCU 와 무관. RL78 이 이 NTC 와 비교기 출력을 따로 읽음 (E50 대비책))",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 0.34,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   6.0,
+   6.0
+  ]
+ },
+ "ntc_grommet": {
+  "module": "M7",
+  "material": "EPDM",
+  "process": "표준품 그로밋 (NTC 고정, 덕트 열팽창 흡수)",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   3.0,
+   12.0
+  ]
+ },
+ "ntc_air_in": {
+  "module": "M7",
+  "material": "-",
+  "process": "표준품 NTC 10k (드럼 입구 공기)",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 0.4,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   14.0,
+   6.0
+  ]
+ },
+ "ntc_amb": {
+  "module": "M7",
+  "material": "-",
+  "process": "표준품 NTC 10k + 클립 (실내 공기: 뒤판 흡입 루버 위, 보조 팬 흡입 쪽). 12-26 성능·인증: 기동 전 실내 35 °C 초과면 32.6 Hz + 보조 팬 고속으로 시작, 고장이면 더운 방으로 처리 (ERRD 17). 운전 중에는 본체 열로 1~3 K 높게 읽음 (시제품 보정)",
+  "kind": "cots",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 0.31,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   11.0,
+   6.0
+  ]
+ }
+}

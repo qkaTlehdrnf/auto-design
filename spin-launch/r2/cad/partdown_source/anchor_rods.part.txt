@@ -1,0 +1,15 @@
+partdown 2
+part "레일 암반 앵커" {
+  material "4340 steel" (density: 0.00785 g/mm3)
+  color "#a65f3a"
+  bought
+  // why: 자석이 레일을 바깥쪽으로 약 5 MN/m로 당긴다. 36 mm 강봉 5줄, 0.4 m 간격 (줄 수는 응력 해석 r1, 줄 간격은 레일 높이 2.0 m에 맞춤)
+  let spots = grid(center: [0, 0], count: [5, 5], step: [400, 400])
+  sketch rod_plan on yz(-1128) { rods = repeat(circle(d: 36), at: spots) }
+  rods = extrude(rod_plan, 1872, down: true)
+  sketch head_plan on yz(-1130) { heads = repeat(rect(60, 96, corner: 5), at: spots) }
+  heads = extrude(head_plan, 40)
+  sketch nut_plan on yz(-2900) { plate = rect(1800, 1900, corner: 60) }
+  nuts = extrude(nut_plan, 50, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,186 @@
+{
+ "base_pan": {
+  "volume_cm3": 482.7,
+  "solids": 1
+ },
+ "side_panel_L": {
+  "volume_cm3": 397.4,
+  "solids": 1
+ },
+ "side_panel_R": {
+  "volume_cm3": 397.4,
+  "solids": 1
+ },
+ "top_panel": {
+  "volume_cm3": 316.1,
+  "solids": 1
+ },
+ "front_panel": {
+  "volume_cm3": 268.6,
+  "solids": 1
+ },
+ "rear_panel": {
+  "volume_cm3": 384.0,
+  "solids": 1
+ },
+ "front_bulkhead": {
+  "volume_cm3": 364.6,
+  "solids": 1
+ },
+ "drum_roller_L": {
+  "volume_cm3": 37.0,
+  "solids": 1
+ },
+ "drum_roller_R": {
+  "volume_cm3": 37.0,
+  "solids": 1
+ },
+ "lint_filter": {
+  "volume_cm3": 262.0,
+  "solids": 1
+ },
+ "lint_duct": {
+  "volume_cm3": 166.2,
+  "solids": 1
+ },
+ "drum_lifters_PP": {
+  "volume_cm3": 287.1,
+  "solids": 3
+ },
+ "drum": {
+  "volume_cm3": 719.2,
+  "solids": 1
+ },
+ "bearing_6204": {
+  "volume_cm3": 19.9,
+  "solids": 1
+ },
+ "trunnion_eclip": {
+  "volume_cm3": 0.3,
+  "solids": 1
+ },
+ "rear_bulkhead": {
+  "volume_cm3": 689.1,
+  "solids": 1
+ },
+ "inlet_plenum": {
+  "volume_cm3": 364.7,
+  "solids": 1
+ },
+ "heater_box": {
+  "volume_cm3": 96.2,
+  "solids": 1
+ },
+ "heater_coil": {
+  "volume_cm3": 6.5,
+  "solids": 3
+ },
+ "heater_insulator": {
+  "volume_cm3": 18.4,
+  "solids": 2
+ },
+ "highlimit_thermostat": {
+  "volume_cm3": 2.5,
+  "solids": 1
+ },
+ "thermal_fuse": {
+  "volume_cm3": 2.0,
+  "solids": 1
+ },
+ "ntc_heater_outlet": {
+  "volume_cm3": 0.4,
+  "solids": 1
+ },
+ "ntc_exhaust": {
+  "volume_cm3": 0.5,
+  "solids": 1
+ },
+ "motor_quarterHP": {
+  "volume_cm3": 1785.2,
+  "solids": 1
+ },
+ "motor_pulley_4PJ": {
+  "volume_cm3": 2.5,
+  "solids": 1
+ },
+ "motor_mount": {
+  "volume_cm3": 111.4,
+  "solids": 1
+ },
+ "idler_pulley": {
+  "volume_cm3": 30.2,
+  "solids": 1
+ },
+ "idler_arm": {
+  "volume_cm3": 4.3,
+  "solids": 1
+ },
+ "drum_belt_4PJ2390": {
+  "volume_cm3": 48.1,
+  "solids": 2
+ },
+ "blower_impeller_D150": {
+  "volume_cm3": 137.6,
+  "solids": 1
+ },
+ "blower_scroll": {
+  "volume_cm3": 167.1,
+  "solids": 1
+ },
+ "blower_outlet_transition": {
+  "volume_cm3": 92.0,
+  "solids": 1
+ },
+ "exhaust_duct_D100": {
+  "volume_cm3": 216.3,
+  "solids": 1
+ },
+ "door": {
+  "volume_cm3": 1661.3,
+  "solids": 1
+ },
+ "door_hinge": {
+  "volume_cm3": 48.0,
+  "solids": 1
+ },
+ "door_switch": {
+  "volume_cm3": 7.5,
+  "solids": 1
+ },
+ "control_box": {
+  "volume_cm3": 136.1,
+  "solids": 1
+ },
+ "controller_pcb": {
+  "volume_cm3": 14.4,
+  "solids": 1
+ },
+ "knob": {
+  "volume_cm3": 25.1,
+  "solids": 1
+ },
+ "moisture_sensor_bars": {
+  "volume_cm3": 2.4,
+  "solids": 2
+ },
+ "foot_1": {
+  "volume_cm3": 16.4,
+  "solids": 1
+ },
+ "foot_2": {
+  "volume_cm3": 16.4,
+  "solids": 1
+ },
+ "foot_3": {
+  "volume_cm3": 16.4,
+  "solids": 1
+ },
+ "foot_4": {
+  "volume_cm3": 16.4,
+  "solids": 1
+ },
+ "_drum_mass_kg_steel": 5.65,
+ "_lifters_mass_kg_PP": 0.26,
+ "_drum_rear_holes": 353,
+ "_drum_rear_open_area_cm2": 99.8
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "name": "QA 전부 (누설3·덕트0·쉘0·송풍79W)",
+  "time_min": 289.8,
+  "energy_kWh": 2.142,
+  "max_drum_in_C": 42.2,
+  "fan_W": 79.0,
+  "Cw_pct": 93.8,
+  "audit": {
+   "leak_sens": 0.089,
+   "leak_lat": 0.342,
+   "cabinet": 0.163,
+   "duct": 0.0,
+   "aux": 0.399,
+   "shell": 0.104,
+   "cloth_lat": 4.256,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "누설 3 %",
+  "time_min": 310.5,
+  "energy_kWh": 2.338,
+  "max_drum_in_C": 39.1,
+  "fan_W": 101.8,
+  "Cw_pct": 94.8,
+  "audit": {
+   "leak_sens": 0.071,
+   "leak_lat": 0.302,
+   "cabinet": 0.131,
+   "duct": 0.248,
+   "aux": 0.382,
+   "shell": 0.106,
+   "cloth_lat": 4.257,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "덕트 UA 0",
+  "time_min": 310.5,
+  "energy_kWh": 2.329,
+  "max_drum_in_C": 39.5,
+  "fan_W": 101.8,
+  "Cw_pct": 90.3,
+  "audit": {
+   "leak_sens": 0.122,
+   "leak_lat": 0.496,
+   "cabinet": 0.134,
+   "duct": 0.0,
+   "aux": 0.378,
+   "shell": 0.105,
+   "cloth_lat": 4.316,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "송풍 79 W",
+  "time_min": 322.2,
+  "energy_kWh": 2.243,
+  "max_drum_in_C": 37.0,
+  "fan_W": 79.0,
+  "Cw_pct": 91.6,
+  "audit": {
+   "leak_sens": 0.09,
+   "leak_lat": 0.436,
+   "cabinet": 0.098,
+   "duct": 0.224,
+   "aux": 0.365,
+   "shell": 0.105,
+   "cloth_lat": 4.242,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "쉘 방열 0",
+  "time_min": 310.5,
+  "energy_kWh": 2.33,
+  "max_drum_in_C": 39.0,
+  "fan_W": 101.8,
+  "Cw_pct": 90.5,
+  "audit": {
+   "leak_sens": 0.115,
+   "leak_lat": 0.486,
+   "cabinet": 0.127,
+   "duct": 0.246,
+   "aux": 0.382,
+   "shell": 0.105,
+   "cloth_lat": 4.276,
+   "cond_water_lat": 0.0
+  }
+ }
+]

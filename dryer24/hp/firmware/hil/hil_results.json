@@ -1,0 +1,238 @@
+[
+ {
+  "name": "면 7 kg 정상",
+  "end_state": "DONE",
+  "error": 0,
+  "warn_filter": 0,
+  "time_min": 128.7,
+  "energy_kWh": 1.838,
+  "final_moist_pct": -0.1,
+  "tank_L": 3.63,
+  "compressor_starts": 1,
+  "max_drum_in_C": 56.9,
+  "max_dis_C": 85.9,
+  "max_cloth_C": 38.0,
+  "reverse_share_pct": 10.8,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    125.7,
+    "COOL"
+   ],
+   [
+    128.7,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "name": "다림질 7 kg (12 %)",
+  "end_state": "DONE",
+  "error": 0,
+  "warn_filter": 0,
+  "time_min": 104.3,
+  "energy_kWh": 1.472,
+  "final_moist_pct": 11.8,
+  "tank_L": 2.93,
+  "compressor_starts": 1,
+  "max_drum_in_C": 56.9,
+  "max_dis_C": 85.9,
+  "max_cloth_C": 35.2,
+  "reverse_share_pct": 10.9,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    101.3,
+    "COOL"
+   ],
+   [
+    104.3,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "name": "섬세 3 kg (드럼 입구 55 C 상한)",
+  "end_state": "DONE",
+  "error": 0,
+  "warn_filter": 0,
+  "time_min": 80.0,
+  "energy_kWh": 0.836,
+  "final_moist_pct": 3.0,
+  "tank_L": 1.34,
+  "compressor_starts": 9,
+  "max_drum_in_C": 55.1,
+  "max_dis_C": 84.0,
+  "max_cloth_C": 35.6,
+  "reverse_share_pct": 10.9,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    77.0,
+    "COOL"
+   ],
+   [
+    80.0,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "name": "물통 3 L 남은 채 시작, 만수 정지 후 60분에 비움",
+  "end_state": "DONE",
+  "error": 0,
+  "warn_filter": 0,
+  "time_min": 134.0,
+  "energy_kWh": 1.844,
+  "final_moist_pct": -0.1,
+  "tank_L": 2.14,
+  "compressor_starts": 2,
+  "max_drum_in_C": 56.9,
+  "max_dis_C": 85.9,
+  "max_cloth_C": 38.0,
+  "reverse_share_pct": 10.8,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    55.1,
+    "PAUSE_TANK"
+   ],
+   [
+    60.0,
+    "RUN"
+   ],
+   [
+    131.0,
+    "COOL"
+   ],
+   [
+    134.0,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "name": "문 열림 30~35분",
+  "end_state": "DONE",
+  "error": 0,
+  "warn_filter": 0,
+  "time_min": 134.2,
+  "energy_kWh": 1.844,
+  "final_moist_pct": -0.1,
+  "tank_L": 3.64,
+  "compressor_starts": 2,
+  "max_drum_in_C": 56.9,
+  "max_dis_C": 85.7,
+  "max_cloth_C": 38.0,
+  "reverse_share_pct": 11.2,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    30.0,
+    "PAUSE_DOOR"
+   ],
+   [
+    35.0,
+    "RUN"
+   ],
+   [
+    131.2,
+    "COOL"
+   ],
+   [
+    134.2,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "name": "필터 막힘 80% + 보조팬 고장",
+  "end_state": "FAULT",
+  "error": 2,
+  "warn_filter": 1,
+  "time_min": 34.7,
+  "energy_kWh": 0.359,
+  "final_moist_pct": 53.6,
+  "tank_L": 0.38,
+  "compressor_starts": 6,
+  "max_drum_in_C": 57.8,
+  "max_dis_C": 95.3,
+  "max_cloth_C": 31.2,
+  "reverse_share_pct": 10.4,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    34.7,
+    "FAULT"
+   ]
+  ]
+ },
+ {
+  "name": "드럼 입구 NTC 50분에 단선",
+  "end_state": "FAULT",
+  "error": 1,
+  "warn_filter": 0,
+  "time_min": 50.0,
+  "energy_kWh": 0.694,
+  "final_moist_pct": 38.3,
+  "tank_L": 1.34,
+  "compressor_starts": 1,
+  "max_drum_in_C": 56.9,
+  "max_dis_C": 85.9,
+  "max_cloth_C": 34.6,
+  "reverse_share_pct": 10.3,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    50.0,
+    "FAULT"
+   ]
+  ]
+ },
+ {
+  "name": "고압 스위치 접점 고장(열림)",
+  "end_state": "FAULT",
+  "error": 2,
+  "warn_filter": 0,
+  "time_min": 10.0,
+  "energy_kWh": 0.046,
+  "final_moist_pct": 59.7,
+  "tank_L": 0.0,
+  "compressor_starts": 0,
+  "max_drum_in_C": 22.6,
+  "max_dis_C": 0,
+  "max_cloth_C": 21.9,
+  "reverse_share_pct": 10.3,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    10.0,
+    "FAULT"
+   ]
+  ]
+ }
+]

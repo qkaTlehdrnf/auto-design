@@ -1,0 +1,18 @@
+// 저장 기록과 주 루프를 잇는 층: 켤 때 읽기, 매 주기 잠금 쓰기와 가열 금지, 시리얼 명령. 전장 12-27. RL78
+// 순서: anv_boot (플래시 준비 뒤) -> app_init -> app_set_nv(&nv) -> 주기마다 app_step. app_step 이 hp_tick 바로 뒤에 anv_step 을 부르므로 잠금 판정과 표시 바이트 쓰기가 같은 주기
+#ifndef APP_NV_H
+#define APP_NV_H
+#include "nv_lock.h"
+#define ANV_LOG_MS  600000u    // 운전 기록은 10분마다, 그리고 잠금을 쓴 뒤와 운전이 끝날 때
+#define ANV_DET_MS  1000u      // 시리얼 감지 핀이 이만큼 이어져야 답함
+typedef struct { HpLog hp; SafeLog safe; } NvLogRec;
+typedef struct { uint8_t permit[16], factory[16]; } NvKeys;      // 기판마다 다름. 비었으면 (모두 0xFF) 명령 거부
+typedef struct { NvLockM lk; const NvIo* io; uint32_t t_log, t_det, unit; uint8_t state_prev, det, n, over; char line[24]; } AppNv;
+void anv_boot(AppNv* a, const NvIo* io, uint32_t unit);        // unit: 제품 번호 (명령 인증에 들어감)
+void anv_step(AppNv* a, uint32_t t, uint8_t hp_state, float t_drum_out, float t_fire);
+// 시리얼 한 글자. 바깥 단자의 UART 에서만 부를 것 (조작 기판·Wi-Fi 쪽에서 부르면 안 됨). detect: 감지 핀, rnd: 예측할 수 없는 32 비트. 반환: out 에 답이 있으면 길이
+// LOCK?  -> "LOCK A=OK B=BLANK F=0 P=0 X=000000000000 E53"   (열쇠 없음)
+// NONCE  -> "N 1234ABCD"
+// PERMIT <16 자리>, FREE <16 자리>  -> "OK" 또는 "ERR n" (n: LK_* 답)
+uint8_t anv_serial(AppNv* a, uint32_t t, uint8_t detect, int ch, uint32_t rnd, char out[64]);
+#endif

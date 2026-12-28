@@ -1,0 +1,7341 @@
+{
+ "block": {
+  "앞칸막이": {
+   "-x": {
+    "왼옆판": [
+     3,
+     "front_bulkhead",
+     "side_panel_L"
+    ],
+    "물통": [
+     3,
+     "tank_housing",
+     "water_tank"
+    ],
+    "드럼": [
+     3,
+     "drum_roller_2",
+     "drum_shell"
+    ]
+   },
+   "+x": {
+    "오른옆판": [
+     3,
+     "front_bulkhead",
+     "side_panel_R"
+    ],
+    "물통": [
+     3,
+     "tank_housing",
+     "water_tank"
+    ],
+    "드럼": [
+     3,
+     "drum_roller_1",
+     "drum_shell"
+    ]
+   },
+   "-y": {
+    "물통": [
+     11,
+     "front_bulkhead",
+     "water_tank"
+    ],
+    "앞판+문": [
+     39,
+     "front_bulkhead",
+     "door_catch"
+    ],
+    "윗판": [
+     63,
+     "tank_housing",
+     "top_panel"
+    ]
+   },
+   "+y": {
+    "드럼": [
+     3,
+     "front_felt_seal",
+     "drum_front_ring"
+    ],
+    "모듈덮개": [
+     7,
+     "lint_housing",
+     "hp_module_upper"
+    ],
+    "HP모듈": [
+     15,
+     "roller_bracket_2",
+     "pipe_discharge"
+    ],
+    "뒤칸막이": [
+     91,
+     "tank_housing",
+     "rear_bulkhead"
+    ],
+    "뒤판": [
+     159,
+     "tank_housing",
+     "rear_panel"
+    ],
+    "윗판": [
+     195,
+     "tank_housing",
+     "top_panel"
+    ],
+    "아이들러": [
+     255,
+     "roller_bracket_2",
+     "idler_pulley"
+    ],
+    "모터받침": [
+     271,
+     "roller_bracket_2",
+     "drive_bracket"
+    ],
+    "송풍기": [
+     459,
+     "lint_housing",
+     "fan_housing_rear"
+    ],
+    "뒤덕트": [
+     471,
+     "drum_roller_1",
+     "rear_duct"
+    ],
+    "왼옆판": [
+     547,
+     "roller_bracket_1",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     547,
+     "roller_bracket_2",
+     "side_panel_R"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "물통": [
+     3,
+     "tank_housing",
+     "water_tank"
+    ],
+    "드럼": [
+     3,
+     "drum_roller_1",
+     "drum_shell"
+    ],
+    "윗판": [
+     7,
+     "tank_housing",
+     "top_panel"
+    ],
+    "왼옆판": [
+     83,
+     "tank_housing",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     91,
+     "front_bulkhead",
+     "side_panel_R"
+    ]
+   }
+  },
+  "앞판+문": {
+   "-x": {
+    "물통": [
+     39,
+     "front_panel",
+     "water_tank"
+    ],
+    "왼옆판": [
+     43,
+     "door_catch",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "오른옆판": [
+     43,
+     "hinge_reinf_1",
+     "side_panel_R"
+    ]
+   },
+   "-y": {},
+   "+y": {
+    "바닥": [
+     3,
+     "front_panel",
+     "base_pan"
+    ],
+    "왼옆판": [
+     3,
+     "front_panel",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     3,
+     "front_panel",
+     "side_panel_R"
+    ],
+    "모듈덮개": [
+     15,
+     "front_panel",
+     "hp_module_upper"
+    ],
+    "HP모듈": [
+     15,
+     "front_panel",
+     "hp_module_lower"
+    ],
+    "앞칸막이": [
+     39,
+     "front_panel",
+     "front_lip_ring"
+    ],
+    "전기함덮개": [
+     39,
+     "front_panel",
+     "ebox_lid"
+    ],
+    "전기함": [
+     43,
+     "front_panel",
+     "ebox"
+    ],
+    "주기판": [
+     51,
+     "front_panel",
+     "main_pcb"
+    ],
+    "드럼": [
+     75,
+     "door_catch",
+     "drum_front_ring"
+    ],
+    "방열팬": [
+     131,
+     "front_panel",
+     "ipm_fan_duct"
+    ],
+    "펌프": [
+     323,
+     "front_panel",
+     "condensate_pump"
+    ],
+    "드럼모터": [
+     359,
+     "front_panel",
+     "drum_motor"
+    ],
+    "아이들러": [
+     367,
+     "front_panel",
+     "idler_arm"
+    ],
+    "모터받침": [
+     383,
+     "front_panel",
+     "drive_bracket"
+    ],
+    "뒤칸막이": [
+     535,
+     "door_catch",
+     "rear_felt_seal"
+    ],
+    "뒤덕트": [
+     543,
+     "door_inner_bowl",
+     "rear_duct"
+    ],
+    "송풍기": [
+     547,
+     "front_panel",
+     "fan_housing_front"
+    ],
+    "베어링": [
+     551,
+     "door_inner_bowl",
+     "bearing_6204"
+    ],
+    "보조팬": [
+     563,
+     "front_panel",
+     "aux_fan_120"
+    ],
+    "뒤판": [
+     579,
+     "front_panel",
+     "rb_standoff_1"
+    ],
+    "스냅링": [
+     631,
+     "door_outer",
+     "circlip_DIN471_20"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "윗판": [
+     3,
+     "front_panel",
+     "top_panel"
+    ],
+    "물통": [
+     47,
+     "front_panel",
+     "water_tank"
+    ]
+   }
+  },
+  "HP모듈": {
+   "-x": {
+    "카세트": [
+     3,
+     "hp_module_lower",
+     "plinth_filter_cassette"
+    ],
+    "펌프": [
+     3,
+     "hp_module_lower",
+     "condensate_pump"
+    ],
+    "보조팬": [
+     3,
+     "hp_pallet",
+     "aux_fan_shroud"
+    ],
+    "모듈덮개": [
+     3,
+     "hp_module_lower",
+     "hp_module_upper"
+    ],
+    "모터받침": [
+     7,
+     "hp_pallet",
+     "drive_bracket"
+    ],
+    "전기함덮개": [
+     15,
+     "hp_module_lower",
+     "ebox_lid"
+    ],
+    "전기함": [
+     15,
+     "hp_module_lower",
+     "ebox"
+    ],
+    "드럼": [
+     19,
+     "pipe_suction",
+     "drum_shell"
+    ],
+    "뒤덕트": [
+     19,
+     "pipe_discharge",
+     "rear_duct_foam"
+    ],
+    "주기판": [
+     19,
+     "hp_module_lower",
+     "main_pcb"
+    ],
+    "송풍기": [
+     23,
+     "aux_condenser",
+     "fan_housing_rear"
+    ],
+    "방열팬": [
+     23,
+     "hp_module_lower",
+     "ipm_fan_duct"
+    ],
+    "바닥": [
+     75,
+     "hp_module_lower",
+     "base_pan"
+    ],
+    "아이들러": [
+     83,
+     "pipe_aux_out",
+     "idler_pulley"
+    ],
+    "왼옆판": [
+     103,
+     "hp_module_lower",
+     "side_panel_L"
+    ],
+    "뒤칸막이": [
+     123,
+     "pipe_discharge",
+     "rear_bulkhead"
+    ],
+    "뒤판": [
+     327,
+     "pipe_discharge",
+     "rb_standoff_2"
+    ]
+   },
+   "+x": {
+    "바닥": [
+     3,
+     "hp_pallet",
+     "base_pan"
+    ],
+    "오른옆판": [
+     3,
+     "hp_pallet",
+     "side_panel_R"
+    ],
+    "카세트": [
+     3,
+     "hp_module_lower",
+     "plinth_filter_cassette"
+    ],
+    "펌프": [
+     3,
+     "hp_module_lower",
+     "condensate_pump"
+    ],
+    "모듈덮개": [
+     3,
+     "hp_module_lower",
+     "hp_module_upper"
+    ],
+    "아이들러": [
+     7,
+     "hp_module_lower",
+     "idler_pulley"
+    ],
+    "모터받침": [
+     11,
+     "hp_module_lower",
+     "drive_bracket"
+    ],
+    "드럼모터": [
+     23,
+     "hp_module_lower",
+     "drum_motor"
+    ]
+   },
+   "-y": {
+    "카세트": [
+     3,
+     "hp_module_lower",
+     "plinth_filter_cassette"
+    ],
+    "펌프": [
+     3,
+     "hp_module_lower",
+     "condensate_pump"
+    ],
+    "모듈덮개": [
+     3,
+     "evaporator",
+     "hp_module_upper"
+    ],
+    "보조팬": [
+     7,
+     "aux_condenser",
+     "aux_fan_shroud"
+    ],
+    "바닥": [
+     11,
+     "hp_module_lower",
+     "base_pan"
+    ],
+    "앞판+문": [
+     15,
+     "hp_module_lower",
+     "front_panel"
+    ],
+    "앞칸막이": [
+     15,
+     "pipe_discharge",
+     "roller_bracket_2"
+    ],
+    "전기함": [
+     23,
+     "hp_module_lower",
+     "ebox"
+    ],
+    "모터받침": [
+     79,
+     "aux_bracket",
+     "drum_motor_cradle"
+    ],
+    "오른옆판": [
+     95,
+     "cmp_terminal_cover",
+     "side_panel_R"
+    ],
+    "주기판": [
+     111,
+     "hp_module_lower",
+     "main_pcb"
+    ],
+    "드럼모터": [
+     123,
+     "aux_condenser",
+     "drum_motor"
+    ],
+    "방열팬": [
+     151,
+     "hp_module_lower",
+     "ipm_fan_duct"
+    ],
+    "아이들러": [
+     223,
+     "aux_condenser",
+     "idler_arm"
+    ]
+   },
+   "+y": {
+    "바닥": [
+     3,
+     "aux_condenser",
+     "base_pan"
+    ],
+    "오른옆판": [
+     3,
+     "aux_condenser",
+     "side_panel_R"
+    ],
+    "송풍기": [
+     3,
+     "hp_module_lower",
+     "fan_housing_front"
+    ],
+    "펌프": [
+     3,
+     "hp_module_lower",
+     "condensate_pump"
+    ],
+    "보조팬": [
+     3,
+     "aux_bracket",
+     "aux_fan_shroud"
+    ],
+    "모듈덮개": [
+     3,
+     "evaporator",
+     "hp_module_upper"
+    ],
+    "뒤판": [
+     7,
+     "aux_bracket",
+     "rear_panel"
+    ],
+    "전기함": [
+     11,
+     "hp_module_lower",
+     "ebox"
+    ],
+    "모터받침": [
+     27,
+     "capillary_tube",
+     "drive_bracket"
+    ],
+    "아이들러": [
+     75,
+     "pipe_aux_out",
+     "idler_arm"
+    ],
+    "드럼모터": [
+     147,
+     "compressor_R290",
+     "drum_motor"
+    ],
+    "뒤칸막이": [
+     223,
+     "capillary_tube",
+     "rear_bulkhead"
+    ],
+    "뒤덕트": [
+     283,
+     "condenser",
+     "rear_duct"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "카세트": [
+     3,
+     "plinth_cassette_seal",
+     "plinth_filter_cassette"
+    ],
+    "펌프": [
+     3,
+     "hp_module_lower",
+     "condensate_pump"
+    ],
+    "보조팬": [
+     3,
+     "aux_bracket",
+     "aux_fan_shroud"
+    ],
+    "모듈덮개": [
+     3,
+     "hp_module_lower",
+     "hp_module_upper"
+    ],
+    "앞칸막이": [
+     7,
+     "module_seal_gasket",
+     "lint_housing"
+    ],
+    "드럼": [
+     7,
+     "evaporator",
+     "drum_shell"
+    ],
+    "아이들러": [
+     7,
+     "module_seal_gasket",
+     "idler_pulley"
+    ],
+    "뒤칸막이": [
+     19,
+     "pipe_discharge",
+     "rear_bulkhead"
+    ],
+    "뒤판": [
+     39,
+     "pipe_discharge",
+     "rb_standoff_3"
+    ],
+    "뒤덕트": [
+     43,
+     "pipe_discharge",
+     "rear_duct_foam"
+    ],
+    "앞판+문": [
+     191,
+     "module_seal_gasket",
+     "door_inner_bowl"
+    ],
+    "윗판": [
+     543,
+     "hp_switch",
+     "top_panel"
+    ],
+    "오른옆판": [
+     547,
+     "pipe_discharge",
+     "side_panel_R"
+    ],
+    "물통": [
+     647,
+     "hp_module_lower",
+     "water_tank"
+    ]
+   }
+  },
+  "바닥": {
+   "-x": {
+    "왼옆판": [
+     3,
+     "base_pan",
+     "side_panel_L"
+    ],
+    "뒤칸막이": [
+     3,
+     "base_pan",
+     "rear_bulkhead_leg"
+    ],
+    "송풍기": [
+     3,
+     "base_pan",
+     "fan_housing_rear"
+    ],
+    "HP모듈": [
+     3,
+     "base_pan",
+     "hp_pallet"
+    ],
+    "보조팬": [
+     15,
+     "base_pan",
+     "aux_fan_shroud"
+    ],
+    "모터받침": [
+     19,
+     "base_pan",
+     "drive_bracket"
+    ],
+    "전기함": [
+     335,
+     "base_pan",
+     "ebox"
+    ],
+    "펌프": [
+     455,
+     "base_pan",
+     "condensate_pump"
+    ],
+    "주기판": [
+     467,
+     "base_pan",
+     "main_pcb"
+    ]
+   },
+   "+x": {
+    "오른옆판": [
+     3,
+     "base_pan",
+     "side_panel_R"
+    ],
+    "뒤칸막이": [
+     3,
+     "base_pan",
+     "rear_bulkhead_leg"
+    ],
+    "송풍기": [
+     3,
+     "base_pan",
+     "fan_housing_rear"
+    ],
+    "전기함": [
+     19,
+     "base_pan",
+     "ebox"
+    ],
+    "주기판": [
+     23,
+     "base_pan",
+     "main_pcb"
+    ],
+    "HP모듈": [
+     75,
+     "base_pan",
+     "hp_module_lower"
+    ],
+    "펌프": [
+     107,
+     "base_pan",
+     "condensate_pump"
+    ],
+    "모터받침": [
+     391,
+     "base_pan",
+     "drive_bracket"
+    ],
+    "보조팬": [
+     395,
+     "base_pan",
+     "aux_fan_shroud"
+    ]
+   },
+   "-y": {
+    "앞판+문": [
+     3,
+     "base_pan",
+     "front_panel"
+    ],
+    "송풍기": [
+     3,
+     "base_pan",
+     "fan_housing_rear"
+    ],
+    "HP모듈": [
+     3,
+     "base_pan",
+     "aux_condenser"
+    ],
+    "뒤칸막이": [
+     43,
+     "base_pan",
+     "rear_bulkhead_leg"
+    ],
+    "보조팬": [
+     51,
+     "base_pan",
+     "aux_fan_shroud"
+    ],
+    "모터받침": [
+     135,
+     "base_pan",
+     "drum_motor_cradle"
+    ],
+    "전기함": [
+     151,
+     "base_pan",
+     "ebox"
+    ],
+    "주기판": [
+     207,
+     "base_pan",
+     "pcb_standoffs"
+    ],
+    "펌프": [
+     279,
+     "base_pan",
+     "condensate_pump"
+    ]
+   },
+   "+y": {
+    "뒤판": [
+     3,
+     "base_pan",
+     "rear_panel"
+    ],
+    "송풍기": [
+     3,
+     "base_pan",
+     "fan_housing_rear"
+    ],
+    "HP모듈": [
+     11,
+     "base_pan",
+     "hp_module_lower"
+    ],
+    "모터받침": [
+     35,
+     "base_pan",
+     "drive_bracket"
+    ],
+    "전기함": [
+     39,
+     "base_pan",
+     "ebox"
+    ],
+    "주기판": [
+     51,
+     "base_pan",
+     "main_pcb"
+    ],
+    "보조팬": [
+     239,
+     "base_pan",
+     "aux_fan_shroud"
+    ],
+    "펌프": [
+     319,
+     "base_pan",
+     "condensate_pump"
+    ],
+    "뒤칸막이": [
+     575,
+     "base_pan",
+     "rear_bulkhead_leg"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "뒤칸막이": [
+     3,
+     "base_pan",
+     "rear_bulkhead_leg"
+    ],
+    "송풍기": [
+     3,
+     "base_pan",
+     "fan_housing_rear"
+    ],
+    "모터받침": [
+     3,
+     "base_pan",
+     "drive_bracket"
+    ],
+    "주기판": [
+     3,
+     "base_pan",
+     "pcb_standoffs"
+    ],
+    "전기함": [
+     3,
+     "base_pan",
+     "ebox"
+    ],
+    "보조팬": [
+     3,
+     "base_pan",
+     "aux_fan_shroud"
+    ],
+    "HP모듈": [
+     3,
+     "base_pan",
+     "hp_pallet"
+    ],
+    "카세트": [
+     7,
+     "base_pan",
+     "plinth_filter_cassette"
+    ],
+    "펌프": [
+     11,
+     "base_pan",
+     "condensate_pump"
+    ],
+    "왼옆판": [
+     15,
+     "base_pan",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     15,
+     "base_pan",
+     "side_panel_R"
+    ],
+    "방열팬": [
+     35,
+     "base_pan",
+     "ipm_fan"
+    ],
+    "드럼모터": [
+     55,
+     "base_pan",
+     "drum_motor"
+    ],
+    "전기함덮개": [
+     111,
+     "base_pan",
+     "ebox_lid"
+    ],
+    "아이들러": [
+     187,
+     "base_pan",
+     "idler_arm"
+    ],
+    "모듈덮개": [
+     199,
+     "base_pan",
+     "hp_module_upper"
+    ],
+    "앞칸막이": [
+     219,
+     "base_pan",
+     "front_bulkhead"
+    ],
+    "뒤덕트": [
+     219,
+     "base_pan",
+     "rear_duct_foam"
+    ],
+    "뒤판": [
+     227,
+     "base_pan",
+     "rb_standoff_2"
+    ],
+    "드럼": [
+     239,
+     "base_pan",
+     "drum_shell"
+    ],
+    "앞판+문": [
+     303,
+     "base_pan",
+     "front_panel"
+    ],
+    "베어링": [
+     487,
+     "base_pan",
+     "bearing_6204"
+    ],
+    "스냅링": [
+     499,
+     "base_pan",
+     "circlip_DIN471_20"
+    ],
+    "물통": [
+     639,
+     "base_pan",
+     "water_tank"
+    ],
+    "윗판": [
+     811,
+     "base_pan",
+     "top_panel"
+    ]
+   }
+  },
+  "드럼": {
+   "-x": {
+    "앞칸막이": [
+     3,
+     "drum_shell",
+     "drum_roller_1"
+    ],
+    "스냅링": [
+     3,
+     "drum_hub",
+     "circlip_DIN471_20"
+    ],
+    "베어링": [
+     3,
+     "drum_hub",
+     "bearing_6204"
+    ],
+    "뒤칸막이": [
+     7,
+     "drum_hub",
+     "bearing_housing"
+    ],
+    "물통": [
+     19,
+     "drum_shell",
+     "water_tank"
+    ],
+    "왼옆판": [
+     31,
+     "drum_shell",
+     "side_panel_L"
+    ],
+    "뒤덕트": [
+     47,
+     "drum_hub",
+     "rear_duct"
+    ],
+    "송풍기": [
+     51,
+     "drum_shell",
+     "fan_housing_front"
+    ]
+   },
+   "+x": {
+    "앞칸막이": [
+     3,
+     "drum_shell",
+     "drum_roller_2"
+    ],
+    "스냅링": [
+     3,
+     "drum_hub",
+     "circlip_DIN471_20"
+    ],
+    "베어링": [
+     3,
+     "drum_hub",
+     "bearing_6204"
+    ],
+    "뒤칸막이": [
+     7,
+     "drum_hub",
+     "bearing_housing"
+    ],
+    "HP모듈": [
+     19,
+     "drum_shell",
+     "pipe_suction"
+    ],
+    "오른옆판": [
+     31,
+     "drum_shell",
+     "side_panel_R"
+    ],
+    "모터받침": [
+     43,
+     "drum_shell",
+     "drive_bracket"
+    ],
+    "뒤덕트": [
+     47,
+     "drum_hub",
+     "rear_duct"
+    ],
+    "아이들러": [
+     59,
+     "drum_shell",
+     "idler_pulley"
+    ]
+   },
+   "-y": {
+    "앞칸막이": [
+     3,
+     "drum_front_ring",
+     "front_felt_seal"
+    ],
+    "스냅링": [
+     3,
+     "drum_hub",
+     "circlip_DIN471_20"
+    ],
+    "물통": [
+     47,
+     "drum_shell",
+     "water_tank"
+    ],
+    "앞판+문": [
+     75,
+     "drum_front_ring",
+     "door_catch"
+    ]
+   },
+   "+y": {
+    "스냅링": [
+     3,
+     "drum_hub",
+     "circlip_DIN471_20"
+    ],
+    "베어링": [
+     3,
+     "drum_hub",
+     "bearing_6204"
+    ],
+    "뒤칸막이": [
+     3,
+     "drum_rear_head",
+     "rear_felt_seal"
+    ],
+    "뒤덕트": [
+     19,
+     "drum_spider",
+     "rear_duct"
+    ],
+    "뒤판": [
+     75,
+     "drum_hub",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "스냅링": [
+     3,
+     "drum_hub",
+     "circlip_DIN471_20"
+    ],
+    "베어링": [
+     3,
+     "drum_hub",
+     "bearing_6204"
+    ],
+    "뒤칸막이": [
+     7,
+     "drum_hub",
+     "bearing_housing"
+    ],
+    "앞칸막이": [
+     15,
+     "drum_shell",
+     "tank_housing"
+    ],
+    "물통": [
+     23,
+     "drum_shell",
+     "water_tank"
+    ],
+    "뒤덕트": [
+     47,
+     "drum_hub",
+     "rear_duct"
+    ],
+    "윗판": [
+     51,
+     "drum_shell",
+     "top_panel"
+    ]
+   }
+  },
+  "뒤칸막이": {
+   "-x": {
+    "바닥": [
+     3,
+     "rear_bulkhead_leg",
+     "base_pan"
+    ],
+    "뒤판": [
+     3,
+     "rb_corner_doubler",
+     "rb_standoff_1"
+    ],
+    "왼옆판": [
+     3,
+     "rear_bulkhead",
+     "side_panel_L"
+    ],
+    "베어링": [
+     3,
+     "bearing_housing",
+     "bearing_6204"
+    ],
+    "뒤덕트": [
+     3,
+     "bearing_housing",
+     "rear_duct"
+    ],
+    "드럼": [
+     7,
+     "bearing_housing",
+     "drum_hub"
+    ],
+    "스냅링": [
+     43,
+     "bearing_housing",
+     "circlip_DIN471_20"
+    ]
+   },
+   "+x": {
+    "바닥": [
+     3,
+     "rear_bulkhead_leg",
+     "base_pan"
+    ],
+    "뒤판": [
+     3,
+     "rb_corner_doubler",
+     "rb_standoff_1"
+    ],
+    "오른옆판": [
+     3,
+     "rear_bulkhead",
+     "side_panel_R"
+    ],
+    "베어링": [
+     3,
+     "bearing_housing",
+     "bearing_6204"
+    ],
+    "뒤덕트": [
+     3,
+     "bearing_housing",
+     "rear_duct"
+    ],
+    "드럼": [
+     7,
+     "bearing_housing",
+     "drum_hub"
+    ],
+    "스냅링": [
+     43,
+     "bearing_housing",
+     "circlip_DIN471_20"
+    ],
+    "송풍기": [
+     87,
+     "rear_bulkhead_leg",
+     "fan_housing_rear"
+    ],
+    "HP모듈": [
+     123,
+     "rear_bulkhead",
+     "pipe_discharge"
+    ],
+    "보조팬": [
+     443,
+     "rear_bulkhead_leg",
+     "aux_fan_120"
+    ]
+   },
+   "-y": {
+    "드럼": [
+     3,
+     "rear_felt_seal",
+     "drum_rear_head"
+    ],
+    "송풍기": [
+     11,
+     "rear_bulkhead",
+     "fan_housing_rear"
+    ],
+    "모듈덮개": [
+     35,
+     "rear_bulkhead",
+     "hp_module_upper"
+    ],
+    "앞칸막이": [
+     91,
+     "rear_bulkhead",
+     "tank_housing"
+    ],
+    "물통": [
+     103,
+     "rear_bulkhead",
+     "water_tank"
+    ],
+    "아이들러": [
+     199,
+     "rear_bulkhead",
+     "idler_pulley"
+    ],
+    "HP모듈": [
+     223,
+     "rear_bulkhead",
+     "capillary_tube"
+    ],
+    "전기함덮개": [
+     339,
+     "rear_bulkhead_leg",
+     "ebox_lid"
+    ],
+    "전기함": [
+     339,
+     "rear_bulkhead_leg",
+     "ebox"
+    ],
+    "앞판+문": [
+     535,
+     "rear_felt_seal",
+     "door_catch"
+    ],
+    "왼옆판": [
+     555,
+     "rear_bulkhead",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     555,
+     "rear_bulkhead",
+     "side_panel_R"
+    ],
+    "윗판": [
+     559,
+     "rear_bulkhead",
+     "top_panel"
+    ],
+    "바닥": [
+     575,
+     "rear_bulkhead_leg",
+     "base_pan"
+    ]
+   },
+   "+y": {
+    "뒤판": [
+     3,
+     "rear_bulkhead",
+     "rb_standoff_1"
+    ],
+    "베어링": [
+     3,
+     "bearing_housing",
+     "bearing_6204"
+    ],
+    "뒤덕트": [
+     3,
+     "rear_bulkhead",
+     "rear_duct"
+    ],
+    "바닥": [
+     43,
+     "rear_bulkhead_leg",
+     "base_pan"
+    ],
+    "왼옆판": [
+     63,
+     "rear_bulkhead",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     63,
+     "rear_bulkhead",
+     "side_panel_R"
+    ],
+    "윗판": [
+     67,
+     "rear_bulkhead",
+     "top_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "윗판": [
+     3,
+     "rear_bulkhead",
+     "top_panel"
+    ],
+    "뒤판": [
+     3,
+     "rb_corner_doubler",
+     "rb_standoff_1"
+    ],
+    "베어링": [
+     3,
+     "bearing_housing",
+     "bearing_6204"
+    ],
+    "뒤덕트": [
+     3,
+     "bearing_housing",
+     "rear_duct"
+    ],
+    "드럼": [
+     7,
+     "bearing_housing",
+     "drum_hub"
+    ],
+    "스냅링": [
+     43,
+     "bearing_housing",
+     "circlip_DIN471_20"
+    ]
+   }
+  },
+  "뒤판": {
+   "-x": {
+    "뒤칸막이": [
+     3,
+     "rb_standoff_1",
+     "rb_corner_doubler"
+    ],
+    "왼옆판": [
+     23,
+     "rb_standoff_1",
+     "side_panel_L"
+    ],
+    "뒤덕트": [
+     55,
+     "rb_standoff_3",
+     "rear_duct"
+    ]
+   },
+   "+x": {
+    "뒤칸막이": [
+     3,
+     "rb_standoff_1",
+     "rb_corner_doubler"
+    ],
+    "오른옆판": [
+     23,
+     "rb_standoff_3",
+     "side_panel_R"
+    ],
+    "뒤덕트": [
+     67,
+     "rb_standoff_2",
+     "rear_duct"
+    ],
+    "HP모듈": [
+     327,
+     "rb_standoff_2",
+     "pipe_discharge"
+    ]
+   },
+   "-y": {
+    "바닥": [
+     3,
+     "rear_panel",
+     "base_pan"
+    ],
+    "윗판": [
+     3,
+     "rear_panel_stiffener",
+     "top_panel"
+    ],
+    "왼옆판": [
+     3,
+     "rear_panel",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     3,
+     "rear_panel",
+     "side_panel_R"
+    ],
+    "뒤칸막이": [
+     3,
+     "rear_panel",
+     "bearing_housing"
+    ],
+    "뒤덕트": [
+     3,
+     "rear_panel",
+     "rear_duct_foam"
+    ],
+    "송풍기": [
+     7,
+     "rear_panel",
+     "fan_housing_rear"
+    ],
+    "HP모듈": [
+     7,
+     "rear_panel",
+     "aux_bracket"
+    ],
+    "보조팬": [
+     47,
+     "rear_panel",
+     "aux_fan_shroud"
+    ],
+    "드럼": [
+     75,
+     "rear_panel",
+     "drum_hub"
+    ],
+    "모듈덮개": [
+     95,
+     "rear_panel",
+     "hp_module_upper"
+    ],
+    "모터받침": [
+     135,
+     "rear_panel",
+     "drum_motor_cradle"
+    ],
+    "앞칸막이": [
+     159,
+     "rear_panel",
+     "tank_housing"
+    ],
+    "드럼모터": [
+     163,
+     "rear_panel",
+     "drum_motor"
+    ],
+    "물통": [
+     171,
+     "rear_panel",
+     "water_tank"
+    ],
+    "아이들러": [
+     263,
+     "rear_panel",
+     "idler_arm"
+    ],
+    "펌프": [
+     283,
+     "rear_panel",
+     "condensate_pump"
+    ],
+    "전기함덮개": [
+     399,
+     "rear_panel",
+     "ebox_lid"
+    ],
+    "전기함": [
+     403,
+     "rear_panel",
+     "ebox"
+    ],
+    "주기판": [
+     451,
+     "rear_panel",
+     "main_pcb"
+    ],
+    "방열팬": [
+     479,
+     "rear_panel",
+     "ipm_fan"
+    ],
+    "카세트": [
+     503,
+     "rear_panel",
+     "plinth_filter_cassette"
+    ],
+    "앞판+문": [
+     579,
+     "rb_standoff_1",
+     "front_panel"
+    ]
+   },
+   "+y": {},
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "윗판": [
+     3,
+     "rear_panel",
+     "top_panel"
+    ],
+    "뒤칸막이": [
+     3,
+     "rb_standoff_1",
+     "rb_corner_doubler"
+    ],
+    "뒤덕트": [
+     35,
+     "rb_standoff_2",
+     "rear_duct"
+    ]
+   }
+  },
+  "송풍기": {
+   "-x": {
+    "바닥": [
+     3,
+     "fan_housing_rear",
+     "base_pan"
+    ],
+    "뒤칸막이": [
+     87,
+     "fan_housing_rear",
+     "rear_bulkhead_leg"
+    ],
+    "왼옆판": [
+     107,
+     "fan_housing_front",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "바닥": [
+     3,
+     "fan_housing_rear",
+     "base_pan"
+    ],
+    "HP모듈": [
+     23,
+     "fan_housing_rear",
+     "aux_condenser"
+    ],
+    "보조팬": [
+     43,
+     "fan_housing_rear",
+     "aux_fan_shroud"
+    ],
+    "드럼": [
+     51,
+     "fan_housing_front",
+     "drum_shell"
+    ],
+    "뒤덕트": [
+     75,
+     "fan_housing_rear",
+     "rear_duct"
+    ],
+    "오른옆판": [
+     155,
+     "fan_housing_rear",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "바닥": [
+     3,
+     "fan_housing_rear",
+     "base_pan"
+    ],
+    "모듈덮개": [
+     3,
+     "fan_housing_front",
+     "hp_module_upper"
+    ],
+    "HP모듈": [
+     3,
+     "fan_housing_front",
+     "hp_module_lower"
+    ],
+    "펌프": [
+     187,
+     "fan_housing_front",
+     "condensate_pump"
+    ],
+    "전기함덮개": [
+     307,
+     "fan_housing_front",
+     "ebox_lid"
+    ],
+    "전기함": [
+     307,
+     "fan_housing_front",
+     "ebox"
+    ],
+    "방열팬": [
+     395,
+     "fan_housing_front",
+     "ipm_fan_duct"
+    ],
+    "카세트": [
+     407,
+     "fan_housing_front",
+     "plinth_filter_cassette"
+    ],
+    "주기판": [
+     419,
+     "fan_housing_front",
+     "ipm_heatsink"
+    ],
+    "앞칸막이": [
+     459,
+     "fan_housing_rear",
+     "lint_housing"
+    ],
+    "앞판+문": [
+     547,
+     "fan_housing_front",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "바닥": [
+     3,
+     "fan_housing_rear",
+     "base_pan"
+    ],
+    "뒤판": [
+     7,
+     "fan_housing_rear",
+     "rear_panel"
+    ],
+    "뒤칸막이": [
+     11,
+     "fan_housing_rear",
+     "rear_bulkhead"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "뒤칸막이": [
+     3,
+     "fan_housing_rear",
+     "rear_bulkhead"
+    ],
+    "뒤덕트": [
+     3,
+     "fan_housing_rear",
+     "rear_duct"
+    ],
+    "드럼": [
+     11,
+     "fan_housing_rear",
+     "drum_shell"
+    ],
+    "뒤판": [
+     43,
+     "fan_housing_rear",
+     "rb_standoff_2"
+    ],
+    "베어링": [
+     263,
+     "fan_housing_rear",
+     "bearing_6204"
+    ],
+    "스냅링": [
+     299,
+     "fan_housing_rear",
+     "circlip_DIN471_20"
+    ],
+    "윗판": [
+     587,
+     "fan_housing_rear",
+     "top_panel"
+    ]
+   }
+  },
+  "카세트": {
+   "-x": {
+    "HP모듈": [
+     3,
+     "plinth_filter_cassette",
+     "hp_module_lower"
+    ],
+    "전기함덮개": [
+     31,
+     "plinth_filter_cassette",
+     "ebox_lid"
+    ],
+    "전기함": [
+     31,
+     "plinth_filter_cassette",
+     "ebox"
+    ],
+    "방열팬": [
+     35,
+     "plinth_filter_cassette",
+     "ipm_fan_duct"
+    ],
+    "주기판": [
+     39,
+     "plinth_filter_cassette",
+     "ipm_heatsink"
+    ],
+    "왼옆판": [
+     147,
+     "plinth_filter_cassette",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "HP모듈": [
+     3,
+     "plinth_filter_cassette",
+     "hp_module_lower"
+    ],
+    "오른옆판": [
+     147,
+     "plinth_filter_cassette",
+     "side_panel_R"
+    ]
+   },
+   "-y": {},
+   "+y": {
+    "HP모듈": [
+     3,
+     "plinth_filter_cassette",
+     "hp_module_lower"
+    ],
+    "모듈덮개": [
+     7,
+     "plinth_sponge",
+     "hp_module_upper"
+    ],
+    "송풍기": [
+     407,
+     "plinth_filter_cassette",
+     "fan_housing_front"
+    ],
+    "뒤판": [
+     503,
+     "plinth_filter_cassette",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "HP모듈": [
+     3,
+     "plinth_filter_cassette",
+     "plinth_cassette_seal"
+    ],
+    "모듈덮개": [
+     7,
+     "plinth_filter_cassette",
+     "hp_module_upper"
+    ],
+    "앞칸막이": [
+     11,
+     "plinth_filter_cassette",
+     "lint_housing"
+    ],
+    "드럼": [
+     19,
+     "plinth_sponge",
+     "drum_shell"
+    ],
+    "앞판+문": [
+     99,
+     "plinth_filter_cassette",
+     "front_panel"
+    ],
+    "윗판": [
+     611,
+     "plinth_filter_cassette",
+     "top_panel"
+    ]
+   }
+  },
+  "주기판": {
+   "-x": {
+    "전기함": [
+     7,
+     "main_pcb",
+     "ebox"
+    ],
+    "바닥": [
+     23,
+     "main_pcb",
+     "base_pan"
+    ],
+    "왼옆판": [
+     27,
+     "main_pcb",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "전기함": [
+     7,
+     "main_pcb",
+     "ebox"
+    ],
+    "HP모듈": [
+     19,
+     "main_pcb",
+     "hp_module_lower"
+    ],
+    "카세트": [
+     39,
+     "ipm_heatsink",
+     "plinth_filter_cassette"
+    ],
+    "바닥": [
+     467,
+     "main_pcb",
+     "base_pan"
+    ],
+    "오른옆판": [
+     471,
+     "main_pcb",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "전기함": [
+     11,
+     "main_pcb",
+     "ebox"
+    ],
+    "바닥": [
+     51,
+     "main_pcb",
+     "base_pan"
+    ],
+    "앞판+문": [
+     51,
+     "main_pcb",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "방열팬": [
+     3,
+     "ipm_heatsink",
+     "ipm_fan_duct"
+    ],
+    "전기함": [
+     19,
+     "main_pcb",
+     "emi_filter"
+    ],
+    "HP모듈": [
+     111,
+     "main_pcb",
+     "hp_module_lower"
+    ],
+    "펌프": [
+     131,
+     "main_pcb",
+     "condensate_pump"
+    ],
+    "바닥": [
+     207,
+     "pcb_standoffs",
+     "base_pan"
+    ],
+    "송풍기": [
+     419,
+     "ipm_heatsink",
+     "fan_housing_front"
+    ],
+    "뒤판": [
+     451,
+     "main_pcb",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "방열팬": [
+     11,
+     "pcb_components",
+     "ipm_fan"
+    ],
+    "전기함덮개": [
+     67,
+     "ipm_heatsink",
+     "ebox_lid"
+    ],
+    "앞칸막이": [
+     171,
+     "ipm_heatsink",
+     "roller_bracket_1"
+    ],
+    "드럼": [
+     239,
+     "ipm_heatsink",
+     "drum_shell"
+    ],
+    "물통": [
+     575,
+     "ipm_heatsink",
+     "water_tank"
+    ],
+    "윗판": [
+     763,
+     "ipm_heatsink",
+     "top_panel"
+    ]
+   }
+  },
+  "모듈덮개": {
+   "-x": {
+    "HP모듈": [
+     3,
+     "hp_module_upper",
+     "hp_module_lower"
+    ],
+    "왼옆판": [
+     151,
+     "hp_module_upper",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "아이들러": [
+     3,
+     "hp_module_upper",
+     "idler_pulley"
+    ],
+    "HP모듈": [
+     3,
+     "hp_module_upper",
+     "hp_module_lower"
+    ],
+    "모터받침": [
+     11,
+     "hp_module_upper",
+     "drive_bracket"
+    ],
+    "오른옆판": [
+     147,
+     "hp_module_upper",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "HP모듈": [
+     3,
+     "hp_module_upper",
+     "evaporator"
+    ],
+    "카세트": [
+     7,
+     "hp_module_upper",
+     "plinth_sponge"
+    ],
+    "앞칸막이": [
+     7,
+     "hp_module_upper",
+     "lint_housing"
+    ],
+    "앞판+문": [
+     15,
+     "hp_module_upper",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "송풍기": [
+     3,
+     "hp_module_upper",
+     "fan_housing_front"
+    ],
+    "HP모듈": [
+     3,
+     "hp_module_upper",
+     "evaporator"
+    ],
+    "뒤칸막이": [
+     35,
+     "hp_module_upper",
+     "rear_bulkhead"
+    ],
+    "뒤덕트": [
+     39,
+     "hp_module_upper",
+     "rear_duct"
+    ],
+    "뒤판": [
+     95,
+     "hp_module_upper",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "앞칸막이": [
+     3,
+     "hp_module_upper",
+     "lint_housing"
+    ],
+    "HP모듈": [
+     3,
+     "hp_module_upper",
+     "evaporator"
+    ],
+    "드럼": [
+     7,
+     "hp_module_upper",
+     "drum_shell"
+    ],
+    "아이들러": [
+     7,
+     "hp_module_upper",
+     "idler_pulley"
+    ],
+    "앞판+문": [
+     107,
+     "hp_module_upper",
+     "door_inner_bowl"
+    ],
+    "윗판": [
+     595,
+     "hp_module_upper",
+     "top_panel"
+    ]
+   }
+  },
+  "뒤덕트": {
+   "-x": {
+    "뒤칸막이": [
+     3,
+     "rear_duct",
+     "bearing_housing"
+    ],
+    "왼옆판": [
+     31,
+     "rear_duct",
+     "side_panel_L"
+    ],
+    "베어링": [
+     35,
+     "rear_duct",
+     "bearing_6204"
+    ],
+    "드럼": [
+     47,
+     "rear_duct",
+     "drum_hub"
+    ],
+    "스냅링": [
+     47,
+     "rear_duct",
+     "circlip_DIN471_20"
+    ],
+    "뒤판": [
+     67,
+     "rear_duct",
+     "rb_standoff_2"
+    ],
+    "송풍기": [
+     75,
+     "rear_duct",
+     "fan_housing_rear"
+    ]
+   },
+   "+x": {
+    "뒤칸막이": [
+     3,
+     "rear_duct",
+     "bearing_housing"
+    ],
+    "HP모듈": [
+     19,
+     "rear_duct_foam",
+     "pipe_discharge"
+    ],
+    "오른옆판": [
+     31,
+     "rear_duct",
+     "side_panel_R"
+    ],
+    "베어링": [
+     35,
+     "rear_duct",
+     "bearing_6204"
+    ],
+    "드럼": [
+     47,
+     "rear_duct",
+     "drum_hub"
+    ],
+    "스냅링": [
+     47,
+     "rear_duct",
+     "circlip_DIN471_20"
+    ],
+    "뒤판": [
+     55,
+     "rear_duct",
+     "rb_standoff_3"
+    ]
+   },
+   "-y": {
+    "뒤칸막이": [
+     3,
+     "rear_duct",
+     "rear_bulkhead"
+    ],
+    "드럼": [
+     19,
+     "rear_duct",
+     "drum_spider"
+    ],
+    "모듈덮개": [
+     39,
+     "rear_duct",
+     "hp_module_upper"
+    ],
+    "HP모듈": [
+     283,
+     "rear_duct",
+     "condenser"
+    ],
+    "앞칸막이": [
+     471,
+     "rear_duct",
+     "drum_roller_1"
+    ],
+    "물통": [
+     527,
+     "rear_duct",
+     "water_tank"
+    ],
+    "앞판+문": [
+     543,
+     "rear_duct",
+     "door_inner_bowl"
+    ]
+   },
+   "+y": {
+    "뒤판": [
+     3,
+     "rear_duct_foam",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "뒤칸막이": [
+     3,
+     "rear_duct",
+     "bearing_housing"
+    ],
+    "베어링": [
+     35,
+     "rear_duct",
+     "bearing_6204"
+    ],
+    "드럼": [
+     47,
+     "rear_duct",
+     "drum_hub"
+    ],
+    "스냅링": [
+     47,
+     "rear_duct",
+     "circlip_DIN471_20"
+    ],
+    "윗판": [
+     51,
+     "rear_duct",
+     "top_panel"
+    ]
+   }
+  },
+  "드럼모터": {
+   "-x": {
+    "모터받침": [
+     11,
+     "drum_motor",
+     "drive_bracket"
+    ],
+    "HP모듈": [
+     23,
+     "drum_motor",
+     "hp_module_lower"
+    ],
+    "왼옆판": [
+     475,
+     "drum_motor",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "모터받침": [
+     11,
+     "drum_motor",
+     "drive_bracket"
+    ],
+    "오른옆판": [
+     27,
+     "drum_motor",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "모터받침": [
+     3,
+     "drum_motor",
+     "drive_bracket"
+    ],
+    "HP모듈": [
+     147,
+     "drum_motor",
+     "compressor_R290"
+    ],
+    "앞판+문": [
+     359,
+     "drum_motor",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "보조팬": [
+     87,
+     "drum_motor",
+     "aux_fan_120"
+    ],
+    "HP모듈": [
+     123,
+     "drum_motor",
+     "aux_condenser"
+    ],
+    "뒤판": [
+     163,
+     "drum_motor",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "모터받침": [
+     11,
+     "drum_motor",
+     "drive_bracket"
+    ],
+    "아이들러": [
+     87,
+     "drum_motor",
+     "idler_arm"
+    ],
+    "HP모듈": [
+     127,
+     "drum_motor",
+     "hp_switch"
+    ],
+    "드럼": [
+     171,
+     "drum_motor",
+     "drum_shell"
+    ],
+    "윗판": [
+     663,
+     "drum_motor",
+     "top_panel"
+    ]
+   }
+  },
+  "방열팬": {
+   "-x": {
+    "전기함": [
+     7,
+     "ipm_fan_duct",
+     "ebox"
+    ],
+    "왼옆판": [
+     27,
+     "ipm_fan_duct",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "전기함": [
+     7,
+     "ipm_fan_duct",
+     "ebox"
+    ],
+    "HP모듈": [
+     23,
+     "ipm_fan_duct",
+     "hp_module_lower"
+    ],
+    "카세트": [
+     35,
+     "ipm_fan_duct",
+     "plinth_filter_cassette"
+    ],
+    "오른옆판": [
+     471,
+     "ipm_fan_duct",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "주기판": [
+     3,
+     "ipm_fan_duct",
+     "ipm_heatsink"
+    ],
+    "전기함": [
+     91,
+     "ipm_fan_duct",
+     "ebox"
+    ],
+    "앞판+문": [
+     131,
+     "ipm_fan_duct",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "전기함": [
+     79,
+     "ipm_fan",
+     "ebox"
+    ],
+    "HP모듈": [
+     151,
+     "ipm_fan_duct",
+     "hp_module_lower"
+    ],
+    "펌프": [
+     171,
+     "ipm_fan_duct",
+     "condensate_pump"
+    ],
+    "송풍기": [
+     395,
+     "ipm_fan_duct",
+     "fan_housing_front"
+    ],
+    "뒤판": [
+     479,
+     "ipm_fan",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "전기함덮개": [
+     59,
+     "ipm_fan",
+     "ebox_lid"
+    ],
+    "드럼": [
+     235,
+     "ipm_fan_duct",
+     "drum_shell"
+    ],
+    "앞칸막이": [
+     567,
+     "ipm_fan_duct",
+     "tank_housing"
+    ],
+    "물통": [
+     571,
+     "ipm_fan_duct",
+     "water_tank"
+    ],
+    "윗판": [
+     759,
+     "ipm_fan",
+     "top_panel"
+    ]
+   }
+  },
+  "아이들러": {
+   "-x": {
+    "모듈덮개": [
+     3,
+     "idler_pulley",
+     "hp_module_upper"
+    ],
+    "HP모듈": [
+     7,
+     "idler_pulley",
+     "hp_module_lower"
+    ],
+    "드럼": [
+     59,
+     "idler_pulley",
+     "drum_shell"
+    ],
+    "왼옆판": [
+     455,
+     "idler_pulley",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "오른옆판": [
+     47,
+     "idler_arm",
+     "side_panel_R"
+    ],
+    "HP모듈": [
+     83,
+     "idler_pulley",
+     "pipe_aux_out"
+    ]
+   },
+   "-y": {
+    "HP모듈": [
+     75,
+     "idler_arm",
+     "pipe_aux_out"
+    ],
+    "앞칸막이": [
+     255,
+     "idler_pulley",
+     "roller_bracket_2"
+    ],
+    "앞판+문": [
+     367,
+     "idler_arm",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "모터받침": [
+     3,
+     "idler_arm",
+     "drive_bracket"
+    ],
+    "뒤칸막이": [
+     199,
+     "idler_pulley",
+     "rear_bulkhead"
+    ],
+    "보조팬": [
+     211,
+     "idler_arm",
+     "aux_fan_shroud"
+    ],
+    "HP모듈": [
+     223,
+     "idler_arm",
+     "aux_condenser"
+    ],
+    "뒤판": [
+     263,
+     "idler_arm",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "드럼": [
+     35,
+     "idler_pulley",
+     "drum_shell"
+    ],
+    "윗판": [
+     563,
+     "idler_pulley",
+     "top_panel"
+    ]
+   }
+  },
+  "모터받침": {
+   "-x": {
+    "드럼모터": [
+     11,
+     "drive_bracket",
+     "drum_motor"
+    ],
+    "모듈덮개": [
+     11,
+     "drive_bracket",
+     "hp_module_upper"
+    ],
+    "HP모듈": [
+     11,
+     "drive_bracket",
+     "hp_module_lower"
+    ],
+    "드럼": [
+     43,
+     "drive_bracket",
+     "drum_shell"
+    ],
+    "바닥": [
+     391,
+     "drive_bracket",
+     "base_pan"
+    ],
+    "왼옆판": [
+     467,
+     "drive_bracket",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "HP모듈": [
+     7,
+     "drive_bracket",
+     "hp_pallet"
+    ],
+    "드럼모터": [
+     11,
+     "drive_bracket",
+     "drum_motor"
+    ],
+    "바닥": [
+     19,
+     "drive_bracket",
+     "base_pan"
+    ],
+    "오른옆판": [
+     19,
+     "drive_bracket",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "아이들러": [
+     3,
+     "drive_bracket",
+     "idler_arm"
+    ],
+    "HP모듈": [
+     27,
+     "drive_bracket",
+     "capillary_tube"
+    ],
+    "바닥": [
+     35,
+     "drive_bracket",
+     "base_pan"
+    ],
+    "앞칸막이": [
+     271,
+     "drive_bracket",
+     "roller_bracket_2"
+    ],
+    "앞판+문": [
+     383,
+     "drive_bracket",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "드럼모터": [
+     3,
+     "drive_bracket",
+     "drum_motor"
+    ],
+    "보조팬": [
+     75,
+     "drum_motor_cradle",
+     "aux_fan_120"
+    ],
+    "HP모듈": [
+     79,
+     "drum_motor_cradle",
+     "aux_bracket"
+    ],
+    "바닥": [
+     135,
+     "drum_motor_cradle",
+     "base_pan"
+    ],
+    "뒤판": [
+     135,
+     "drum_motor_cradle",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "드럼모터": [
+     11,
+     "drive_bracket",
+     "drum_motor"
+    ],
+    "HP모듈": [
+     11,
+     "drive_bracket",
+     "pipe_discharge"
+    ],
+    "드럼": [
+     31,
+     "drive_bracket",
+     "drum_shell"
+    ],
+    "윗판": [
+     563,
+     "drive_bracket",
+     "top_panel"
+    ]
+   }
+  },
+  "보조팬": {
+   "-x": {
+    "송풍기": [
+     43,
+     "aux_fan_shroud",
+     "fan_housing_rear"
+    ],
+    "바닥": [
+     395,
+     "aux_fan_shroud",
+     "base_pan"
+    ],
+    "뒤칸막이": [
+     443,
+     "aux_fan_120",
+     "rear_bulkhead_leg"
+    ],
+    "왼옆판": [
+     467,
+     "aux_fan_120",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "HP모듈": [
+     3,
+     "aux_fan_shroud",
+     "hp_pallet"
+    ],
+    "바닥": [
+     15,
+     "aux_fan_shroud",
+     "base_pan"
+    ],
+    "오른옆판": [
+     15,
+     "aux_fan_120",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "HP모듈": [
+     3,
+     "aux_fan_shroud",
+     "aux_bracket"
+    ],
+    "모터받침": [
+     75,
+     "aux_fan_120",
+     "drum_motor_cradle"
+    ],
+    "드럼모터": [
+     87,
+     "aux_fan_120",
+     "drum_motor"
+    ],
+    "아이들러": [
+     211,
+     "aux_fan_shroud",
+     "idler_arm"
+    ],
+    "바닥": [
+     239,
+     "aux_fan_shroud",
+     "base_pan"
+    ],
+    "오른옆판": [
+     563,
+     "aux_fan_120",
+     "side_panel_R"
+    ],
+    "앞판+문": [
+     563,
+     "aux_fan_120",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "HP모듈": [
+     7,
+     "aux_fan_shroud",
+     "aux_condenser"
+    ],
+    "뒤판": [
+     47,
+     "aux_fan_shroud",
+     "rear_panel"
+    ],
+    "바닥": [
+     51,
+     "aux_fan_shroud",
+     "base_pan"
+    ],
+    "오른옆판": [
+     51,
+     "aux_fan_120",
+     "side_panel_R"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "HP모듈": [
+     71,
+     "aux_fan_shroud",
+     "pipe_discharge"
+    ],
+    "뒤덕트": [
+     107,
+     "aux_fan_shroud",
+     "rear_duct_foam"
+    ],
+    "뒤판": [
+     111,
+     "aux_fan_shroud",
+     "rb_standoff_3"
+    ],
+    "뒤칸막이": [
+     123,
+     "aux_fan_120",
+     "rear_bulkhead"
+    ],
+    "윗판": [
+     623,
+     "aux_fan_shroud",
+     "top_panel"
+    ]
+   }
+  },
+  "윗판": {
+   "-x": {},
+   "+x": {},
+   "-y": {
+    "왼옆판": [
+     3,
+     "top_panel",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     3,
+     "top_panel",
+     "side_panel_R"
+    ],
+    "뒤칸막이": [
+     67,
+     "top_panel",
+     "rear_bulkhead"
+    ],
+    "앞칸막이": [
+     195,
+     "top_panel",
+     "tank_housing"
+    ]
+   },
+   "+y": {
+    "뒤판": [
+     3,
+     "top_panel",
+     "rear_panel_stiffener"
+    ],
+    "왼옆판": [
+     3,
+     "top_panel",
+     "side_panel_L"
+    ],
+    "오른옆판": [
+     3,
+     "top_panel",
+     "side_panel_R"
+    ],
+    "앞칸막이": [
+     63,
+     "top_panel",
+     "tank_housing"
+    ],
+    "뒤칸막이": [
+     559,
+     "top_panel",
+     "rear_bulkhead"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {}
+  },
+  "전기함": {
+   "-x": {
+    "전기함덮개": [
+     3,
+     "ebox",
+     "ebox_lid"
+    ],
+    "주기판": [
+     7,
+     "ebox",
+     "main_pcb"
+    ],
+    "방열팬": [
+     7,
+     "ebox",
+     "ipm_fan_duct"
+    ],
+    "바닥": [
+     19,
+     "ebox",
+     "base_pan"
+    ],
+    "왼옆판": [
+     23,
+     "ebox",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "전기함덮개": [
+     3,
+     "ebox",
+     "ebox_lid"
+    ],
+    "주기판": [
+     7,
+     "ebox",
+     "main_pcb"
+    ],
+    "방열팬": [
+     7,
+     "ebox",
+     "ipm_fan_duct"
+    ],
+    "HP모듈": [
+     15,
+     "ebox",
+     "hp_module_lower"
+    ],
+    "카세트": [
+     31,
+     "ebox",
+     "plinth_filter_cassette"
+    ],
+    "바닥": [
+     335,
+     "ebox",
+     "base_pan"
+    ],
+    "오른옆판": [
+     467,
+     "ebox",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "HP모듈": [
+     11,
+     "ebox",
+     "hp_module_lower"
+    ],
+    "주기판": [
+     19,
+     "emi_filter",
+     "main_pcb"
+    ],
+    "바닥": [
+     39,
+     "ebox",
+     "base_pan"
+    ],
+    "앞판+문": [
+     43,
+     "ebox",
+     "front_panel"
+    ],
+    "방열팬": [
+     79,
+     "ebox",
+     "ipm_fan"
+    ]
+   },
+   "+y": {
+    "주기판": [
+     11,
+     "ebox",
+     "main_pcb"
+    ],
+    "HP모듈": [
+     23,
+     "ebox",
+     "hp_module_lower"
+    ],
+    "펌프": [
+     83,
+     "ebox",
+     "condensate_pump"
+    ],
+    "방열팬": [
+     91,
+     "ebox",
+     "ipm_fan_duct"
+    ],
+    "바닥": [
+     151,
+     "ebox",
+     "base_pan"
+    ],
+    "송풍기": [
+     307,
+     "ebox",
+     "fan_housing_front"
+    ],
+    "뒤칸막이": [
+     339,
+     "ebox",
+     "rear_bulkhead_leg"
+    ],
+    "뒤판": [
+     403,
+     "ebox",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "전기함덮개": [
+     3,
+     "ebox",
+     "ebox_lid"
+    ],
+    "주기판": [
+     3,
+     "ebox",
+     "pcb_standoffs"
+    ],
+    "방열팬": [
+     35,
+     "ebox",
+     "ipm_fan"
+    ],
+    "앞칸막이": [
+     107,
+     "ebox",
+     "front_bulkhead"
+    ],
+    "드럼": [
+     167,
+     "ebox",
+     "drum_shell"
+    ],
+    "물통": [
+     511,
+     "ebox",
+     "water_tank"
+    ],
+    "윗판": [
+     699,
+     "ebox",
+     "top_panel"
+    ]
+   }
+  },
+  "스냅링": {
+   "-x": {
+    "드럼": [
+     3,
+     "circlip_DIN471_20",
+     "drum_hub"
+    ],
+    "뒤칸막이": [
+     43,
+     "circlip_DIN471_20",
+     "bearing_housing"
+    ],
+    "뒤덕트": [
+     47,
+     "circlip_DIN471_20",
+     "rear_duct"
+    ],
+    "왼옆판": [
+     287,
+     "circlip_DIN471_20",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "드럼": [
+     3,
+     "circlip_DIN471_20",
+     "drum_hub"
+    ],
+    "뒤칸막이": [
+     43,
+     "circlip_DIN471_20",
+     "bearing_housing"
+    ],
+    "뒤덕트": [
+     47,
+     "circlip_DIN471_20",
+     "rear_duct"
+    ],
+    "오른옆판": [
+     287,
+     "circlip_DIN471_20",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "드럼": [
+     3,
+     "circlip_DIN471_20",
+     "drum_hub"
+    ],
+    "베어링": [
+     7,
+     "circlip_DIN471_20",
+     "bearing_6204"
+    ],
+    "앞판+문": [
+     567,
+     "circlip_DIN471_20",
+     "door_inner_bowl"
+    ]
+   },
+   "+y": {
+    "드럼": [
+     3,
+     "circlip_DIN471_20",
+     "drum_hub"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "드럼": [
+     3,
+     "circlip_DIN471_20",
+     "drum_hub"
+    ],
+    "뒤칸막이": [
+     43,
+     "circlip_DIN471_20",
+     "bearing_housing"
+    ],
+    "뒤덕트": [
+     47,
+     "circlip_DIN471_20",
+     "rear_duct"
+    ],
+    "윗판": [
+     307,
+     "circlip_DIN471_20",
+     "top_panel"
+    ]
+   }
+  },
+  "물통": {
+   "-x": {
+    "앞칸막이": [
+     3,
+     "water_tank",
+     "tank_housing"
+    ],
+    "왼옆판": [
+     23,
+     "water_tank",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "앞칸막이": [
+     3,
+     "water_tank",
+     "tank_housing"
+    ],
+    "드럼": [
+     19,
+     "water_tank",
+     "drum_shell"
+    ],
+    "앞판+문": [
+     39,
+     "water_tank",
+     "front_panel"
+    ],
+    "오른옆판": [
+     455,
+     "water_tank",
+     "side_panel_R"
+    ]
+   },
+   "-y": {},
+   "+y": {
+    "앞칸막이": [
+     11,
+     "water_tank",
+     "front_bulkhead"
+    ],
+    "드럼": [
+     47,
+     "water_tank",
+     "drum_shell"
+    ],
+    "뒤칸막이": [
+     103,
+     "water_tank",
+     "rear_bulkhead"
+    ],
+    "뒤판": [
+     171,
+     "water_tank",
+     "rear_panel"
+    ],
+    "뒤덕트": [
+     527,
+     "water_tank",
+     "rear_duct"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "앞칸막이": [
+     3,
+     "water_tank",
+     "tank_housing"
+    ],
+    "윗판": [
+     27,
+     "water_tank",
+     "top_panel"
+    ]
+   }
+  },
+  "베어링": {
+   "-x": {
+    "드럼": [
+     3,
+     "bearing_6204",
+     "drum_hub"
+    ],
+    "뒤칸막이": [
+     3,
+     "bearing_6204",
+     "bearing_housing"
+    ],
+    "뒤덕트": [
+     35,
+     "bearing_6204",
+     "rear_duct"
+    ],
+    "왼옆판": [
+     279,
+     "bearing_6204",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "드럼": [
+     3,
+     "bearing_6204",
+     "drum_hub"
+    ],
+    "뒤칸막이": [
+     3,
+     "bearing_6204",
+     "bearing_housing"
+    ],
+    "뒤덕트": [
+     35,
+     "bearing_6204",
+     "rear_duct"
+    ],
+    "오른옆판": [
+     279,
+     "bearing_6204",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "드럼": [
+     3,
+     "bearing_6204",
+     "drum_hub"
+    ],
+    "뒤칸막이": [
+     3,
+     "bearing_6204",
+     "bearing_housing"
+    ],
+    "앞판+문": [
+     551,
+     "bearing_6204",
+     "door_inner_bowl"
+    ]
+   },
+   "+y": {
+    "스냅링": [
+     7,
+     "bearing_6204",
+     "circlip_DIN471_20"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "드럼": [
+     3,
+     "bearing_6204",
+     "drum_hub"
+    ],
+    "뒤칸막이": [
+     3,
+     "bearing_6204",
+     "bearing_housing"
+    ],
+    "뒤덕트": [
+     35,
+     "bearing_6204",
+     "rear_duct"
+    ],
+    "윗판": [
+     299,
+     "bearing_6204",
+     "top_panel"
+    ]
+   }
+  },
+  "펌프": {
+   "-x": {
+    "HP모듈": [
+     3,
+     "condensate_pump",
+     "hp_module_lower"
+    ],
+    "왼옆판": [
+     103,
+     "condensate_pump",
+     "side_panel_L"
+    ],
+    "바닥": [
+     107,
+     "condensate_pump",
+     "base_pan"
+    ]
+   },
+   "+x": {
+    "HP모듈": [
+     3,
+     "condensate_pump",
+     "hp_module_lower"
+    ],
+    "바닥": [
+     455,
+     "condensate_pump",
+     "base_pan"
+    ],
+    "오른옆판": [
+     455,
+     "condensate_pump",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "HP모듈": [
+     3,
+     "condensate_pump",
+     "hp_module_lower"
+    ],
+    "전기함": [
+     83,
+     "condensate_pump",
+     "ebox"
+    ],
+    "주기판": [
+     131,
+     "condensate_pump",
+     "main_pcb"
+    ],
+    "방열팬": [
+     171,
+     "condensate_pump",
+     "ipm_fan_duct"
+    ],
+    "바닥": [
+     319,
+     "condensate_pump",
+     "base_pan"
+    ],
+    "앞판+문": [
+     323,
+     "condensate_pump",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "HP모듈": [
+     3,
+     "condensate_pump",
+     "hp_module_lower"
+    ],
+    "송풍기": [
+     187,
+     "condensate_pump",
+     "fan_housing_front"
+    ],
+    "바닥": [
+     279,
+     "condensate_pump",
+     "base_pan"
+    ],
+    "뒤판": [
+     283,
+     "condensate_pump",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "드럼": [
+     219,
+     "condensate_pump",
+     "drum_shell"
+    ],
+    "앞칸막이": [
+     643,
+     "condensate_pump",
+     "tank_housing"
+    ],
+    "물통": [
+     647,
+     "condensate_pump",
+     "water_tank"
+    ],
+    "윗판": [
+     747,
+     "condensate_pump",
+     "top_panel"
+    ]
+   }
+  },
+  "전기함덮개": {
+   "-x": {
+    "전기함": [
+     3,
+     "ebox_lid",
+     "ebox"
+    ],
+    "왼옆판": [
+     19,
+     "ebox_lid",
+     "side_panel_L"
+    ]
+   },
+   "+x": {
+    "전기함": [
+     3,
+     "ebox_lid",
+     "ebox"
+    ],
+    "HP모듈": [
+     15,
+     "ebox_lid",
+     "hp_module_lower"
+    ],
+    "카세트": [
+     31,
+     "ebox_lid",
+     "plinth_filter_cassette"
+    ],
+    "오른옆판": [
+     463,
+     "ebox_lid",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "앞판+문": [
+     39,
+     "ebox_lid",
+     "front_panel"
+    ]
+   },
+   "+y": {
+    "송풍기": [
+     307,
+     "ebox_lid",
+     "fan_housing_front"
+    ],
+    "뒤칸막이": [
+     339,
+     "ebox_lid",
+     "rear_bulkhead_leg"
+    ],
+    "뒤판": [
+     399,
+     "ebox_lid",
+     "rear_panel"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "앞칸막이": [
+     107,
+     "ebox_lid",
+     "front_bulkhead"
+    ],
+    "드럼": [
+     167,
+     "ebox_lid",
+     "drum_shell"
+    ],
+    "물통": [
+     511,
+     "ebox_lid",
+     "water_tank"
+    ],
+    "윗판": [
+     699,
+     "ebox_lid",
+     "top_panel"
+    ]
+   }
+  },
+  "왼옆판": {
+   "-x": {},
+   "+x": {
+    "바닥": [
+     3,
+     "side_panel_L",
+     "base_pan"
+    ],
+    "앞칸막이": [
+     3,
+     "side_panel_L",
+     "front_bulkhead"
+    ],
+    "뒤칸막이": [
+     3,
+     "side_panel_L",
+     "rear_bulkhead"
+    ],
+    "전기함덮개": [
+     19,
+     "side_panel_L",
+     "ebox_lid"
+    ],
+    "뒤판": [
+     23,
+     "side_panel_L",
+     "rb_standoff_1"
+    ],
+    "물통": [
+     23,
+     "side_panel_L",
+     "water_tank"
+    ],
+    "전기함": [
+     23,
+     "side_panel_L",
+     "ebox"
+    ],
+    "주기판": [
+     27,
+     "side_panel_L",
+     "main_pcb"
+    ],
+    "방열팬": [
+     27,
+     "side_panel_L",
+     "ipm_fan_duct"
+    ],
+    "드럼": [
+     31,
+     "side_panel_L",
+     "drum_shell"
+    ],
+    "뒤덕트": [
+     31,
+     "side_panel_L",
+     "rear_duct"
+    ],
+    "앞판+문": [
+     43,
+     "side_panel_L",
+     "door_catch"
+    ],
+    "펌프": [
+     103,
+     "side_panel_L",
+     "condensate_pump"
+    ],
+    "HP모듈": [
+     103,
+     "side_panel_L",
+     "hp_module_lower"
+    ],
+    "송풍기": [
+     107,
+     "side_panel_L",
+     "fan_housing_front"
+    ],
+    "카세트": [
+     147,
+     "side_panel_L",
+     "plinth_filter_cassette"
+    ],
+    "모듈덮개": [
+     151,
+     "side_panel_L",
+     "hp_module_upper"
+    ],
+    "베어링": [
+     279,
+     "side_panel_L",
+     "bearing_6204"
+    ],
+    "스냅링": [
+     287,
+     "side_panel_L",
+     "circlip_DIN471_20"
+    ],
+    "아이들러": [
+     455,
+     "side_panel_L",
+     "idler_pulley"
+    ],
+    "모터받침": [
+     467,
+     "side_panel_L",
+     "drive_bracket"
+    ],
+    "보조팬": [
+     467,
+     "side_panel_L",
+     "aux_fan_120"
+    ],
+    "드럼모터": [
+     475,
+     "side_panel_L",
+     "drum_motor"
+    ],
+    "오른옆판": [
+     571,
+     "side_panel_L",
+     "side_panel_R"
+    ]
+   },
+   "-y": {
+    "윗판": [
+     3,
+     "side_panel_L",
+     "top_panel"
+    ],
+    "앞판+문": [
+     3,
+     "side_panel_L",
+     "front_panel"
+    ],
+    "뒤칸막이": [
+     63,
+     "side_panel_L",
+     "rear_bulkhead"
+    ],
+    "앞칸막이": [
+     547,
+     "side_panel_L",
+     "roller_bracket_1"
+    ]
+   },
+   "+y": {
+    "윗판": [
+     3,
+     "side_panel_L",
+     "top_panel"
+    ],
+    "뒤판": [
+     3,
+     "side_panel_L",
+     "rear_panel"
+    ],
+    "뒤칸막이": [
+     555,
+     "side_panel_L",
+     "rear_bulkhead"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "윗판": [
+     3,
+     "side_panel_L",
+     "top_panel"
+    ]
+   }
+  },
+  "오른옆판": {
+   "-x": {
+    "바닥": [
+     3,
+     "side_panel_R",
+     "base_pan"
+    ],
+    "앞칸막이": [
+     3,
+     "side_panel_R",
+     "front_bulkhead"
+    ],
+    "뒤칸막이": [
+     3,
+     "side_panel_R",
+     "rear_bulkhead"
+    ],
+    "HP모듈": [
+     3,
+     "side_panel_R",
+     "hp_pallet"
+    ],
+    "보조팬": [
+     15,
+     "side_panel_R",
+     "aux_fan_120"
+    ],
+    "모터받침": [
+     19,
+     "side_panel_R",
+     "drive_bracket"
+    ],
+    "뒤판": [
+     23,
+     "side_panel_R",
+     "rb_standoff_3"
+    ],
+    "드럼모터": [
+     27,
+     "side_panel_R",
+     "drum_motor"
+    ],
+    "드럼": [
+     31,
+     "side_panel_R",
+     "drum_shell"
+    ],
+    "뒤덕트": [
+     31,
+     "side_panel_R",
+     "rear_duct"
+    ],
+    "앞판+문": [
+     43,
+     "side_panel_R",
+     "hinge_reinf_1"
+    ],
+    "아이들러": [
+     47,
+     "side_panel_R",
+     "idler_arm"
+    ],
+    "카세트": [
+     147,
+     "side_panel_R",
+     "plinth_filter_cassette"
+    ],
+    "모듈덮개": [
+     147,
+     "side_panel_R",
+     "hp_module_upper"
+    ],
+    "송풍기": [
+     155,
+     "side_panel_R",
+     "fan_housing_rear"
+    ],
+    "베어링": [
+     279,
+     "side_panel_R",
+     "bearing_6204"
+    ],
+    "스냅링": [
+     287,
+     "side_panel_R",
+     "circlip_DIN471_20"
+    ],
+    "물통": [
+     455,
+     "side_panel_R",
+     "water_tank"
+    ],
+    "펌프": [
+     455,
+     "side_panel_R",
+     "condensate_pump"
+    ],
+    "전기함덮개": [
+     463,
+     "side_panel_R",
+     "ebox_lid"
+    ],
+    "전기함": [
+     467,
+     "side_panel_R",
+     "ebox"
+    ],
+    "주기판": [
+     471,
+     "side_panel_R",
+     "main_pcb"
+    ],
+    "방열팬": [
+     471,
+     "side_panel_R",
+     "ipm_fan_duct"
+    ],
+    "왼옆판": [
+     571,
+     "side_panel_R",
+     "side_panel_L"
+    ]
+   },
+   "+x": {},
+   "-y": {
+    "윗판": [
+     3,
+     "side_panel_R",
+     "top_panel"
+    ],
+    "앞판+문": [
+     3,
+     "side_panel_R",
+     "front_panel"
+    ],
+    "HP모듈": [
+     3,
+     "side_panel_R",
+     "aux_condenser"
+    ],
+    "보조팬": [
+     51,
+     "side_panel_R",
+     "aux_fan_120"
+    ],
+    "뒤칸막이": [
+     63,
+     "side_panel_R",
+     "rear_bulkhead"
+    ],
+    "앞칸막이": [
+     547,
+     "side_panel_R",
+     "roller_bracket_2"
+    ]
+   },
+   "+y": {
+    "윗판": [
+     3,
+     "side_panel_R",
+     "top_panel"
+    ],
+    "뒤판": [
+     3,
+     "side_panel_R",
+     "rear_panel"
+    ],
+    "HP모듈": [
+     95,
+     "side_panel_R",
+     "cmp_terminal_cover"
+    ],
+    "뒤칸막이": [
+     555,
+     "side_panel_R",
+     "rear_bulkhead"
+    ],
+    "보조팬": [
+     563,
+     "side_panel_R",
+     "aux_fan_120"
+    ]
+   },
+   "-z": {
+    "FLOOR": 0
+   },
+   "+z": {
+    "윗판": [
+     3,
+     "side_panel_R",
+     "top_panel"
+    ]
+   }
+  }
+ },
+ "fast": {
+  "scr_fbh_L_300": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 2991,
+     "오른옆판": 2991,
+     "앞칸막이": 54262
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fbh_R_300": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 2991,
+     "오른옆판": 2991,
+     "앞칸막이": 54262
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fbh_L_450": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "앞판+문": 59343,
+     "앞칸막이": 38031
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fbh_R_450": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "앞판+문": 59343,
+     "앞칸막이": 38031
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_sL_base_100": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "바닥": 55396,
+     "왼옆판": 2047,
+     "오른옆판": 2047,
+     "카세트": 40780,
+     "주기판": 58461,
+     "전기함": 12673,
+     "HP모듈": 142625
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_sR_base_100": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "바닥": 55396,
+     "왼옆판": 2047,
+     "오른옆판": 2047,
+     "카세트": 40780,
+     "주기판": 58461,
+     "전기함": 12673,
+     "HP모듈": 142625
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_sL_base_320": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "바닥": 58396,
+     "왼옆판": 2047,
+     "오른옆판": 2047,
+     "펌프": 31087,
+     "HP모듈": 116143
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_sR_base_320": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "바닥": 58396,
+     "왼옆판": 2047,
+     "오른옆판": 2047,
+     "펌프": 31087,
+     "HP모듈": 116143
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_sL_base_540": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "바닥": 61520,
+     "왼옆판": 2047,
+     "오른옆판": 2047,
+     "송풍기": 16305,
+     "HP모듈": 82547
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_sR_base_540": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "바닥": 61520,
+     "왼옆판": 2047,
+     "오른옆판": 2047,
+     "송풍기": 16305,
+     "HP모듈": 82547
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbh_L_380": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "뒤판": 154,
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "드럼": 364452,
+     "뒤칸막이": 57078,
+     "뒤덕트": 15083
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbh_R_380": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "뒤판": 154,
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "드럼": 364452,
+     "뒤칸막이": 57078,
+     "뒤덕트": 15083
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbh_L_600": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "드럼": 424770,
+     "뒤칸막이": 57437,
+     "뒤덕트": 17788
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbh_R_600": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "드럼": 424770,
+     "뒤칸막이": 57437,
+     "뒤덕트": 17788
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbh_L_820": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "윗판": 17329,
+     "왼옆판": 2955,
+     "오른옆판": 2955,
+     "드럼": 10447,
+     "뒤칸막이": 74548,
+     "뒤덕트": 3463
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbh_R_820": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "윗판": 17329,
+     "왼옆판": 2955,
+     "오른옆판": 2955,
+     "드럼": 10447,
+     "뒤칸막이": 74548,
+     "뒤덕트": 3463
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fbh_L_600": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "앞판+문": 61020,
+     "앞칸막이": 37649
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fbh_R_600": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "앞판+문": 61020,
+     "앞칸막이": 37649
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fbh_L_740": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "물통": 245254,
+     "앞칸막이": 66072
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fbh_R_740": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "오른옆판": 3014,
+     "물통": 245254,
+     "앞칸막이": 66072
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_L_150": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 1940,
+     "왼옆판": 36165,
+     "앞판+문": 1954,
+     "뒤칸막이": 3908,
+     "전기함덮개": 8857,
+     "전기함": 7724
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_R_150": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 1601,
+     "오른옆판": 36164,
+     "앞판+문": 1954,
+     "드럼모터": 33961,
+     "모터받침": 3228,
+     "보조팬": 11072,
+     "HP모듈": 62532
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_L_450": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 1940,
+     "왼옆판": 35325,
+     "앞판+문": 1954,
+     "앞칸막이": 4387,
+     "드럼": 4662,
+     "뒤칸막이": 5840,
+     "뒤덕트": 133
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_R_450": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 1940,
+     "오른옆판": 35324,
+     "앞판+문": 1954,
+     "앞칸막이": 4387,
+     "드럼": 4662,
+     "뒤칸막이": 5840,
+     "뒤덕트": 141
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_L_750": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 1940,
+     "왼옆판": 35510,
+     "앞판+문": 1093,
+     "물통": 99209,
+     "앞칸막이": 86983,
+     "뒤칸막이": 5840
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_R_750": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 1940,
+     "오른옆판": 35509,
+     "앞판+문": 1880,
+     "앞칸막이": 3775,
+     "뒤칸막이": 5840
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_base_150": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "바닥": 58707,
+     "뒤판": 2047,
+     "앞판+문": 1810,
+     "카세트": 8976,
+     "송풍기": 16384,
+     "펌프": 24990,
+     "주기판": 3708,
+     "방열팬": 7,
+     "전기함": 12934,
+     "HP모듈": 140157
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_base_450": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "바닥": 56161,
+     "뒤판": 2047,
+     "앞판+문": 1810,
+     "카세트": 8924,
+     "모터받침": 5067,
+     "보조팬": 1092,
+     "HP모듈": 139790
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_base_247": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "바닥": 61292,
+     "뒤판": 3097,
+     "앞판+문": 1253,
+     "카세트": 19218,
+     "송풍기": 24584,
+     "HP모듈": 134340
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rp_base_353": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "바닥": 55319,
+     "뒤판": 3097,
+     "앞판+문": 1253,
+     "카세트": 19216,
+     "HP모듈": 134340
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "bolt_roller_1": {
+   "tool": {
+    "앞판+문": 121
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 543,
+     "앞판+문": 5005
+    },
+    "+x": {
+     "오른옆판": 543,
+     "앞판+문": 22678
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 12019,
+     "드럼": 14790,
+     "뒤칸막이": 4543,
+     "뒤덕트": 3104
+    },
+    "+z": {
+     "윗판": 1529,
+     "앞판+문": 49793,
+     "물통": 71963
+    }
+   }
+  },
+  "scr_rbr_1_a": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 3744
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 25081
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 14179,
+     "뒤칸막이": 4563
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 22640,
+     "물통": 89084
+    }
+   }
+  },
+  "scr_rbr_1_b": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 5030
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 23796
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 5125,
+     "앞판+문": 3028,
+     "앞칸막이": 10704,
+     "뒤칸막이": 5189
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 45488,
+     "물통": 91062
+    }
+   }
+  },
+  "scr_rbr_1_a2": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 2428
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 26398
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 6075,
+     "앞판+문": 3028,
+     "앞칸막이": 11970,
+     "뒤칸막이": 5833
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 17761,
+     "물통": 91522
+    }
+   }
+  },
+  "scr_rbr_1_b2": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 6256
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 22570
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 6075,
+     "앞판+문": 3028,
+     "앞칸막이": 6507,
+     "드럼": 5609,
+     "뒤칸막이": 5191,
+     "뒤덕트": 172,
+     "모듈덮개": 6580,
+     "HP모듈": 1421
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 59998,
+     "물통": 70516
+    }
+   }
+  },
+  "bolt_roller_2": {
+   "tool": {
+    "앞판+문": 121
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 543,
+     "앞판+문": 22678
+    },
+    "+x": {
+     "오른옆판": 543,
+     "앞판+문": 5005
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 12019,
+     "드럼": 14790,
+     "뒤칸막이": 2647,
+     "뒤덕트": 3090,
+     "모터받침": 2644,
+     "아이들러": 3590,
+     "HP모듈": 1502
+    },
+    "+z": {
+     "윗판": 1529,
+     "앞판+문": 48485
+    }
+   }
+  },
+  "scr_rbr_gus_1_285": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 2987,
+     "오른옆판": 2987,
+     "앞칸막이": 80943,
+     "드럼": 8899,
+     "모듈덮개": 263
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbr_gus_1_318": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 2991,
+     "오른옆판": 2991,
+     "앞칸막이": 70993,
+     "드럼": 5586
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbr_gus_2_285": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 2987,
+     "오른옆판": 2987,
+     "앞칸막이": 80943,
+     "드럼": 8899,
+     "모듈덮개": 263
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbr_gus_2_318": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 2991,
+     "오른옆판": 2991,
+     "앞칸막이": 70993,
+     "드럼": 5586
+    },
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_bhr_1": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 5306,
+     "앞판+문": 11356,
+     "드럼": 52996,
+     "베어링": 2666,
+     "뒤칸막이": 30588,
+     "뒤덕트": 16905
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_bhr_2": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 5289,
+     "앞판+문": 11356,
+     "드럼": 52996,
+     "베어링": 2661,
+     "뒤칸막이": 30962,
+     "뒤덕트": 16828
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_bhr_3": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 5289,
+     "앞판+문": 11356,
+     "드럼": 52996,
+     "베어링": 2661,
+     "뒤칸막이": 30962,
+     "뒤덕트": 16828
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_drv_480": {
+   "tool": {
+    "드럼모터": 9
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "모터받침": 5466,
+     "HP모듈": 25849
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼모터": 162798,
+     "모터받침": 16473,
+     "HP모듈": 541
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "드럼모터": 2481,
+     "모터받침": 9206,
+     "HP모듈": 160495
+    },
+    "+y": {
+     "뒤판": 2214,
+     "드럼모터": 112734,
+     "모터받침": 395,
+     "보조팬": 22417,
+     "HP모듈": 124629
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 6328,
+     "드럼모터": 72722,
+     "모터받침": 36899,
+     "아이들러": 18934,
+     "모듈덮개": 997,
+     "HP모듈": 18510
+    }
+   }
+  },
+  "bolt_bh_1": {
+   "tool": {
+    "드럼": 1309
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 2289
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 2289
+    },
+    "-y": {
+     "앞판+문": 11356
+    },
+    "+y": {
+     "뒤판": 5908,
+     "드럼": 52996,
+     "베어링": 3330,
+     "뒤칸막이": 31491,
+     "뒤덕트": 16497
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 5967
+    }
+   }
+  },
+  "bolt_bh_2": {
+   "tool": {
+    "드럼": 1309
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 2289
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 2289
+    },
+    "-y": {
+     "앞판+문": 11356
+    },
+    "+y": {
+     "뒤판": 5908,
+     "드럼": 52996,
+     "베어링": 3330,
+     "뒤칸막이": 31491,
+     "뒤덕트": 16497
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 5967
+    }
+   }
+  },
+  "bolt_bh_3": {
+   "tool": {
+    "드럼": 1309
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 2289
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 2289
+    },
+    "-y": {
+     "앞판+문": 11356
+    },
+    "+y": {
+     "뒤판": 5879,
+     "드럼": 52996,
+     "베어링": 3330,
+     "뒤칸막이": 32136,
+     "뒤덕트": 16497
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 5967
+    }
+   }
+  },
+  "bolt_bh_4": {
+   "tool": {
+    "드럼": 1309
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 2289
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 2289
+    },
+    "-y": {
+     "앞판+문": 11356
+    },
+    "+y": {
+     "뒤판": 5879,
+     "드럼": 52996,
+     "베어링": 3330,
+     "뒤칸막이": 32136,
+     "뒤덕트": 16497
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 5967
+    }
+   }
+  },
+  "scr_rbr_2_a": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 23796
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 5030
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 10704,
+     "뒤칸막이": 147,
+     "모터받침": 9801,
+     "아이들러": 16176,
+     "HP모듈": 8370
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 44044
+    }
+   }
+  },
+  "scr_rbr_2_b": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 25081
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 3744
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 14179,
+     "뒤칸막이": 947,
+     "모터받침": 3855,
+     "아이들러": 1316,
+     "HP모듈": 2580
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 23157
+    }
+   }
+  },
+  "scr_rbr_2_b2": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 26398
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 2428
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 11970,
+     "뒤칸막이": 105,
+     "모터받침": 6398,
+     "HP모듈": 26835
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 23799
+    }
+   }
+  },
+  "scr_rbr_2_a2": {
+   "tool": {
+    "앞판+문": 45
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 658,
+     "앞판+문": 22570
+    },
+    "+x": {
+     "오른옆판": 658,
+     "앞판+문": 6256
+    },
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 6507,
+     "드럼": 5608,
+     "뒤칸막이": 2923,
+     "뒤덕트": 15480,
+     "송풍기": 804,
+     "모터받침": 7059,
+     "아이들러": 15936,
+     "모듈덮개": 14302,
+     "HP모듈": 4463
+    },
+    "+z": {
+     "윗판": 1685,
+     "앞판+문": 59577
+    }
+   }
+  },
+  "scr_drv_570": {
+   "tool": {
+    "드럼모터": 9
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼모터": 162798,
+     "모터받침": 21550,
+     "HP모듈": 25849
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 11819,
+     "앞판+문": 2940,
+     "드럼모터": 2481,
+     "모터받침": 7660,
+     "HP모듈": 160600
+    },
+    "+y": {
+     "뒤판": 1976,
+     "오른옆판": 7429,
+     "드럼모터": 112734,
+     "모터받침": 395,
+     "보조팬": 22222,
+     "HP모듈": 116439
+    },
+    "+z": {
+     "윗판": 2940,
+     "오른옆판": 22067,
+     "드럼": 9878,
+     "드럼모터": 72722,
+     "모터받침": 23241,
+     "아이들러": 635,
+     "HP모듈": 866
+    }
+   }
+  },
+  "scr_cradle_500": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼모터": 5751,
+     "모터받침": 253,
+     "HP모듈": 22713
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼모터": 37912,
+     "모터받침": 958,
+     "HP모듈": 617
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "드럼모터": 230898,
+     "모터받침": 11694,
+     "HP모듈": 317725
+    },
+    "+y": {
+     "뒤판": 1653,
+     "보조팬": 23167,
+     "HP모듈": 140062
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 14481,
+     "드럼모터": 40411
+    }
+   }
+  },
+  "scr_cradle_550": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼모터": 37912,
+     "모터받침": 958,
+     "HP모듈": 22713
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼모터": 5751,
+     "모터받침": 253,
+     "HP모듈": 617
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "드럼모터": 230898,
+     "모터받침": 10369,
+     "HP모듈": 317801
+    },
+    "+y": {
+     "뒤판": 1535,
+     "보조팬": 22911,
+     "HP모듈": 140062
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 12517,
+     "드럼모터": 40411,
+     "HP모듈": 131
+    }
+   }
+  },
+  "scr_mot_1": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "HP모듈": 352847
+    },
+    "+x": {
+     "오른옆판": 3028
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "HP모듈": 375814
+    },
+    "+y": {
+     "뒤판": 1354,
+     "드럼모터": 278335,
+     "모터받침": 10164,
+     "보조팬": 15128,
+     "HP모듈": 140062
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 12676,
+     "HP모듈": 17760
+    }
+   }
+  },
+  "scr_lift_90_200": {
+   "tool": {
+    "윗판": 50
+   },
+   "arm": {
+    "-x": {
+     "윗판": 11048,
+     "왼옆판": 782
+    },
+    "+x": {
+     "윗판": 11048,
+     "오른옆판": 782
+    },
+    "-y": {
+     "윗판": 7498
+    },
+    "+y": {
+     "윗판": 16579,
+     "뒤판": 380,
+     "뒤칸막이": 1253
+    },
+    "+z": {}
+   }
+  },
+  "scr_lift_90_470": {
+   "tool": {
+    "윗판": 50
+   },
+   "arm": {
+    "-x": {
+     "윗판": 11048,
+     "왼옆판": 782
+    },
+    "+x": {
+     "윗판": 11048,
+     "오른옆판": 782
+    },
+    "-y": {
+     "윗판": 17714
+    },
+    "+y": {
+     "윗판": 6363,
+     "뒤판": 380,
+     "뒤칸막이": 1253
+    },
+    "+z": {}
+   }
+  },
+  "scr_lift_210_200": {
+   "tool": {
+    "왼옆판": 14
+   },
+   "arm": {
+    "-x": {},
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 5983
+    },
+    "-y": {
+     "왼옆판": 10661,
+     "앞판+문": 1590,
+     "앞칸막이": 3895
+    },
+    "+y": {
+     "뒤판": 1590,
+     "왼옆판": 24838,
+     "뒤칸막이": 5033
+    },
+    "+z": {
+     "윗판": 1590,
+     "왼옆판": 27775,
+     "물통": 19853,
+     "앞칸막이": 34492,
+     "드럼": 1838
+    }
+   }
+  },
+  "scr_lift_210_470": {
+   "tool": {
+    "왼옆판": 14
+   },
+   "arm": {
+    "-x": {},
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 5975
+    },
+    "-y": {
+     "왼옆판": 25715,
+     "앞판+문": 1590,
+     "앞칸막이": 3895
+    },
+    "+y": {
+     "뒤판": 1590,
+     "왼옆판": 9783,
+     "뒤칸막이": 5033
+    },
+    "+z": {
+     "윗판": 1590,
+     "왼옆판": 27775,
+     "물통": 13879,
+     "앞칸막이": 30538,
+     "드럼": 1838
+    }
+   }
+  },
+  "scr_mot_2": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "HP모듈": 352847
+    },
+    "+x": {
+     "오른옆판": 3028
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "HP모듈": 374560
+    },
+    "+y": {
+     "뒤판": 1442,
+     "드럼모터": 278335,
+     "모터받침": 10191,
+     "보조팬": 15127,
+     "HP모듈": 140062
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 14177,
+     "HP모듈": 791
+    }
+   }
+  },
+  "scr_mot_3": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "펌프": 9851,
+     "HP모듈": 352847
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 233
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "HP모듈": 351715
+    },
+    "+y": {
+     "뒤판": 1563,
+     "드럼모터": 275463,
+     "모터받침": 10191,
+     "보조팬": 21816,
+     "HP모듈": 140062
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 14177,
+     "HP모듈": 791
+    }
+   }
+  },
+  "scr_mot_4": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "펌프": 9851,
+     "HP모듈": 352847
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 233
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "HP모듈": 351783
+    },
+    "+y": {
+     "뒤판": 1455,
+     "드럼모터": 275463,
+     "모터받침": 10164,
+     "보조팬": 21681,
+     "HP모듈": 140062
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 12676,
+     "HP모듈": 17760
+    }
+   }
+  },
+  "bolt_idler_pivot": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼모터": 2894,
+     "모듈덮개": 18882,
+     "HP모듈": 24559
+    },
+    "+x": {
+     "오른옆판": 3028
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "드럼모터": 3424,
+     "모터받침": 11166,
+     "아이들러": 2192,
+     "HP모듈": 355417
+    },
+    "+y": {
+     "뒤판": 2631,
+     "보조팬": 7704,
+     "HP모듈": 128149
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 12615,
+     "HP모듈": 4886
+    }
+   }
+  },
+  "scr_lift_330_200": {
+   "tool": {
+    "오른옆판": 14
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 5983
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 10661,
+     "앞판+문": 1590,
+     "앞칸막이": 3895
+    },
+    "+y": {
+     "뒤판": 1590,
+     "오른옆판": 24837,
+     "뒤칸막이": 5033
+    },
+    "+z": {
+     "윗판": 1590,
+     "오른옆판": 27775,
+     "드럼": 1838
+    }
+   }
+  },
+  "scr_lift_330_470": {
+   "tool": {
+    "오른옆판": 14
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 5975
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 25715,
+     "앞판+문": 1590,
+     "앞칸막이": 3895
+    },
+    "+y": {
+     "뒤판": 1590,
+     "오른옆판": 9783,
+     "뒤칸막이": 5033
+    },
+    "+z": {
+     "윗판": 1590,
+     "오른옆판": 27775,
+     "드럼": 1838
+    }
+   }
+  },
+  "bolt_cmp_1": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "카세트": 111863,
+     "전기함덮개": 5587,
+     "방열팬": 2111,
+     "전기함": 7420,
+     "HP모듈": 990159
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 184451
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "HP모듈": 131334
+    },
+    "+y": {
+     "뒤판": 2309,
+     "드럼모터": 155772,
+     "모터받침": 12035,
+     "보조팬": 14625,
+     "HP모듈": 118403
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 6079,
+     "모듈덮개": 1496,
+     "HP모듈": 67936
+    }
+   }
+  },
+  "bolt_cmp_2": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "카세트": 255558,
+     "전기함덮개": 5587,
+     "방열팬": 3987,
+     "전기함": 7420,
+     "HP모듈": 742300
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 7712,
+     "앞판+문": 2376,
+     "HP모듈": 65974
+    },
+    "+y": {
+     "뒤판": 1809,
+     "오른옆판": 24554,
+     "드럼모터": 93107,
+     "모터받침": 4868,
+     "보조팬": 12975,
+     "HP모듈": 83329
+    },
+    "+z": {
+     "윗판": 2376,
+     "오른옆판": 36342,
+     "드럼": 6486,
+     "HP모듈": 67166
+    }
+   }
+  },
+  "bolt_cmp_3": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "카세트": 15142,
+     "전기함덮개": 4560,
+     "전기함": 12451,
+     "HP모듈": 22713
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 38148
+    },
+    "-y": {
+     "앞판+문": 3028
+    },
+    "+y": {
+     "뒤판": 1631,
+     "드럼모터": 314228,
+     "모터받침": 9900,
+     "보조팬": 16500,
+     "HP모듈": 352664
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 617,
+     "앞칸막이": 60774,
+     "HP모듈": 65874
+    }
+   }
+  },
+  "scr_mod_141_25": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3342,
+     "앞판+문": 5169,
+     "전기함": 5856
+    },
+    "+x": {
+     "오른옆판": 3342,
+     "앞판+문": 6567,
+     "카세트": 41959,
+     "HP모듈": 16646
+    },
+    "-y": {
+     "앞판+문": 2467,
+     "카세트": 2296,
+     "HP모듈": 998
+    },
+    "+y": {
+     "뒤판": 2868,
+     "카세트": 11296,
+     "송풍기": 26657,
+     "펌프": 32155,
+     "전기함덮개": 543,
+     "주기판": 4508,
+     "방열팬": 1971,
+     "전기함": 16343,
+     "HP모듈": 117347
+    },
+    "+z": {
+     "윗판": 3548,
+     "앞판+문": 55936,
+     "물통": 258204,
+     "카세트": 13703,
+     "앞칸막이": 7985,
+     "전기함덮개": 817,
+     "전기함": 1964,
+     "모듈덮개": 2885,
+     "HP모듈": 19233
+    }
+   }
+  },
+  "scr_mod_141_270": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "전기함": 3759,
+     "HP모듈": 6
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 1026445
+    },
+    "-y": {
+     "앞판+문": 2467,
+     "카세트": 15185,
+     "전기함덮개": 543,
+     "주기판": 4508,
+     "방열팬": 1971,
+     "전기함": 16343,
+     "HP모듈": 57625
+    },
+    "+y": {
+     "뒤판": 2868,
+     "송풍기": 26657,
+     "펌프": 32155,
+     "HP모듈": 66339
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 16939,
+     "앞칸막이": 27963,
+     "드럼": 5665,
+     "전기함덮개": 162,
+     "전기함": 643,
+     "모듈덮개": 3888,
+     "HP모듈": 125377
+    }
+   }
+  },
+  "scr_mod_464_500": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "HP모듈": 22713
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼모터": 45130,
+     "모터받침": 1450,
+     "HP모듈": 601
+    },
+    "-y": {
+     "앞판+문": 2691,
+     "카세트": 11004,
+     "드럼모터": 55441,
+     "모터받침": 9621,
+     "HP모듈": 99983
+    },
+    "+y": {
+     "뒤판": 2663,
+     "보조팬": 19669,
+     "HP모듈": 88088
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 5776,
+     "드럼모터": 5319,
+     "모듈덮개": 4051,
+     "HP모듈": 27666
+    }
+   }
+  },
+  "scr_mod_464_60": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "카세트": 15142,
+     "전기함덮개": 250,
+     "주기판": 7366,
+     "전기함": 11434,
+     "HP모듈": 22713
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 93318
+    },
+    "-y": {
+     "앞판+문": 2691,
+     "카세트": 4206,
+     "HP모듈": 7981
+    },
+    "+y": {
+     "뒤판": 2664,
+     "카세트": 5567,
+     "드럼모터": 59057,
+     "모터받침": 9621,
+     "보조팬": 19417,
+     "HP모듈": 102613
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 17114,
+     "카세트": 10263,
+     "앞칸막이": 53539,
+     "모듈덮개": 3623,
+     "HP모듈": 27256
+    }
+   }
+  },
+  "scr_mod_464_250": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "전기함덮개": 41,
+     "전기함": 10012,
+     "HP모듈": 1077058
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 455
+    },
+    "-y": {
+     "앞판+문": 2691,
+     "카세트": 11002,
+     "HP모듈": 62159
+    },
+    "+y": {
+     "뒤판": 2664,
+     "드럼모터": 59057,
+     "모터받침": 9621,
+     "보조팬": 19417,
+     "HP모듈": 88088
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 5776,
+     "모듈덮개": 3649,
+     "HP모듈": 125746
+    }
+   }
+  },
+  "scr_pal_592_46": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "카세트": 15142,
+     "전기함덮개": 92,
+     "주기판": 1954,
+     "전기함": 10103,
+     "HP모듈": 28815
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 2837,
+     "앞판+문": 1954
+    },
+    "+y": {
+     "뒤판": 1615,
+     "오른옆판": 32469,
+     "드럼모터": 31384,
+     "모터받침": 3228,
+     "보조팬": 17938,
+     "HP모듈": 62532
+    },
+    "+z": {
+     "윗판": 1954,
+     "오른옆판": 40932,
+     "앞칸막이": 36528
+    }
+   }
+  },
+  "scr_pal_592_178": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "전기함덮개": 110,
+     "방열팬": 4242,
+     "전기함": 7571,
+     "HP모듈": 1066526
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 9975,
+     "앞판+문": 1954,
+     "HP모듈": 36253
+    },
+    "+y": {
+     "뒤판": 1615,
+     "오른옆판": 25332,
+     "드럼모터": 31384,
+     "모터받침": 3228,
+     "보조팬": 17938,
+     "HP모듈": 62532
+    },
+    "+z": {
+     "윗판": 1954,
+     "오른옆판": 41002,
+     "드럼": 4033,
+     "HP모듈": 942
+    }
+   }
+  },
+  "scr_pal_462_44": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "카세트": 15142,
+     "전기함덮개": 83,
+     "주기판": 1297,
+     "전기함": 9869,
+     "HP모듈": 18679
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 22200
+    },
+    "-y": {
+     "앞판+문": 2605,
+     "카세트": 3496,
+     "HP모듈": 4846
+    },
+    "+y": {
+     "뒤판": 2714,
+     "카세트": 7762,
+     "드럼모터": 46736,
+     "모터받침": 9167,
+     "보조팬": 19146,
+     "HP모듈": 107832
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 32922,
+     "카세트": 11890,
+     "앞칸막이": 23045,
+     "모듈덮개": 4257,
+     "HP모듈": 27338
+    }
+   }
+  },
+  "scr_pal_520_186": {
+   "tool": {
+    "HP모듈": 530
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "전기함덮개": 110,
+     "방열팬": 2808,
+     "전기함": 7571,
+     "HP모듈": 965181
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 33532
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "HP모듈": 362102
+    },
+    "+y": {
+     "뒤판": 1389,
+     "드럼모터": 292896,
+     "모터받침": 9917,
+     "보조팬": 14765,
+     "HP모듈": 140062
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 16983,
+     "HP모듈": 245297
+    }
+   }
+  },
+  "scr_palaux_599": {
+   "tool": {
+    "HP모듈": 1034
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "뒤칸막이": 3516,
+     "송풍기": 33026,
+     "보조팬": 35257,
+     "HP모듈": 232021
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 31636,
+     "앞판+문": 2194,
+     "드럼모터": 50005,
+     "모터받침": 4130,
+     "보조팬": 19201,
+     "HP모듈": 55229
+    },
+    "+y": {
+     "뒤판": 1738,
+     "오른옆판": 2502,
+     "HP모듈": 58096
+    },
+    "+z": {
+     "윗판": 2194,
+     "뒤판": 3854,
+     "오른옆판": 39128,
+     "뒤칸막이": 41420,
+     "뒤덕트": 9347,
+     "보조팬": 18875,
+     "HP모듈": 133321
+    }
+   }
+  },
+  "scr_lid_158_120": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "앞칸막이": 10890,
+     "드럼": 2448
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "앞칸막이": 12159,
+     "드럼": 3566,
+     "HP모듈": 1024
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11716,
+     "드럼": 1810
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 43025,
+     "뒤칸막이": 17227,
+     "뒤덕트": 24611
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 11063,
+     "앞칸막이": 19710,
+     "드럼": 2428
+    }
+   }
+  },
+  "scr_lid_158_330": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 2768
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 3915,
+     "HP모듈": 9902
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11716,
+     "드럼": 8177
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 43025,
+     "뒤칸막이": 17227,
+     "뒤덕트": 24611
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 11063,
+     "앞칸막이": 19710,
+     "드럼": 2690
+    }
+   }
+  },
+  "scr_lid_158_430": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 2768
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 3915,
+     "HP모듈": 8207
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11716,
+     "드럼": 11795
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 43025,
+     "뒤칸막이": 17227,
+     "뒤덕트": 24611
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 11063,
+     "앞칸막이": 19710,
+     "드럼": 2690
+    }
+   }
+  },
+  "scr_lid_158_535": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 20371,
+     "뒤칸막이": 6106
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 270913,
+     "뒤칸막이": 19591,
+     "HP모듈": 700
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11716,
+     "드럼": 15595
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 36879,
+     "뒤칸막이": 17227,
+     "뒤덕트": 24611
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 379947,
+     "뒤칸막이": 11656
+    }
+   }
+  },
+  "scr_lid_447_120": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "앞칸막이": 12376,
+     "드럼": 3727
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "앞칸막이": 10890,
+     "드럼": 2246,
+     "HP모듈": 1024
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11433,
+     "드럼": 1873
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 40548,
+     "뒤칸막이": 17233,
+     "뒤덕트": 25178,
+     "HP모듈": 80
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞칸막이": 5565,
+     "드럼": 2459
+    }
+   }
+  },
+  "scr_lid_447_330": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 4077
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 2542,
+     "HP모듈": 9902
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11433,
+     "드럼": 8579,
+     "HP모듈": 80
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 40548,
+     "뒤칸막이": 17233,
+     "뒤덕트": 25178
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 2725
+    }
+   }
+  },
+  "scr_lid_447_430": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 4077
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 2542,
+     "HP모듈": 8207
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11433,
+     "드럼": 12375,
+     "HP모듈": 80
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 40548,
+     "뒤칸막이": 17233,
+     "뒤덕트": 25178
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 2725
+    }
+   }
+  },
+  "scr_lid_447_535": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 274902,
+     "뒤칸막이": 20704
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 17046,
+     "뒤칸막이": 4806,
+     "HP모듈": 700
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 11433,
+     "드럼": 16361,
+     "HP모듈": 80
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 34755,
+     "뒤칸막이": 17233,
+     "뒤덕트": 25178
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 377046,
+     "뒤칸막이": 12811
+    }
+   }
+  },
+  "scr_lid_220_537": {
+   "tool": {
+    "드럼": 24
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 74672,
+     "뒤칸막이": 17804
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 220767,
+     "뒤칸막이": 17913,
+     "HP모듈": 700
+    },
+    "-y": {
+     "앞판+문": 6411,
+     "앞칸막이": 11428,
+     "드럼": 24
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 37855,
+     "뒤칸막이": 5432,
+     "뒤덕트": 17351
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 414732,
+     "뒤칸막이": 10624
+    }
+   }
+  },
+  "scr_fanmot_0": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 3028,
+     "카세트": 60567,
+     "송풍기": 69184,
+     "HP모듈": 293373
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fanmot_1": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 3028,
+     "카세트": 59455,
+     "송풍기": 69199,
+     "HP모듈": 293373
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_fanmot_2": {
+   "tool": {
+    "뒤판": 157
+   },
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 5566,
+     "카세트": 60567,
+     "송풍기": 69199,
+     "HP모듈": 293373
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_duct_0": {
+   "tool": {
+    "뒤판": 40
+   },
+   "arm": {
+    "-x": {
+     "뒤판": 26551,
+     "왼옆판": 1566,
+     "뒤칸막이": 9199,
+     "뒤덕트": 77740
+    },
+    "+x": {},
+    "-y": {
+     "뒤판": 3023,
+     "오른옆판": 9544,
+     "앞판+문": 3023,
+     "앞칸막이": 32804,
+     "드럼": 28625,
+     "뒤칸막이": 15775,
+     "뒤덕트": 20433
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1834,
+     "뒤판": 15022,
+     "오른옆판": 3472,
+     "뒤덕트": 8028
+    }
+   }
+  },
+  "scr_fan_170": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {},
+    "-z": {},
+    "+z": {
+     "바닥": 4524,
+     "윗판": 3028,
+     "뒤판": 2712,
+     "뒤칸막이": 50671,
+     "뒤덕트": 30897,
+     "송풍기": 27803
+    }
+   }
+  },
+  "scr_fanc_0": {
+   "tool": {
+    "모듈덮개": 16
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 570,
+     "모듈덮개": 10111,
+     "HP모듈": 3138
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 8177,
+     "모듈덮개": 53631,
+     "HP모듈": 3138
+    },
+    "-y": {
+     "앞판+문": 2243,
+     "카세트": 13695,
+     "앞칸막이": 8974,
+     "드럼": 12440,
+     "모듈덮개": 99863,
+     "HP모듈": 138792
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 8193,
+     "뒤칸막이": 3854,
+     "뒤덕트": 5951,
+     "송풍기": 22083,
+     "모듈덮개": 14543,
+     "HP모듈": 4262
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 4856
+    }
+   }
+  },
+  "scr_fanc_1": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼모터": 46459,
+     "HP모듈": 22713
+    },
+    "-y": {
+     "앞판+문": 3028
+    },
+    "+y": {
+     "뒤판": 3028,
+     "송풍기": 22145
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 19557,
+     "앞칸막이": 33056,
+     "드럼": 9714
+    }
+   }
+  },
+  "scr_fanc_2": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼모터": 125081,
+     "모터받침": 2905,
+     "HP모듈": 22713
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "펌프": 52942,
+     "주기판": 21564,
+     "방열팬": 4765,
+     "전기함": 16918,
+     "HP모듈": 39802
+    },
+    "+y": {
+     "뒤판": 2954,
+     "송풍기": 22140,
+     "HP모듈": 3183
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 18952,
+     "앞칸막이": 33483,
+     "드럼": 7946,
+     "모듈덮개": 146,
+     "HP모듈": 7362
+    }
+   }
+  },
+  "scr_duct_1": {
+   "tool": {
+    "뒤판": 40
+   },
+   "arm": {
+    "-x": {
+     "뒤판": 21947,
+     "왼옆판": 1559,
+     "뒤덕트": 49668
+    },
+    "+x": {
+     "뒤판": 8202,
+     "오른옆판": 1559,
+     "뒤덕트": 1035
+    },
+    "-y": {
+     "뒤판": 3028,
+     "앞판+문": 4634,
+     "앞칸막이": 32798,
+     "드럼": 28623,
+     "뒤칸막이": 15757,
+     "뒤덕트": 20385
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1834,
+     "뒤판": 3133
+    }
+   }
+  },
+  "scr_duct_2": {
+   "tool": {
+    "뒤판": 40
+   },
+   "arm": {
+    "-x": {
+     "뒤판": 8202,
+     "왼옆판": 1559,
+     "뒤덕트": 1037
+    },
+    "+x": {
+     "뒤판": 21947,
+     "오른옆판": 1559,
+     "뒤덕트": 49660
+    },
+    "-y": {
+     "뒤판": 3028,
+     "앞판+문": 2560,
+     "물통": 46915,
+     "앞칸막이": 50996,
+     "드럼": 28623,
+     "뒤칸막이": 15757,
+     "뒤덕트": 20384
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1834,
+     "뒤판": 3133
+    }
+   }
+  },
+  "scr_duct_3": {
+   "tool": {
+    "뒤판": 40
+   },
+   "arm": {
+    "-x": {},
+    "+x": {
+     "뒤판": 26551,
+     "오른옆판": 1566,
+     "뒤칸막이": 9199,
+     "뒤덕트": 77740
+    },
+    "-y": {
+     "뒤판": 3023,
+     "왼옆판": 9544,
+     "앞판+문": 8736,
+     "앞칸막이": 32804,
+     "드럼": 28625,
+     "뒤칸막이": 15775,
+     "뒤덕트": 20434
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1834,
+     "뒤판": 15022,
+     "왼옆판": 3472,
+     "뒤덕트": 8034
+    }
+   }
+  },
+  "scr_duct_4": {
+   "tool": {
+    "뒤판": 40
+   },
+   "arm": {
+    "-x": {
+     "뒤판": 8191,
+     "왼옆판": 1566,
+     "뒤덕트": 1038
+    },
+    "+x": {
+     "뒤판": 21961,
+     "오른옆판": 1566,
+     "뒤덕트": 54110,
+     "HP모듈": 1035
+    },
+    "-y": {
+     "뒤판": 3028,
+     "앞판+문": 3028,
+     "앞칸막이": 13755,
+     "드럼": 28623,
+     "뒤칸막이": 15757,
+     "뒤덕트": 20358
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1834,
+     "뒤판": 26940,
+     "뒤덕트": 86443
+    }
+   }
+  },
+  "scr_lid_320_537": {
+   "tool": {
+    "드럼": 23
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 165982,
+     "뒤칸막이": 17913
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 129458,
+     "뒤칸막이": 17913,
+     "HP모듈": 700
+    },
+    "-y": {
+     "앞판+문": 10260,
+     "앞칸막이": 14600
+    },
+    "+y": {
+     "뒤판": 6825,
+     "드럼": 37855,
+     "뒤칸막이": 3132,
+     "뒤덕트": 11356
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 425348,
+     "뒤칸막이": 10116
+    }
+   }
+  },
+  "scr_lid_420_537": {
+   "tool": {
+    "드럼": 26
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 257291,
+     "뒤칸막이": 19604
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "드럼": 38255,
+     "뒤칸막이": 13252,
+     "HP모듈": 700
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "앞칸막이": 12752,
+     "드럼": 8882
+    },
+    "+y": {
+     "뒤판": 3028,
+     "드럼": 36733,
+     "뒤칸막이": 15902,
+     "뒤덕트": 22185
+    },
+    "+z": {
+     "윗판": 3028,
+     "드럼": 399921,
+     "뒤칸막이": 11450
+    }
+   }
+  },
+  "scr_auxb_500": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "뒤칸막이": 3787,
+     "송풍기": 28093,
+     "보조팬": 18231,
+     "HP모듈": 55468
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "보조팬": 27420,
+     "HP모듈": 128191
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "드럼모터": 224458,
+     "모터받침": 11764,
+     "보조팬": 21669,
+     "HP모듈": 316398
+    },
+    "+y": {
+     "뒤판": 1622,
+     "HP모듈": 126813
+    },
+    "+z": {
+     "윗판": 3028,
+     "뒤칸막이": 37999,
+     "뒤덕트": 47995,
+     "보조팬": 28716,
+     "HP모듈": 213585
+    }
+   }
+  },
+  "scr_auxb_550": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "뒤칸막이": 3787,
+     "송풍기": 28093,
+     "보조팬": 27584,
+     "HP모듈": 134515
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "보조팬": 18222,
+     "HP모듈": 49144
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "드럼모터": 224458,
+     "모터받침": 10439,
+     "보조팬": 21414,
+     "HP모듈": 316472
+    },
+    "+y": {
+     "뒤판": 1505,
+     "HP모듈": 126813
+    },
+    "+z": {
+     "윗판": 3028,
+     "뒤판": 4956,
+     "뒤칸막이": 53258,
+     "뒤덕트": 66125,
+     "보조팬": 28602,
+     "HP모듈": 213585
+    }
+   }
+  },
+  "scr_duct_5": {
+   "tool": {
+    "뒤판": 40
+   },
+   "arm": {
+    "-x": {
+     "뒤판": 26992,
+     "왼옆판": 1566,
+     "뒤덕트": 86396
+    },
+    "+x": {
+     "뒤판": 3185,
+     "오른옆판": 1566
+    },
+    "-y": {
+     "뒤판": 3028,
+     "앞판+문": 4856,
+     "앞칸막이": 32828,
+     "드럼": 89727,
+     "뒤칸막이": 15773,
+     "뒤덕트": 20446
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1834,
+     "뒤판": 21909,
+     "뒤덕트": 49659
+    }
+   }
+  },
+  "bolt_hinge_1_58_-20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 32943,
+     "드럼": 45363,
+     "뒤칸막이": 15801,
+     "뒤덕트": 20447
+    },
+    "+z": {}
+   }
+  },
+  "bolt_hinge_1_92_-20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 27640,
+     "드럼": 103160,
+     "뒤칸막이": 14922,
+     "뒤덕트": 24554
+    },
+    "+z": {}
+   }
+  },
+  "bolt_hinge_1_58_20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 34514,
+     "드럼": 41851,
+     "뒤칸막이": 17273,
+     "뒤덕트": 24439
+    },
+    "+z": {}
+   }
+  },
+  "bolt_hinge_1_92_20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 4410,
+     "드럼": 52996,
+     "뒤칸막이": 5783,
+     "뒤덕트": 16459
+    },
+    "+z": {}
+   }
+  },
+  "scr_dleaf_1_130": {
+   "tool": {
+    "앞판+문": 114,
+    "앞칸막이": 27
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "앞판+문": 55381,
+     "앞칸막이": 21179
+    },
+    "+x": {
+     "오른옆판": 3014,
+     "앞칸막이": 21179
+    },
+    "-y": {
+     "앞판+문": 12928,
+     "앞칸막이": 644
+    },
+    "+y": {
+     "뒤판": 3028,
+     "앞칸막이": 646,
+     "드럼": 52996,
+     "뒤칸막이": 2104,
+     "뒤덕트": 11356
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 19175,
+     "앞칸막이": 26740
+    }
+   }
+  },
+  "scr_dleaf_1_150": {
+   "tool": {
+    "앞판+문": 641
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "앞판+문": 52890,
+     "앞칸막이": 21179
+    },
+    "+x": {
+     "오른옆판": 3014,
+     "앞판+문": 262,
+     "앞칸막이": 21179
+    },
+    "-y": {
+     "앞판+문": 16835,
+     "앞칸막이": 620
+    },
+    "+y": {
+     "뒤판": 3028,
+     "앞칸막이": 287,
+     "드럼": 52996,
+     "뒤칸막이": 3485,
+     "뒤덕트": 11356
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 30471,
+     "앞칸막이": 24559
+    }
+   }
+  },
+  "bolt_hinge_2_58_-20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 34437,
+     "드럼": 41851,
+     "뒤칸막이": 17273,
+     "뒤덕트": 24412
+    },
+    "+z": {}
+   }
+  },
+  "bolt_hinge_2_92_-20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 4412,
+     "드럼": 52996,
+     "뒤칸막이": 4716,
+     "뒤덕트": 16317
+    },
+    "+z": {}
+   }
+  },
+  "bolt_hinge_2_58_20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 32890,
+     "드럼": 28778,
+     "뒤칸막이": 15801,
+     "뒤덕트": 20439
+    },
+    "+z": {}
+   }
+  },
+  "bolt_hinge_2_92_20": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 6786,
+     "앞칸막이": 27655,
+     "드럼": 52788,
+     "뒤칸막이": 14922,
+     "뒤덕트": 24617
+    },
+    "+z": {}
+   }
+  },
+  "scr_dleaf_2_130": {
+   "tool": {
+    "앞판+문": 114,
+    "앞칸막이": 27
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "앞판+문": 55381,
+     "앞칸막이": 21202
+    },
+    "+x": {
+     "오른옆판": 3014,
+     "앞칸막이": 21202
+    },
+    "-y": {
+     "앞판+문": 12928,
+     "앞칸막이": 644
+    },
+    "+y": {
+     "뒤판": 3028,
+     "앞칸막이": 645,
+     "드럼": 52996,
+     "뒤칸막이": 2095,
+     "뒤덕트": 11356
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 44,
+     "앞칸막이": 26740
+    }
+   }
+  },
+  "scr_dleaf_2_150": {
+   "tool": {
+    "앞판+문": 641
+   },
+   "arm": {
+    "-x": {
+     "왼옆판": 3014,
+     "앞판+문": 52890,
+     "앞칸막이": 21202
+    },
+    "+x": {
+     "오른옆판": 3014,
+     "앞판+문": 262,
+     "앞칸막이": 21202
+    },
+    "-y": {
+     "앞판+문": 16835,
+     "앞칸막이": 620
+    },
+    "+y": {
+     "뒤판": 3028,
+     "앞칸막이": 288,
+     "드럼": 52996,
+     "뒤칸막이": 3485,
+     "뒤덕트": 11356
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 1751,
+     "앞칸막이": 24559
+    }
+   }
+  },
+  "scr_catch_510": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 11203,
+     "앞칸막이": 28137,
+     "드럼": 52689,
+     "뒤칸막이": 15104,
+     "뒤덕트": 24781
+    },
+    "+z": {}
+   }
+  },
+  "scr_catch_550": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {},
+    "+y": {
+     "뒤판": 3028,
+     "앞판+문": 11203,
+     "앞칸막이": 28101,
+     "드럼": 52689,
+     "뒤칸막이": 15105,
+     "뒤덕트": 24724
+    },
+    "+z": {}
+   }
+  },
+  "scr_ebox_26_46": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "오른옆판": 3028,
+     "카세트": 15142,
+     "전기함덮개": 12,
+     "주기판": 2168,
+     "전기함": 6877,
+     "HP모듈": 28815
+    },
+    "-y": {
+     "왼옆판": 2092,
+     "앞판+문": 2808
+    },
+    "+y": {
+     "뒤판": 2793,
+     "왼옆판": 22511,
+     "뒤칸막이": 3963,
+     "전기함덮개": 69,
+     "주기판": 9320,
+     "방열팬": 2652,
+     "전기함": 14902
+    },
+    "+z": {
+     "윗판": 2808,
+     "왼옆판": 28400,
+     "앞판+문": 1410,
+     "물통": 227930,
+     "앞칸막이": 41741,
+     "전기함덮개": 2169,
+     "전기함": 3685
+    }
+   }
+  },
+  "scr_ebox_130_46": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "전기함덮개": 12,
+     "주기판": 2168,
+     "전기함": 6877
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "카세트": 15142,
+     "HP모듈": 28815
+    },
+    "-y": {
+     "앞판+문": 2911,
+     "카세트": 374,
+     "HP모듈": 4268
+    },
+    "+y": {
+     "뒤판": 2868,
+     "카세트": 543,
+     "송풍기": 26262,
+     "펌프": 40691,
+     "전기함덮개": 69,
+     "주기판": 9320,
+     "방열팬": 2652,
+     "전기함": 14935,
+     "HP모듈": 94977
+    },
+    "+z": {
+     "윗판": 3028,
+     "앞판+문": 25043,
+     "물통": 273024,
+     "카세트": 869,
+     "앞칸막이": 28807,
+     "전기함덮개": 2338,
+     "전기함": 3693,
+     "모듈덮개": 1818,
+     "HP모듈": 23082
+    }
+   }
+  },
+  "scr_ebox_26_234": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "오른옆판": 3028,
+     "전기함덮개": 12,
+     "전기함": 9140,
+     "HP모듈": 809686
+    },
+    "-y": {
+     "왼옆판": 9097,
+     "앞판+문": 2808,
+     "전기함덮개": 69,
+     "주기판": 9320,
+     "방열팬": 2652,
+     "전기함": 14361
+    },
+    "+y": {
+     "뒤판": 2793,
+     "왼옆판": 15506,
+     "뒤칸막이": 3963
+    },
+    "+z": {
+     "윗판": 2808,
+     "왼옆판": 28458,
+     "물통": 32401,
+     "앞칸막이": 50616,
+     "드럼": 8979,
+     "전기함덮개": 2322,
+     "전기함": 3685
+    }
+   }
+  },
+  "scr_ebox_130_234": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "전기함덮개": 12,
+     "전기함": 9137
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "HP모듈": 809686
+    },
+    "-y": {
+     "앞판+문": 2911,
+     "카세트": 1018,
+     "전기함덮개": 69,
+     "주기판": 9320,
+     "방열팬": 2652,
+     "전기함": 14361,
+     "HP모듈": 35975
+    },
+    "+y": {
+     "뒤판": 2868,
+     "송풍기": 26262,
+     "펌프": 40691,
+     "HP모듈": 63270
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 19786,
+     "앞칸막이": 31571,
+     "드럼": 5915,
+     "전기함덮개": 2338,
+     "전기함": 3693,
+     "모듈덮개": 1886,
+     "HP모듈": 34817
+    }
+   }
+  },
+  "scr_eboxlid_60": {
+   "tool": {
+    "왼옆판": 30
+   },
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 3028,
+     "오른옆판": 3028,
+     "카세트": 15142,
+     "전기함덮개": 8512,
+     "전기함": 8926,
+     "HP모듈": 93318
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_eboxlid_220": {
+   "tool": {
+    "왼옆판": 30
+   },
+   "arm": {
+    "-x": {},
+    "+x": {
+     "왼옆판": 3028,
+     "오른옆판": 3028,
+     "전기함덮개": 8666,
+     "전기함": 8926,
+     "HP모듈": 562798
+    },
+    "-y": {},
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_emi_38": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "오른옆판": 3028,
+     "전기함덮개": 61,
+     "전기함": 8337,
+     "HP모듈": 556693
+    },
+    "-y": {
+     "왼옆판": 371,
+     "앞판+문": 3028,
+     "주기판": 12070,
+     "방열팬": 3003,
+     "전기함": 12517
+    },
+    "+y": {
+     "뒤판": 3008,
+     "왼옆판": 371,
+     "뒤칸막이": 3189,
+     "전기함": 3701
+    },
+    "+z": {
+     "윗판": 3028,
+     "왼옆판": 371,
+     "물통": 34655,
+     "앞칸막이": 52472,
+     "드럼": 11306,
+     "전기함덮개": 3694,
+     "전기함": 4262
+    }
+   }
+  },
+  "scr_emi_102": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "전기함덮개": 61,
+     "전기함": 7414
+    },
+    "+x": {
+     "오른옆판": 3028,
+     "전기함덮개": 61,
+     "전기함": 4643,
+     "HP모듈": 556693
+    },
+    "-y": {
+     "앞판+문": 3028,
+     "주기판": 16001,
+     "방열팬": 3212,
+     "전기함": 5887
+    },
+    "+y": {
+     "뒤판": 3028,
+     "송풍기": 18062,
+     "펌프": 24785,
+     "전기함": 3984,
+     "HP모듈": 9083
+    },
+    "+z": {
+     "윗판": 3028,
+     "물통": 18174,
+     "앞칸막이": 27463,
+     "드럼": 16450,
+     "전기함덮개": 3389,
+     "전기함": 3403
+    }
+   }
+  },
+  "scr_rbleg_1": {
+   "tool": {
+    "뒤판": 40,
+    "왼옆판": 36
+   },
+   "arm": {
+    "-x": {},
+    "+x": {
+     "뒤판": 30129,
+     "오른옆판": 1598,
+     "뒤덕트": 42016,
+     "송풍기": 5661,
+     "HP모듈": 259
+    },
+    "-y": {
+     "뒤판": 2219,
+     "왼옆판": 33867,
+     "앞판+문": 2219,
+     "앞칸막이": 6850,
+     "뒤칸막이": 4640
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1363,
+     "뒤판": 19855,
+     "왼옆판": 15926,
+     "뒤덕트": 41
+    }
+   }
+  },
+  "scr_rbleg_2": {
+   "tool": {
+    "뒤판": 40,
+    "왼옆판": 36
+   },
+   "arm": {
+    "-x": {},
+    "+x": {
+     "뒤판": 30129,
+     "오른옆판": 1598,
+     "뒤덕트": 55519,
+     "HP모듈": 1053
+    },
+    "-y": {
+     "뒤판": 6075,
+     "왼옆판": 33848,
+     "앞판+문": 2219,
+     "앞칸막이": 9235,
+     "뒤칸막이": 5809
+    },
+    "+y": {},
+    "+z": {
+     "윗판": 1363,
+     "뒤판": 19242,
+     "왼옆판": 15453,
+     "뒤덕트": 41
+    }
+   }
+  },
+  "scr_rbleg_3": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {
+     "오른옆판": 3028,
+     "뒤칸막이": 2250,
+     "송풍기": 26106,
+     "보조팬": 53025,
+     "HP모듈": 150927
+    },
+    "-y": {
+     "왼옆판": 30825,
+     "앞판+문": 2219,
+     "뒤칸막이": 2353,
+     "전기함덮개": 208,
+     "주기판": 4305,
+     "방열팬": 1906,
+     "전기함": 15962
+    },
+    "+y": {
+     "뒤판": 2219,
+     "왼옆판": 3058,
+     "뒤칸막이": 100
+    },
+    "+z": {
+     "윗판": 2219,
+     "뒤판": 3182,
+     "왼옆판": 38763,
+     "뒤칸막이": 59268,
+     "뒤덕트": 8610
+    }
+   }
+  },
+  "scr_rbso_1": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 6075,
+     "왼옆판": 289,
+     "앞판+문": 3028,
+     "앞칸막이": 8843,
+     "뒤칸막이": 5822
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbso_2": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 6075,
+     "앞판+문": 3023,
+     "앞칸막이": 6759,
+     "뒤칸막이": 4810,
+     "뒤덕트": 16,
+     "모듈덮개": 27719,
+     "HP모듈": 13997
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_rbso_3": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "뒤판": 6075,
+     "오른옆판": 289,
+     "앞판+문": 3028,
+     "앞칸막이": 4543,
+     "뒤칸막이": 6209
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_stf_top_247": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "윗판": 36421,
+     "뒤판": 3097,
+     "앞판+문": 3255,
+     "뒤칸막이": 5744
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_stf_top_353": {
+   "tool": {},
+   "arm": {
+    "-x": {},
+    "+x": {},
+    "-y": {
+     "윗판": 36421,
+     "뒤판": 3097,
+     "앞판+문": 3344,
+     "뒤칸막이": 5744
+    },
+    "+y": {},
+    "+z": {}
+   }
+  },
+  "scr_pclip": {
+   "tool": {},
+   "arm": {
+    "-x": {
+     "왼옆판": 3028,
+     "드럼": 5809
+    },
+    "+x": {},
+    "-y": {
+     "오른옆판": 12865,
+     "앞판+문": 2878,
+     "앞칸막이": 5282
+    },
+    "+y": {
+     "뒤판": 6075,
+     "오른옆판": 8993,
+     "뒤칸막이": 7179
+    },
+    "+z": {
+     "윗판": 2878,
+     "오른옆판": 16906,
+     "드럼": 9432
+    }
+   }
+  }
+ }
+}

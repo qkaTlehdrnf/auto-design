@@ -1,0 +1,38 @@
+[
+ {
+  "name": "10kg 23C q300",
+  "time_min": 310.5,
+  "energy_kWh": 2.361,
+  "max_Pc_bar": 14.82,
+  "max_Tdis_C": 61.8,
+  "airflow_m3h": 300.0,
+  "fan_W": 116.8
+ },
+ {
+  "name": "10kg 23C q237",
+  "time_min": 336.4,
+  "energy_kWh": 2.316,
+  "max_Pc_bar": 15.34,
+  "max_Tdis_C": 62.3,
+  "airflow_m3h": 237.0,
+  "fan_W": 62.6
+ },
+ {
+  "name": "5kg 23C q300",
+  "time_min": 185.9,
+  "energy_kWh": 1.401,
+  "max_Pc_bar": 14.83,
+  "max_Tdis_C": 60.4,
+  "airflow_m3h": 300.0,
+  "fan_W": 116.8
+ },
+ {
+  "name": "5kg 23C q237",
+  "time_min": 195.0,
+  "energy_kWh": 1.332,
+  "max_Pc_bar": 15.3,
+  "max_Tdis_C": 60.3,
+  "airflow_m3h": 237.0,
+  "fan_W": 62.6
+ }
+]

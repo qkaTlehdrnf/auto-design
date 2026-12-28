@@ -1,0 +1,3253 @@
+{
+ "+z8 뒤 -y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "바닥": [
+   [
+    0,
+    -12,
+    8
+   ],
+   "hp_module_lower",
+   "base_pan"
+  ],
+  "앞판+문": [
+   [
+    0,
+    -12,
+    8
+   ],
+   "hp_module_lower",
+   "front_panel"
+  ],
+  "전기함": [
+   [
+    0,
+    -24,
+    8
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "모터받침": [
+   [
+    0,
+    -78,
+    8
+   ],
+   "aux_fan_120",
+   "drum_motor_cradle"
+  ],
+  "드럼모터": [
+   [
+    0,
+    -84,
+    8
+   ],
+   "aux_fan_120",
+   "drum_motor"
+  ],
+  "오른옆판": [
+   [
+    0,
+    -96,
+    8
+   ],
+   "cmp_terminal_cover",
+   "side_panel_R"
+  ],
+  "주기판": [
+   [
+    0,
+    -114,
+    8
+   ],
+   "hp_module_lower",
+   "main_pcb"
+  ],
+  "방열팬": [
+   [
+    0,
+    -150,
+    8
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ]
+ },
+ "+z8 뒤 -x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "모터받침": [
+   [
+    -6,
+    0,
+    8
+   ],
+   "pipe_aux_out",
+   "drive_bracket"
+  ],
+  "송풍기": [
+   [
+    -18,
+    0,
+    8
+   ],
+   "aux_condenser",
+   "fan_housing_rear"
+  ],
+  "전기함덮개": [
+   [
+    -18,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "ebox_lid"
+  ],
+  "전기함": [
+   [
+    -18,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "뒤덕트": [
+   [
+    -24,
+    0,
+    8
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "주기판": [
+   [
+    -24,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "main_pcb"
+  ],
+  "방열팬": [
+   [
+    -24,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ],
+  "드럼모터": [
+   [
+    -36,
+    0,
+    8
+   ],
+   "hp_pallet",
+   "drum_motor"
+  ],
+  "바닥": [
+   [
+    -102,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "base_pan"
+  ],
+  "왼옆판": [
+   [
+    -102,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "side_panel_L"
+  ],
+  "뒤칸막이": [
+   [
+    -126,
+    0,
+    8
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    -330,
+    0,
+    8
+   ],
+   "pipe_discharge",
+   "rb_standoff_2"
+  ]
+ },
+ "+z8 뒤 +x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "바닥": [
+   [
+    6,
+    0,
+    8
+   ],
+   "hp_pallet",
+   "base_pan"
+  ],
+  "오른옆판": [
+   [
+    6,
+    0,
+    8
+   ],
+   "hp_pallet",
+   "side_panel_R"
+  ],
+  "모터받침": [
+   [
+    12,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    24,
+    0,
+    8
+   ],
+   "hp_module_lower",
+   "drum_motor"
+  ]
+ },
+ "+z8 뒤 +y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "바닥": [
+   [
+    0,
+    6,
+    8
+   ],
+   "aux_bracket",
+   "base_pan"
+  ],
+  "뒤판": [
+   [
+    0,
+    6,
+    8
+   ],
+   "aux_bracket",
+   "rear_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    6,
+    8
+   ],
+   "aux_condenser",
+   "side_panel_R"
+  ],
+  "송풍기": [
+   [
+    0,
+    6,
+    8
+   ],
+   "hp_module_lower",
+   "fan_housing_rear"
+  ],
+  "전기함": [
+   [
+    0,
+    12,
+    8
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    30,
+    8
+   ],
+   "hp_module_upper",
+   "rear_bulkhead"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    36,
+    8
+   ],
+   "module_seal_gasket",
+   "rear_duct"
+  ],
+  "모터받침": [
+   [
+    0,
+    96,
+    8
+   ],
+   "pipe_aux_out",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    0,
+    150,
+    8
+   ],
+   "compressor_R290",
+   "drum_motor"
+  ]
+ },
+ "+z12 뒤 -x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "모터받침": [
+   [
+    -6,
+    0,
+    12
+   ],
+   "pipe_aux_out",
+   "drive_bracket"
+  ],
+  "송풍기": [
+   [
+    -12,
+    0,
+    12
+   ],
+   "aux_condenser",
+   "fan_housing_rear"
+  ],
+  "전기함덮개": [
+   [
+    -18,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "ebox_lid"
+  ],
+  "전기함": [
+   [
+    -18,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "뒤덕트": [
+   [
+    -24,
+    0,
+    12
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "주기판": [
+   [
+    -24,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "ipm_heatsink"
+  ],
+  "방열팬": [
+   [
+    -24,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ],
+  "드럼모터": [
+   [
+    -30,
+    0,
+    12
+   ],
+   "hp_pallet",
+   "drum_motor"
+  ],
+  "바닥": [
+   [
+    -102,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "base_pan"
+  ],
+  "왼옆판": [
+   [
+    -102,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "side_panel_L"
+  ],
+  "뒤칸막이": [
+   [
+    -126,
+    0,
+    12
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    -330,
+    0,
+    12
+   ],
+   "pipe_discharge",
+   "rb_standoff_2"
+  ]
+ },
+ "+z12 뒤 -y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "바닥": [
+   [
+    0,
+    -12,
+    12
+   ],
+   "hp_module_lower",
+   "base_pan"
+  ],
+  "앞판+문": [
+   [
+    0,
+    -12,
+    12
+   ],
+   "hp_module_lower",
+   "front_panel"
+  ],
+  "전기함": [
+   [
+    0,
+    -24,
+    12
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "드럼모터": [
+   [
+    0,
+    -84,
+    12
+   ],
+   "aux_fan_120",
+   "drum_motor"
+  ],
+  "모터받침": [
+   [
+    0,
+    -90,
+    12
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "오른옆판": [
+   [
+    0,
+    -96,
+    12
+   ],
+   "cmp_terminal_cover",
+   "side_panel_R"
+  ],
+  "주기판": [
+   [
+    0,
+    -132,
+    12
+   ],
+   "hp_module_lower",
+   "pcb_components"
+  ],
+  "방열팬": [
+   [
+    0,
+    -150,
+    12
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ]
+ },
+ "+z12 뒤 +x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "바닥": [
+   [
+    6,
+    0,
+    12
+   ],
+   "hp_pallet",
+   "base_pan"
+  ],
+  "오른옆판": [
+   [
+    6,
+    0,
+    12
+   ],
+   "hp_pallet",
+   "side_panel_R"
+  ],
+  "모터받침": [
+   [
+    12,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    24,
+    0,
+    12
+   ],
+   "hp_module_lower",
+   "drum_motor"
+  ]
+ },
+ "+z12 뒤 +y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "바닥": [
+   [
+    0,
+    6,
+    12
+   ],
+   "aux_bracket",
+   "base_pan"
+  ],
+  "뒤판": [
+   [
+    0,
+    6,
+    12
+   ],
+   "aux_bracket",
+   "rear_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    6,
+    12
+   ],
+   "aux_condenser",
+   "side_panel_R"
+  ],
+  "송풍기": [
+   [
+    0,
+    6,
+    12
+   ],
+   "hp_module_lower",
+   "fan_housing_rear"
+  ],
+  "전기함": [
+   [
+    0,
+    12,
+    12
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    30,
+    12
+   ],
+   "hp_module_lower",
+   "rear_bulkhead"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    36,
+    12
+   ],
+   "hp_module_lower",
+   "rear_duct"
+  ],
+  "모터받침": [
+   [
+    0,
+    96,
+    12
+   ],
+   "pipe_aux_out",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    0,
+    150,
+    12
+   ],
+   "compressor_R290",
+   "drum_motor"
+  ]
+ },
+ "+z20 뒤 -y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "앞판+문": [
+   [
+    0,
+    -12,
+    20
+   ],
+   "hp_module_lower",
+   "front_panel"
+  ],
+  "전기함": [
+   [
+    0,
+    -24,
+    20
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "드럼모터": [
+   [
+    0,
+    -84,
+    20
+   ],
+   "aux_fan_120",
+   "drum_motor"
+  ],
+  "모터받침": [
+   [
+    0,
+    -90,
+    20
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "오른옆판": [
+   [
+    0,
+    -96,
+    20
+   ],
+   "cmp_terminal_cover",
+   "side_panel_R"
+  ],
+  "주기판": [
+   [
+    0,
+    -132,
+    20
+   ],
+   "hp_module_lower",
+   "pcb_components"
+  ],
+  "방열팬": [
+   [
+    0,
+    -150,
+    20
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ]
+ },
+ "+z20 뒤 -x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤덕트": [
+   [
+    -6,
+    0,
+    20
+   ],
+   "aux_condenser",
+   "rear_duct_foam"
+  ],
+  "모터받침": [
+   [
+    -6,
+    0,
+    20
+   ],
+   "pipe_aux_out",
+   "drive_bracket"
+  ],
+  "송풍기": [
+   [
+    -12,
+    0,
+    20
+   ],
+   "aux_condenser",
+   "fan_housing_rear"
+  ],
+  "전기함덮개": [
+   [
+    -18,
+    0,
+    20
+   ],
+   "hp_module_lower",
+   "ebox_lid"
+  ],
+  "전기함": [
+   [
+    -18,
+    0,
+    20
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "드럼모터": [
+   [
+    -24,
+    0,
+    20
+   ],
+   "hp_pallet",
+   "drum_motor"
+  ],
+  "주기판": [
+   [
+    -24,
+    0,
+    20
+   ],
+   "hp_module_lower",
+   "ipm_heatsink"
+  ],
+  "방열팬": [
+   [
+    -24,
+    0,
+    20
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ],
+  "왼옆판": [
+   [
+    -102,
+    0,
+    20
+   ],
+   "hp_module_lower",
+   "side_panel_L"
+  ],
+  "뒤판": [
+   [
+    -330,
+    0,
+    20
+   ],
+   "pipe_discharge",
+   "rb_standoff_2"
+  ]
+ },
+ "+z20 뒤 +x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "오른옆판": [
+   [
+    6,
+    0,
+    20
+   ],
+   "hp_pallet",
+   "side_panel_R"
+  ],
+  "모터받침": [
+   [
+    12,
+    0,
+    20
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    24,
+    0,
+    20
+   ],
+   "hp_module_lower",
+   "drum_motor"
+  ]
+ },
+ "+z28 뒤 -x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤덕트": [
+   [
+    -6,
+    0,
+    28
+   ],
+   "aux_condenser",
+   "rear_duct_foam"
+  ],
+  "송풍기": [
+   [
+    -12,
+    0,
+    28
+   ],
+   "aux_condenser",
+   "fan_housing_rear"
+  ],
+  "모터받침": [
+   [
+    -12,
+    0,
+    28
+   ],
+   "hp_pallet",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    -18,
+    0,
+    28
+   ],
+   "hp_pallet",
+   "drum_motor"
+  ],
+  "전기함덮개": [
+   [
+    -18,
+    0,
+    28
+   ],
+   "hp_module_lower",
+   "ebox_lid"
+  ],
+  "전기함": [
+   [
+    -18,
+    0,
+    28
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "주기판": [
+   [
+    -24,
+    0,
+    28
+   ],
+   "hp_module_lower",
+   "ipm_heatsink"
+  ],
+  "방열팬": [
+   [
+    -24,
+    0,
+    28
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ],
+  "왼옆판": [
+   [
+    -102,
+    0,
+    28
+   ],
+   "hp_module_lower",
+   "side_panel_L"
+  ],
+  "뒤판": [
+   [
+    -312,
+    0,
+    28
+   ],
+   "aux_condenser",
+   "rb_standoff_2"
+  ]
+ },
+ "+z20 뒤 +y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    6,
+    20
+   ],
+   "aux_bracket",
+   "rear_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    6,
+    20
+   ],
+   "aux_condenser",
+   "side_panel_R"
+  ],
+  "송풍기": [
+   [
+    0,
+    6,
+    20
+   ],
+   "hp_module_lower",
+   "fan_housing_rear"
+  ],
+  "전기함": [
+   [
+    0,
+    12,
+    20
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    36,
+    20
+   ],
+   "hp_module_lower",
+   "rear_duct"
+  ],
+  "모터받침": [
+   [
+    0,
+    96,
+    20
+   ],
+   "pipe_aux_out",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    0,
+    150,
+    20
+   ],
+   "compressor_R290",
+   "drum_motor"
+  ]
+ },
+ "+z28 뒤 +x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "오른옆판": [
+   [
+    6,
+    0,
+    28
+   ],
+   "hp_pallet",
+   "side_panel_R"
+  ],
+  "모터받침": [
+   [
+    12,
+    0,
+    28
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    24,
+    0,
+    28
+   ],
+   "hp_module_lower",
+   "drum_motor"
+  ]
+ },
+ "+z28 뒤 -y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "앞판+문": [
+   [
+    0,
+    -12,
+    28
+   ],
+   "hp_module_lower",
+   "front_panel"
+  ],
+  "전기함": [
+   [
+    0,
+    -24,
+    28
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    -42,
+    28
+   ],
+   "pipe_discharge",
+   "rear_duct"
+  ],
+  "드럼모터": [
+   [
+    0,
+    -84,
+    28
+   ],
+   "aux_fan_120",
+   "drum_motor"
+  ],
+  "모터받침": [
+   [
+    0,
+    -90,
+    28
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "오른옆판": [
+   [
+    0,
+    -96,
+    28
+   ],
+   "cmp_terminal_cover",
+   "side_panel_R"
+  ],
+  "방열팬": [
+   [
+    0,
+    -150,
+    28
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ],
+  "주기판": [
+   [
+    0,
+    -174,
+    28
+   ],
+   "hp_module_lower",
+   "ipm_heatsink"
+  ]
+ },
+ "+z60 뒤 -x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "송풍기": [
+   [
+    -12,
+    0,
+    60
+   ],
+   "aux_condenser",
+   "fan_housing_rear"
+  ],
+  "드럼모터": [
+   [
+    -12,
+    0,
+    60
+   ],
+   "hp_pallet",
+   "drum_motor"
+  ],
+  "모터받침": [
+   [
+    -12,
+    0,
+    60
+   ],
+   "hp_pallet",
+   "drive_bracket"
+  ],
+  "전기함덮개": [
+   [
+    -18,
+    0,
+    60
+   ],
+   "hp_module_lower",
+   "ebox_lid"
+  ],
+  "전기함": [
+   [
+    -18,
+    0,
+    60
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "주기판": [
+   [
+    -24,
+    0,
+    60
+   ],
+   "hp_module_lower",
+   "ipm_heatsink"
+  ],
+  "방열팬": [
+   [
+    -24,
+    0,
+    60
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ],
+  "왼옆판": [
+   [
+    -102,
+    0,
+    60
+   ],
+   "hp_module_lower",
+   "side_panel_L"
+  ]
+ },
+ "+z28 뒤 +y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    6,
+    28
+   ],
+   "aux_bracket",
+   "rear_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    6,
+    28
+   ],
+   "aux_condenser",
+   "side_panel_R"
+  ],
+  "송풍기": [
+   [
+    0,
+    6,
+    28
+   ],
+   "hp_module_lower",
+   "fan_housing_rear"
+  ],
+  "전기함": [
+   [
+    0,
+    12,
+    28
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    36,
+    28
+   ],
+   "hp_module_lower",
+   "rear_duct"
+  ],
+  "모터받침": [
+   [
+    0,
+    126,
+    28
+   ],
+   "hp_pallet",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    0,
+    150,
+    28
+   ],
+   "compressor_R290",
+   "drum_motor"
+  ]
+ },
+ "+z60 뒤 +x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "오른옆판": [
+   [
+    6,
+    0,
+    60
+   ],
+   "hp_pallet",
+   "side_panel_R"
+  ],
+  "모터받침": [
+   [
+    12,
+    0,
+    60
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    24,
+    0,
+    60
+   ],
+   "hp_module_lower",
+   "drum_motor"
+  ]
+ },
+ "+z60 뒤 -y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    -12,
+    60
+   ],
+   "hp_module_lower",
+   "front_panel"
+  ],
+  "전기함": [
+   [
+    0,
+    -24,
+    60
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "오른옆판": [
+   [
+    0,
+    -42,
+    60
+   ],
+   "hp_pallet",
+   "side_panel_R"
+  ],
+  "전기함덮개": [
+   [
+    0,
+    -60,
+    60
+   ],
+   "hp_module_lower",
+   "ebox_lid"
+  ],
+  "드럼모터": [
+   [
+    0,
+    -84,
+    60
+   ],
+   "aux_fan_120",
+   "drum_motor"
+  ],
+  "모터받침": [
+   [
+    0,
+    -90,
+    60
+   ],
+   "hp_module_lower",
+   "drive_bracket"
+  ],
+  "방열팬": [
+   [
+    0,
+    -150,
+    60
+   ],
+   "hp_module_lower",
+   "ipm_fan_duct"
+  ],
+  "주기판": [
+   [
+    0,
+    -174,
+    60
+   ],
+   "hp_module_lower",
+   "ipm_heatsink"
+  ]
+ },
+ "+z60 뒤 +y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "오른옆판": [
+   [
+    0,
+    6,
+    60
+   ],
+   "aux_condenser",
+   "side_panel_R"
+  ],
+  "송풍기": [
+   [
+    0,
+    6,
+    60
+   ],
+   "hp_module_lower",
+   "fan_housing_rear"
+  ],
+  "전기함": [
+   [
+    0,
+    12,
+    60
+   ],
+   "hp_module_lower",
+   "ebox"
+  ],
+  "모터받침": [
+   [
+    0,
+    126,
+    60
+   ],
+   "hp_pallet",
+   "drive_bracket"
+  ],
+  "드럼모터": [
+   [
+    0,
+    174,
+    60
+   ],
+   "compressor_R290",
+   "drum_motor"
+  ]
+ },
+ "+z300 뒤 +x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ],
+  "오른옆판": [
+   [
+    6,
+    0,
+    300
+   ],
+   "hp_pallet",
+   "side_panel_R"
+  ]
+ },
+ "+z300 뒤 -x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ],
+  "왼옆판": [
+   [
+    -102,
+    0,
+    300
+   ],
+   "hp_module_lower",
+   "side_panel_L"
+  ],
+  "스냅링": [
+   [
+    -144,
+    0,
+    300
+   ],
+   "aux_condenser",
+   "circlip_DIN471_20"
+  ],
+  "베어링": [
+   [
+    -144,
+    0,
+    300
+   ],
+   "aux_fan_shroud",
+   "bearing_6204"
+  ]
+ },
+ "+z300 뒤 -y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ]
+ },
+ "+z300 뒤 +y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ],
+  "오른옆판": [
+   [
+    0,
+    6,
+    300
+   ],
+   "aux_condenser",
+   "side_panel_R"
+  ],
+  "베어링": [
+   [
+    0,
+    42,
+    300
+   ],
+   "hp_module_lower",
+   "bearing_6204"
+  ],
+  "스냅링": [
+   [
+    0,
+    60,
+    300
+   ],
+   "hp_module_lower",
+   "circlip_DIN471_20"
+  ]
+ },
+ "+z600 뒤 +x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ],
+  "윗판": [
+   [
+    0,
+    0,
+    540
+   ],
+   "hp_switch",
+   "top_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    0,
+    548
+   ],
+   "pipe_discharge",
+   "side_panel_R"
+  ]
+ },
+ "+z600 뒤 -x": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ],
+  "윗판": [
+   [
+    0,
+    0,
+    540
+   ],
+   "hp_switch",
+   "top_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    0,
+    548
+   ],
+   "pipe_discharge",
+   "side_panel_R"
+  ],
+  "물통": [
+   [
+    -6,
+    0,
+    600
+   ],
+   "hp_module_lower",
+   "water_tank"
+  ],
+  "왼옆판": [
+   [
+    -102,
+    0,
+    600
+   ],
+   "hp_module_lower",
+   "side_panel_L"
+  ]
+ },
+ "+z600 뒤 -y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ],
+  "윗판": [
+   [
+    0,
+    0,
+    540
+   ],
+   "hp_switch",
+   "top_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    0,
+    548
+   ],
+   "pipe_discharge",
+   "side_panel_R"
+  ],
+  "물통": [
+   [
+    0,
+    -252,
+    600
+   ],
+   "hp_module_lower",
+   "water_tank"
+  ]
+ },
+ "+z600 뒤 +y": {
+  "카세트": [
+   [
+    0,
+    0,
+    4
+   ],
+   "plinth_cassette_seal",
+   "plinth_filter_cassette"
+  ],
+  "앞칸막이": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "lint_housing"
+  ],
+  "아이들러": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_upper",
+   "idler_pulley"
+  ],
+  "펌프": [
+   [
+    0,
+    0,
+    4
+   ],
+   "hp_module_lower",
+   "condensate_pump"
+  ],
+  "드럼": [
+   [
+    0,
+    0,
+    8
+   ],
+   "evaporator",
+   "drum_shell"
+  ],
+  "뒤칸막이": [
+   [
+    0,
+    0,
+    16
+   ],
+   "pipe_discharge",
+   "rear_bulkhead"
+  ],
+  "뒤판": [
+   [
+    0,
+    0,
+    40
+   ],
+   "pipe_discharge",
+   "rb_standoff_3"
+  ],
+  "뒤덕트": [
+   [
+    0,
+    0,
+    44
+   ],
+   "pipe_discharge",
+   "rear_duct_foam"
+  ],
+  "앞판+문": [
+   [
+    0,
+    0,
+    108
+   ],
+   "hp_module_upper",
+   "door_inner_bowl"
+  ],
+  "윗판": [
+   [
+    0,
+    0,
+    540
+   ],
+   "hp_switch",
+   "top_panel"
+  ],
+  "오른옆판": [
+   [
+    0,
+    0,
+    548
+   ],
+   "pipe_discharge",
+   "side_panel_R"
+  ]
+ }
+}

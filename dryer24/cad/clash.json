@@ -1,0 +1,32 @@
+[
+ {
+  "a": "blower_outlet_transition",
+  "b": "ntc_exhaust",
+  "mm3": 39.3,
+  "intended": true
+ },
+ {
+  "a": "drum",
+  "b": "drum_lifters_PP",
+  "mm3": 3390.0,
+  "intended": true
+ },
+ {
+  "a": "drum_belt_4PJ2390",
+  "b": "idler_pulley",
+  "mm3": 19.4,
+  "intended": true
+ },
+ {
+  "a": "drum_belt_4PJ2390",
+  "b": "motor_pulley_4PJ",
+  "mm3": 14.1,
+  "intended": true
+ },
+ {
+  "a": "motor_pulley_4PJ",
+  "b": "motor_quarterHP",
+  "mm3": 703.7,
+  "intended": true
+ }
+]

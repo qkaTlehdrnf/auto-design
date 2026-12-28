@@ -1,0 +1,13 @@
+partdown 2
+part "저속 지지 바퀴 (접은 자세)" {
+  material "1018 steel"
+  color "#3d4449"
+  bought
+  // rough: 대체 형상. 접고 펴는 장치는 설계 전
+  param dia: length = 180 "지름"
+  sketch tread on yz(-30) { disc = circle(d: dia) }
+  tire = extrude(tread, 60)
+  sketch stub_plan on yz(29) { stub = circle(d: 50) }
+  axle = extrude(stub_plan, 7)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,43 @@
+#include "hp_diag.h"
+#include <math.h>
+// 냉매 회로 문턱값: sim2 특징표 (diag/sig.json, 45 Hz, 빈 드럼, 실내 23/35 C) + NTC 오차 각 ±1 K
+#define SH_LEAK   14.0f   // 흡입 과열도. 설계 정상 범위 6.9~11.9 K + 오차 2 K
+#define X_CAP      4.0f   // 응축기 출구 관 - 드럼 출구 공기. 정상 7~10 K, 관이 막히면 1 K 아래
+#ifndef COND_NTC_MID
+#define COND_NTC_MID 1        // 1 = 응축 NTC 가 응축기 중간 관 (QA 동의 12-26, 고압 보호용). 0 = 예전 출구 관
+#endif
+#define X_CAP_MID 13.2f   // 중간 관이면 관이 막힐 때 값이 오른다. 정상 최대 11.1 K + 오차 2 K
+#define DT_FLOW    7.4f   // 드럼 입구 - 출구 공기 (빈 드럼). 정상 4 K, 바람이 절반이면 9 K 이상
+#define DT_FLOW_W  5.9f   // 송풍 전력까지 같이 낮을 때의 문턱
+static void add(DiagOut* o, uint8_t c) { for (int i = 0; i < o->n; i++) if (o->code[i] == c) return; if (o->n < 8) o->code[o->n++] = c; }
+void hp_diag(const DiagIn* in, DiagOut* o) {
+  o->n = 0; o->sh = o->x_liq = o->dt_air = NAN;
+  if (in->v_in < 90.0f || in->v_in > 264.0f) { add(o, C_LINE); return; }
+  if (!in->door_closed) { add(o, C_DOOR); return; }          // 문이 열리면 하드웨어가 구동 전원을 끊어 다음 단계가 의미 없음
+  if (in->ipm_fault) { add(o, C_IPM); return; }
+  int bad = 0;
+  for (int i = 0; i < NTC_N; i++) if (isnan(in->t0[i])) { add(o, (uint8_t)(C_NTC + i)); bad = 1; }
+  if (in->cold && !bad) {                                    // 식은 상태: 모두 실내 온도여야 함. 가운데 값에서 5 K 넘게 벗어난 센서
+    float s[NTC_N]; for (int i = 0; i < NTC_N; i++) s[i] = in->t0[i];
+    for (int i = 0; i < NTC_N; i++) for (int j = i + 1; j < NTC_N; j++) if (s[j] < s[i]) { float q = s[i]; s[i] = s[j]; s[j] = q; }
+    for (int i = 0; i < NTC_N; i++) if (fabsf(in->t0[i] - s[NTC_N / 2]) > 5.0f) { add(o, (uint8_t)(C_NTC + i)); bad = 1; }
+  }
+  if (in->tank_full) add(o, in->float_moved ? C_TANK : C_FLOAT);
+  if (in->moist_ohm_open < 5.0e6f || in->moist_ohm_short > 2.0e5f) add(o, C_MOIST);
+  if (in->pump_mA < 40.0f) add(o, C_PUMP_OPEN); else if (in->pump_mA > 900.0f) add(o, C_PUMP_JAM);
+  if (in->drum_rpm_pct < 50.0f) add(o, in->drum_W > 60.0f ? C_DRUM_JAM : C_DRUM_MOTOR); else if (!in->drum_hall_ok) add(o, in->drum_accel_pct < 30.0f ? C_BELT : C_DRUM_HALL);   // 드럼이 돌면 가속 전류만으로는 벨트를 탓하지 않음 (QA 12-26: 홀 필수, 전류는 보조).   // 정속 전력은 정상과 끊김이 1.3배뿐 (전장 12-26). 정역 기동 가속 전류는 약 4배 (계산), 끊김 14 % 이하, 닳은 펠트 46 % (전장 계산), 문턱은 시제품에서
+  int blow_ok = in->blow_rpm_pct >= 80.0f; if (!blow_ok) add(o, C_BLOWER);
+  if (in->ipm_fan_pct < 50.0f) add(o, C_IPM_FAN);
+  if (in->aux_fan_mA < 40.0f) add(o, C_AUX_FAN);
+  if (!in->hp_switch_ok) { add(o, in->hp_tripped ? C_HP_OPEN : C_HP_WIRING); return; }    // 열린 채면 압축기가 못 돈다
+  if (in->comp_rpm_pct < 80.0f) { add(o, C_COMP_NOSTART); return; }
+  if (bad || !blow_ok) return;                               // 센서·송풍이 나쁘면 냉매 판정을 하지 않음 (멀쩡한 모듈을 바꾸는 일을 막음)
+  o->sh = in->t[NTC_SUCTION] - in->t[NTC_EVAP_IN];
+  o->x_liq = in->t[NTC_COND_OUT] - in->t[NTC_AIR_OUT];
+  o->dt_air = in->t[NTC_AIR_IN] - in->t[NTC_AIR_OUT];
+  int low_w = in->blow_W < 0.80f * 64.0f;
+  if (!COND_NTC_MID && o->x_liq < X_CAP) { add(o, C_CAPILLARY); return; }     // 관 막힘을 먼저: 바람이 줄면 이 값이 오히려 커지므로 겹치지 않음
+  if (o->dt_air > DT_FLOW || (o->dt_air > DT_FLOW_W && low_w)) { add(o, C_FILTER); return; }   // 필터 청소 뒤에도 같으면 C04 코일 청소 (상위 메뉴에서 바꿈)
+  if (o->sh > SH_LEAK) { add(o, C_LEAK); return; }
+  if (COND_NTC_MID && !low_w && o->x_liq > X_CAP_MID) add(o, C_CAPILLARY);   // 누설과 막힘은 조치가 같음 (모듈 교체)
+}

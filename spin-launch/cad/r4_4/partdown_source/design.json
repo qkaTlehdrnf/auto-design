@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T13:40:00Z"
+ },
+ "title": "원형 가속 발사 시스템",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "링을 돌아 차로 B로 옮긴 뒤 발사"
+  },
+  {
+   "title": "Test cradle",
+   "about": "Estimate 161 g에서 요람이 버티나"
+  },
+  {
+   "title": "Compare forces",
+   "about": "속도별 코일 전류와 옆 하중"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-24T17:51:37.628Z"}
+}

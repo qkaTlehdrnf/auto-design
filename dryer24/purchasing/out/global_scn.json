@@ -1,0 +1,566 @@
+[
+ {
+  "full": 485.3,
+  "e": 3,
+  "lift": 1.0,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 7000,
+    "contrib_unit": 174.2,
+    "contrib": 1219288
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1168,
+    "contrib_unit": 17.6,
+    "contrib": 20608
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2654,
+    "contrib_unit": 13.2,
+    "contrib": 35113
+   },
+   "KR": {
+    "price": 949000,
+    "units": 2408,
+    "contrib_unit": 9.3,
+    "contrib": 22406
+   },
+   "EU": {
+    "price": 779,
+    "units": 1660,
+    "contrib_unit": 18.6,
+    "contrib": 30922
+   },
+   "UK": {
+    "price": 679,
+    "units": 1446,
+    "contrib_unit": 15.3,
+    "contrib": 22142
+   }
+  },
+  "units": 16335,
+  "contrib": 1350478,
+  "fixed": 2152793,
+  "profit": -802315
+ },
+ {
+  "full": 485.3,
+  "e": 3,
+  "lift": 1.15,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 8050,
+    "contrib_unit": 174.2,
+    "contrib": 1402181
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1343,
+    "contrib_unit": 17.6,
+    "contrib": 23700
+   },
+   "AU": {
+    "price": 1249,
+    "units": 3052,
+    "contrib_unit": 13.2,
+    "contrib": 40380
+   },
+   "KR": {
+    "price": 949000,
+    "units": 2769,
+    "contrib_unit": 9.3,
+    "contrib": 25766
+   },
+   "EU": {
+    "price": 779,
+    "units": 1909,
+    "contrib_unit": 18.6,
+    "contrib": 35560
+   },
+   "UK": {
+    "price": 679,
+    "units": 1663,
+    "contrib_unit": 15.3,
+    "contrib": 25463
+   }
+  },
+  "units": 18786,
+  "contrib": 1553050,
+  "fixed": 2152793,
+  "profit": -599743
+ },
+ {
+  "full": 485.3,
+  "e": 4,
+  "lift": 1.0,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 7000,
+    "contrib_unit": 174.2,
+    "contrib": 1219288
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1074,
+    "contrib_unit": 17.6,
+    "contrib": 18958
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2548,
+    "contrib_unit": 13.2,
+    "contrib": 33707
+   },
+   "KR": {
+    "price": 949000,
+    "units": 1776,
+    "contrib_unit": 9.3,
+    "contrib": 16527
+   },
+   "EU": {
+    "price": 779,
+    "units": 797,
+    "contrib_unit": 18.6,
+    "contrib": 14846
+   },
+   "UK": {
+    "price": 679,
+    "units": 956,
+    "contrib_unit": 15.3,
+    "contrib": 14642
+   }
+  },
+  "units": 14151,
+  "contrib": 1317967,
+  "fixed": 2152793,
+  "profit": -834825
+ },
+ {
+  "full": 485.3,
+  "e": 4,
+  "lift": 1.15,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 8050,
+    "contrib_unit": 174.2,
+    "contrib": 1402181
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1235,
+    "contrib_unit": 17.6,
+    "contrib": 21802
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2930,
+    "contrib_unit": 13.2,
+    "contrib": 38763
+   },
+   "KR": {
+    "price": 949000,
+    "units": 2043,
+    "contrib_unit": 9.3,
+    "contrib": 19006
+   },
+   "EU": {
+    "price": 779,
+    "units": 916,
+    "contrib_unit": 18.6,
+    "contrib": 17073
+   },
+   "UK": {
+    "price": 679,
+    "units": 1099,
+    "contrib_unit": 15.3,
+    "contrib": 16838
+   }
+  },
+  "units": 16274,
+  "contrib": 1515662,
+  "fixed": 2152793,
+  "profit": -637130
+ },
+ {
+  "full": 485.3,
+  "e": 6,
+  "lift": 1.0,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 7000,
+    "contrib_unit": 174.2,
+    "contrib": 1219288
+   },
+   "CA": {
+    "price": 1299,
+    "units": 909,
+    "contrib_unit": 17.6,
+    "contrib": 16044
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2348,
+    "contrib_unit": 13.2,
+    "contrib": 31062
+   },
+   "KR": {
+    "price": 949000,
+    "units": 966,
+    "contrib_unit": 9.3,
+    "contrib": 8992
+   },
+   "EU": {
+    "price": 779,
+    "units": 184,
+    "contrib_unit": 18.6,
+    "contrib": 3422
+   },
+   "UK": {
+    "price": 679,
+    "units": 418,
+    "contrib_unit": 15.3,
+    "contrib": 6402
+   }
+  },
+  "units": 11825,
+  "contrib": 1285210,
+  "fixed": 2152793,
+  "profit": -867582
+ },
+ {
+  "full": 485.3,
+  "e": 6,
+  "lift": 1.15,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 8050,
+    "contrib_unit": 174.2,
+    "contrib": 1402181
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1046,
+    "contrib_unit": 17.6,
+    "contrib": 18451
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2700,
+    "contrib_unit": 13.2,
+    "contrib": 35722
+   },
+   "KR": {
+    "price": 949000,
+    "units": 1111,
+    "contrib_unit": 9.3,
+    "contrib": 10341
+   },
+   "EU": {
+    "price": 779,
+    "units": 211,
+    "contrib_unit": 18.6,
+    "contrib": 3935
+   },
+   "UK": {
+    "price": 679,
+    "units": 481,
+    "contrib_unit": 15.3,
+    "contrib": 7363
+   }
+  },
+  "units": 13599,
+  "contrib": 1477992,
+  "fixed": 2152793,
+  "profit": -674801
+ },
+ {
+  "full": 422.0,
+  "e": 3,
+  "lift": 1.0,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 7000,
+    "contrib_unit": 248.1,
+    "contrib": 1736765
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1168,
+    "contrib_unit": 74.2,
+    "contrib": 86610
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2654,
+    "contrib_unit": 69.7,
+    "contrib": 185108
+   },
+   "KR": {
+    "price": 949000,
+    "units": 2408,
+    "contrib_unit": 65.8,
+    "contrib": 158498
+   },
+   "EU": {
+    "price": 779,
+    "units": 1660,
+    "contrib_unit": 75.1,
+    "contrib": 124739
+   },
+   "UK": {
+    "price": 679,
+    "units": 1446,
+    "contrib_unit": 71.8,
+    "contrib": 103854
+   }
+  },
+  "units": 16335,
+  "contrib": 2395573,
+  "fixed": 1949329,
+  "profit": 446244
+ },
+ {
+  "full": 422.0,
+  "e": 3,
+  "lift": 1.15,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 8050,
+    "contrib_unit": 248.1,
+    "contrib": 1997280
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1343,
+    "contrib_unit": 74.2,
+    "contrib": 99601
+   },
+   "AU": {
+    "price": 1249,
+    "units": 3052,
+    "contrib_unit": 69.7,
+    "contrib": 212874
+   },
+   "KR": {
+    "price": 949000,
+    "units": 2769,
+    "contrib_unit": 65.8,
+    "contrib": 182272
+   },
+   "EU": {
+    "price": 779,
+    "units": 1909,
+    "contrib_unit": 75.1,
+    "contrib": 143450
+   },
+   "UK": {
+    "price": 679,
+    "units": 1663,
+    "contrib_unit": 71.8,
+    "contrib": 119432
+   }
+  },
+  "units": 18786,
+  "contrib": 2754909,
+  "fixed": 1949329,
+  "profit": 805580
+ },
+ {
+  "full": 422.0,
+  "e": 4,
+  "lift": 1.0,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 7000,
+    "contrib_unit": 248.1,
+    "contrib": 1736765
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1074,
+    "contrib_unit": 74.2,
+    "contrib": 79676
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2548,
+    "contrib_unit": 69.7,
+    "contrib": 177698
+   },
+   "KR": {
+    "price": 949000,
+    "units": 1776,
+    "contrib_unit": 65.8,
+    "contrib": 116911
+   },
+   "EU": {
+    "price": 779,
+    "units": 797,
+    "contrib_unit": 75.1,
+    "contrib": 59887
+   },
+   "UK": {
+    "price": 679,
+    "units": 956,
+    "contrib_unit": 71.8,
+    "contrib": 68675
+   }
+  },
+  "units": 14151,
+  "contrib": 2239612,
+  "fixed": 1949329,
+  "profit": 290283
+ },
+ {
+  "full": 422.0,
+  "e": 4,
+  "lift": 1.15,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 8050,
+    "contrib_unit": 248.1,
+    "contrib": 1997280
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1235,
+    "contrib_unit": 74.2,
+    "contrib": 91627
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2930,
+    "contrib_unit": 69.7,
+    "contrib": 204352
+   },
+   "KR": {
+    "price": 949000,
+    "units": 2043,
+    "contrib_unit": 65.8,
+    "contrib": 134447
+   },
+   "EU": {
+    "price": 779,
+    "units": 916,
+    "contrib_unit": 75.1,
+    "contrib": 68870
+   },
+   "UK": {
+    "price": 679,
+    "units": 1099,
+    "contrib_unit": 71.8,
+    "contrib": 78976
+   }
+  },
+  "units": 16274,
+  "contrib": 2575553,
+  "fixed": 1949329,
+  "profit": 626225
+ },
+ {
+  "full": 422.0,
+  "e": 6,
+  "lift": 1.0,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 7000,
+    "contrib_unit": 248.1,
+    "contrib": 1736765
+   },
+   "CA": {
+    "price": 1299,
+    "units": 909,
+    "contrib_unit": 74.2,
+    "contrib": 67428
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2348,
+    "contrib_unit": 69.7,
+    "contrib": 163755
+   },
+   "KR": {
+    "price": 949000,
+    "units": 966,
+    "contrib_unit": 65.8,
+    "contrib": 63609
+   },
+   "EU": {
+    "price": 779,
+    "units": 184,
+    "contrib_unit": 75.1,
+    "contrib": 13804
+   },
+   "UK": {
+    "price": 679,
+    "units": 418,
+    "contrib_unit": 71.8,
+    "contrib": 30030
+   }
+  },
+  "units": 11825,
+  "contrib": 2075391,
+  "fixed": 1949329,
+  "profit": 126063
+ },
+ {
+  "full": 422.0,
+  "e": 6,
+  "lift": 1.15,
+  "markets": {
+   "US": {
+    "price": 1399,
+    "units": 8050,
+    "contrib_unit": 248.1,
+    "contrib": 1997280
+   },
+   "CA": {
+    "price": 1299,
+    "units": 1046,
+    "contrib_unit": 74.2,
+    "contrib": 77543
+   },
+   "AU": {
+    "price": 1249,
+    "units": 2700,
+    "contrib_unit": 69.7,
+    "contrib": 188319
+   },
+   "KR": {
+    "price": 949000,
+    "units": 1111,
+    "contrib_unit": 65.8,
+    "contrib": 73150
+   },
+   "EU": {
+    "price": 779,
+    "units": 211,
+    "contrib_unit": 75.1,
+    "contrib": 15875
+   },
+   "UK": {
+    "price": 679,
+    "units": 481,
+    "contrib_unit": 71.8,
+    "contrib": 34534
+   }
+  },
+  "units": 13599,
+  "contrib": 2386700,
+  "fixed": 1949329,
+  "profit": 437372
+ }
+]

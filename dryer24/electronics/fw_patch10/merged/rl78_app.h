@@ -1,0 +1,52 @@
+// RL78 주 프로그램의 제어 부분 (전장 2026-12-26, 뼈대). 50 ms 마다 app_step 한 번
+// 순서: RX26T 상태 받기 -> 온도 변환 -> 송풍기 감시 -> 시작 전·운전 중 안전 점검 -> hp_tick (설계 hp_main.c: 드럼 홀, 고장 우선순위, 건조 제어) -> RX26T 지령
+// 하드웨어를 직접 만지지 않는다. 핀·ADC·UART·감시 타이머는 부르는 쪽 (아직 없음)
+#ifndef RL78_APP_H
+#define RL78_APP_H
+#include "hp_safety.h"
+#include "hp_main.h"
+#include "press.h"
+#include "moist_link.h"
+#define ALT_KPA 89.9f              // 약 1,000 m. 이 아래면 최대 시간을 늘림 (성능·QA 12-26)
+#define APP_TICK_MS      50u
+#define LINK_LOST_MS     300u     // 새 상태가 이만큼 안 오면 통신 끊김 (E46 은 hp_safety 가 판정)
+#define BLOWER_START_MS  10000u   // 켠 뒤 이 동안은 안 봄
+#define BLOWER_LOST_MS   3000u    // 그 뒤 최저 회전수 아래가 이만큼 이어지면 E25
+#define BLOWER_MIN_RPM   500.0f
+#define LINK_LEN         16u
+// RX26T -> RL78, 100 ms 마다. 0xA5, 순번, 상태비트, v_in(0.1V) , v15_fan, v15_comp(0.1V), 케이스(0.1C, 0x7FFF=모름), 송풍 rpm, CRC16 (작은 자리 먼저)
+enum { RXF_DRUM_TURN = 1, RXF_COMP_STOP = 2, RXF_COMP_PWR = 4 };   // COMP_PWR: 그 멈춤이 전원 끊김 때문 (QA: 고장으로 세지 않음)
+#define IN_LOW_V 85.0f            // comp_guard.h 의 CG_IN_LOW_V 와 같은 값
+#define IN_LOW_LOOK_MS 1000u
+   // COMP_STOP: 지령이 있는데 압축기가 멈춤 (comp_guard). 지령이 0 이 될 때까지 켜져 있음
+//        // 드럼 모터가 지령의 절반 넘게 도는 것을 RX26T 가 확인
+typedef struct { uint8_t seq, flags; float v_in, v15_fan, v15_comp, t_hs, fan_rpm; } RxStat;
+void link_pack(uint8_t f[LINK_LEN], const RxStat* s);
+int  link_unpack(const uint8_t f[LINK_LEN], RxStat* s);   // 1 = 합격
+// 압축기가 멈춘 순간의 기록 묶음 (멈춘 뒤 10번 보냄, 상태 묶음 사이에): 0xA6, 까닭, 회전수(0.1Hz), 상전류 꼭지(0.01A), 버스(0.1V), 기록 번호, CRC16
+void stop_pack(uint8_t f[LINK_LEN], uint8_t id, uint8_t why, float hz, float amp, float vbus);
+int  stop_unpack(const uint8_t f[LINK_LEN], uint8_t* id, uint8_t* why, float* hz, float* amp, float* vbus);
+typedef struct {
+  uint32_t t_ms;
+  float r_drum_in, r_drum_out, r_cond, r_dis, r_amb, r_fire;   // NTC 전압 비율 0~1
+  float moist_pct;
+  uint8_t door_a, door_b, tank_full, hp_switch_ok, start_btn, filter_in, cmp_fire, latch_q, hold, go;
+  uint8_t sump_hi, preheat_ok;                                 // 물받이 플로트 (hp_ctrl.h), plock_allow() 의 결과 (서비스·공장 모드면 0)
+  uint8_t hall_new; uint32_t hall_ms;                          // 홀 인터럽트: 지난번 뒤 새 신호, 그 시각
+  const uint8_t* frame;                                        // 새로 받은 묶음, 없으면 NULL
+  float drum_rpm;                                              // RX26T 에 보낸 드럼 지령 rpm 과 같은 값 (0 = 46). 다르면 정상 제품이 E22 로 멈춤
+  uint8_t press_ack; int32_t press_raw; float press_kpa;       // 대기압 센서: 마지막 읽기 (1 s 마다 새로 읽을 것)
+  uint8_t moist_fit, moist_new; float moist_node, moist_q;     // 전극 연결 시험 (moist_link.h): 회로 있음 (제품은 늘 1), 새 결과가 왔음, 전극 A 전압 비율, 전하 nC
+} AppIn;
+typedef struct { HpOut hp; SafeOut safe; uint8_t mot_fault, link_ok, hall_half, press_fault, moist_test, timed_check; } AppOut;   // moist_test: 1 = 전극 연결 시험을 한 번 할 것. timed_check: 끊긴 채 시간 건조를 상한까지 돎 -> "다 말랐는지 확인하세요"
+//   // hall_half: 1 = 자석 하나 빠짐 의심. EEPROM 기록만, 멈추지 않음 (서비스·법률 12-26)
+typedef struct { HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; } App;   // moist_use: 건조 제어에 넘긴 수분
+#define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+#define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+//   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
+void app_init(App* a, uint8_t program);        // 전원 켤 때 (hp_log·safe_log 를 EEPROM 에서 읽은 뒤)
+void app_press_saved(App* a, float kpa, uint8_t ok);   // app_init 바로 뒤, EEPROM 에 저장한 기압
+void app_new_program(App* a, uint8_t program); // 코스 고를 때. 모터 고장 판정도 지움
+uint16_t app_set_timed(App* a, uint16_t min);   // app_new_program 뒤 대기에서만. 반환 = 받아들인 분 (화면에 이 값을 보임)
+void app_step(App* a, const AppIn* in, AppOut* out);
+#endif

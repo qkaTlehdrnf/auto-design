@@ -1,0 +1,13 @@
+partdown 2
+part "2단 (개념 외형)" {
+  material "Stage stand-in" (density: 0.0011 g/mm3)
+  mass 501000 g
+  color "#d97757"
+  made by layup
+  or made by "filament winding"
+  param dia: length = 800 "발사체 지름"
+  param len: length = 1400 "길이"
+  sketch round_plan on xz(-300 - len) { disc = circle(d: dia) }
+  hull = extrude(round_plan, len)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

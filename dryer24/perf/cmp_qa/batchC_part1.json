@@ -1,0 +1,126 @@
+[
+ {
+  "name": "조용히40 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "hz_warm": 40.0,
+   "hz_run": 40.0,
+   "warm_gate": true
+  },
+  "time_min": 348.2,
+  "energy_kWh": 2.203,
+  "final_moist": 0.12,
+  "hz_mean": 40.0,
+  "max_Tc": 43.7,
+  "Tc_first10": 39.4,
+  "Tc_mid": 43.7,
+  "trips": [],
+  "at20": {
+   "Tin": 34.91,
+   "Tout": 25.87,
+   "Tc": 40.09,
+   "W": 183.93,
+   "cond_gh": 0.97
+  },
+  "at10": {
+   "Tin": 33.3,
+   "Tout": 24.82,
+   "Tc": 39.0
+  }
+ },
+ {
+  "name": "조용히40 114g 0.66 10kg",
+  "L": 10.0,
+  "g": 114,
+  "eis_used": 0.66,
+  "kw": {
+   "hz_warm": 40.0,
+   "hz_run": 40.0,
+   "warm_gate": true
+  },
+  "time_min": 351.4,
+  "energy_kWh": 2.271,
+  "final_moist": 0.15,
+  "hz_mean": 40.0,
+  "max_Tc": 43.4,
+  "Tc_first10": 38.5,
+  "Tc_mid": 43.3,
+  "trips": [],
+  "at20": {
+   "Tin": 34.28,
+   "Tout": 25.55,
+   "Tc": 39.32,
+   "W": 189.23,
+   "cond_gh": 0.96
+  },
+  "at10": {
+   "Tin": 33.55,
+   "Tout": 24.87,
+   "Tc": 38.61
+  }
+ },
+ {
+  "name": "조용히40 140g 5kg",
+  "L": 5.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "hz_warm": 40.0,
+   "hz_run": 40.0,
+   "warm_gate": true
+  },
+  "time_min": 193.3,
+  "energy_kWh": 1.21,
+  "final_moist": -0.08,
+  "hz_mean": 40.0,
+  "max_Tc": 43.5,
+  "Tc_first10": 40.5,
+  "Tc_mid": 43.4,
+  "trips": [],
+  "at20": {
+   "Tin": 35.38,
+   "Tout": 26.79,
+   "Tc": 40.59,
+   "W": 186.4,
+   "cond_gh": 0.93
+  },
+  "at10": {
+   "Tin": 27.69,
+   "Tout": 24.57,
+   "Tc": 21.91
+  }
+ },
+ {
+  "name": "섬세40 140g 2kg",
+  "L": 2.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "hz_warm": 40.0,
+   "hz_run": 40.0,
+   "warm_gate": true
+  },
+  "time_min": 91.2,
+  "energy_kWh": 0.564,
+  "final_moist": -0.55,
+  "hz_mean": 40.0,
+  "max_Tc": 42.7,
+  "Tc_first10": 41.4,
+  "Tc_mid": 42.7,
+  "trips": [],
+  "at20": {
+   "Tin": 36.36,
+   "Tout": 28.52,
+   "Tc": 41.57,
+   "W": 191.49,
+   "cond_gh": 0.86
+  },
+  "at10": {
+   "Tin": 35.37,
+   "Tout": 27.58,
+   "Tc": 40.6
+  }
+ }
+]

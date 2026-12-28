@@ -1,0 +1,17 @@
+partdown 2
+part "페이로드 덮개" {
+  material "CFRP" (density: 0.0016 g/mm3)
+  mass 80000 g
+  color "#f4f1ea"
+  made by layup
+  or made by "filament winding"
+  param wall: length = 8 in 4..60 "벽 두께"
+  // 둥근 앞끝(반지름 50 mm 수준)으로 앞끝 열을 낮춤
+  sketch half on xy {
+    outer = polygon([[0, 1700], [400, 1700], [400, 2400], [330, 3000], [235, 3700], [120, 4500], [50, 4960], [30, 4990], [0, 5000]])
+    inner = polygon([[0, 1600], [400 - wall, 1600], [400 - wall, 2395], [328 - wall, 2995], [232 - wall, 3695], [150, 4100], [0, 4100]])
+    skin = outer - inner
+  }
+  shell_body = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

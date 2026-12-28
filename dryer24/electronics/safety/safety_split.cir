@@ -1,0 +1,35 @@
+* two-branch cut: common P-FET (door, latch, fire) -> fan/drum 15 V ; second P-FET (HP switch) -> compressor 15 V
+.param td=20m th=1000m
+V24 s24 0 24
+* common branch opens at td, HP branch opens at th
+Bk1 c1 0 V = (time < {td}) ? 24 : 0
+Bk2 c2 0 V = (time < {th}) ? 24 : 0
+V15 in 0 15
+Bi1 k1 0 I = (V(c1)>2 ? 0.5*(V(c1)-1.2)/4.7k : 0)*(1-exp(-max(V(k1),0)/0.3))
+R1 k1 g1 1k
+Rgs1 in g1 47k
+Cg1 in g1 1n
+M1 com g1 in in PM W=1 L=1u
+Bi2 k2 0 I = (V(c2)>2 ? 0.5*(V(c2)-1.2)/4.7k : 0)*(1-exp(-max(V(k2),0)/0.3))
+R2 k2 g2 1k
+Rgs2 com g2 47k
+Cg2 com g2 1n
+M2 cmp g2 com com PM W=1 L=1u
+.model PM PMOS(Vto=-2 Kp=2)
+Cc com 0 47u IC=15
+Bicom com 0 I = V(com)>1 ? 4m : 0
+Rc com 0 4.7k
+Cp cmp 0 22u IC=15
+Bicmp cmp 0 I = V(cmp)>1 ? 2m : 0
+Rp cmp 0 4.7k
+.tran 50u 400m uic
+.control
+run
+meas tran com_uv WHEN v(com)=10.4 FALL=1
+meas tran cmp_uv WHEN v(cmp)=10.4 FALL=1
+meas tran com_end FIND v(com) AT=390m
+meas tran cmp_end FIND v(cmp) AT=390m
+meas tran com_on FIND v(com) AT=15m
+meas tran cmp_on FIND v(cmp) AT=15m
+.endc
+.end

@@ -1,0 +1,1416 @@
+{
+ "weld_nut_M10_1": {
+  "material": "강 (프로젝션 용접)",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.19,
+  "solids": 1,
+  "bbox": [
+   17.0,
+   17.0,
+   8.0
+  ]
+ },
+ "leveling_foot_1": {
+  "material": "강 + 고무 패드",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 11.07,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   21.1
+  ]
+ },
+ "weld_nut_M10_2": {
+  "material": "강 (프로젝션 용접)",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.19,
+  "solids": 1,
+  "bbox": [
+   17.0,
+   17.0,
+   8.0
+  ]
+ },
+ "leveling_foot_2": {
+  "material": "강 + 고무 패드",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 11.07,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   21.1
+  ]
+ },
+ "weld_nut_M10_3": {
+  "material": "강 (프로젝션 용접)",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.19,
+  "solids": 1,
+  "bbox": [
+   17.0,
+   17.0,
+   8.0
+  ]
+ },
+ "leveling_foot_3": {
+  "material": "강 + 고무 패드",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 11.07,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   21.1
+  ]
+ },
+ "weld_nut_M10_4": {
+  "material": "강 (프로젝션 용접)",
+  "process": "표준품 M10 웰드너트",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 1.19,
+  "solids": 1,
+  "bbox": [
+   17.0,
+   17.0,
+   8.0
+  ]
+ },
+ "leveling_foot_4": {
+  "material": "강 + 고무 패드",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 11.07,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   21.1
+  ]
+ },
+ "ebox": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 69.72,
+  "solids": 1,
+  "bbox": [
+   170.0,
+   120.1,
+   88.8
+  ]
+ },
+ "heatsink_SSR": {
+  "material": "알루미늄 압출",
+  "process": "표준품 방열판 120x60",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 221.76,
+  "solids": 1,
+  "bbox": [
+   120.0,
+   60.0,
+   39.8
+  ]
+ },
+ "SSR_25A": {
+  "material": "-",
+  "process": "표준품 25 A 제로크로스 SSR",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 55.54,
+  "solids": 1,
+  "bbox": [
+   62.0,
+   45.0,
+   30.0
+  ]
+ },
+ "relay_board_K1K2": {
+  "material": "FR4",
+  "process": "릴레이 보드 (K1 DPDT 16 A, K2 SPST 16 A)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 13.81,
+  "solids": 1,
+  "bbox": [
+   70.0,
+   40.0,
+   17.0
+  ]
+ },
+ "standoff_relay_1": {
+  "material": "황동",
+  "process": "표준품 M2.5 스탠드오프 (바닥 리벳)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "bbox": [
+   6.0,
+   6.0,
+   9.8
+  ]
+ },
+ "standoff_relay_2": {
+  "material": "황동",
+  "process": "표준품 M2.5 스탠드오프 (바닥 리벳)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "bbox": [
+   6.0,
+   6.0,
+   9.8
+  ]
+ },
+ "standoff_relay_3": {
+  "material": "황동",
+  "process": "표준품 M2.5 스탠드오프 (바닥 리벳)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "bbox": [
+   6.0,
+   6.0,
+   9.8
+  ]
+ },
+ "standoff_relay_4": {
+  "material": "황동",
+  "process": "표준품 M2.5 스탠드오프 (바닥 리벳)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "bbox": [
+   6.0,
+   6.0,
+   9.8
+  ]
+ },
+ "psu_5V": {
+  "material": "-",
+  "process": "표준품 AC-DC 5 V 3 W 모듈 (양면 테이프+케이블 타이)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 10.06,
+  "solids": 1,
+  "bbox": [
+   34.0,
+   20.0,
+   14.8
+  ]
+ },
+ "fuse_holder": {
+  "material": "-",
+  "process": "표준품 패널 퓨즈홀더 15 A",
+  "kind": "cots",
+  "step": 2,
+  "note": "받침은 생략, 케이블 타이",
+  "volume_cm3": 6.64,
+  "solids": 1,
+  "bbox": [
+   50.0,
+   13.0,
+   13.0
+  ]
+ },
+ "terminal_block": {
+  "material": "-",
+  "process": "표준품 3극 단자대 (나사 2개, 생략)",
+  "kind": "cots",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 11.88,
+  "solids": 1,
+  "bbox": [
+   20.0,
+   30.0,
+   19.8
+  ]
+ },
+ "ebox_lid": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 2.5,
+  "note": "",
+  "volume_cm3": 22.33,
+  "solids": 1,
+  "bbox": [
+   172.0,
+   122.0,
+   10.0
+  ]
+ },
+ "motor_cradle": {
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 63.82,
+  "solids": 1,
+  "bbox": [
+   100.0,
+   166.1,
+   90.0
+  ]
+ },
+ "motor_quarterHP": {
+  "material": "-",
+  "process": "표준품 1/4 HP 4극 220 V 콘덴서 운전형 양축 Ø8 (허브 Ø40 탄성 받침)",
+  "kind": "cots",
+  "step": 4,
+  "note": "",
+  "volume_cm3": 1754.96,
+  "solids": 1,
+  "bbox": [
+   120.2,
+   230.0,
+   138.3
+  ]
+ },
+ "motor_clip_F": {
+  "material": "스프링강 0.8",
+  "process": "프레스 (받침 슬롯에 걸림)",
+  "kind": "custom",
+  "step": 4,
+  "note": "",
+  "volume_cm3": 0.19,
+  "solids": 1,
+  "bbox": [
+   42.5,
+   2.6,
+   21.3
+  ]
+ },
+ "motor_clip_R": {
+  "material": "스프링강 0.8",
+  "process": "프레스 (받침 슬롯에 걸림)",
+  "kind": "custom",
+  "step": 4,
+  "note": "",
+  "volume_cm3": 0.19,
+  "solids": 1,
+  "bbox": [
+   42.5,
+   2.6,
+   21.3
+  ]
+ },
+ "motor_pulley_4PJ": {
+  "material": "S45C",
+  "process": "표준품 4PJ 풀리 Ø15, 무두볼트 M4 고정",
+  "kind": "cots",
+  "step": 5,
+  "note": "",
+  "volume_cm3": 1.77,
+  "solids": 1,
+  "bbox": [
+   15.0,
+   14.0,
+   15.0
+  ]
+ },
+ "idler_bracket": {
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 6,
+  "note": "",
+  "volume_cm3": 5.27,
+  "solids": 1,
+  "bbox": [
+   30.0,
+   24.0,
+   68.8
+  ]
+ },
+ "idler_arm": {
+  "material": "SPCC 냉연 강판 3.0",
+  "process": "레이저 절단",
+  "kind": "custom",
+  "step": 6,
+  "note": "피벗 쪽에 토션 스프링 (표준품)",
+  "volume_cm3": 3.46,
+  "solids": 1,
+  "bbox": [
+   30.0,
+   3.1,
+   74.0
+  ]
+ },
+ "idler_axle": {
+  "material": "S45C",
+  "process": "선반 가공, 암에 압입",
+  "kind": "custom",
+  "step": 6,
+  "note": "",
+  "volume_cm3": 1.69,
+  "solids": 1,
+  "bbox": [
+   10.0,
+   21.5,
+   10.0
+  ]
+ },
+ "idler_pulley": {
+  "material": "PA66",
+  "process": "표준품 Ø50 평 아이들러",
+  "kind": "cots",
+  "step": 6,
+  "note": "",
+  "volume_cm3": 22.92,
+  "solids": 1,
+  "bbox": [
+   50.0,
+   16.1,
+   50.1
+  ]
+ },
+ "idler_bearing_6000": {
+  "material": "-",
+  "process": "표준품 6000ZZ",
+  "kind": "cots",
+  "step": 6,
+  "note": "",
+  "volume_cm3": 3.62,
+  "solids": 1,
+  "bbox": [
+   26.0,
+   8.1,
+   26.1
+  ]
+ },
+ "idler_eclip": {
+  "material": "스프링강",
+  "process": "표준품 E링 10",
+  "kind": "cots",
+  "step": 6,
+  "note": "",
+  "volume_cm3": 0.13,
+  "solids": 1,
+  "bbox": [
+   18.0,
+   0.8,
+   17.8
+  ]
+ },
+ "blower_housing": {
+  "material": "ASA",
+  "process": "3D 프린팅 (출력 범위 300 mm 이상) 또는 판금 용접",
+  "kind": "custom",
+  "step": 7,
+  "note": "바닥은 바닥판이 막음, 발포 개스킷 테이프",
+  "volume_cm3": 281.58,
+  "solids": 1,
+  "bbox": [
+   309.9,
+   98.1,
+   170.3
+  ]
+ },
+ "blower_impeller_D150": {
+  "material": "PA6-GF30",
+  "process": "사출 (또는 표준품 시로코 Ø150x60)",
+  "kind": "custom",
+  "step": 8,
+  "note": "무두볼트 M4 로 축 고정",
+  "volume_cm3": 117.8,
+  "solids": 1,
+  "bbox": [
+   150.0,
+   53.2,
+   150.4
+  ]
+ },
+ "blower_cover": {
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "kind": "custom",
+  "step": 9,
+  "note": "",
+  "volume_cm3": 40.52,
+  "solids": 1,
+  "bbox": [
+   205.9,
+   2.3,
+   170.3
+  ]
+ },
+ "inlet_gasket": {
+  "material": "EPDM 발포",
+  "process": "타발",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 24.43,
+  "solids": 1,
+  "bbox": [
+   120.0,
+   6.3,
+   120.3
+  ]
+ },
+ "lint_duct": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 모서리 스폿용접",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 65.46,
+  "solids": 1,
+  "bbox": [
+   240.0,
+   60.1,
+   126.9
+  ]
+ },
+ "lint_duct_top": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단, 덕트에 스폿용접",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 4.8,
+  "solids": 1,
+  "bbox": [
+   240.0,
+   25.0,
+   0.8
+  ]
+ },
+ "exhaust_duct_D100": {
+  "material": "알루미늄",
+  "process": "표준품 Ø100 반경질 덕트 440 mm",
+  "kind": "cots",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 68.77,
+  "solids": 1,
+  "bbox": [
+   100.0,
+   440.3,
+   100.3
+  ]
+ },
+ "hose_clamp_1": {
+  "material": "STS",
+  "process": "표준품 호스 밴드 Ø100",
+  "kind": "cots",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 5.77,
+  "solids": 1,
+  "bbox": [
+   104.0,
+   9.3,
+   104.3
+  ]
+ },
+ "side_panel_L": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 12,
+  "note": "",
+  "volume_cm3": 414.07,
+  "solids": 1,
+  "bbox": [
+   15.8,
+   598.4,
+   829.2
+  ]
+ },
+ "side_panel_R": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 13,
+  "note": "",
+  "volume_cm3": 414.07,
+  "solids": 1,
+  "bbox": [
+   15.8,
+   598.4,
+   829.2
+  ]
+ },
+ "rear_bulkhead": {
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 415.44,
+  "solids": 1,
+  "bbox": [
+   598.4,
+   21.2,
+   630.0
+  ]
+ },
+ "rear_seal_ring": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "롤 성형 링 + 칸막이에 스폿용접",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 91.42,
+  "solids": 1,
+  "bbox": [
+   544.0,
+   22.5,
+   545.5
+  ]
+ },
+ "rear_felt_seal": {
+  "material": "울 펠트 (내열 150 C)",
+  "process": "타발, 링에 접착",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 180.5,
+  "solids": 1,
+  "bbox": [
+   544.0,
+   10.5,
+   545.5
+  ]
+ },
+ "bearing_housing": {
+  "material": "AL6061-T6",
+  "process": "선반 가공 (Ø47 H7 보어)",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 40.19,
+  "solids": 1,
+  "bbox": [
+   90.0,
+   20.0,
+   90.3
+  ]
+ },
+ "bearing_6204": {
+  "material": "-",
+  "process": "표준품 6204-2RS",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 19.89,
+  "solids": 1,
+  "bbox": [
+   47.0,
+   14.1,
+   47.1
+  ]
+ },
+ "inlet_plenum": {
+  "material": "SECC 아연도 강판 0.6",
+  "process": "절곡 + 스폿용접 상자",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 97.47,
+  "solids": 1,
+  "bbox": [
+   526.0,
+   44.6,
+   252.0
+  ]
+ },
+ "heater_box": {
+  "material": "알루미나이즈드 강판 0.6",
+  "process": "절곡 + 리벳",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 35.44,
+  "solids": 1,
+  "bbox": [
+   388.0,
+   40.0,
+   62.0
+  ]
+ },
+ "heater_coil": {
+  "material": "니크롬 80/20 Ø1.0",
+  "process": "표준품 2.2 kW 220 V 코일 (22 Ω)",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 6.46,
+  "solids": 3,
+  "bbox": [
+   321.4,
+   25.4,
+   39.4
+  ]
+ },
+ "heater_insulator": {
+  "material": "운모판 2.0",
+  "process": "타발 (박스에 끼움)",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 8.36,
+  "solids": 2,
+  "bbox": [
+   340.0,
+   38.0,
+   60.0
+  ]
+ },
+ "heater_terminal": {
+  "material": "세라믹",
+  "process": "표준품 2극 단자 (리벳 고정)",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 12.0,
+  "solids": 1,
+  "bbox": [
+   20.0,
+   20.0,
+   30.0
+  ]
+ },
+ "highlimit_thermostat": {
+  "material": "-",
+  "process": "표준품 KSD301 120 C NC 자동복귀 250 V 16 A",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 3.35,
+  "solids": 1,
+  "bbox": [
+   40.0,
+   19.0,
+   13.0
+  ]
+ },
+ "thermal_fuse_clip": {
+  "material": "SPCC 1.0",
+  "process": "타발",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "bbox": [
+   22.0,
+   12.0,
+   1.0
+  ]
+ },
+ "thermal_fuse_152C": {
+  "material": "-",
+  "process": "표준품 온도퓨즈 152 C 15 A",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.18,
+  "solids": 1,
+  "bbox": [
+   14.0,
+   4.0,
+   4.0
+  ]
+ },
+ "ntc_heater_outlet": {
+  "material": "-",
+  "process": "표준품 NTC 100k 유리봉 + 그랜드",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 0.79,
+  "solids": 1,
+  "bbox": [
+   10.0,
+   10.0,
+   22.0
+  ]
+ },
+ "drum_shell": {
+  "material": "STS430 스테인리스 0.6",
+  "process": "롤 벤딩 + 심 용접",
+  "kind": "custom",
+  "step": 15,
+  "note": "전개 1,694 x 440",
+  "volume_cm3": 447.26,
+  "solids": 1,
+  "bbox": [
+   540.0,
+   441.5,
+   541.5
+  ]
+ },
+ "drum_front_ring": {
+  "material": "STS430 스테인리스 1.0",
+  "process": "프레스 성형, 셸에 스폿용접",
+  "kind": "custom",
+  "step": 15,
+  "note": "",
+  "volume_cm3": 47.38,
+  "solids": 1,
+  "bbox": [
+   538.8,
+   16.5,
+   540.3
+  ]
+ },
+ "drum_rear_head": {
+  "material": "STS430 스테인리스 1.0",
+  "process": "레이저 천공 + 프레스, 셸에 록심",
+  "kind": "custom",
+  "step": 15,
+  "note": "흡기 구멍 Ø6 x 353",
+  "volume_cm3": 240.7,
+  "solids": 1,
+  "bbox": [
+   538.8,
+   16.0,
+   540.3
+  ]
+ },
+ "drum_hub": {
+  "material": "S45C",
+  "process": "선반 가공 (축 Ø20 g6, 스냅링 홈)",
+  "kind": "custom",
+  "step": 15,
+  "note": "",
+  "volume_cm3": 67.01,
+  "solids": 1,
+  "bbox": [
+   100.0,
+   57.7,
+   100.3
+  ]
+ },
+ "drum_lifters_x3": {
+  "material": "PP (또는 ASA 3D 프린팅)",
+  "process": "사출, 셸에 나사 3개씩",
+  "kind": "custom",
+  "step": 15,
+  "note": "",
+  "volume_cm3": 216.98,
+  "solids": 12,
+  "bbox": [
+   483.5,
+   400.0,
+   419.3
+  ]
+ },
+ "circlip_DIN471_20": {
+  "material": "스프링강",
+  "process": "표준품 DIN 471 Ø20",
+  "kind": "cots",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 0.32,
+  "solids": 1,
+  "bbox": [
+   27.1,
+   1.3,
+   26.7
+  ]
+ },
+ "drum_belt": {
+  "material": "EPDM 폴리V",
+  "process": "표준품 4PJ 1845 (피치 길이 1846 mm)",
+  "kind": "cots",
+  "step": 17,
+  "note": "",
+  "volume_cm3": 44.3,
+  "solids": 1,
+  "bbox": [
+   545.1,
+   10.0,
+   642.6
+  ]
+ },
+ "front_bulkhead": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 274.46,
+  "solids": 1,
+  "bbox": [
+   598.4,
+   21.5,
+   595.0
+  ]
+ },
+ "front_lip_ring": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "롤 성형 + 스폿용접",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 149.57,
+  "solids": 1,
+  "bbox": [
+   532.0,
+   31.5,
+   533.5
+  ]
+ },
+ "front_felt_seal": {
+  "material": "울 펠트",
+  "process": "타발, 링에 접착",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 66.1,
+  "solids": 1,
+  "bbox": [
+   536.0,
+   5.5,
+   537.5
+  ]
+ },
+ "drum_roller_1": {
+  "material": "PA66",
+  "process": "표준품 건조기 드럼 롤러 Ø50",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 28.5,
+  "solids": 1,
+  "bbox": [
+   50.0,
+   18.1,
+   50.1
+  ]
+ },
+ "roller_bearing_608_1": {
+  "material": "-",
+  "process": "표준품 608ZZ",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 2.31,
+  "solids": 1,
+  "bbox": [
+   22.0,
+   7.1,
+   22.1
+  ]
+ },
+ "roller_spacer_1": {
+  "material": "S45C",
+  "process": "선반 가공",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 2.39,
+  "solids": 1,
+  "bbox": [
+   12.0,
+   42.5,
+   12.0
+  ]
+ },
+ "roller_washer_1": {
+  "material": "강",
+  "process": "표준품 와셔 M8",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 0.22,
+  "solids": 1,
+  "bbox": [
+   16.0,
+   1.5,
+   16.0
+  ]
+ },
+ "drum_roller_2": {
+  "material": "PA66",
+  "process": "표준품 건조기 드럼 롤러 Ø50",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 28.5,
+  "solids": 1,
+  "bbox": [
+   50.0,
+   18.1,
+   50.1
+  ]
+ },
+ "roller_bearing_608_2": {
+  "material": "-",
+  "process": "표준품 608ZZ",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 2.31,
+  "solids": 1,
+  "bbox": [
+   22.0,
+   7.1,
+   22.1
+  ]
+ },
+ "roller_spacer_2": {
+  "material": "S45C",
+  "process": "선반 가공",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 2.39,
+  "solids": 1,
+  "bbox": [
+   12.0,
+   42.5,
+   12.0
+  ]
+ },
+ "roller_washer_2": {
+  "material": "강",
+  "process": "표준품 와셔 M8",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 0.22,
+  "solids": 1,
+  "bbox": [
+   16.0,
+   1.5,
+   16.0
+  ]
+ },
+ "moisture_holder": {
+  "material": "PA66",
+  "process": "가공 또는 3D 프린팅 (절연)",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 11.08,
+  "solids": 1,
+  "bbox": [
+   120.0,
+   8.0,
+   12.0
+  ]
+ },
+ "moisture_bars": {
+  "material": "STS304 Ø6",
+  "process": "선반 가공 + 배선 단자",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 1.53,
+  "solids": 2,
+  "bbox": [
+   86.0,
+   27.0,
+   6.0
+  ]
+ },
+ "filter_housing": {
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "kind": "custom",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 36.1,
+  "solids": 1,
+  "bbox": [
+   230.0,
+   37.0,
+   112.0
+  ]
+ },
+ "rear_panel": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 379.94,
+  "solids": 1,
+  "bbox": [
+   600.0,
+   1.1,
+   829.2
+  ]
+ },
+ "exhaust_collar": {
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 39.58,
+  "solids": 1,
+  "bbox": [
+   120.0,
+   48.3,
+   120.3
+  ]
+ },
+ "hose_clamp_2": {
+  "material": "STS",
+  "process": "표준품 호스 밴드 Ø100",
+  "kind": "cots",
+  "step": 19,
+  "note": "뒤판을 단 뒤 접근 구멍으로 조임 (밴드 나사는 위쪽)",
+  "volume_cm3": 5.77,
+  "solids": 1,
+  "bbox": [
+   104.0,
+   9.3,
+   104.3
+  ]
+ },
+ "cord_bushing": {
+  "material": "PA",
+  "process": "표준품 케이블 부싱 Ø22",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 2.28,
+  "solids": 1,
+  "bbox": [
+   28.0,
+   6.1,
+   28.1
+  ]
+ },
+ "access_plug": {
+  "material": "고무",
+  "process": "표준품 Ø60 플러그",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 8.3,
+  "solids": 1,
+  "bbox": [
+   66.0,
+   6.2,
+   66.2
+  ]
+ },
+ "front_panel": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 271.69,
+  "solids": 1,
+  "bbox": [
+   600.0,
+   1.9,
+   809.0
+  ]
+ },
+ "hinge_frame_leaf": {
+  "material": "SPCC 2.0 니켈 도금",
+  "process": "레이저 + 컬링",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 18.46,
+  "solids": 1,
+  "bbox": [
+   33.0,
+   16.0,
+   130.0
+  ]
+ },
+ "door_switch_bracket": {
+  "material": "SPCC 1.0",
+  "process": "레이저 절단",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 1.43,
+  "solids": 1,
+  "bbox": [
+   50.0,
+   1.0,
+   30.0
+  ]
+ },
+ "door_switch": {
+  "material": "-",
+  "process": "표준품 마이크로스위치 16 A NO, 플런저형",
+  "kind": "cots",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 4.04,
+  "solids": 1,
+  "bbox": [
+   20.0,
+   15.6,
+   20.0
+  ]
+ },
+ "control_fascia": {
+  "material": "ABS",
+  "process": "3D 프린팅 (앞면 도장)",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 91.46,
+  "solids": 1,
+  "bbox": [
+   230.0,
+   43.0,
+   74.0
+  ]
+ },
+ "controller_pcb": {
+  "material": "FR4 1.6",
+  "process": "PCB 제작 (ESP32 모듈 실장)",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 13.21,
+  "solids": 1,
+  "bbox": [
+   180.0,
+   1.6,
+   46.0
+  ]
+ },
+ "esp32_module": {
+  "material": "-",
+  "process": "표준품 ESP32-DevKitC",
+  "kind": "cots",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 15.4,
+  "solids": 1,
+  "bbox": [
+   55.0,
+   10.0,
+   28.0
+  ]
+ },
+ "buzzer": {
+  "material": "-",
+  "process": "표준품 부저",
+  "kind": "cots",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 1.07,
+  "solids": 1,
+  "bbox": [
+   12.0,
+   9.5,
+   12.0
+  ]
+ },
+ "start_button": {
+  "material": "-",
+  "process": "표준품 택트 스위치 + 캡",
+  "kind": "cots",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 4.24,
+  "solids": 1,
+  "bbox": [
+   15.0,
+   24.0,
+   15.0
+  ]
+ },
+ "status_led": {
+  "material": "-",
+  "process": "표준품 LED 5 mm",
+  "kind": "cots",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 0.41,
+  "solids": 1,
+  "bbox": [
+   5.0,
+   21.0,
+   5.0
+  ]
+ },
+ "lint_drawer": {
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "kind": "custom",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 110.92,
+  "solids": 1,
+  "bbox": [
+   200.0,
+   36.0,
+   107.0
+  ]
+ },
+ "lint_mesh": {
+  "material": "STS304 #60 망",
+  "process": "타발, 서랍에 인서트",
+  "kind": "custom",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 2.3,
+  "solids": 1,
+  "bbox": [
+   192.0,
+   24.0,
+   0.5
+  ]
+ },
+ "door_outer": {
+  "material": "ABS",
+  "process": "사출 또는 3D 프린팅",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 493.52,
+  "solids": 1,
+  "bbox": [
+   420.0,
+   23.2,
+   421.2
+  ]
+ },
+ "door_inner_bowl": {
+  "material": "PC (투명) 또는 ABS",
+  "process": "사출 또는 3D 프린팅",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 493.22,
+  "solids": 1,
+  "bbox": [
+   414.0,
+   45.1,
+   415.2
+  ]
+ },
+ "door_gasket": {
+  "material": "실리콘",
+  "process": "압출 링",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 64.86,
+  "solids": 1,
+  "bbox": [
+   410.0,
+   5.1,
+   411.1
+  ]
+ },
+ "door_magnet": {
+  "material": "네오디뮴",
+  "process": "표준품 Ø10x5",
+  "kind": "cots",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 0.39,
+  "solids": 1,
+  "bbox": [
+   10.0,
+   5.0,
+   10.0
+  ]
+ },
+ "hinge_door_leaf": {
+  "material": "SPCC 2.0 니켈 도금",
+  "process": "레이저 + 절곡 + 컬링",
+  "kind": "custom",
+  "step": 22,
+  "note": "",
+  "volume_cm3": 16.06,
+  "solids": 1,
+  "bbox": [
+   61.0,
+   30.0,
+   39.6
+  ]
+ },
+ "hinge_pin": {
+  "material": "STS304",
+  "process": "핀 가공 (아래 E링 홈)",
+  "kind": "custom",
+  "step": 23,
+  "note": "",
+  "volume_cm3": 3.51,
+  "solids": 1,
+  "bbox": [
+   6.0,
+   6.0,
+   124.0
+  ]
+ },
+ "top_panel": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 24,
+  "note": "",
+  "volume_cm3": 297.55,
+  "solids": 1,
+  "bbox": [
+   600.0,
+   600.0,
+   20.8
+  ]
+ },
+ "base_pan": {
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 482.75,
+  "solids": 1,
+  "bbox": [
+   598.4,
+   598.4,
+   20.0
+  ]
+ }
+}

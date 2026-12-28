@@ -1,0 +1,64 @@
+--- ../hp10/firmware/hp_ctrl.c	2026-12-26 15:55:17.043511000 +0000
++++ fw_patch8/hp_ctrl.c	2026-12-26 15:59:11.900351000 +0000
+@@ -67,6 +67,8 @@
+ #define SOFT_HP_PT_C 66.0f            // 성능 12-26: 점 표에서 SW 고압 제한 Tc 66 C (약 23.9 bar), 26 bar 스위치보다 먼저
+ #define SOFT_HP_MAX  5u               // 인증·성능 12-26: 한 운전에서 이만큼 걸리면 식힘으로 끝냄 (횟수는 QA 확정 전 어림)
+ #define MAX_RUN_PT_MS (330u * 60u * 1000u)   // 10 kg: QA 모델 23 C 242 분, 43 C 238 분이라 240 분이면 덜 마른 채 끝남. QA 확정 전 어림
++#define MAX_RUN_ALT_MS (360u * 60u * 1000u)  // 표준 코스, 1,000 m 이상
++static uint8_t s_high_alt = 0;        // 시작할 때 HpIn.high_alt 를 붙잡음
+ static uint8_t s_soft_n = 0;          // 이번 운전 SW 고압 정지 횟수
+ static uint8_t s_mis_run = 0;         // 문 불일치가 운전 중에 시작됐나 (그때만 잠금)
+ static uint8_t s_fault_cool = 0;
+@@ -164,8 +166,10 @@
+   uint8_t fin = hp_log.reed_fault ? 255 : in->filter_in;   // 스위치 고장이면 센서 없음으로 물러남 (매 기동 알림)
+   if (fin == 0 && in->door_closed && (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL)) hp_log.reed_fault = 1;   // 문 닫힌 운전 중 "빠짐" = 스위치 고장
+   // 성능 12-26: 코스별 최대 시간 (예상 최악 x 1.25). 10 kg 점 표일 때만, 7 kg 은 240 분 그대로. 나머지 코스 (빠른 300, 셔츠 150, 수건 240, 이불 270, 울 120, 시간 240) 는 hp_region 코스가 생기면 같은 표로
+-  const uint32_t max_run = hp_param.hz_pts[0] <= 0.0f ? MAX_RUN_MS
++  const uint32_t max_sea = hp_param.hz_pts[0] <= 0.0f ? MAX_RUN_MS
+                          : (c->program == PRG_DELICATE ? 120u * 60000u : c->program == PRG_IRON ? 300u * 60000u : MAX_RUN_PT_MS);
++  // 성능·QA 12-26: 1,000 m 이상이면 표준 330 -> 360 분, 나머지 x 1.1. 시작할 때 정한 값을 그 운전 내내 씀
++  const uint32_t max_run = !s_high_alt ? max_sea : max_sea == MAX_RUN_PT_MS ? MAX_RUN_ALT_MS : max_sea / 10u * 11u;
+   if (s_t_prev && (c->state == ST_RUN || c->state == ST_CONFIRM)) s_dry_ms += t - s_t_prev;
+   s_t_prev = t ? t : 1;
+   const uint32_t slow_chk = hp_param.hz_pts[0] > 0.0f ? SLOW_CHECK_MS / 7u * 10u : SLOW_CHECK_MS;   // 10 kg 은 약 129 분에 판단
+@@ -204,7 +208,7 @@
+     if (start_edge && !in->hp_switch_ok) { c->state = ST_FAULT; c->error = ERR_HP; start_edge = 0;
+       if (s_comp_ran) { c->err_detail = ERRD_HPS_STUCK; hp_log.hp_switch_trips++; hp_log.hps_lock = 1; }   // 압축기가 뜨거운 채 정전된 뒤 열려 있음 = 압력 열림 (E35, 전장 12-26)
+       else c->err_detail = ERRD_HPS_WIRING; }   // 처음부터 열림 = 스위치·배선 (E36)
+-    if (start_edge) { s_door_seen_open = 0; c->err_detail = ERRD_NONE; s_damp = 0; s_dry_ms = 0;
++    if (start_edge) { s_high_alt = in->high_alt == 1; s_door_seen_open = 0; c->err_detail = ERRD_NONE; s_damp = 0; s_dry_ms = 0;
+       hp_log.amb_start = in->t_amb; hp_log.amb_max = in->t_amb;
+       s_hot = (!isnan(in->t_amb) && in->t_amb > 35.0f) ? 5 : 0; if (s_hot) hp_log.hot5_n++;
+       if (fin == 255) c->warn_lint = hp_log.reed_fault ? 1 : 0;
+--- ../hp10/firmware/hp_ctrl.h	2026-12-26 15:55:17.087609000 +0000
++++ fw_patch8/hp_ctrl.h	2026-12-26 15:59:11.985847000 +0000
+@@ -34,6 +34,7 @@
+   uint8_t filter_in;                // 12-25 QA (나): 린트 필터 리드 스위치 1 = 꽂힘, 0 = 빠짐, 255 = 센서 없음.
+                                     //   B접점 (자석 있으면 열림): 선 끊김·접점 열림 고장은 "꽂힘 (뺀 적 없음)" 으로 읽혀 경고·제한 쪽으로 고장
+   uint8_t mot_fault;                // 전장 12-26: RX26T 가 확정해 보낸 모터 고장. 0 없음, 22 벨트, 23 드럼 걸림, 24 드럼 모터, 25 송풍기 (codes.csv 번호). 켤 때 0 으로 둘 것
++  uint8_t high_alt;                 // 전장 12-26: 1 = 기압 센서 (또는 저장값) 가 1,000 m 이상. 모르면 0
+ } HpIn;
+ 
+ typedef struct {
+--- ../hp10/firmware/hp_main.c	2026-12-26 15:55:17.174664000 +0000
++++ fw_patch8/hp_main.c	2026-12-26 16:00:50.896043159 +0000
+@@ -5,7 +5,7 @@
+   uint32_t t = in->t_ms;
+   // 1) 드럼: 지난 tick 에 낸 방향 (문 열림·15 V 차단 중에는 0)
+   uint8_t dir = (in->door_closed && in->door2 && mi->drive_15v) ? m->o.drum_dir : 0;
+-  uint8_t hall = drum_hall_step(&m->d, t, dir, HM_DRUM_RPM, mi->new_edge, mi->edge_ms, mi->motor_ok);
++  uint8_t hall = drum_hall_step(&m->d, t, dir, mi->drum_rpm > 0.0f ? mi->drum_rpm : HM_DRUM_RPM, mi->new_edge, mi->edge_ms, mi->motor_ok);
+   // 2) 송풍기: 송풍 지령 중 RL78 이 읽은 회전수가 0 (모름 0 과 구분 못 하므로 지령이 3 s 넘게 이어질 때만)
+   if (in->fan_rpm > 0.0f) m->fan_seen = 1;   // 회전수를 한 번이라도 받은 뒤에만 0 을 멈춤으로 본다 (0 = 모름)
+   if (m->fan_seen && m->o.fan_pct && mi->drive_15v && in->fan_rpm <= 0.0f) { if (!m->t_fan0) m->t_fan0 = t ? t : 1; else if (t - m->t_fan0 >= HM_FAN_DEAD_MS) m->fan_dead = 1; }
+--- ../hp10/firmware/hp_main.h	2026-12-26 15:55:17.193275000 +0000
++++ fw_patch8/hp_main.h	2026-12-26 16:00:50.895135929 +0000
+@@ -15,7 +15,7 @@
+   uint8_t motor_ok;     // RX26T: 드럼 모터 회전 확인 1/0, 255 = 통신 없음
+   uint8_t chip_fault;   // RX26T 가 확정해 보낸 모터 고장 (0, 22~25). 통신 없으면 0
+   uint8_t drive_15v;    // 하드웨어 차단 뒤 구동 15 V 가 살아 있는지 (0 이면 드럼 판정 안 함)
+-} HpMainIn;
++ float drum_rpm; /* 그 코스의 실제 드럼 지령 rpm, 0 = HM_DRUM_RPM (전장·QA 12-26) */ } HpMainIn;
+ void hp_main_init(HpMain* m, uint8_t prog);
+ // in 의 mot_fault 는 여기서 채운다 (호출자가 넣은 값은 무시). 결과는 m->o
+ void hp_tick(HpMain* m, HpIn* in, const HpMainIn* mi);

@@ -1,0 +1,782 @@
+{
+ "total_kg": 75.8,
+ "total_7kg": 74.9,
+ "parts": {
+  "base_pan": {
+   "kg": 4.066,
+   "module": "M1",
+   "material": "SECC 아연도 강판 1.2"
+  },
+  "base_doubler_cmp": {
+   "kg": 0.44,
+   "module": "M1",
+   "material": "SPCC 냉연 강판 2.0"
+  },
+  "base_doubler_drv": {
+   "kg": 0.051,
+   "module": "M1",
+   "material": "SPCC 냉연 강판 1.5"
+  },
+  "leveling_foot_1": {
+   "kg": 0.086,
+   "module": "M1",
+   "material": "강 + 고무"
+  },
+  "weldnut_M10_1": {
+   "kg": 0.009,
+   "module": "M1",
+   "material": "강"
+  },
+  "leveling_foot_2": {
+   "kg": 0.086,
+   "module": "M1",
+   "material": "강 + 고무"
+  },
+  "weldnut_M10_2": {
+   "kg": 0.009,
+   "module": "M1",
+   "material": "강"
+  },
+  "leveling_foot_3": {
+   "kg": 0.086,
+   "module": "M1",
+   "material": "강 + 고무"
+  },
+  "weldnut_M10_3": {
+   "kg": 0.009,
+   "module": "M1",
+   "material": "강"
+  },
+  "leveling_foot_4": {
+   "kg": 0.086,
+   "module": "M1",
+   "material": "강 + 고무"
+  },
+  "weldnut_M10_4": {
+   "kg": 0.009,
+   "module": "M1",
+   "material": "강"
+  },
+  "side_panel_L": {
+   "kg": 3.573,
+   "module": "M1",
+   "material": "SECC 아연도 강판 0.8"
+  },
+  "side_panel_R": {
+   "kg": 3.573,
+   "module": "M1",
+   "material": "SECC 아연도 강판 0.8"
+  },
+  "rear_bulkhead": {
+   "kg": 3.663,
+   "module": "M1",
+   "material": "SECC 아연도 강판 1.2"
+  },
+  "rear_bulkhead_leg": {
+   "kg": 0.157,
+   "module": "M1",
+   "material": "SPCC 냉연 강판 1.5"
+  },
+  "rb_corner_doubler": {
+   "kg": 0.059,
+   "module": "M1",
+   "material": "SPCC 냉연 강판 1.2"
+  },
+  "bearing_doubler_rear": {
+   "kg": 1.429,
+   "module": "M1",
+   "material": "SPCC 냉연 강판 2.0"
+  },
+  "bearing_doubler": {
+   "kg": 0.668,
+   "module": "M1",
+   "material": "SPCC 냉연 강판 2.0"
+  },
+  "bearing_housing": {
+   "kg": 0.373,
+   "module": "M1",
+   "material": "ADC12"
+  },
+  "bearing_6204": {
+   "kg": 0,
+   "module": "M1",
+   "material": "-"
+  },
+  "rear_felt_foam": {
+   "kg": 1.351,
+   "module": "M1",
+   "material": "펠트 예압 부재 (기본 STS 스프링, 대안 홈 PU 폼), 자유 13."
+  },
+  "rear_felt_seal": {
+   "kg": 0.072,
+   "module": "M1",
+   "material": "내열 아라미드 펠트"
+  },
+  "front_bulkhead": {
+   "kg": 3.263,
+   "module": "M1",
+   "material": "SECC 아연도 강판 1.2"
+  },
+  "front_panel": {
+   "kg": 3.048,
+   "module": "M1",
+   "material": "SECC 아연도 강판 0.8"
+  },
+  "rb_standoff_1": {
+   "kg": 0.046,
+   "module": "M1",
+   "material": "강 (아연도금)"
+  },
+  "rb_standoff_2": {
+   "kg": 0.046,
+   "module": "M1",
+   "material": "강 (아연도금)"
+  },
+  "rb_standoff_3": {
+   "kg": 0.046,
+   "module": "M1",
+   "material": "강 (아연도금)"
+  },
+  "rear_panel": {
+   "kg": 3.048,
+   "module": "M1",
+   "material": "SECC 아연도 강판 0.8"
+  },
+  "rear_panel_stiffener": {
+   "kg": 1.66,
+   "module": "M1",
+   "material": "SECC 아연도 강판 1.6"
+  },
+  "top_panel": {
+   "kg": 2.511,
+   "module": "M1",
+   "material": "SECC 아연도 강판 0.8"
+  },
+  "hp_module_lower": {
+   "kg": 1.7,
+   "module": "M3",
+   "material": "PP-T20 (탤크 20 %)"
+  },
+  "module_seal_gasket": {
+   "kg": 0.007,
+   "module": "M3",
+   "material": "EPDM"
+  },
+  "hp_pallet": {
+   "kg": 0.787,
+   "module": "M3",
+   "material": "SPCC 냉연 강판 2.0 (등뼈 1.5)"
+  },
+  "compressor_R290": {
+   "kg": 8.0,
+   "module": "M3",
+   "material": "-"
+  },
+  "cmp_grommet_1": {
+   "kg": 0,
+   "module": "M3",
+   "material": "NBR 50 Shore A"
+  },
+  "cmp_sleeve_1": {
+   "kg": 0.007,
+   "module": "M3",
+   "material": "강"
+  },
+  "cmp_grommet_2": {
+   "kg": 0,
+   "module": "M3",
+   "material": "NBR 50 Shore A"
+  },
+  "cmp_sleeve_2": {
+   "kg": 0.007,
+   "module": "M3",
+   "material": "강"
+  },
+  "cmp_grommet_3": {
+   "kg": 0,
+   "module": "M3",
+   "material": "NBR 50 Shore A"
+  },
+  "cmp_sleeve_3": {
+   "kg": 0.007,
+   "module": "M3",
+   "material": "강"
+  },
+  "cmp_terminal_cover": {
+   "kg": 0.047,
+   "module": "M3",
+   "material": "PBT V0"
+  },
+  "evaporator": {
+   "kg": 1.3,
+   "module": "M3",
+   "material": "Cu Ø7x0.25 내면홈관 + Al 친수 코팅 핀 0.11"
+  },
+  "condenser": {
+   "kg": 1.999,
+   "module": "M3",
+   "material": "Cu Ø5x0.2 내면홈관 + Al 핀 0.11"
+  },
+  "evap_side_foam_1": {
+   "kg": 0.027,
+   "module": "M3",
+   "material": "EPDM 독립기포 폼 (난연 UL94 HF-1)"
+  },
+  "evap_side_foam_2": {
+   "kg": 0.027,
+   "module": "M3",
+   "material": "EPDM 독립기포 폼 (난연 UL94 HF-1)"
+  },
+  "evap_top_foam": {
+   "kg": 0.458,
+   "module": "M3",
+   "material": "EPDM 독립기포 폼 (난연 UL94 HF-1)"
+  },
+  "cond_top_foam": {
+   "kg": 0.606,
+   "module": "M3",
+   "material": "EPDM 독립기포 폼 (내열 100 C, 난연 UL94 HF-1)"
+  },
+  "hp_module_upper": {
+   "kg": 0.566,
+   "module": "M3",
+   "material": "PP-T20 (탤크 20 %)"
+  },
+  "pipe_grommet_1": {
+   "kg": 0.0,
+   "module": "M3",
+   "material": "EPDM"
+  },
+  "pipe_grommet_2": {
+   "kg": 0.0,
+   "module": "M3",
+   "material": "EPDM"
+  },
+  "pipe_grommet_3": {
+   "kg": 0.0,
+   "module": "M3",
+   "material": "EPDM"
+  },
+  "pipe_grommet_4": {
+   "kg": 0.0,
+   "module": "M3",
+   "material": "EPDM"
+  },
+  "aux_bracket": {
+   "kg": 0.119,
+   "module": "M3",
+   "material": "SPCC 냉연 강판 1.5"
+  },
+  "aux_condenser": {
+   "kg": 0.396,
+   "module": "M3",
+   "material": "Cu Ø7 + Al 핀 2.0"
+  },
+  "aux_fan_shroud": {
+   "kg": 0.027,
+   "module": "M3",
+   "material": "PP"
+  },
+  "aux_fan_120": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "drive_bracket": {
+   "kg": 1.1,
+   "module": "M2",
+   "material": "SPCC 냉연 강판 3.0"
+  },
+  "drum_motor": {
+   "kg": 2.1,
+   "module": "M2",
+   "material": "-"
+  },
+  "drum_motor_pulley": {
+   "kg": 0.005,
+   "module": "M2",
+   "material": "Al"
+  },
+  "drum_motor_cradle": {
+   "kg": 0.1,
+   "module": "M2",
+   "material": "SPCC 냉연 강판 2.0"
+  },
+  "idler_arm": {
+   "kg": 0.06,
+   "module": "M2",
+   "material": "SPCC 냉연 강판 2.5"
+  },
+  "idler_pulley": {
+   "kg": 0.023,
+   "module": "M2",
+   "material": "PA66 + 6001ZZ"
+  },
+  "idler_stop_pin": {
+   "kg": 0.002,
+   "module": "M2",
+   "material": "강"
+  },
+  "idler_torsion_spring": {
+   "kg": 0.005,
+   "module": "M2",
+   "material": "스프링강 Ø2"
+  },
+  "drum_shell": {
+   "kg": 4.409,
+   "module": "M2",
+   "material": "STS430 스테인리스 0.6"
+  },
+  "drum_front_ring": {
+   "kg": 0.439,
+   "module": "M2",
+   "material": "STS430 스테인리스 1.0"
+  },
+  "drum_rear_head": {
+   "kg": 3.282,
+   "module": "M2",
+   "material": "STS430 스테인리스 1.5"
+  },
+  "drum_spider": {
+   "kg": 1.203,
+   "module": "M2",
+   "material": "SPCC 냉연 강판 3.0 (아연 니켈 도금)"
+  },
+  "drum_hub": {
+   "kg": 0.277,
+   "module": "M2",
+   "material": "S45C"
+  },
+  "drum_lifters_x3": {
+   "kg": 0.313,
+   "module": "M2",
+   "material": "PP"
+  },
+  "drum_roller_1": {
+   "kg": 0.014,
+   "module": "M2",
+   "material": "PA66 + 608ZZ"
+  },
+  "roller_spacer_f_1": {
+   "kg": 0.025,
+   "module": "M2",
+   "material": "강"
+  },
+  "roller_spacer_r_1": {
+   "kg": 0.003,
+   "module": "M2",
+   "material": "강"
+  },
+  "roller_bracket_1": {
+   "kg": 0.321,
+   "module": "M2",
+   "material": "SPCC 냉연 강판 2.0"
+  },
+  "drum_roller_2": {
+   "kg": 0.014,
+   "module": "M2",
+   "material": "PA66 + 608ZZ"
+  },
+  "roller_spacer_f_2": {
+   "kg": 0.025,
+   "module": "M2",
+   "material": "강"
+  },
+  "roller_spacer_r_2": {
+   "kg": 0.003,
+   "module": "M2",
+   "material": "강"
+  },
+  "roller_bracket_2": {
+   "kg": 0.321,
+   "module": "M2",
+   "material": "SPCC 냉연 강판 2.0"
+  },
+  "front_lip_ring": {
+   "kg": 0.488,
+   "module": "M2",
+   "material": "STS430 스테인리스 0.8"
+  },
+  "front_felt_foam": {
+   "kg": 1.073,
+   "module": "M2",
+   "material": "펠트 예압 부재 (기본 STS 스프링, 대안 홈 PU 폼), 자유 13."
+  },
+  "front_felt_seal": {
+   "kg": 0.16,
+   "module": "M2",
+   "material": "내열 아라미드 펠트"
+  },
+  "circlip_DIN471_20": {
+   "kg": 0.003,
+   "module": "M2",
+   "material": "스프링강"
+  },
+  "drum_belt": {
+   "kg": 0.105,
+   "module": "M2",
+   "material": "EPDM 폴리V"
+  },
+  "pipe_discharge": {
+   "kg": 0.094,
+   "module": "M3",
+   "material": "Cu Ø6.35x0.8"
+  },
+  "pipe_suction": {
+   "kg": 0.046,
+   "module": "M3",
+   "material": "Cu Ø9.52x0.8"
+  },
+  "pipe_aux_out": {
+   "kg": 0.076,
+   "module": "M3",
+   "material": "Cu Ø6.35x0.8"
+  },
+  "pipe_liquid": {
+   "kg": 0.014,
+   "module": "M3",
+   "material": "Cu Ø4.76x0.75"
+  },
+  "filter_drier": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "capillary_tube": {
+   "kg": 0.009,
+   "module": "M3",
+   "material": "Cu Ø2.0/1.4"
+  },
+  "hp_switch": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "service_port": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "ntc_discharge": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "ntc_cond_out": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "ntc_evap_in": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "ntc_suction": {
+   "kg": 0,
+   "module": "M3",
+   "material": "-"
+  },
+  "dis_pclip_1": {
+   "kg": 0.001,
+   "module": "M3",
+   "material": "STS304 + EPDM 라이닝 (공급사 장착)"
+  },
+  "dis_pclip_2": {
+   "kg": 0.001,
+   "module": "M3",
+   "material": "STS304 + EPDM 라이닝"
+  },
+  "fan_housing_rear": {
+   "kg": 0.42,
+   "module": "M4",
+   "material": "PP-T20 (탤크 20 %)"
+  },
+  "fan_housing_front": {
+   "kg": 0.136,
+   "module": "M4",
+   "material": "PP-T20 (탤크 20 %)"
+  },
+  "fan_impeller_FC170x80": {
+   "kg": 0.136,
+   "module": "M4",
+   "material": "PP-G20"
+  },
+  "fan_motor_extrotor": {
+   "kg": 0.9,
+   "module": "M4",
+   "material": "-"
+  },
+  "fan_inlet_gasket": {
+   "kg": 0.03,
+   "module": "M4",
+   "material": "EPDM 스펀지"
+  },
+  "rear_duct": {
+   "kg": 1.078,
+   "module": "M4",
+   "material": "PP-T20 (탤크 20 %) 내열 등급 (열팽창: PP 1.5e-4 -"
+  },
+  "rear_duct_foam": {
+   "kg": 0.03,
+   "module": "M4",
+   "material": "난연 PE 폼 5 mm (UL 94 HF-1 이상, 사용 80 °C)"
+  },
+  "lint_bridge_spring": {
+   "kg": 0.167,
+   "module": "M4",
+   "material": "STS 17-7PH 0.2 mm 손가락 띠 (자리 표시)"
+  },
+  "lint_felt_bridge": {
+   "kg": 0.005,
+   "module": "M4",
+   "material": "내열 아라미드 펠트"
+  },
+  "lint_reed_switch": {
+   "kg": 0,
+   "module": "M4",
+   "material": "-"
+  },
+  "lint_housing": {
+   "kg": 0.166,
+   "module": "M4",
+   "material": "PP"
+  },
+  "moisture_bars": {
+   "kg": 0.007,
+   "module": "M4",
+   "material": "STS304"
+  },
+  "lint_filter": {
+   "kg": 0.095,
+   "module": "M4",
+   "material": "PP + STS304 #80 망 (2겹, 경첩 프레임)"
+  },
+  "plinth_filter_cassette": {
+   "kg": 0.343,
+   "module": "M4",
+   "material": "PP-T20"
+  },
+  "plinth_sponge": {
+   "kg": 0.757,
+   "module": "M4",
+   "material": "PU 스펀지 20 ppi"
+  },
+  "plinth_cassette_seal": {
+   "kg": 0.064,
+   "module": "M4",
+   "material": "EPDM 스펀지"
+  },
+  "condensate_pump": {
+   "kg": 0,
+   "module": "M5",
+   "material": "-"
+  },
+  "hose_fill": {
+   "kg": 0.037,
+   "module": "M5",
+   "material": "실리콘 Ø8/5"
+  },
+  "hose_overflow": {
+   "kg": 0.0,
+   "module": "M5",
+   "material": "실리콘 Ø8/5"
+  },
+  "tank_housing": {
+   "kg": 0.755,
+   "module": "M5",
+   "material": "PP"
+  },
+  "water_tank": {
+   "kg": 1.283,
+   "module": "M5",
+   "material": "PP 투명"
+  },
+  "hinge_reinf_1": {
+   "kg": 0.127,
+   "module": "M6",
+   "material": "SPCC 냉연 강판 2.5"
+  },
+  "hinge_frame_leaf_1": {
+   "kg": 0.113,
+   "module": "M6",
+   "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)"
+  },
+  "hinge_reinf_2": {
+   "kg": 0.127,
+   "module": "M6",
+   "material": "SPCC 냉연 강판 2.5"
+  },
+  "hinge_frame_leaf_2": {
+   "kg": 0.113,
+   "module": "M6",
+   "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)"
+  },
+  "door_catch": {
+   "kg": 0.027,
+   "module": "M6",
+   "material": "PA66"
+  },
+  "door_switch": {
+   "kg": 0,
+   "module": "M6",
+   "material": "-"
+  },
+  "control_fascia": {
+   "kg": 0.059,
+   "module": "M6",
+   "material": "ABS (UV 안정)"
+  },
+  "controller_pcb": {
+   "kg": 0.041,
+   "module": "M6",
+   "material": "FR4 1.6"
+  },
+  "knob": {
+   "kg": 0.008,
+   "module": "M6",
+   "material": "ABS + 크롬 도금"
+  },
+  "button_cap_1": {
+   "kg": 0.0,
+   "module": "M6",
+   "material": "PC"
+  },
+  "button_cap_2": {
+   "kg": 0.0,
+   "module": "M6",
+   "material": "PC"
+  },
+  "button_cap_3": {
+   "kg": 0.0,
+   "module": "M6",
+   "material": "PC"
+  },
+  "button_cap_4": {
+   "kg": 0.0,
+   "module": "M6",
+   "material": "PC"
+  },
+  "display_lens": {
+   "kg": 0.012,
+   "module": "M6",
+   "material": "PMMA"
+  },
+  "door_outer": {
+   "kg": 0.489,
+   "module": "M6",
+   "material": "ABS + 도장 (래치 훅 일체)"
+  },
+  "door_inner_bowl": {
+   "kg": 0.592,
+   "module": "M6",
+   "material": "PC 투명"
+  },
+  "door_gasket": {
+   "kg": 0.078,
+   "module": "M6",
+   "material": "실리콘"
+  },
+  "hinge_door_leaf_1": {
+   "kg": 0.064,
+   "module": "M6",
+   "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)"
+  },
+  "hinge_door_leaf_2": {
+   "kg": 0.064,
+   "module": "M6",
+   "material": "SPCC 냉연 강판 2.5 (아연 니켈 도금)"
+  },
+  "hinge_pin_1": {
+   "kg": 0.027,
+   "module": "M6",
+   "material": "STS304"
+  },
+  "hinge_pin_2": {
+   "kg": 0.027,
+   "module": "M6",
+   "material": "STS304"
+  },
+  "ebox": {
+   "kg": 1.096,
+   "module": "M7",
+   "material": "SECC 아연도 강판 1.0"
+  },
+  "ebox_lid": {
+   "kg": 0.367,
+   "module": "M7",
+   "material": "SECC 아연도 강판 1.0"
+  },
+  "pcb_standoffs": {
+   "kg": 0,
+   "module": "M7",
+   "material": "황동"
+  },
+  "ipm_heatsink": {
+   "kg": 0.146,
+   "module": "M7",
+   "material": "AL6063"
+  },
+  "ipm_fan_duct": {
+   "kg": 0.011,
+   "module": "M7",
+   "material": "PP"
+  },
+  "ipm_fan": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "main_pcb": {
+   "kg": 0.079,
+   "module": "M7",
+   "material": "FR4 1.6"
+  },
+  "pcb_components": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "harness_ui": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "harness_drive": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "power_cord": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "ntc_air_out": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "ntc_fire": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "ntc_grommet": {
+   "kg": 0.0,
+   "module": "M7",
+   "material": "EPDM"
+  },
+  "ntc_air_in": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  },
+  "ntc_amb": {
+   "kg": 0,
+   "module": "M7",
+   "material": "-"
+  }
+ },
+ "note": "12-26 10 kg 1차 CAD. 구매 원가 모델 kg 를 hp2→hp10 부피비로 늘림, 없는 것은 재질 밀도 x 부피. 포장·전선 일부·체결 부품 제외 (체결은 원가 모델 행에 따로)"
+}

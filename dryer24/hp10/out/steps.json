@@ -1,0 +1,537 @@
+{
+ "steps": [
+  {
+   "no": 1,
+   "title": "바닥판 (압축기 보강판 스폿용접, 웰드너트)과 조절 다리",
+   "dir": [
+    0,
+    0,
+    1
+   ],
+   "travel": 60,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  },
+  {
+   "no": 1.3,
+   "title": "드럼 모터 앞 받침판·뒤 받침 (위에서, 바닥판에 나사. 밀봉 모듈보다 먼저)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M2"
+  },
+  {
+   "no": 1.4,
+   "title": "드럼 모터 (뒤에서 받침판 구멍으로 축을 넣고 앞에서 나사 4개. 보조 응축기가 들어오기 전)",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 120,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M2"
+  },
+  {
+   "no": 1.7,
+   "title": "히트펌프 모듈 받침판 (공급사 작업대에서는 첫 부품. 라인에서는 1.9~10 단계 전체가 한 묶음으로 내려옴. 공급사 납품: 받침판 + 압축기 + 모듈 하우징·코일 + 보조 응축기, 위에서, M5 4개 + 보조 응축기 받침 M4 2개)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 1.8,
+   "title": "보조 응축기 묶음 (브래킷·코일·팬·슈라우드, 작업대 조립 후 위에서. 밀봉 모듈: 받침판보다 먼저)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 2,
+   "title": "히트펌프 모듈 아래 하우징 (섬프 일체 사출)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 3,
+   "title": "압축기 (방진고무·슬리브 위, 볼트 3개)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 4,
+   "title": "증발기·응축기 (모듈에 위에서 내려 꽂음)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 4.5,
+   "title": "증발기 옆 틈 폼 블록 (위에서 눌러 끼움)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 250,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 5,
+   "title": "모듈 위 덮개 (배관 꼭지가 그로밋을 지나감)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 7,
+   "title": "아이들러 암 (피벗 어깨볼트, 비틀림 스프링)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 30,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M2"
+  },
+  {
+   "no": 8,
+   "title": "송풍기 묶음 (앞판·임펠러·외장 로터 모터, 작업대 조립 후 위에서, 바닥 아래에서 나사)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 320,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M4"
+  },
+  {
+   "no": 10,
+   "title": "냉매 배관 경납 (현장, 경로 검사 제외)",
+   "dir": [
+    0,
+    0,
+    0
+   ],
+   "travel": 0,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 10.5,
+   "title": "토출관 P 클립 (밀봉 모듈 내려놓은 뒤 관에 감아 닫고 받침판 윗변에 나사 1개. 유연 부품이라 경로 검사 제외)",
+   "dir": [
+    0,
+    0,
+    0
+   ],
+   "travel": 0,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M3"
+  },
+  {
+   "no": 11,
+   "title": "응축수 펌프 (섬프 덮개 위)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 200,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M5"
+  },
+  {
+   "no": 11.5,
+   "title": "전기함 묶음 (주 PCB·EMI 필터, 작업대 후 위에서)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 300,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M7"
+  },
+  {
+   "no": 11.6,
+   "title": "전기함 덮개",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 100,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M7"
+  },
+  {
+   "no": 12,
+   "title": "왼쪽 옆판",
+   "dir": [
+    1,
+    0,
+    0
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  },
+  {
+   "no": 13,
+   "title": "오른쪽 옆판",
+   "dir": [
+    -1,
+    0,
+    0
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  },
+  {
+   "no": 14,
+   "title": "뒤 칸막이 묶음 (베어링 하우징·보강판·펠트, 위에서)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 900,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  },
+  {
+   "no": 15,
+   "title": "뒤 덕트 (환형 플레넘 + 세움관, 뒤에서)",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 120,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M4"
+  },
+  {
+   "no": 16,
+   "title": "드럼 묶음 (앞에서 밀어 축을 베어링에)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 620,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M2"
+  },
+  {
+   "no": 17,
+   "title": "축 뒤에 스냅링 (뒤 덕트 가운데 구멍으로, 플라이어)",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 80,
+   "bench": false,
+   "pre": null,
+   "allow": [
+    [
+     "circlip_DIN471_20",
+     "drum_hub"
+    ]
+   ],
+   "module": "M2"
+  },
+  {
+   "no": 18,
+   "title": "벨트 걸기 (유연 부품, 경로 검사 제외)",
+   "dir": [
+    0,
+    0,
+    0
+   ],
+   "travel": 0,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M2"
+  },
+  {
+   "no": 19,
+   "title": "앞 칸막이 묶음 (롤러 브래킷·롤러·린트 하우징·물통 하우징·수분 전극)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 300,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  },
+  {
+   "no": 19.1,
+   "title": "린트 하우징 (앞 칸막이 묶음과 함께)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 300,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M4"
+  },
+  {
+   "no": 20,
+   "title": "물 호스 (펌프 -> 물통 하우징, 넘침 -> 섬프, 경로 검사 제외)",
+   "dir": [
+    0,
+    0,
+    0
+   ],
+   "travel": 0,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M5"
+  },
+  {
+   "no": 21,
+   "title": "전선 다발·전원선 (유연 부품, 경로 검사 제외)",
+   "dir": [
+    0,
+    0,
+    0
+   ],
+   "travel": 0,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M7"
+  },
+  {
+   "no": 22,
+   "title": "앞판 묶음 (경첩 보강판·경첩·조작부·도어 캐치)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 200,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  },
+  {
+   "no": 23,
+   "title": "린트필터 (문 입구 가운데로 넣어 슬롯에 아래로)",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 200,
+   "bench": false,
+   "pre": [
+    [
+     0,
+     1,
+     0
+    ],
+    80
+   ],
+   "allow": [],
+   "module": "M4"
+  },
+  {
+   "no": 24,
+   "title": "물통 서랍 (앞에서)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 506,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M5"
+  },
+  {
+   "no": 25,
+   "title": "플린스 필터 카세트 (앞 아래)",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 150,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M4"
+  },
+  {
+   "no": 26,
+   "title": "문 묶음 (바깥 커버·안쪽 볼·가스켓·경첩 날개). 12-22 구매: 공급사 완성품 납품 (금형 우리 소유, 문 외판 색 ΔE 1.0 이하 공급사 책임), 라인은 앞에서 걸고 경첩 핀만",
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "travel": 150,
+   "bench": true,
+   "pre": null,
+   "allow": [],
+   "module": "M6"
+  },
+  {
+   "no": 27,
+   "title": "경첩 핀 (위에서) + E링",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 70,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M6"
+  },
+  {
+   "no": 28,
+   "title": "뒤판",
+   "dir": [
+    0,
+    -1,
+    0
+   ],
+   "travel": 100,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  },
+  {
+   "no": 29,
+   "title": "윗판",
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "travel": 100,
+   "bench": false,
+   "pre": null,
+   "allow": [],
+   "module": "M1"
+  }
+ ],
+ "belt_length": 2182.032984008478,
+ "belt_wraps": [
+  295.8823059956386,
+  115.44814671438206,
+  179.5658407187434
+ ],
+ "tank_gross_L": 6.18,
+ "drum_rear_holes": 704,
+ "modules": {
+  "M1": "외장·구조",
+  "M2": "드럼·구동",
+  "M3": "히트펌프 냉매 회로",
+  "M4": "송풍·공기 경로",
+  "M5": "물 관리",
+  "M6": "도어·조작부",
+  "M7": "전장·센서"
+ }
+}

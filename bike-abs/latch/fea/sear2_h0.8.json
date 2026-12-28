@@ -1,0 +1,47 @@
+{
+  "mesh": {
+    "nodes": 4105,
+    "elements": 15255,
+    "element": "P2",
+    "size_mm": 0.8,
+    "dofs": 79452
+  },
+  "bc": {
+    "fixed_facets": 463
+  },
+  "static": {
+    "load_area_mm2": 75.06092636872114,
+    "force_N": [
+      800.0,
+      0.0,
+      0.0
+    ],
+    "max_disp_mm": 0.002832834159135985,
+    "max_disp_location": [
+      57.2,
+      -7.1,
+      57.5
+    ],
+    "max_von_mises_MPa": 77.04247153577765,
+    "p99_von_mises_MPa": 58.17247072285338,
+    "max_vm_element_centroid": [
+      51.804885949240614,
+      4.424781055876064,
+      59.838669574144205
+    ],
+    "applied_sum_N": [
+      800.0,
+      0.0,
+      0.0
+    ],
+    "reaction_sum_N": [
+      -799.9999999999775,
+      5.151434834260726e-13,
+      7.243317057259446e-12
+    ],
+    "equilibrium_error_pct": 2.956536293688729e-12
+  },
+  "files": [
+    "sear2_h0.8_vm.png"
+  ]
+}

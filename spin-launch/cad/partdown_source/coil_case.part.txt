@@ -1,0 +1,28 @@
+partdown 2
+part "코일 상자 (저온)" {
+  material "Ti-6Al-4V"
+  color "#7f95a8"
+  made by machine then weld
+  // why: 두께는 반지름 1,200 m 응력 해석 최종 치수(r3)
+  param dia_t: length = 8 in 4..20 "칸막이 판 두께"
+  param front_t: length = 7 in 3..15 "코일 앞판 두께"
+  param back_t: length = 6.2 in 3..15 "코일 뒤판 두께"
+  let lobe = formula(r, is: rect(7296, 698, center: [0, 349]) + circle(r: r, center: [-3648, 360]) + circle(r: r, center: [3648, 360]))
+  // 앞판
+  sketch front_plan on yz(-905 - front_t) { upper = lobe(349)
+    skin = upper + mirror(upper, across: x) }
+  front = extrude(front_plan, front_t + 0.5)
+  // 코일을 두르는 띠와 가운데 살. 안쪽 모서리 반지름 24는 그리지 않음
+  sketch wall_plan on yz(-905) {
+    upper = lobe(349) - slot(from: [-3648, 360], to: [3648, 360], width: 660) + slot(from: [-3648, 360], to: [3648, 360], width: 480) - slot(from: [-3648, 360], to: [3648, 360], width: 467.6)
+    ribs = repeat(rect(dia_t, 470, center: [0, 360]), at: row(from: [-3510, 0], to: [3510, 0], count: 40))
+    cell = upper + ribs
+    walls = cell + mirror(cell, across: x)
+  }
+  walls = extrude(wall_plan, 91)
+  // 뒤판: 링크가 붙는 면
+  sketch back_plan on yz(-814.5) { upper = lobe(349)
+    skin = upper + mirror(upper, across: x) }
+  back = extrude(back_plan, back_t + 0.5)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

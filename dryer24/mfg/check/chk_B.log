@@ -1,0 +1,3 @@
+앞 칸막이 밀기 {'roller_bracket_1 x side_panel_L': (13, (0.0, -80.0, 0.0), (0.0, 0.0, 0.0)), 'roller_bracket_2 x side_panel_R': (13, (0.0, -80.0, 0.0), (0.0, 0.0, 0.0)), 'front_bulkhead x side_panel_R': (12, (0.0, -60.0, 0.0), (0.0, 0.0, 0.0)), 'front_bulkhead x side_panel_L': (12, (0.0, -60.0, 0.0), (0.0, 0.0, 0.0)), 'lint_housing x hp_module_upper': (9, (0.0, -32.0, 0.0), (0.0, 0.0, 0.0))}
+접은 머리 빼기 {}
+미끄럼대 대 앞칸막이 {}

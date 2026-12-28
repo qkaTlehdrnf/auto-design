@@ -1,0 +1,19 @@
+partdown 2
+part "접힌 꼬리 안정판 (대체 형상)" {
+  material "CFRP" (density: 0.0016 g/mm3)
+  mass 60000 g
+  color "#5b8c85"
+  made by layup
+  or made by machine, material "6061-T6"
+  // why: 요람을 빠져나갈 때까지 지름 800 안에 있어야 한다. 펼침 장치는 설계하지 않음
+  param panels: count = 8 in 4..12 "판 개수"
+  sketch hinge_plan on xz(3700) { hoop = circle(r: 400) - circle(r: 368) }
+  hoop = extrude(hinge_plan, 60)
+  sketch panel_plan on xz(3759) {
+    band = circle(r: 400) - circle(r: 368)
+    slits = spin(rect(200, 24, center: [390, 0]), count: panels)
+    leaves = band - slits
+  }
+  leaves = extrude(panel_plan, 1231)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

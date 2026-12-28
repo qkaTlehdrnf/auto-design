@@ -1,0 +1,1066 @@
+{
+ "base_pan": {
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡 + 웰드너트",
+  "kind": "custom",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 513.41,
+  "solids": 1,
+  "bbox": [
+   598.4,
+   638.4,
+   20.0
+  ]
+ },
+ "leveling_foot_1": {
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "leveling_foot_2": {
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "leveling_foot_3": {
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "leveling_foot_4": {
+  "material": "강 + 고무",
+  "process": "표준품 M10 조절발",
+  "kind": "cots",
+  "step": 1,
+  "note": "",
+  "volume_cm3": 10.96,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   19.6
+  ]
+ },
+ "hp_module_lower": {
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (수축률 1.0~1.3 % 반영 금형), 두께 3, 빼기구배 1.5°",
+  "kind": "custom",
+  "step": 2,
+  "note": "바닥은 증발기 쪽에서 왼쪽 배수구로 1° 경사 (모델은 평면)",
+  "volume_cm3": 1446.63,
+  "solids": 1,
+  "bbox": [
+   290.2,
+   533.0,
+   223.8
+  ]
+ },
+ "module_seal_gasket": {
+  "material": "EPDM 스펀지",
+  "process": "타발 가스켓",
+  "kind": "custom",
+  "step": 2,
+  "note": "",
+  "volume_cm3": 6.08,
+  "solids": 1,
+  "bbox": [
+   290.0,
+   533.0,
+   1.5
+  ]
+ },
+ "compressor_R290": {
+  "material": "-",
+  "process": "표준품 R290 로터리 9.5 cc, 220 V 50 Hz (어큐뮬레이터 부착)",
+  "kind": "cots",
+  "step": 3,
+  "note": "정격 입력 약 0.6~0.75 kW (토출 90 C, 응축 65 C 조건)",
+  "volume_cm3": 1866.64,
+  "solids": 2,
+  "bbox": [
+   110.0,
+   147.7,
+   215.4
+  ]
+ },
+ "cmp_grommet_1": {
+  "material": "NBR",
+  "process": "표준품 방진고무",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 3.89,
+  "solids": 1,
+  "bbox": [
+   22.1,
+   22.0,
+   11.9
+  ]
+ },
+ "cmp_grommet_2": {
+  "material": "NBR",
+  "process": "표준품 방진고무",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 3.89,
+  "solids": 1,
+  "bbox": [
+   22.1,
+   22.0,
+   11.9
+  ]
+ },
+ "cmp_grommet_3": {
+  "material": "NBR",
+  "process": "표준품 방진고무",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 3.89,
+  "solids": 1,
+  "bbox": [
+   22.1,
+   22.0,
+   11.9
+  ]
+ },
+ "cmp_terminal_cover": {
+  "material": "PBT",
+  "process": "압축기 단자 커버 (표준품)",
+  "kind": "cots",
+  "step": 3,
+  "note": "",
+  "volume_cm3": 18.13,
+  "solids": 1,
+  "bbox": [
+   14.9,
+   36.2,
+   40.2
+  ]
+ },
+ "evaporator": {
+  "material": "Cu Ø7 + Al 친수 코팅 핀",
+  "process": "3열 7단, 핀 간격 2.54 mm (린트 대비 넓게)",
+  "kind": "custom",
+  "step": 4,
+  "note": "",
+  "volume_cm3": 2453.32,
+  "solids": 1,
+  "bbox": [
+   279.0,
+   58.6,
+   188.0
+  ]
+ },
+ "condenser": {
+  "material": "Cu Ø7 + Al 핀",
+  "process": "4열 7단, 핀 간격 1.81 mm",
+  "kind": "custom",
+  "step": 4,
+  "note": "",
+  "volume_cm3": 3215.06,
+  "solids": 1,
+  "bbox": [
+   279.0,
+   76.8,
+   188.0
+  ]
+ },
+ "hp_module_upper": {
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (수축률 1.0~1.3 % 반영 금형), 진동 용착 대신 클립 + 가스켓 (분해 수리 가능)",
+  "kind": "custom",
+  "step": 5,
+  "note": "",
+  "volume_cm3": 448.57,
+  "solids": 1,
+  "bbox": [
+   290.0,
+   533.0,
+   5.5
+  ]
+ },
+ "pipe_suction": {
+  "material": "Cu Ø9.52",
+  "process": "흡입관 (증발기 -> 어큐뮬레이터)",
+  "kind": "custom",
+  "step": 10.5,
+  "note": "",
+  "volume_cm3": 12.01,
+  "solids": 1,
+  "bbox": [
+   102.6,
+   39.6,
+   43.9
+  ]
+ },
+ "pipe_discharge": {
+  "material": "Cu Ø6.35",
+  "process": "토출관 (압축기 -> 응축기 뒤쪽 입구, 대향류)",
+  "kind": "custom",
+  "step": 10.5,
+  "note": "",
+  "volume_cm3": 10.89,
+  "solids": 1,
+  "bbox": [
+   107.4,
+   198.5,
+   29.3
+  ]
+ },
+ "pipe_liquid": {
+  "material": "Cu Ø6.35",
+  "process": "액관 (응축기 -> 보조 응축기)",
+  "kind": "custom",
+  "step": 10.5,
+  "note": "",
+  "volume_cm3": 16.27,
+  "solids": 1,
+  "bbox": [
+   44.4,
+   376.4,
+   66.2
+  ]
+ },
+ "pipe_aux_out": {
+  "material": "Cu Ø6.35",
+  "process": "보조 응축기 -> 드라이어",
+  "kind": "custom",
+  "step": 10.5,
+  "note": "",
+  "volume_cm3": 9.78,
+  "solids": 1,
+  "bbox": [
+   6.4,
+   253.2,
+   62.2
+  ]
+ },
+ "filter_drier": {
+  "material": "-",
+  "process": "표준품 필터 드라이어 15 g (분자체 XH-9)",
+  "kind": "cots",
+  "step": 10.5,
+  "note": "",
+  "volume_cm3": 26.94,
+  "solids": 1,
+  "bbox": [
+   19.0,
+   95.1,
+   19.1
+  ]
+ },
+ "capillary_tube": {
+  "material": "Cu Ø2.0/1.2",
+  "process": "모세관 (길이와 내경은 충전 후 과열도 5 K 로 맞춤)",
+  "kind": "custom",
+  "step": 10.5,
+  "note": "",
+  "volume_cm3": 0.71,
+  "solids": 1,
+  "bbox": [
+   138.0,
+   58.0,
+   41.0
+  ]
+ },
+ "drum_motor_cradle": {
+  "material": "SPCC 2.0",
+  "process": "레이저 절단 + 절곡 (2장, 바닥판에 리벳)",
+  "kind": "custom",
+  "step": 7,
+  "note": "",
+  "volume_cm3": 22.12,
+  "solids": 2,
+  "bbox": [
+   80.3,
+   95.2,
+   66.2
+  ]
+ },
+ "drum_motor": {
+  "material": "-",
+  "process": "표준품 유도 전동기 100 W 4극, 정역회전 (콘덴서 기동)",
+  "kind": "cots",
+  "step": 7,
+  "note": "",
+  "volume_cm3": 1047.12,
+  "solids": 1,
+  "bbox": [
+   110.0,
+   145.2,
+   110.3
+  ]
+ },
+ "drum_motor_pulley": {
+  "material": "Al",
+  "process": "4PJ 풀리 유효 Ø15, 축에 압입 (모터와 함께 반입)",
+  "kind": "cots",
+  "step": 7,
+  "note": "",
+  "volume_cm3": 1.84,
+  "solids": 1,
+  "bbox": [
+   15.2,
+   14.0,
+   15.2
+  ]
+ },
+ "idler_bracket": {
+  "material": "SPCC 2.0",
+  "process": "레이저 절단 + 절곡, 축 스터드 용접",
+  "kind": "custom",
+  "step": 8,
+  "note": "",
+  "volume_cm3": 75.31,
+  "solids": 1,
+  "bbox": [
+   95.0,
+   38.0,
+   250.0
+  ]
+ },
+ "idler_pulley": {
+  "material": "PA66 + 6001 베어링",
+  "process": "표준품 아이들러 Ø50",
+  "kind": "cots",
+  "step": 8,
+  "note": "",
+  "volume_cm3": 22.09,
+  "solids": 1,
+  "bbox": [
+   50.0,
+   12.1,
+   50.1
+  ]
+ },
+ "fan_scroll_housing": {
+  "material": "PP-T20 (탤크 20 %)",
+  "process": "사출 (수축률 1.0~1.3 % 반영 금형) (2분할, 클립)",
+  "kind": "custom",
+  "step": 9,
+  "note": "",
+  "volume_cm3": 415.28,
+  "solids": 1,
+  "bbox": [
+   67.7,
+   255.2,
+   250.5
+  ]
+ },
+ "fan_impeller_D170": {
+  "material": "PP-G20",
+  "process": "사출, 전곡형 36날 Ø170 x 54",
+  "kind": "custom",
+  "step": 9,
+  "note": "",
+  "volume_cm3": 407.58,
+  "solids": 1,
+  "bbox": [
+   54.5,
+   170.0,
+   170.5
+  ]
+ },
+ "fan_bldc_motor": {
+  "material": "-",
+  "process": "표준품 BLDC 310 V 120 W 외장 드라이버",
+  "kind": "cots",
+  "step": 9,
+  "note": "",
+  "volume_cm3": 274.91,
+  "solids": 1,
+  "bbox": [
+   70.1,
+   90.0,
+   90.3
+  ]
+ },
+ "fan_inlet_gasket": {
+  "material": "EPDM 스펀지",
+  "process": "타발 링",
+  "kind": "custom",
+  "step": 9,
+  "note": "",
+  "volume_cm3": 7.13,
+  "solids": 1,
+  "bbox": [
+   3.4,
+   132.0,
+   132.4
+  ]
+ },
+ "aux_condenser": {
+  "material": "Cu Ø7 + Al 핀",
+  "process": "2열 6단 (넘치는 열 300~400 W 를 실내로)",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 765.19,
+  "solids": 1,
+  "bbox": [
+   115.0,
+   35.0,
+   197.0
+  ]
+ },
+ "aux_fan_120": {
+  "material": "-",
+  "process": "표준품 DC 12 V 120 mm 축류팬",
+  "kind": "cots",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 114.64,
+  "solids": 2,
+  "bbox": [
+   120.0,
+   25.3,
+   120.0
+  ]
+ },
+ "aux_bracket": {
+  "material": "SPCC 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 10,
+  "note": "",
+  "volume_cm3": 54.5,
+  "solids": 1,
+  "bbox": [
+   124.0,
+   85.0,
+   190.0
+  ]
+ },
+ "condensate_sump": {
+  "material": "PP",
+  "process": "사출",
+  "kind": "custom",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 64.45,
+  "solids": 1,
+  "bbox": [
+   90.0,
+   80.0,
+   58.8
+  ]
+ },
+ "condensate_pump": {
+  "material": "-",
+  "process": "표준품 응축수 펌프 15 W, 양정 1 m",
+  "kind": "cots",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 63.59,
+  "solids": 1,
+  "bbox": [
+   40.1,
+   40.0,
+   65.1
+  ]
+ },
+ "ebox": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 106.19,
+  "solids": 1,
+  "bbox": [
+   122.0,
+   200.0,
+   128.8
+  ]
+ },
+ "main_pcb": {
+  "material": "FR4",
+  "process": "제어 + 압축기 릴레이 + BLDC 드라이버",
+  "kind": "custom",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 31.1,
+  "solids": 1,
+  "bbox": [
+   108.0,
+   180.0,
+   1.6
+  ]
+ },
+ "ebox_lid": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 11,
+  "note": "",
+  "volume_cm3": 24.4,
+  "solids": 1,
+  "bbox": [
+   122.0,
+   200.0,
+   1.0
+  ]
+ },
+ "side_panel_L": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 12,
+  "note": "",
+  "volume_cm3": 443.26,
+  "solids": 1,
+  "bbox": [
+   15.8,
+   638.4,
+   829.2
+  ]
+ },
+ "side_panel_R": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 13,
+  "note": "",
+  "volume_cm3": 443.26,
+  "solids": 1,
+  "bbox": [
+   15.8,
+   638.4,
+   829.2
+  ]
+ },
+ "rear_bulkhead": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 312.11,
+  "solids": 1,
+  "bbox": [
+   598.4,
+   1.2,
+   593.0
+  ]
+ },
+ "bearing_housing": {
+  "material": "ADC12",
+  "process": "다이캐스트 + 베어링 자리 가공",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 94.48,
+  "solids": 1,
+  "bbox": [
+   110.0,
+   24.3,
+   110.3
+  ]
+ },
+ "bearing_6204": {
+  "material": "-",
+  "process": "표준품 6204-2RS",
+  "kind": "cots",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 19.89,
+  "solids": 1,
+  "bbox": [
+   47.0,
+   14.1,
+   47.1
+  ]
+ },
+ "rear_felt_seal": {
+  "material": "내열 펠트",
+  "process": "띠 접착",
+  "kind": "custom",
+  "step": 14,
+  "note": "",
+  "volume_cm3": 467.73,
+  "solids": 1,
+  "bbox": [
+   524.0,
+   21.0,
+   525.5
+  ]
+ },
+ "rear_duct": {
+  "material": "PP (내열 110 C 등급)",
+  "process": "블로우/사출 2분할, 뒤 칸막이에 가스켓",
+  "kind": "custom",
+  "step": 15,
+  "note": "",
+  "volume_cm3": 990.22,
+  "solids": 1,
+  "bbox": [
+   500.4,
+   59.6,
+   635.7
+  ]
+ },
+ "drum_shell": {
+  "material": "STS430 스테인리스 0.6",
+  "process": "롤 벤딩 + 심 용접 (엠보 패턴)",
+  "kind": "custom",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 466.69,
+  "solids": 1,
+  "bbox": [
+   540.0,
+   460.5,
+   541.5
+  ]
+ },
+ "drum_front_ring": {
+  "material": "STS430 스테인리스 1.0",
+  "process": "프레스",
+  "kind": "custom",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 47.38,
+  "solids": 1,
+  "bbox": [
+   538.8,
+   16.5,
+   540.3
+  ]
+ },
+ "drum_rear_head": {
+  "material": "STS430 스테인리스 1.0",
+  "process": "천공 + 프레스",
+  "kind": "custom",
+  "step": 16,
+  "note": "흡기 구멍 Ø6 x 361",
+  "volume_cm3": 239.76,
+  "solids": 1,
+  "bbox": [
+   538.8,
+   15.5,
+   540.3
+  ]
+ },
+ "drum_hub": {
+  "material": "S45C",
+  "process": "선반 (축 Ø20 g6, 스냅링 홈)",
+  "kind": "custom",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 64.4,
+  "solids": 1,
+  "bbox": [
+   100.0,
+   51.2,
+   100.3
+  ]
+ },
+ "drum_lifters_x3": {
+  "material": "PP",
+  "process": "사출 (속 빈 리프터)",
+  "kind": "custom",
+  "step": 16,
+  "note": "",
+  "volume_cm3": 1351.82,
+  "solids": 3,
+  "bbox": [
+   483.5,
+   420.0,
+   419.3
+  ]
+ },
+ "circlip_DIN471_20": {
+  "material": "스프링강",
+  "process": "표준품 DIN 471 Ø20",
+  "kind": "cots",
+  "step": 17,
+  "note": "",
+  "volume_cm3": 0.32,
+  "solids": 1,
+  "bbox": [
+   27.1,
+   1.3,
+   26.7
+  ]
+ },
+ "drum_belt": {
+  "material": "EPDM 폴리V",
+  "process": "표준품 4PJ 2075",
+  "kind": "cots",
+  "step": 18,
+  "note": "",
+  "volume_cm3": 49.75,
+  "solids": 1,
+  "bbox": [
+   545.1,
+   10.0,
+   687.6
+  ]
+ },
+ "front_bulkhead": {
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 163.56,
+  "solids": 1,
+  "bbox": [
+   598.4,
+   2.1,
+   505.0
+  ]
+ },
+ "front_lip_ring": {
+  "material": "STS430 스테인리스 0.8",
+  "process": "딥드로잉",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 54.78,
+  "solids": 1,
+  "bbox": [
+   392.0,
+   21.1,
+   393.1
+  ]
+ },
+ "front_felt_seal": {
+  "material": "내열 펠트",
+  "process": "띠 접착",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 709.79,
+  "solids": 1,
+  "bbox": [
+   531.2,
+   34.9,
+   511.8
+  ]
+ },
+ "drum_roller_1": {
+  "material": "PA66 + 608ZZ",
+  "process": "표준품 드럼 롤러",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 11.44,
+  "solids": 1,
+  "bbox": [
+   40.0,
+   10.1,
+   40.1
+  ]
+ },
+ "roller_axle_1": {
+  "material": "S45C",
+  "process": "선반 (볼트 축)",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 7.69,
+  "solids": 1,
+  "bbox": [
+   16.0,
+   51.0,
+   16.0
+  ]
+ },
+ "drum_roller_2": {
+  "material": "PA66 + 608ZZ",
+  "process": "표준품 드럼 롤러",
+  "kind": "cots",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 11.44,
+  "solids": 1,
+  "bbox": [
+   40.0,
+   10.1,
+   40.1
+  ]
+ },
+ "roller_axle_2": {
+  "material": "S45C",
+  "process": "선반 (볼트 축)",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 7.69,
+  "solids": 1,
+  "bbox": [
+   16.0,
+   51.0,
+   16.0
+  ]
+ },
+ "lint_housing": {
+  "material": "PP",
+  "process": "사출",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 68.97,
+  "solids": 1,
+  "bbox": [
+   190.0,
+   29.5,
+   100.0
+  ]
+ },
+ "moisture_bars": {
+  "material": "STS304",
+  "process": "프레스 (전극 2개)",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 0.96,
+  "solids": 2,
+  "bbox": [
+   120.0,
+   2.0,
+   6.0
+  ]
+ },
+ "tank_housing": {
+  "material": "PP",
+  "process": "사출 (물통 레일 + 넘침 배수)",
+  "kind": "custom",
+  "step": 19,
+  "note": "",
+  "volume_cm3": 709.84,
+  "solids": 1,
+  "bbox": [
+   131.0,
+   422.0,
+   174.0
+  ]
+ },
+ "front_panel": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 220.77,
+  "solids": 1,
+  "bbox": [
+   600.0,
+   1.9,
+   809.0
+  ]
+ },
+ "control_fascia": {
+  "material": "ABS",
+  "process": "사출 + 인쇄",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 93.96,
+  "solids": 1,
+  "bbox": [
+   358.0,
+   12.0,
+   60.0
+  ]
+ },
+ "controller_pcb": {
+  "material": "FR4",
+  "process": "표시부 + ESP32",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 23.23,
+  "solids": 1,
+  "bbox": [
+   330.0,
+   1.6,
+   44.0
+  ]
+ },
+ "hinge_frame_leaf": {
+  "material": "SPCC 2.0 니켈",
+  "process": "레이저 + 절곡 + 컬링",
+  "kind": "custom",
+  "step": 20,
+  "note": "",
+  "volume_cm3": 14.71,
+  "solids": 3,
+  "bbox": [
+   33.0,
+   16.0,
+   120.0
+  ]
+ },
+ "lint_filter": {
+  "material": "PP + STS304 #80 망",
+  "process": "사출 인서트",
+  "kind": "custom",
+  "step": 21,
+  "note": "",
+  "volume_cm3": 71.26,
+  "solids": 1,
+  "bbox": [
+   176.0,
+   23.5,
+   88.0
+  ]
+ },
+ "water_tank": {
+  "material": "PP 투명",
+  "process": "블로우 성형 + 앞 손잡이 사출 (5.0 L, 만수 플로트 4.5 L)",
+  "kind": "custom",
+  "step": 22,
+  "note": "체적은 vol_L 참고",
+  "volume_cm3": 1365.83,
+  "solids": 1,
+  "bbox": [
+   123.0,
+   466.0,
+   166.0
+  ]
+ },
+ "plinth_filter_cassette": {
+  "material": "PP + PU 스펀지 20 ppi",
+  "process": "사출 + 스펀지 (물세척)",
+  "kind": "custom",
+  "step": 23,
+  "note": "",
+  "volume_cm3": 1241.04,
+  "solids": 1,
+  "bbox": [
+   278.0,
+   139.0,
+   199.0
+  ]
+ },
+ "door_outer": {
+  "material": "ABS",
+  "process": "사출",
+  "kind": "custom",
+  "step": 24,
+  "note": "",
+  "volume_cm3": 490.31,
+  "solids": 1,
+  "bbox": [
+   420.0,
+   23.2,
+   421.2
+  ]
+ },
+ "door_inner_bowl": {
+  "material": "PC 투명",
+  "process": "사출",
+  "kind": "custom",
+  "step": 24,
+  "note": "",
+  "volume_cm3": 493.49,
+  "solids": 1,
+  "bbox": [
+   414.0,
+   45.1,
+   415.2
+  ]
+ },
+ "door_gasket": {
+  "material": "실리콘",
+  "process": "압출 링",
+  "kind": "custom",
+  "step": 24,
+  "note": "",
+  "volume_cm3": 64.86,
+  "solids": 1,
+  "bbox": [
+   410.0,
+   5.1,
+   411.1
+  ]
+ },
+ "hinge_door_leaf": {
+  "material": "SPCC 2.0 니켈",
+  "process": "레이저 + 절곡 + 컬링",
+  "kind": "custom",
+  "step": 24,
+  "note": "",
+  "volume_cm3": 11.06,
+  "solids": 1,
+  "bbox": [
+   61.0,
+   30.0,
+   29.6
+  ]
+ },
+ "hinge_pin": {
+  "material": "STS304",
+  "process": "핀",
+  "kind": "custom",
+  "step": 25,
+  "note": "",
+  "volume_cm3": 3.51,
+  "solids": 1,
+  "bbox": [
+   6.0,
+   6.0,
+   124.0
+  ]
+ },
+ "rear_panel": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 26,
+  "note": "",
+  "volume_cm3": 379.02,
+  "solids": 1,
+  "bbox": [
+   600.0,
+   1.0,
+   809.0
+  ]
+ },
+ "top_panel": {
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "kind": "custom",
+  "step": 27,
+  "note": "",
+  "volume_cm3": 316.8,
+  "solids": 1,
+  "bbox": [
+   600.0,
+   640.0,
+   20.8
+  ]
+ }
+}

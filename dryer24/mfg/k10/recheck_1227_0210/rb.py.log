@@ -1,0 +1,11 @@
+CAD 벨트 길이 2182.0 CAD 벨트 범위 [[17.9, 365.0, 113.4], [582.1, 375.0, 820.1]]
+늘어남 0.0 % 회전 0 벨트 [(6.4, 'hp_module_upper'), (7.0, 'drive_bracket'), (9.0, 'capillary_tube')] 풀리 [(6.0, 'drive_bracket'), (9.0, 'capillary_tube'), (26.4, 'filter_drier')] 충돌 [[], [], []] 감김각 [296, 115, 180]
+늘어남 0.5 % 회전 5 벨트 [(6.4, 'hp_module_upper'), (7.0, 'drive_bracket'), (9.0, 'capillary_tube')] 풀리 [(6.0, 'drive_bracket'), (9.0, 'capillary_tube'), (21.3, 'filter_drier')] 충돌 [[], [], []] 감김각 [296, 118, 182]
+늘어남 0.99 % 회전 10 벨트 [(6.4, 'hp_module_upper'), (7.0, 'drive_bracket'), (9.0, 'capillary_tube')] 풀리 [(6.0, 'drive_bracket'), (9.0, 'capillary_tube'), (17.2, 'filter_drier')] 충돌 [[], [], []] 감김각 [297, 120, 184]
+늘어남 1.55 % 회전 16 벨트 [(6.4, 'hp_module_upper'), (7.0, 'drive_bracket'), (9.0, 'capillary_tube')] 풀리 [(6.0, 'drive_bracket'), (9.0, 'capillary_tube'), (15.0, 'filter_drier')] 충돌 [[], [], []] 감김각 [296, 123, 186]
+  R 한계 18.3 그때 남는 길이 -70.8
+걸기 자리 -11.5 길이 여유 25.5 고리 반지름 여유 4.9 고리 충돌 [] 고리 가까운 [(1.4, 'hp_module_upper'), (7.0, 'drive_bracket'), (9.0, 'capillary_tube')] 팔·풀리 충돌 [[], [], []]
+  드럼 삽입 충돌 {}
+  R 한계 18.6 그때 남는 길이 -68.6
+걸기 자리 -13 길이 여유 28.8 고리 반지름 여유 5.6 고리 충돌 [] 고리 가까운 [(0.8, 'hp_module_upper'), (7.0, 'drive_bracket'), (9.0, 'capillary_tube')] 팔·풀리 충돌 [[], [], []]
+  드럼 삽입 충돌 {}

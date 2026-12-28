@@ -1,0 +1,118 @@
+[
+ {
+  "name": "기본 140g 1kg",
+  "L": 1.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true
+  },
+  "time_min": 45.0,
+  "energy_kWh": 0.365,
+  "final_moist": -1.39,
+  "hz_mean": 55.7,
+  "max_Tc": 51.4,
+  "Tc_first10": 46.7,
+  "Tc_mid": 49.8,
+  "trips": [],
+  "at20": {
+   "Tin": 42.22,
+   "Tout": 32.71,
+   "Tc": 49.46,
+   "W": 330.36,
+   "cond_gh": 0.98
+  },
+  "at10": {
+   "Tin": 37.32,
+   "Tout": 29.1,
+   "Tc": 46.01
+  }
+ },
+ {
+  "name": "기본 140g 2.5kg",
+  "L": 2.5,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true
+  },
+  "time_min": 79.8,
+  "energy_kWh": 0.687,
+  "final_moist": -0.86,
+  "hz_mean": 55.7,
+  "max_Tc": 53.4,
+  "Tc_first10": 46.8,
+  "Tc_mid": 52.5,
+  "trips": [],
+  "at20": {
+   "Tin": 42.39,
+   "Tout": 31.25,
+   "Tc": 49.7,
+   "W": 332.15,
+   "cond_gh": 1.18
+  },
+  "at10": {
+   "Tin": 39.73,
+   "Tout": 29.05,
+   "Tc": 46.96
+  }
+ },
+ {
+  "name": "기본 140g 3kg",
+  "L": 3.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true
+  },
+  "time_min": 91.2,
+  "energy_kWh": 0.8,
+  "final_moist": -0.53,
+  "hz_mean": 55.7,
+  "max_Tc": 54.3,
+  "Tc_first10": 48.7,
+  "Tc_mid": 53.4,
+  "trips": [],
+  "at20": {
+   "Tin": 42.63,
+   "Tout": 31.21,
+   "Tc": 49.97,
+   "W": 334.09,
+   "cond_gh": 1.22
+  },
+  "at10": {
+   "Tin": 40.77,
+   "Tout": 29.49,
+   "Tc": 47.47
+  }
+ },
+ {
+  "name": "기본 140g 6kg",
+  "L": 6.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true
+  },
+  "time_min": 160.9,
+  "energy_kWh": 1.437,
+  "final_moist": -0.27,
+  "hz_mean": 55.7,
+  "max_Tc": 55.4,
+  "Tc_first10": 45.0,
+  "Tc_mid": 54.8,
+  "trips": [],
+  "at20": {
+   "Tin": 40.78,
+   "Tout": 28.88,
+   "Tc": 48.0,
+   "W": 319.77,
+   "cond_gh": 1.25
+  },
+  "at10": {
+   "Tin": 37.87,
+   "Tout": 26.68,
+   "Tc": 45.16
+  }
+ }
+]

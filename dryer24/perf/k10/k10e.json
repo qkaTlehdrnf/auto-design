@@ -1,0 +1,24 @@
+{
+ "10kg 43C c35 trip": {
+  "name": "10kg 43C c35 trip",
+  "load_kg": 10.0,
+  "time_min": 237.7,
+  "energy_kWh": 1.806,
+  "kWh_per_kg_load": 0.181,
+  "water_removed_kg": 6.07,
+  "condensate_kg": 5.21,
+  "condensation_eff_pct": 85.8,
+  "SMER_kg_per_kWh": 3.36,
+  "max_drum_inlet_C": 55.5,
+  "max_cloth_C": 44.9,
+  "max_Tcond_C": 64.6,
+  "max_Tdis_C": 84.7,
+  "min_below_30pct_moisture": 88.5,
+  "end_moist_cond_pct": -0.7,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 77.0,
+  "speed_share_pct": {
+   "35": 100.0
+  }
+ }
+}

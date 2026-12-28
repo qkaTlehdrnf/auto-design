@@ -1,0 +1,177 @@
+{
+ "static_clash": [],
+ "fasteners": {
+  "ok": 136,
+  "total": 136,
+  "problems": []
+ },
+ "rotation": {
+  "clashes": [],
+  "drum_gaps": {
+   "front_lip_ring": 5.2,
+   "blower_housing": 6.6,
+   "blower_cover": 7.3,
+   "rear_seal_ring": 9.0,
+   "roller_bearing_608_1": 14.0,
+   "roller_bearing_608_2": 14.0,
+   "roller_washer_1": 17.0,
+   "roller_washer_2": 17.0
+  },
+  "impeller_gaps": {
+   "blower_housing": 2.0,
+   "blower_cover": 2.8,
+   "base_pan": 3.6,
+   "inlet_gasket": 4.8
+  }
+ },
+ "sweep": [
+  {
+   "step": 1,
+   "title": "바닥판에 웰드너트와 조절 다리",
+   "moving": 9,
+   "collisions": []
+  },
+  {
+   "step": 2,
+   "title": "전기함과 SSR·릴레이·전원 부품",
+   "moving": 11,
+   "collisions": []
+  },
+  {
+   "step": 2.5,
+   "title": "전기함 뚜껑 (배선 후)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 3,
+   "title": "모터 받침",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 4,
+   "title": "모터를 받침 위에 얹고 클립",
+   "moving": 3,
+   "collisions": []
+  },
+  {
+   "step": 5,
+   "title": "모터 풀리",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 6,
+   "title": "아이들러 브래킷·암·풀리",
+   "moving": 6,
+   "collisions": []
+  },
+  {
+   "step": 7,
+   "title": "송풍기 하우징 (앞에서 밀어 모터 앞축을 뒷판 구멍에)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 8,
+   "title": "임펠러 (하우징 앞에 내려놓고 축에 밀어 끼움)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 9,
+   "title": "스크롤 덮개",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 10,
+   "title": "흡입 개스킷과 린트 덕트 (위에서)",
+   "moving": 3,
+   "collisions": []
+  },
+  {
+   "step": 11,
+   "title": "배기 덕트 (뒤에서 하우징 출구에 끼움)",
+   "moving": 2,
+   "collisions": []
+  },
+  {
+   "step": 12,
+   "title": "왼쪽 옆판",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 13,
+   "title": "오른쪽 옆판",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 14,
+   "title": "뒤 칸막이 묶음 (베어링·흡기 플레넘·히터)",
+   "moving": 35,
+   "collisions": []
+  },
+  {
+   "step": 15,
+   "title": "드럼 묶음 (앞에서 밀어 축을 베어링에)",
+   "moving": 18,
+   "collisions": []
+  },
+  {
+   "step": 16,
+   "title": "축 뒤에 스냅링 (뒤판 없을 때 뒤에서, 플라이어로 벌려 끼움)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 18,
+   "title": "앞 칸막이 묶음 (롤러·수분 센서·필터 하우징)",
+   "moving": 24,
+   "collisions": []
+  },
+  {
+   "step": 19,
+   "title": "뒤판 + 배기 칼라 + 전원 부싱",
+   "moving": 8,
+   "collisions": []
+  },
+  {
+   "step": 20,
+   "title": "앞판 묶음 (경첩·도어 스위치·조작부)",
+   "moving": 26,
+   "collisions": []
+  },
+  {
+   "step": 21,
+   "title": "린트필터 서랍",
+   "moving": 2,
+   "collisions": []
+  },
+  {
+   "step": 22,
+   "title": "문 묶음 (경첩 핀은 위에서)",
+   "moving": 11,
+   "collisions": []
+  },
+  {
+   "step": 23,
+   "title": "경첩 핀",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 24,
+   "title": "윗판",
+   "moving": 1,
+   "collisions": []
+  }
+ ],
+ "tool_access": {
+  "total": 136,
+  "blocked": []
+ }
+}

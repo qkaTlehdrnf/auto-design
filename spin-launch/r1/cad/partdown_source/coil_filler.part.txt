@@ -1,0 +1,10 @@
+partdown 2
+part "권선 받침 (G10)" {
+  material "G10" (density: 0.00185 g/mm3)
+  color "#d8c56a"
+  made by machine
+  sketch plan on xz(3800) { bars = rect(90, 24, center: [-660, 18]) }
+  bar = extrude(plan, 7600, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

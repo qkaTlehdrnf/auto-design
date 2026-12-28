@@ -1,0 +1,279 @@
+{
+ "정적": [
+  [
+   "controller_pcb",
+   "harness_ui",
+   15.7
+  ]
+ ],
+ "현재": {
+  "문각도": {
+   "0": {
+    "문 닿음": [
+     "front_panel"
+    ],
+    "물통": 4,
+    "카세트": null
+   },
+   "10": {
+    "문 닿음": [],
+    "물통": 16,
+    "카세트": null
+   },
+   "20": {
+    "문 닿음": [],
+    "물통": 28,
+    "카세트": null
+   },
+   "30": {
+    "문 닿음": [],
+    "물통": 40,
+    "카세트": null
+   },
+   "40": {
+    "문 닿음": [],
+    "물통": 52,
+    "카세트": null
+   },
+   "50": {
+    "문 닿음": [],
+    "물통": 60,
+    "카세트": null
+   },
+   "60": {
+    "문 닿음": [],
+    "물통": 68,
+    "카세트": null
+   },
+   "70": {
+    "문 닿음": [],
+    "물통": 72,
+    "카세트": null
+   },
+   "80": {
+    "문 닿음": [],
+    "물통": 76,
+    "카세트": null
+   },
+   "90": {
+    "문 닿음": [],
+    "물통": 80,
+    "카세트": null
+   },
+   "100": {
+    "문 닿음": [],
+    "물통": 76,
+    "카세트": null
+   },
+   "110": {
+    "문 닿음": [
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": 68,
+    "카세트": null
+   },
+   "120": {
+    "문 닿음": [
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": 60,
+    "카세트": null
+   },
+   "130": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": 52,
+    "카세트": null
+   },
+   "140": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": 48,
+    "카세트": null
+   },
+   "150": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": 48,
+    "카세트": null
+   },
+   "160": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "170": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "180": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2",
+     "side_panel_L"
+    ],
+    "물통": null,
+    "카세트": null
+   }
+  },
+  "물통_본체와_닿음": [
+   "tank_housing"
+  ]
+ },
+ "제안": {
+  "문각도": {
+   "0": {
+    "문 닿음": [
+     "front_panel"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "10": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "20": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "30": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "40": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "50": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "60": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "70": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "80": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "90": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "100": {
+    "문 닿음": [],
+    "물통": null,
+    "카세트": null
+   },
+   "110": {
+    "문 닿음": [
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "120": {
+    "문 닿음": [
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "130": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "140": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "150": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "160": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "170": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2"
+    ],
+    "물통": null,
+    "카세트": null
+   },
+   "180": {
+    "문 닿음": [
+     "front_panel",
+     "hinge_frame_leaf_1",
+     "hinge_frame_leaf_2",
+     "side_panel_R"
+    ],
+    "물통": null,
+    "카세트": null
+   }
+  },
+  "물통_본체와_닿음": [
+   "tank_housing"
+  ]
+ }
+}

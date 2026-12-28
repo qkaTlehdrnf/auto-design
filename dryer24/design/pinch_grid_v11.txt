@@ -1,0 +1,54 @@
+안 넣은 부품: band_drawer
+안 넣은 부품: button_opt_1
+안 넣은 부품: button_opt_2
+안 넣은 부품: button_opt_3
+안 넣은 부품: button_power
+안 넣은 부품: button_start
+안 넣은 부품: controller_pcb
+안 넣은 부품: display_lens
+안 넣은 부품: door_seal_soft
+안 넣은 부품: drawer
+안 넣은 부품: flap_magnet_1
+안 넣은 부품: flap_magnet_2
+안 넣은 부품: knob
+안 넣은 부품: knob_seat
+안 넣은 부품: ui_carrier_fr
+문 쪽: door_bowl, door_gasket, door_lens, door_magnet, door_ring, door_trim, hinge_barrel_1, hinge_barrel_2, hinge_door, hinge_pin, latch_hook, pin_plug_1, pin_plug_2
+앞뒤 ±0.8, 좌우 ±1.1, 처짐 0.9
+좌우 -1.1 앞뒤 -0.8: 0점 
+좌우 +0 앞뒤 -0.8: 0점 
+좌우 +1.1 앞뒤 -0.8: 0점 
+좌우 -1.1 앞뒤 +0: 0점 
+좌우 +0 앞뒤 +0: 0점 
+좌우 +1.1 앞뒤 +0: 0점 
+좌우 -1.1 앞뒤 +0.8: 0점 
+좌우 +0 앞뒤 +0.8: 0점 
+좌우 +1.1 앞뒤 +0.8: 0점 
+판정: 합격 (9자리 모두 0점)
+안 넣은 부품: band_drawer
+안 넣은 부품: button_opt_1
+안 넣은 부품: button_opt_2
+안 넣은 부품: button_opt_3
+안 넣은 부품: button_power
+안 넣은 부품: button_start
+안 넣은 부품: controller_pcb
+안 넣은 부품: display_lens
+안 넣은 부품: door_seal_soft
+안 넣은 부품: drawer
+안 넣은 부품: flap_magnet_1
+안 넣은 부품: flap_magnet_2
+안 넣은 부품: knob
+안 넣은 부품: knob_seat
+안 넣은 부품: ui_carrier_fr
+문 쪽: door_bowl, door_gasket, door_lens, door_magnet, door_ring, door_trim, hinge_barrel_1, hinge_barrel_2, hinge_door, hinge_pin, latch_hook, pin_plug_1, pin_plug_2
+앞뒤 ±0.8, 좌우 ±1.1, 처짐 0.9
+좌우 -1.1 앞뒤 -0.8: 0점 
+좌우 +0 앞뒤 -0.8: 0점 
+좌우 +1.1 앞뒤 -0.8: 0점 
+좌우 -1.1 앞뒤 +0: 0점 
+좌우 +0 앞뒤 +0: 0점 
+좌우 +1.1 앞뒤 +0: 0점 
+좌우 -1.1 앞뒤 +0.8: 0점 
+좌우 +0 앞뒤 +0.8: 0점 
+좌우 +1.1 앞뒤 +0.8: 0점 
+판정: 합격 (9자리 모두 0점)

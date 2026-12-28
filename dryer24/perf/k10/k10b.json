@@ -1,0 +1,90 @@
+{
+ "10kg c45": {
+  "name": "10kg c45",
+  "load_kg": 10.0,
+  "time_min": 258.2,
+  "energy_kWh": 2.075,
+  "kWh_per_kg_load": 0.207,
+  "water_removed_kg": 6.08,
+  "condensate_kg": 5.35,
+  "condensation_eff_pct": 88.1,
+  "SMER_kg_per_kWh": 2.93,
+  "max_drum_inlet_C": 50.0,
+  "max_cloth_C": 36.9,
+  "max_Tcond_C": 59.1,
+  "max_Tdis_C": 80.8,
+  "min_below_30pct_moisture": 87.2,
+  "end_moist_cond_pct": -0.8,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "45": 100.0
+  }
+ },
+ "10kg c55": {
+  "name": "10kg c55",
+  "load_kg": 10.0,
+  "time_min": 225.1,
+  "energy_kWh": 2.236,
+  "kWh_per_kg_load": 0.224,
+  "water_removed_kg": 6.1,
+  "condensate_kg": 5.46,
+  "condensation_eff_pct": 89.5,
+  "SMER_kg_per_kWh": 2.73,
+  "max_drum_inlet_C": 52.0,
+  "max_cloth_C": 38.8,
+  "max_Tcond_C": 62.0,
+  "max_Tdis_C": 85.1,
+  "min_below_30pct_moisture": 79.1,
+  "end_moist_cond_pct": -1.0,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 24.6,
+  "speed_share_pct": {
+   "55": 100.0
+  }
+ },
+ "10kg c72": {
+  "name": "10kg c72",
+  "load_kg": 10.0,
+  "time_min": 207.6,
+  "energy_kWh": 2.579,
+  "kWh_per_kg_load": 0.258,
+  "water_removed_kg": 6.1,
+  "condensate_kg": 5.68,
+  "condensation_eff_pct": 93.0,
+  "SMER_kg_per_kWh": 2.37,
+  "max_drum_inlet_C": 50.5,
+  "max_cloth_C": 36.2,
+  "max_Tcond_C": 62.8,
+  "max_Tdis_C": 88.0,
+  "min_below_30pct_moisture": 75.4,
+  "end_moist_cond_pct": -1.0,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 82.6,
+  "speed_share_pct": {
+   "72": 100.0
+  }
+ },
+ "5kg c55": {
+  "name": "5kg c55",
+  "load_kg": 5.0,
+  "time_min": 118.8,
+  "energy_kWh": 1.158,
+  "kWh_per_kg_load": 0.232,
+  "water_removed_kg": 3.1,
+  "condensate_kg": 2.78,
+  "condensation_eff_pct": 89.7,
+  "SMER_kg_per_kWh": 2.68,
+  "max_drum_inlet_C": 52.0,
+  "max_cloth_C": 39.7,
+  "max_Tcond_C": 62.0,
+  "max_Tdis_C": 85.1,
+  "min_below_30pct_moisture": 42.2,
+  "end_moist_cond_pct": -2.0,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 18.4,
+  "speed_share_pct": {
+   "55": 100.0
+  }
+ }
+}

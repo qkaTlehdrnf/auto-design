@@ -1,0 +1,18 @@
+핀 길, 문 0 {'위': '빠짐', '아래': '빠짐'}
+핀 길, 문 30 {'위': '빠짐', '아래': '빠짐'}
+핀 길, 문 45 {'위': '빠짐', '아래': '빠짐'}
+핀 길, 문 100 {'위': '빠짐', '아래': '빠짐'}
+마개 pin_plug_1 {'위': (1.0, ['hinge_door']), '아래': '빠짐'}
+마개 pin_plug_2 {'위': '빠짐', '아래': (1.0, ['hinge_door'])}
+M5 비트 8 ['통과', '통과', '통과', '통과']
+M5 비트 9.6 ['통과', '통과', '통과', '통과']
+문 0 (60, 235, None)
+문 10 (60, 245, None)
+문 20 (60, 255, None)
+문 30 (60, 265, None)
+문 40 (60, 275, None)
+문 50 (60, 285, None)
+문 60 (np.float64(5.0), 295, ('door_trim', ['finger_guard']))
+문 75 (np.float64(3.0), 180, ('door_trim', ['hinge_fixed', 'hinge_washer_1', 'hinge_washer_2']))
+문 90 (np.float64(3.0), 180, ('door_trim', ['hinge_fixed', 'hinge_washer_1', 'hinge_washer_2']))
+문 100 (np.float64(3.0), 180, ('door_trim', ['hinge_fixed', 'hinge_washer_1', 'hinge_washer_2']))

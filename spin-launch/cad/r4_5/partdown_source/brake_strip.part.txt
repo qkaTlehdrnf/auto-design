@@ -1,0 +1,16 @@
+partdown 2
+part "비상 제동 띠" {
+  material "Ti-6Al-4V"
+  color "#e0a458"
+  made by "roll and cut" then weld
+  // why: 썰매 코일 끝의 자기장 속으로 내려가 맴돌이 전류로 속도를 줄인다. 전기가 끊겨도 펴지도록 스프링으로 미는 개념
+  // rough: 제동력 143 kN은 자기장 1 T로 어림한 값이고 3배까지 틀릴 수 있다. 이 띠만으로는 썰매가 멈추지 않는다
+  param t: length = 3 in 2..6 "띠 두께"
+  // 접은 자세로 그림: 편 자세(Z 3400)보다 120 mm 위
+  sketch strip_plan on xz { strip = rect(300, t, center: [-790, 3520 + t / 2]) }
+  strip = extrude(strip_plan, 12000, both: true)
+  sketch post_plan on xz(5520) { post = rect(40, 241.5, center: [-790, 3641.75]) }
+  post = extrude(post_plan, 10, down: true)
+  posts = repeat(post, count: 12, by: [0, 1000, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

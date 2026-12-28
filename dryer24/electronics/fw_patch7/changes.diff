@@ -1,0 +1,59 @@
+--- /mnt/project-files/dryer24/hp10/firmware/hp_ctrl.h	2026-12-26 14:55:37.702178000 +0000
++++ hp_ctrl.h	2026-12-26 15:28:50.838395000 +0000
+@@ -17,7 +17,8 @@
+       
+        ERRD_DIS_OVERHEAT = 34,   // 토출 과열 반복 (냉매 부족·모세관 막힘·필터 막힘 의심, 서비스 C31/C32 로 가려냄)
+        ERRD_HPS_WIRING = 36,     // 압축기가 돈 기록 없이 처음부터 (또는 정지 중) 고압 스위치 열림: 스위치·배선
+-       ERRD_HPS_STUCK = 35 };    // 운전 중 26 bar 고압 스위치 작동 (수동 복귀, 인증 12-26 확정). 첫 열림 0.5 s 에 잠금, EEPROM 유지, 스위치 복귀 + 서비스 모드 해제 둘 다
++       ERRD_HPS_STUCK = 35,
++       ERRD_BELT = 22, ERRD_DRUM_JAM = 23, ERRD_DRUM_MOTOR = 24, ERRD_BLOWER = 25 };   // 전장 12-26: 드럼이나 바람이 멈추면 가열을 끔    // 운전 중 26 bar 고압 스위치 작동 (수동 복귀, 인증 12-26 확정). 첫 열림 0.5 s 에 잠금, EEPROM 유지, 스위치 복귀 + 서비스 모드 해제 둘 다
+ 
+ typedef struct {
+   uint32_t t_ms;
+@@ -32,6 +33,7 @@
+   uint8_t door2;                    // 12-26 QA·인증: 문 감지 둘째 채널 (걸쇠 마이크로스위치 또는 둘째 홀 센서) 1 닫힘 0 열림 255 없음. 두 채널은 하드웨어 차단에 직렬, MCU 는 교차 확인
+   uint8_t filter_in;                // 12-25 QA (나): 린트 필터 리드 스위치 1 = 꽂힘, 0 = 빠짐, 255 = 센서 없음.
+                                     //   B접점 (자석 있으면 열림): 선 끊김·접점 열림 고장은 "꽂힘 (뺀 적 없음)" 으로 읽혀 경고·제한 쪽으로 고장
++  uint8_t mot_fault;                // 전장 12-26: RX26T 가 확정해 보낸 모터 고장. 0 없음, 22 벨트, 23 드럼 걸림, 24 드럼 모터, 25 송풍기 (codes.csv 번호). 켤 때 0 으로 둘 것
+ } HpIn;
+ 
+ typedef struct {
+--- /mnt/project-files/dryer24/hp10/firmware/hp_ctrl.c	2026-12-26 14:55:37.673211000 +0000
++++ hp_ctrl.c	2026-12-26 15:32:40.486107395 +0000
+@@ -92,9 +92,7 @@
+ #define V_LOW_ON    108.0f    // 전장 12-26: 입력이 이 아래면 버스 850 W 한도 (98 V 950 W 는 IPM 케이스 98 C 불합격)
+ #define V_LOW_OFF   112.0f
+ #define SKIP_STEP   20.0f     // QA 12-26: 금지 대역 통과 10 Hz/s 이상 -> 목표를 한 번에 건너편으로 (실제 가속은 RX26T 10 Hz/s)
+-#define HZ_HI_LIM   55.0f     // QA 12-26: 55 Hz 넘는 회전수 (10 kg 72 Hz) 는 실내 30 C 이하·응축 60 C 이하에서만
+-#define HZ_HI_AMB   30.0f
+-#define HZ_HI_TC    60.0f
++#define HZ_HI_LIM   55.0f     // 점 표를 안 쓸 때 회전수 상한 (온도와 무관)
+ static uint8_t s_v_low = 0;          // 저전압 회전수 제한 중 (HpCtrl 배치를 바꾸지 않으려고 파일 안에 둠, HIL ctypes 와 맞음)
+ static uint32_t s_comp_off_ms = 0;
+ /* 12-26 인증·QA (IEC 60335-2-11 20.104, 문 구멍 200 mm·드럼 60 L 초과): 문이 열렸거나 물통으로 멈춘 뒤에는
+@@ -201,6 +199,8 @@
+     else if (sensor_bad) {
+       if (isnan(in->t_drum_out)) { c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = ERRD_NTC_DRUM_OUT; }   // 화재 감지를 잃음: 송풍 없이 바로 멈춤
+       else fault_soft(c, ERR_SENSOR, isnan(in->t_drum_in) ? ERRD_NTC_DRUM_IN : isnan(in->t_cond) ? ERRD_NTC_COND : ERRD_NTC_DIS, t); }
++    else if (c->state != ST_PAUSE_DOOR && door_ok && in->mot_fault == ERRD_BLOWER) { c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = ERRD_BLOWER; }   // 전장 12-26: 바람이 없으면 식힘도 못 함 -> 압축기부터 전부 끔
++    else if (c->state != ST_PAUSE_DOOR && door_ok && in->mot_fault >= ERRD_BELT && in->mot_fault <= ERRD_DRUM_MOTOR) fault_soft(c, ERR_SENSOR, in->mot_fault, t);   // 드럼이 안 돌면 가열을 끄고 송풍만으로 식힘
+     else if (!door_ok && c->state != ST_PAUSE_DOOR) { c->state = ST_PAUSE_DOOR; }
+     else if (door_ok && c->state == ST_PAUSE_DOOR && in->tank_full) { c->state = ST_PAUSE_TANK; s_tank_t = 0; }
+     else if (door_ok && c->state == ST_PAUSE_DOOR && start_edge && s_door_seen_open != 3) { c->err_detail = ERRD_DOOR_NO_OPEN; }   // 한 채널이 열림을 못 봄 -> 문을 다시 열었다 닫아야 함
+@@ -315,7 +315,7 @@
+       float al = s_amb_lv == 2 ? hp_param.hz_amb35 : hp_param.hz_amb30;
+       if (s_amb_lv && want_hz > al) want_hz = al;
+     }
+-    if (hp_param.hz_pts[0] <= 0.0f && want_hz > HZ_HI_LIM && (isnan(in->t_amb) || in->t_amb > HZ_HI_AMB || in->t_cond > HZ_HI_TC)) want_hz = HZ_HI_LIM;   // 뒤쪽 69.9·74.8 Hz 모드, 43 C 에서 26 bar 스위치 여유 0.8 bar (10 kg 형상 모달 재확인 전 조건)   // 회전수 상한은 어림, 실제 850 W 한도는 RX26T 가 버스 전력으로 지킴
++    if (hp_param.hz_pts[0] <= 0.0f && want_hz > HZ_HI_LIM) want_hz = HZ_HI_LIM;   // 전장·성능 12-26: 온도가 낮을 때만 55 Hz 넘게 허용하던 조건을 지움 (쓰지 않는 길이고 법률 요청). 실제 850 W 한도는 RX26T 가 버스 전력으로 지킴
+     if (want_hz < HZ_MIN) want_hz = HZ_MIN;
+     if (want_hz > SKIP_LO && want_hz < SKIP_HI) want_hz = SKIP_LO;   // 금지 대역은 목표로 삼지 않음
+     int pts = hp_param.hz_pts[0] > 0.0f;
+@@ -377,6 +377,7 @@
+     if (ph >= len + STOP_MS) { c->drum_dir = (c->drum_dir == 1) ? 2 : 1; c->t_drum_phase = t; ph = 0; }
+     drum = (ph < len) ? c->drum_dir : 0;
+   }
++  if (c->error == ERR_SENSOR && c->err_detail >= ERRD_BELT && c->err_detail <= ERRD_DRUM_MOTOR) drum = 0;   // 고장 난 드럼 축은 식힘 중에도 안 돌림
+   if (!door_ok) drum = 0;   // 이중 확인 (하드웨어 차단이 먼저 끊음)
+   // 방열판 팬 (칩 12-24, QA 값에서 역산한 추정): 압축기 운전 중 항상 돌되, 230 V 급 입력·케이스 75 C 미만이면 감속 (1.5 CFM, 약 0.6 W),
+   // 케이스 75 C 이상이거나 입력 198 V 미만이거나 NTC 고장이면 전속 (3 CFM). 압축기 정지 중에는 케이스 60 C 아래로 내려가면 끔.

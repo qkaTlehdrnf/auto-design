@@ -1,0 +1,19 @@
+partdown 2
+part "썰매 자석 진공 단열 덮개" {
+  material "6061-T6"
+  color "#c8d0d6"
+  made by bend then weld
+  // rough: 요람 뒤판과 맞닿는 기밀, 배관, 전류 도입부는 설계 전. 옆판 두께는 무게 어림 223 kg에 맞춘 값
+  param front_t: length = 2 in 1..12 "레일 쪽 판 두께"
+  param side_t: length = 9 in 2..12 "옆판 두께"
+  // why: 레일 쪽 면 X -940은 레일면(-1005)과 65 mm 간격
+  sketch plan on xz { shape = rect(325.7, 1478, center: [-777.15, 0]) - rect(400, 1478 - 2 * side_t, center: [-738, 0]) }
+  cover = extrude(plan, 8072, both: true)
+  sketch front_plan on xz { sheet = rect(front_t, 1478, center: [-940 + front_t / 2, 0])
+    lips = repeat(rect(4, 16, center: [-616.3, 0]), at: [[0, 730], [0, -730]]) }
+  front = extrude(front_plan, 8072, both: true)
+  sketch cap_plan on xz(4036) { cap = rect(325.7, 1478, center: [-777.15, 0]) }
+  tail_cap = extrude(cap_plan, side_t, down: true)
+  nose_cap = mirror(tail_cap, across: xz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

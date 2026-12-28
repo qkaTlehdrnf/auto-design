@@ -1,0 +1,12 @@
+partdown 2
+part "갈아 끼우는 안쪽 미끄럼 띠" {
+  material "Bronze-PTFE" (density: 0.0032 g/mm3)
+  color "#c9a227"
+  made by machine
+  // why: 덮개(X -940)보다 8 mm 앞에 나와 안쪽 멈춤 띠에 먼저 닿는다
+  // rough: 재료는 자리 표시. 2,100 m/s 미끄럼에서 얼마나 닳는지는 시험이 필요
+  param proud: length = 8 in 4..15 "덮개보다 나온 높이"
+  sketch plan on xz { strips = repeat(rect(12 + proud, 42, center: [-928 - (12 + proud) / 2, 0]), at: [[0, 764], [0, -764]]) }
+  strips = extrude(plan, 7840, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

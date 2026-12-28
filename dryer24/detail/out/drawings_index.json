@@ -1,0 +1,761 @@
+[
+ {
+  "name": "ebox",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 2,
+  "mass_g": 547,
+  "bbox": [
+   170.0,
+   120.0,
+   88.8
+  ],
+  "flat": {
+   "w": 344.1,
+   "h": 294.1,
+   "holes": 11,
+   "bends": 4
+  }
+ },
+ {
+  "name": "ebox_lid",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 2.5,
+  "mass_g": 175,
+  "bbox": [
+   172.0,
+   122.0,
+   10.0
+  ],
+  "flat": {
+   "w": 188.5,
+   "h": 138.5,
+   "holes": 2,
+   "bends": 4
+  }
+ },
+ {
+  "name": "motor_cradle",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 3,
+  "mass_g": 501,
+  "bbox": [
+   100.0,
+   166.0,
+   90.0
+  ],
+  "flat": {
+   "w": 339.0,
+   "h": 100.0,
+   "holes": 6,
+   "bends": 2
+  }
+ },
+ {
+  "name": "motor_clip_F",
+  "material": "스프링강 0.8",
+  "process": "프레스 (받침 슬롯에 걸림)",
+  "step": 4,
+  "mass_g": 2,
+  "bbox": [
+   42.4,
+   2.5,
+   21.2
+  ],
+  "flat": null
+ },
+ {
+  "name": "motor_clip_R",
+  "material": "스프링강 0.8",
+  "process": "프레스 (받침 슬롯에 걸림)",
+  "step": 4,
+  "mass_g": 2,
+  "bbox": [
+   42.4,
+   2.5,
+   21.2
+  ],
+  "flat": null
+ },
+ {
+  "name": "idler_bracket",
+  "material": "SPCC 냉연 강판 2.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 6,
+  "mass_g": 41,
+  "bbox": [
+   30.0,
+   24.0,
+   68.8
+  ],
+  "flat": {
+   "w": 30.0,
+   "h": 89.3,
+   "holes": 3,
+   "bends": 1
+  }
+ },
+ {
+  "name": "idler_arm",
+  "material": "SPCC 냉연 강판 3.0",
+  "process": "레이저 절단",
+  "step": 6,
+  "mass_g": 27,
+  "bbox": [
+   30.0,
+   3.0,
+   74.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "idler_axle",
+  "material": "S45C",
+  "process": "선반 가공, 암에 압입",
+  "step": 6,
+  "mass_g": 13,
+  "bbox": [
+   10.0,
+   21.5,
+   10.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "blower_housing",
+  "material": "ASA",
+  "process": "3D 프린팅 (출력 범위 300 mm 이상) 또는 판금 용접",
+  "step": 7,
+  "mass_g": 301,
+  "bbox": [
+   309.9,
+   98.0,
+   170.3
+  ],
+  "flat": null
+ },
+ {
+  "name": "blower_impeller_D150",
+  "material": "PA6-GF30",
+  "process": "사출 (또는 표준품 시로코 Ø150x60)",
+  "step": 8,
+  "mass_g": 160,
+  "bbox": [
+   150.0,
+   53.0,
+   150.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "blower_cover",
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "step": 9,
+  "mass_g": 43,
+  "bbox": [
+   205.9,
+   2.0,
+   170.3
+  ],
+  "flat": null
+ },
+ {
+  "name": "inlet_gasket",
+  "material": "EPDM 발포",
+  "process": "타발",
+  "step": 10,
+  "mass_g": 7,
+  "bbox": [
+   120.0,
+   6.0,
+   120.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "lint_duct",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 모서리 스폿용접",
+  "step": 10,
+  "mass_g": 514,
+  "bbox": [
+   240.0,
+   60.0,
+   126.8
+  ],
+  "flat": {
+   "w": 490.8,
+   "h": 310.8,
+   "holes": 3,
+   "bends": 4
+  }
+ },
+ {
+  "name": "lint_duct_top",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단, 덕트에 스폿용접",
+  "step": 10,
+  "mass_g": 38,
+  "bbox": [
+   240.0,
+   25.0,
+   0.8
+  ],
+  "flat": {
+   "w": 240.0,
+   "h": 25.0,
+   "holes": 0,
+   "bends": 0
+  }
+ },
+ {
+  "name": "side_panel_L",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 12,
+  "mass_g": 3250,
+  "bbox": [
+   15.8,
+   598.4,
+   829.2
+  ],
+  "flat": {
+   "w": 627.2,
+   "h": 843.6,
+   "holes": 16,
+   "bends": 3
+  }
+ },
+ {
+  "name": "side_panel_R",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 13,
+  "mass_g": 3250,
+  "bbox": [
+   15.8,
+   598.4,
+   829.2
+  ],
+  "flat": {
+   "w": 627.2,
+   "h": 843.6,
+   "holes": 16,
+   "bends": 3
+  }
+ },
+ {
+  "name": "rear_bulkhead",
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡",
+  "step": 14,
+  "mass_g": 3261,
+  "bbox": [
+   598.4,
+   21.2,
+   630.0
+  ],
+  "flat": {
+   "w": 636.6,
+   "h": 630.0,
+   "holes": 18,
+   "bends": 2
+  }
+ },
+ {
+  "name": "rear_seal_ring",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "롤 성형 링 + 칸막이에 스폿용접",
+  "step": 14,
+  "mass_g": 718,
+  "bbox": [
+   544.0,
+   21.0,
+   544.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "rear_felt_seal",
+  "material": "울 펠트 (내열 150 C)",
+  "process": "타발, 링에 접착",
+  "step": 14,
+  "mass_g": 54,
+  "bbox": [
+   544.0,
+   9.0,
+   544.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "bearing_housing",
+  "material": "AL6061-T6",
+  "process": "선반 가공 (Ø47 H7 보어)",
+  "step": 14,
+  "mass_g": 109,
+  "bbox": [
+   90.0,
+   19.8,
+   90.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "inlet_plenum",
+  "material": "SECC 아연도 강판 0.6",
+  "process": "절곡 + 스폿용접 상자",
+  "step": 14,
+  "mass_g": 765,
+  "bbox": [
+   526.0,
+   43.8,
+   252.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "heater_box",
+  "material": "알루미나이즈드 강판 0.6",
+  "process": "절곡 + 리벳",
+  "step": 14,
+  "mass_g": 278,
+  "bbox": [
+   388.0,
+   40.0,
+   62.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "heater_insulator",
+  "material": "운모판 2.0",
+  "process": "타발 (박스에 끼움)",
+  "step": 14,
+  "mass_g": 23,
+  "bbox": [
+   340.0,
+   38.0,
+   60.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "thermal_fuse_clip",
+  "material": "SPCC 1.0",
+  "process": "타발",
+  "step": 14,
+  "mass_g": 2,
+  "bbox": [
+   22.0,
+   12.0,
+   1.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_shell",
+  "material": "STS430 스테인리스 0.6",
+  "process": "롤 벤딩 + 심 용접",
+  "step": 15,
+  "mass_g": 3466,
+  "bbox": [
+   540.0,
+   440.0,
+   540.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_front_ring",
+  "material": "STS430 스테인리스 1.0",
+  "process": "프레스 성형, 셸에 스폿용접",
+  "step": 15,
+  "mass_g": 367,
+  "bbox": [
+   538.8,
+   15.0,
+   538.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_rear_head",
+  "material": "STS430 스테인리스 1.0",
+  "process": "레이저 천공 + 프레스, 셸에 록심",
+  "step": 15,
+  "mass_g": 1865,
+  "bbox": [
+   538.8,
+   14.5,
+   538.8
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_hub",
+  "material": "S45C",
+  "process": "선반 가공 (축 Ø20 g6, 스냅링 홈)",
+  "step": 15,
+  "mass_g": 526,
+  "bbox": [
+   100.0,
+   57.5,
+   100.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "drum_lifters_x3",
+  "material": "PP (또는 ASA 3D 프린팅)",
+  "process": "사출, 셸에 나사 3개씩",
+  "step": 15,
+  "mass_g": 232,
+  "bbox": [
+   483.4,
+   400.0,
+   419.3
+  ],
+  "flat": null
+ },
+ {
+  "name": "front_bulkhead",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "레이저 절단 + 절곡",
+  "step": 18,
+  "mass_g": 2155,
+  "bbox": [
+   598.4,
+   21.0,
+   595.0
+  ],
+  "flat": {
+   "w": 636.9,
+   "h": 595.0,
+   "holes": 15,
+   "bends": 2
+  }
+ },
+ {
+  "name": "front_lip_ring",
+  "material": "SECC 아연도 강판 1.0",
+  "process": "롤 성형 + 스폿용접",
+  "step": 18,
+  "mass_g": 1174,
+  "bbox": [
+   532.0,
+   30.0,
+   532.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "front_felt_seal",
+  "material": "울 펠트",
+  "process": "타발, 링에 접착",
+  "step": 18,
+  "mass_g": 20,
+  "bbox": [
+   536.0,
+   4.0,
+   536.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "roller_spacer_1",
+  "material": "S45C",
+  "process": "선반 가공",
+  "step": 18,
+  "mass_g": 19,
+  "bbox": [
+   12.0,
+   42.5,
+   12.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "roller_spacer_2",
+  "material": "S45C",
+  "process": "선반 가공",
+  "step": 18,
+  "mass_g": 19,
+  "bbox": [
+   12.0,
+   42.5,
+   12.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "moisture_holder",
+  "material": "PA66",
+  "process": "가공 또는 3D 프린팅 (절연)",
+  "step": 18,
+  "mass_g": 13,
+  "bbox": [
+   120.0,
+   8.0,
+   12.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "moisture_bars",
+  "material": "STS304 Ø6",
+  "process": "선반 가공 + 배선 단자",
+  "step": 18,
+  "mass_g": 12,
+  "bbox": [
+   86.0,
+   27.0,
+   6.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "filter_housing",
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "step": 18,
+  "mass_g": 39,
+  "bbox": [
+   230.0,
+   37.0,
+   112.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "rear_panel",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 19,
+  "mass_g": 2983,
+  "bbox": [
+   600.0,
+   0.8,
+   829.2
+  ],
+  "flat": {
+   "w": 600.0,
+   "h": 829.2,
+   "holes": 14,
+   "bends": 0
+  }
+ },
+ {
+  "name": "exhaust_collar",
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "step": 19,
+  "mass_g": 42,
+  "bbox": [
+   120.0,
+   48.0,
+   120.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "front_panel",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 20,
+  "mass_g": 2133,
+  "bbox": [
+   600.0,
+   0.8,
+   809.0
+  ],
+  "flat": {
+   "w": 600.0,
+   "h": 809.0,
+   "holes": 14,
+   "bends": 0
+  }
+ },
+ {
+  "name": "hinge_frame_leaf",
+  "material": "SPCC 2.0 니켈 도금",
+  "process": "레이저 + 컬링",
+  "step": 20,
+  "mass_g": 145,
+  "bbox": [
+   33.0,
+   16.0,
+   130.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "door_switch_bracket",
+  "material": "SPCC 1.0",
+  "process": "레이저 절단",
+  "step": 20,
+  "mass_g": 11,
+  "bbox": [
+   50.0,
+   1.0,
+   30.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "control_fascia",
+  "material": "ABS",
+  "process": "3D 프린팅 (앞면 도장)",
+  "step": 20,
+  "mass_g": 96,
+  "bbox": [
+   230.0,
+   43.0,
+   74.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "controller_pcb",
+  "material": "FR4 1.6",
+  "process": "PCB 제작 (ESP32 모듈 실장)",
+  "step": 20,
+  "mass_g": 24,
+  "bbox": [
+   180.0,
+   1.6,
+   46.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "lint_drawer",
+  "material": "ASA",
+  "process": "3D 프린팅",
+  "step": 21,
+  "mass_g": 119,
+  "bbox": [
+   200.0,
+   36.0,
+   107.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "lint_mesh",
+  "material": "STS304 #60 망",
+  "process": "타발, 서랍에 인서트",
+  "step": 21,
+  "mass_g": 18,
+  "bbox": [
+   192.0,
+   24.0,
+   0.5
+  ],
+  "flat": null
+ },
+ {
+  "name": "door_outer",
+  "material": "ABS",
+  "process": "사출 또는 3D 프린팅",
+  "step": 22,
+  "mass_g": 518,
+  "bbox": [
+   420.0,
+   22.0,
+   420.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "door_inner_bowl",
+  "material": "PC (투명) 또는 ABS",
+  "process": "사출 또는 3D 프린팅",
+  "step": 22,
+  "mass_g": 518,
+  "bbox": [
+   414.0,
+   44.0,
+   414.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "door_gasket",
+  "material": "실리콘",
+  "process": "압출 링",
+  "step": 22,
+  "mass_g": 71,
+  "bbox": [
+   410.0,
+   4.0,
+   410.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "hinge_door_leaf",
+  "material": "SPCC 2.0 니켈 도금",
+  "process": "레이저 + 절곡 + 컬링",
+  "step": 22,
+  "mass_g": 126,
+  "bbox": [
+   61.0,
+   30.0,
+   39.6
+  ],
+  "flat": null
+ },
+ {
+  "name": "hinge_pin",
+  "material": "STS304",
+  "process": "핀 가공 (아래 E링 홈)",
+  "step": 23,
+  "mass_g": 27,
+  "bbox": [
+   6.0,
+   6.0,
+   124.0
+  ],
+  "flat": null
+ },
+ {
+  "name": "top_panel",
+  "material": "SECC 아연도 강판 0.8",
+  "process": "레이저 절단 + 절곡 + 분체도장",
+  "step": 24,
+  "mass_g": 2336,
+  "bbox": [
+   600.0,
+   600.0,
+   20.8
+  ],
+  "flat": {
+   "w": 600.0,
+   "h": 619.4,
+   "holes": 4,
+   "bends": 1
+  }
+ },
+ {
+  "name": "base_pan",
+  "material": "SECC 아연도 강판 1.2",
+  "process": "레이저 절단 + 절곡",
+  "step": 1,
+  "mass_g": 3790,
+  "bbox": [
+   598.4,
+   598.4,
+   20.0
+  ],
+  "flat": {
+   "w": 634.2,
+   "h": 634.2,
+   "holes": 31,
+   "bends": 4
+  }
+ }
+]

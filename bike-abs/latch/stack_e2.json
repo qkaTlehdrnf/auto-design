@@ -1,0 +1,76 @@
+{
+  "nominal_gap": 0.5,
+  "mean_gap": 0.5,
+  "worst_case": {
+    "min": 0.20650000000000002,
+    "max": 0.7935,
+    "half_range": 0.2935
+  },
+  "rss": {
+    "min": 0.3808351981497892,
+    "max": 0.6191648018502107,
+    "half_range": 0.11916480185021078
+  },
+  "monte_carlo": {
+    "n": 200000,
+    "mean": 0.49996704974079914,
+    "std": 0.03598189453115445,
+    "p0.135": 0.3918240472184784,
+    "p99.865": 0.6075117063324323
+  },
+  "contributors": [
+    {
+      "name": "Tooth face squareness 0.3deg (offset at P2)",
+      "half_tol": 0.08,
+      "pct_rss": 45.06962905582649
+    },
+    {
+      "name": "R1 x position (sear2 rest angle; sens 1.45)",
+      "half_tol": 0.057999999999999996,
+      "pct_rss": 23.689723772468792
+    },
+    {
+      "name": "Tail face x (sear2 rest angle; sens 1.45)",
+      "half_tol": 0.0435,
+      "pct_rss": 13.325469622013697
+    },
+    {
+      "name": "P2 pin hole height in rib (rel. tooth datum)",
+      "half_tol": 0.03,
+      "pct_rss": 6.3379165859755995
+    },
+    {
+      "name": "R2 force line height (roller centre)",
+      "half_tol": 0.03,
+      "pct_rss": 6.3379165859755995
+    },
+    {
+      "name": "Plate hole-to-hole vertical offset",
+      "half_tol": 0.02,
+      "pct_rss": 2.8168518159891556
+    },
+    {
+      "name": "P2 pin H7/g6 radial play",
+      "half_tol": 0.012,
+      "pct_rss": 1.014066653756096
+    },
+    {
+      "name": "R2 axle play",
+      "half_tol": 0.01,
+      "pct_rss": 0.7042129539972889
+    },
+    {
+      "name": "R2 needle roller radial play",
+      "half_tol": 0.01,
+      "pct_rss": 0.7042129539972889
+    }
+  ],
+  "spec": {
+    "lsl": 0.2,
+    "usl": 0.8,
+    "worst_case_ok": true,
+    "rss_ok": true,
+    "mc_reject_rate": 0.0,
+    "mc_reject_ppm": 0.0
+  }
+}

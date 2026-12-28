@@ -1,0 +1,25 @@
+{
+ "parts": 143,
+ "screws": 137,
+ "nuts": 3,
+ "snaps": 28,
+ "tabs_clinch": 14,
+ "part_min": 11.8,
+ "fastening_min": 16.4,
+ "fastening_by_s": {
+  "(1, 0, 0)": 120,
+  "(-1, 0, 0)": 105,
+  "(0, -1, 0)": 221,
+  "(0, 1, 0)": 202,
+  "너트": 15,
+  "(0, 0, -1)": 176,
+  "(0, 0, 1)": 33,
+  "clinch": 42,
+  "snap": 70
+ },
+ "base_fastening_min": 18.4,
+ "other_fixed_min": 21.8,
+ "total_min": 50.0,
+ "saved_min": 2.0,
+ "mode": "전부 라인"
+}

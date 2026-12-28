@@ -1,0 +1,64 @@
+--- /tmp/fw0/rl78_app.c	2026-12-26 20:39:25.661347217 +0000
++++ rl78_app.c	2026-12-26 20:57:56.658394374 +0000
+@@ -25,7 +25,8 @@
+   *id = f[8]; *why = f[1]; *hz = (float)get(f + 2) * 0.1f; *amp = (float)get(f + 4) * 0.01f; *vbus = (float)get(f + 6) * 0.1f; return 1;
+ }
+ void app_new_program(App* a, uint8_t program) { hp_main_init(&a->m, program); a->blow_on = a->blow_low = a->blow_dead = 0; }
+-void app_init(App* a, uint8_t program) { memset(a, 0, sizeof *a); app_new_program(a, program); press_init(&a->pr, 0.0f, 0); safe_init(); }
++void app_init(App* a, uint8_t program) { memset(a, 0, sizeof *a); app_new_program(a, program); press_init(&a->pr, 0.0f, 0); ml_init(&a->ml); a->moist_use = 60.0f; hp_moist_link(0); safe_init(); }
++uint16_t app_set_timed(App* a, uint16_t min) { return hp_set_timed(&a->m.c, min); }
+ void app_press_saved(App* a, float kpa, uint8_t ok) { press_init(&a->pr, kpa, ok); }
+ void app_step(App* a, const AppIn* in, AppOut* out) {
+   const uint32_t t = in->t_ms;
+@@ -53,11 +54,19 @@
+     if (t - a->blow_on_ms >= BLOWER_START_MS && a->rx.fan_rpm < BLOWER_MIN_RPM) { if (!a->blow_low) { a->blow_low = 1; a->blow_low_ms = t; } else if (t - a->blow_low_ms >= BLOWER_LOST_MS) a->blow_dead = 1; }
+     else a->blow_low = 0;
+   } else a->blow_on = a->blow_low = 0;
++  // ---- 전극 연결 (E19). 결과가 3 s 넘게 안 오는 것은 시험 회로 쪽 일이라 여기서 판단하지 않음
++  uint8_t mt = 0;
++  if (in->moist_fit) { mt = ml_step(&a->ml, t, a->m.c.state, in->start_btn, a->m.o.drum_dir != 0, a->m.c.t_dry_ok != 0, in->moist_new, ml_classify(in->moist_node, in->moist_q)); hp_moist_link(a->ml.open);
++    // 시험 펄스 동안과 직후에 읽은 수분은 버리고 앞의 값을 씀. 펄스 응답은 이어짐·끊김에만 쓰고 수분 계산·보정에는 쓰지 않음 (법률 12-26)
++    if (mt) { a->ml_hold = 1; a->ml_ms = t; } else if (a->ml_hold == 1 && in->moist_new) { a->ml_hold = 2; a->ml_ms = t; }
++    else if (a->ml_hold && t - a->ml_ms >= (a->ml_hold == 2 ? MOIST_SETTLE_MS : MOIST_HOLD_MAX)) a->ml_hold = 0;
++    if (!a->ml_hold) a->moist_use = in->moist_pct;
++    h.moist_pct = a->moist_use; }
+   // ---- 안전 점검이 시작 누름을 붙잡고, 통과하면 건조 제어로 넘김
+   memset(out, 0, sizeof *out); safe_step(&a->m.c, &h, &s, &out->safe);
+   HpMainIn mi = { in->hall_new, in->hall_ms, link ? (uint8_t)(a->rx.flags & RXF_DRUM_TURN) : 255, a->blow_dead ? ERRD_BLOWER : 0, power, in->drum_rpm };
+   hp_tick(&a->m, &h, &mi);
+   if (a->m.o.error == ERR_FIRE) out->safe.hot_load = 0;   // 인증 12-26: E50 이 H63 보다 먼저, 문 깜박임도 끔
+-  out->hp = a->m.o; out->mot_fault = h.mot_fault; out->link_ok = link; out->hall_half = a->m.d.half; out->press_fault = a->pr.fault;
+-  if (out->safe.hot_load && out->hp.error == ERR_NONE && (out->hp.err_detail == ERRD_NONE || out->hp.err_detail == C_COLD_ROOM || out->hp.err_detail == C_DOOR_SENSOR || out->hp.err_detail == C_DOOR_CHECK)) out->hp.err_detail = C_POWER_HOT;   /* 서비스 17:40: H61·문 안내보다도 먼저 */   /* 설계 12-26 (서비스·인증): H63. 고장 (E50 포함) 이 있으면 그 코드가 먼저. 문을 열면 hp_safety 가 지움 */
++  out->hp = a->m.o; out->mot_fault = h.mot_fault; out->link_ok = link; out->hall_half = a->m.d.half; out->press_fault = a->pr.fault; out->moist_test = mt; out->timed_check = hp_timed_check();
++  if (out->safe.hot_load && out->hp.error == ERR_NONE && (out->hp.err_detail == ERRD_NONE || out->hp.err_detail == C_COLD_ROOM || out->hp.err_detail == C_MOIST || out->hp.err_detail == C_DOOR_SENSOR || out->hp.err_detail == C_DOOR_CHECK)) out->hp.err_detail = C_POWER_HOT;   /* 서비스 17:40: H61·문 안내보다도 먼저 */   /* 설계 12-26 (서비스·인증): H63. 고장 (E50 포함) 이 있으면 그 코드가 먼저. 문을 열면 hp_safety 가 지움 */
+ }
+--- /tmp/fw0/rl78_app.h	2026-12-26 20:39:25.661358848 +0000
++++ rl78_app.h	2026-12-26 20:57:56.658024315 +0000
+@@ -6,6 +6,7 @@
+ #include "hp_safety.h"
+ #include "hp_main.h"
+ #include "press.h"
++#include "moist_link.h"
+ #define ALT_KPA 89.9f              // 약 1,000 m. 이 아래면 최대 시간을 늘림 (성능·QA 12-26)
+ #define APP_TICK_MS      50u
+ #define LINK_LOST_MS     300u     // 새 상태가 이만큼 안 오면 통신 끊김 (E46 은 hp_safety 가 판정)
+@@ -35,11 +36,17 @@
+   const uint8_t* frame;                                        // 새로 받은 묶음, 없으면 NULL
+   float drum_rpm;                                              // RX26T 에 보낸 드럼 지령 rpm 과 같은 값 (0 = 46). 다르면 정상 제품이 E22 로 멈춤
+   uint8_t press_ack; int32_t press_raw; float press_kpa;       // 대기압 센서: 마지막 읽기 (1 s 마다 새로 읽을 것)
++  uint8_t moist_fit, moist_new; float moist_node, moist_q;     // 전극 연결 시험 (moist_link.h): 회로 있음 (제품은 늘 1), 새 결과가 왔음, 전극 A 전압 비율, 전하 nC
+ } AppIn;
+-typedef struct { HpOut hp; SafeOut safe; uint8_t mot_fault, link_ok, hall_half, press_fault; } AppOut;   // hall_half: 1 = 자석 하나 빠짐 의심. EEPROM 기록만, 멈추지 않음 (서비스·법률 12-26)
+-typedef struct { HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; } App;   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
++typedef struct { HpOut hp; SafeOut safe; uint8_t mot_fault, link_ok, hall_half, press_fault, moist_test, timed_check; } AppOut;   // moist_test: 1 = 전극 연결 시험을 한 번 할 것. timed_check: 끊긴 채 시간 건조를 상한까지 돎 -> "다 말랐는지 확인하세요"
++//   // hall_half: 1 = 자석 하나 빠짐 의심. EEPROM 기록만, 멈추지 않음 (서비스·법률 12-26)
++typedef struct { HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; } App;   // moist_use: 건조 제어에 넘긴 수분
++#define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
++#define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
++//   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
+ void app_init(App* a, uint8_t program);        // 전원 켤 때 (hp_log·safe_log 를 EEPROM 에서 읽은 뒤)
+ void app_press_saved(App* a, float kpa, uint8_t ok);   // app_init 바로 뒤, EEPROM 에 저장한 기압
+ void app_new_program(App* a, uint8_t program); // 코스 고를 때. 모터 고장 판정도 지움
++uint16_t app_set_timed(App* a, uint16_t min);   // app_new_program 뒤 대기에서만. 반환 = 받아들인 분 (화면에 이 값을 보임)
+ void app_step(App* a, const AppIn* in, AppOut* out);
+ #endif

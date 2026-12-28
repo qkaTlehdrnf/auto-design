@@ -1,0 +1,578 @@
+[
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "지금 7 kg 규칙 (연속 회전수), 23 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 223.1,
+  "energy_kWh": 2.365,
+  "final_moist_pct": -0.9,
+  "tank_L": -4.98,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.5,
+  "max_dis_C": 77.3,
+  "max_cloth_C": 36.8,
+  "first_comp_s": 6.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 46.8,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 60.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.3,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    215.1,
+    "CONFIRM"
+   ],
+   [
+    220.1,
+    "COOL"
+   ],
+   [
+    223.1,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 29,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 0,
+   "40.0": 0,
+   "45.0": 81,
+   "49.0": 0,
+   "56.3": 0
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "점 표, 상한 45.0, 23 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 223.0,
+  "energy_kWh": 2.367,
+  "final_moist_pct": -0.9,
+  "tank_L": -4.98,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.5,
+  "max_dis_C": 78.1,
+  "max_cloth_C": 36.8,
+  "first_comp_s": 6.0,
+  "hz_min": 28.2,
+  "hz_max": 56.3,
+  "hz_mean": 46.9,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 60.9,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.3,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    215.0,
+    "CONFIRM"
+   ],
+   [
+    220.0,
+    "COOL"
+   ],
+   [
+    223.0,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 6,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 0,
+   "40.0": 0,
+   "45.0": 82,
+   "49.0": 0,
+   "56.3": 18
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "점 표, 상한 49.0, 23 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 222.8,
+  "energy_kWh": 2.375,
+  "final_moist_pct": -1.0,
+  "tank_L": -4.97,
+  "compressor_starts": 1,
+  "max_drum_in_C": 54.0,
+  "max_dis_C": 78.6,
+  "max_cloth_C": 37.3,
+  "first_comp_s": 6.0,
+  "hz_min": 28.2,
+  "hz_max": 56.3,
+  "hz_mean": 47.1,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 62.4,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.2,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    214.8,
+    "CONFIRM"
+   ],
+   [
+    219.8,
+    "COOL"
+   ],
+   [
+    222.8,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 18,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 0,
+   "40.0": 19,
+   "45.0": 34,
+   "49.0": 28,
+   "56.3": 18
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "점 표, 상한 56.3, 23 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 240.8,
+  "energy_kWh": 2.382,
+  "final_moist_pct": -0.7,
+  "tank_L": -4.97,
+  "compressor_starts": 1,
+  "max_drum_in_C": 54.4,
+  "max_dis_C": 80.9,
+  "max_cloth_C": 35.8,
+  "first_comp_s": 6.0,
+  "hz_min": 28.2,
+  "hz_max": 56.3,
+  "hz_mean": 43.8,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 64.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.1,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    232.8,
+    "CONFIRM"
+   ],
+   [
+    237.8,
+    "COOL"
+   ],
+   [
+    240.8,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 21,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 23,
+   "40.0": 25,
+   "45.0": 13,
+   "49.0": 19,
+   "56.3": 19
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "지금 7 kg 규칙, 35 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 202.9,
+  "energy_kWh": 2.086,
+  "final_moist_pct": -1.1,
+  "tank_L": -5.26,
+  "compressor_starts": 1,
+  "max_drum_in_C": 56.8,
+  "max_dis_C": 79.1,
+  "max_cloth_C": 42.3,
+  "first_comp_s": 6.0,
+  "hz_min": 36.0,
+  "hz_max": 53.0,
+  "hz_mean": 40.7,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 64.0,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.2,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    194.9,
+    "CONFIRM"
+   ],
+   [
+    199.9,
+    "COOL"
+   ],
+   [
+    202.9,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 5188,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 0,
+   "40.0": 0,
+   "45.0": 10,
+   "49.0": 0,
+   "56.3": 0
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "점 표, 상한 45, 35 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 223.8,
+  "energy_kWh": 2.098,
+  "final_moist_pct": -0.7,
+  "tank_L": -5.2,
+  "compressor_starts": 1,
+  "max_drum_in_C": 55.7,
+  "max_dis_C": 78.5,
+  "max_cloth_C": 39.6,
+  "first_comp_s": 6.0,
+  "hz_min": 28.2,
+  "hz_max": 45.0,
+  "hz_mean": 37.2,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 62.9,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.3,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    215.8,
+    "CONFIRM"
+   ],
+   [
+    220.8,
+    "COOL"
+   ],
+   [
+    223.8,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 27,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 44,
+   "40.0": 46,
+   "45.0": 10,
+   "49.0": 0,
+   "56.3": 0
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "지금 7 kg 규칙, 43 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 205.7,
+  "energy_kWh": 1.951,
+  "final_moist_pct": -1.0,
+  "tank_L": -5.3,
+  "compressor_starts": 1,
+  "max_drum_in_C": 58.6,
+  "max_dis_C": 79.1,
+  "max_cloth_C": 45.4,
+  "first_comp_s": 6.0,
+  "hz_min": 35.0,
+  "hz_max": 37.0,
+  "hz_mean": 35.2,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 65.0,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.3,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    197.7,
+    "CONFIRM"
+   ],
+   [
+    202.7,
+    "COOL"
+   ],
+   [
+    205.7,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 1641,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 0,
+   "40.0": 0,
+   "45.0": 0,
+   "49.0": 0,
+   "56.3": 0
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "점 표, 상한 45, 43 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 268.6,
+  "energy_kWh": 2.217,
+  "final_moist_pct": -0.5,
+  "tank_L": -4.56,
+  "compressor_starts": 1,
+  "max_drum_in_C": 53.6,
+  "max_dis_C": 70.6,
+  "max_cloth_C": 43.0,
+  "first_comp_s": 6.0,
+  "hz_min": 28.2,
+  "hz_max": 32.6,
+  "hz_mean": 32.6,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 58.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.1,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    260.6,
+    "CONFIRM"
+   ],
+   [
+    265.6,
+    "COOL"
+   ],
+   [
+    268.6,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 1,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 100,
+   "40.0": 0,
+   "45.0": 0,
+   "49.0": 0,
+   "56.3": 0
+  }
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "점 표, 5 kg 23 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 117.8,
+  "energy_kWh": 1.234,
+  "final_moist_pct": -1.9,
+  "tank_L": -7.43,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.3,
+  "max_dis_C": 77.6,
+  "max_cloth_C": 37.3,
+  "first_comp_s": 6.0,
+  "hz_min": 28.2,
+  "hz_max": 56.3,
+  "hz_mean": 47.3,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 60.5,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.2,
+  "events": [
+   [
+    0.0,
+    "IDLE"
+   ],
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    110.2,
+    "CONFIRM"
+   ],
+   [
+    114.8,
+    "COOL"
+   ],
+   [
+    117.8,
+    "DONE"
+   ]
+  ],
+  "hz_changes": 6,
+  "hz_share_pct": {
+   "28.2": 0,
+   "32.6": 0,
+   "40.0": 0,
+   "45.0": 77,
+   "49.0": 0,
+   "56.3": 22
+  }
+ }
+]

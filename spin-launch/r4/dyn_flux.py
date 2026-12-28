@@ -1,0 +1,92 @@
+"""링 주행 중 간격 제어기 고장. 간격 x와 요 psi 2자유도 강체, 표준 레일. SI.
+앞뒤 두 자리에 각각 독립 채널 N개, 전체 제어력 합 UT. 한 채널 고장을 TI초 뒤 떼어 낸다(9는 못 알아챔).
+고장: 0 꺼짐, 1 바깥으로 최대, 2 안쪽으로 최대, 3 반대 지령, 4 앞자리 간격 센서 멈춤(다수결 없음), 5 제어 전원 전체 상실
+nl: 고장과 같은 순간에 잃는 코일 회로 수(12개 중), tau: 전류가 줄어드는 시정수"""
+import numpy as np, json, sys
+from numba import njit, prange, set_num_threads
+set_num_threads(4)
+import os,sys
+from size import _I,_F,mag
+M=float(os.environ.get("M","11000"));R=float(os.environ.get("R","2400"));RC=.1
+F0_=M*2100.**2/R;I0,LAM,LK2=mag(F0_);SC=F0_/40.9e6
+_A=np.linspace(0,1.3,131);_A2=np.interp(_A*I0,np.r_[0,.3,_I],np.r_[0,_F[0]/4,_F]);_A2/=np.interp(1.,_A,_A2);LS=2.7;KI=3e9*SC;KC=float(os.environ.get('KC','.9'));CF=float(os.environ.get('CF','6.5e-8'));KAP=(np.interp(I0+.05,_I,_F)-np.interp(I0-.05,_I,_F))/.1;LM=2.0e-5;AG=KAP/LM/(I0*1e6);NG=float(os.environ.get('NG','3.6'))
+# CF: 자속 보존 때 제어 코일 계수 J/N^2 (coupled.py). AG: 간격이 벌어지면 닫힌 주 코일 전류가 늘어나는 비율 1/m
+@njit
+def sim(seed,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS):
+    # SR 전체 힘 변화율 한계 N/s, LG 구동 시정수 s, RG 요철 rms m, KS 이득 배율
+    np.random.seed(seed);dt=2e-5;FC=M*V*V/R;J=71e3*M/11130.*(1+.2*(2*np.random.rand()-1));ys=(np.arange(8)+.5)-4
+    ub=UT/2/N;x=5e-4*np.random.randn();vx=0.;p=0.;w=0.;act=np.zeros((2,N));sr=SR/2/N*dt;Pp=0.;U2=0.;Up=0.;cnt=0;uo=np.zeros(2);ie=np.zeros(2);nd=25
+    B=np.zeros((nd+1,4));t0=.15+.05*np.random.rand();n=int((t0+T)/dt);nh=int(8./(V*dt))+3;H=np.zeros(nh)
+    ar=np.exp(-V*dt/5.);ea=np.sqrt(1-ar*ar);cor=1+.03*np.random.randn();fr=0.;fv=0.;mx=0.;sat=0;r=np.zeros(4)
+    b0=FC*(cor-1)/2 # 힘 오차는 이미 적분 제어로 상쇄된 상태에서 시작
+    for h in range(2):
+        ie[h]=-b0/KI;uo[h]=b0
+        for q in range(N): act[h,q]=b0/N
+    for k in range(n):
+        t=k*dt;flt=t>=t0 and t<t0+TI;iso=t>=t0+TI
+        H[k%nh]=H[(k-1)%nh]*ar+RG*ea*np.random.randn()
+        a=1.
+        if nl>0 and t>=t0: a=1-(1-(12-nl)/12.*(1+11*KC)/(1+(11-nl)*KC))*(1-np.exp(-(t-t0)/tau))
+        gm=0.
+        for j in range(8):
+            lag=int((4-ys[j])/(V*dt));gm+=(x-p*ys[j]-(H[(k-lag)%nh] if lag<=k else 0.))/8
+        a=min(a*(1+AG*gm),1.25)
+        F=0.;Mz=0.
+        for j in range(8):
+            lag=int((4-ys[j])/(V*dt));g=x-p*ys[j]-(H[(k-lag)%nh] if lag<=k else 0.)
+            f=-FC/8*cor*np.interp(a,_A,_A2)*np.exp(-g/LAM);F+=f;Mz-=ys[j]*f
+        B[k%(nd+1),0]=x-p*LS+1e-4*np.random.randn();B[k%(nd+1),1]=x+p*LS+1e-4*np.random.randn()
+        B[k%(nd+1),2]=vx-w*LS+.02*np.random.randn();B[k%(nd+1),3]=vx+w*LS+.02*np.random.randn()
+        for q in range(4): r[q]=B[(k+1)%(nd+1),q] if k>nd else 0.
+        if fk==4:
+            if flt: r[0]=fr;r[2]=fv
+            else: fr=r[0];fv=r[2]
+        S=0.;D=0.
+        for h in range(2):
+            ie[h]+=r[h]*dt;lim=KI*abs(ie[h])
+            if lim>UT/2: ie[h]=np.sign(ie[h])*UT/2/KI
+            pre=0.
+            if fk==7 and h==0: pre=-ub*min(max((t-(t0+TI-.005))/.005,0.),1.)
+            c=pre-KS*265e6*SC*.166/LAM*r[h]-np.sqrt(KS)*1.35e6*SC*np.sqrt(.166/LAM*1200./R)*np.sqrt(M/11130./SC*R/1200.)*r[2+h]-KI*ie[h];na=N;tot=0.
+            for m in range(N):
+                u=min(max(c/na,-ub),ub) if na>0 else 0.
+                if h==0 and m==0 and (fk==6 or fk==7) and t>=t0:
+                    if t<t0+TI: u=-ub
+                    else:
+                        act[h,m]*=(1-dt/1e-3);tot+=act[h,m];continue
+                if h==0 and m==0 and fk<4:
+                    if flt: u=0. if fk==0 else (ub if fk==1 else (-ub if fk==2 else -u))
+                    if iso: u=(0. if fk==0 else (ub if fk==1 else -ub))*max(0.,1-(t-t0-TI)/RC) if fk<3 else 0.  # RC초에 걸쳐 천천히 뺌
+                if fk==5 and t>=t0: u=0.
+                act[h,m]+=min(max(dt/LG*(u-act[h,m]),-sr),sr);tot+=act[h,m]
+            if t>.05:
+                Pp=max(Pp,2*CF*abs(tot*(tot-uo[h])/dt));U2+=tot*tot;Up=max(Up,abs(tot));cnt+=1
+            uo[h]=tot
+            S+=tot;D+=(-LS*tot if h==0 else LS*tot)
+        vx+=(FC+F+S)/M*dt;w+=(Mz+D)/J*dt;x+=vx*dt;p+=w*dt
+        e=max(abs(x-4*p),abs(x+4*p));mx=max(mx,e)
+        if e>.060: return 1.,t-t0,e,Pp,np.sqrt(U2/max(cnt,1)),Up
+    return 0.,T,mx,Pp,np.sqrt(U2/max(cnt,1)),Up
+@njit(parallel=True)
+def many(n,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS):
+    o=np.zeros((n,6))
+    for i in prange(n): o[i]=np.array(sim(1000+i,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS))
+    return o
+def go(name,n=100,V=2100.,N=4,UT=16e6,fk=9,TI=0.,nl=0,tau=.3,T=.6,SR=1e12,LG=1e-3,RG=5e-4,KS=1.):
+    o=many(n,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS);b=o[:,0]>0
+    d=dict(name=name,UT=UT/1e6,SR_MN_ms=SR/1e9,lag_ms=LG*1e3,rough_mm=RG*1e3,KS=KS,fault=fk,TI=TI,lost=nl,n=n,fail=int(b.sum()),move=float(o[~b,2].max()*1e3) if (~b).any() else None,P_peak_MW_p50=float(np.median(o[:,3])/1e6),P_peak_MW_max=float(o[:,3].max()/1e6),u_rms_half_MN=float(np.median(o[:,4])/1e6),u_peak_half_MN=float(o[:,5].max()/1e6),rating_MVA=CF*UT*min(SR,UT/LG)/1e6)
+    out.append(d);return d
+out=[]
+if __name__=='__main__':
+    n=300
+    w=2100/np.sqrt(R*LAM)/150.;SR0=.25e9*SC*w
+    for UF in(.15,.2,.25,.3,.4):
+       for q0 in(1.,.7):
+        q=dict(SR=SR0*q0,UT=UF*F0_,RG=2e-4,n=n,N=6,KS=1.3,T=.8);a=len(out);go('정상 0.5mm',**{**q,'RG':5e-4})
+        for f in(1,2,3): go('붙음%d'%f,fk=f,TI=9.,**q)
+        go('그냥 끊음',fk=6,TI=.3,**q);go('미리 보상',fk=7,TI=.3,**q);go('천천히',fk=2,TI=.3,**q)
+        go('회로 3개',nl=3,**q);go('회로 6개',nl=6,**q);go('회로 3개+붙음2',nl=3,fk=2,TI=9.,**q)
+        go('전원 상실',fk=5,**q)
+        g=out[a:];print('M',M,'U/F',UF,'SR',round(SR0*q0/1e9,3),'정격 %.0f'%g[0]['rating_MVA'],' '.join('%s:%d(%s)P%.0f'%(d['name'],d['fail'],d['move'] and round(d['move'],1),d['P_peak_MW_max']) for d in g),flush=True)
+    b=many(300,2100.,6,.25*F0_,5,0.,0,.3,.6,1e12,1e-3,2e-4,1.3);print('전원 상실 접촉 최소 ms',b[:,1].min()*1e3)
+    json.dump(out,open('dyn_flux_%d_%d.json'%(M,R),'w'),indent=0,ensure_ascii=False)

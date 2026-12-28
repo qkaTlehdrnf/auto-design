@@ -1,0 +1,22 @@
+partdown 2
+part "썰매 자석 진공 단열 덮개 (닫힌 통)" {
+  material "6061-T6"
+  color "#c8d0d6"
+  made by bend then weld
+  // rough: 단열 블록이 지나는 창의 기밀, 배관, 전류 도입부는 설계 전
+  param wall: length = 3 in 2..12 "벽 두께"
+  // why: 레일 쪽 면 X -740은 레일면(-790)과 50 mm 간격
+  sketch plan on xz {
+    outer = rect(147, 1478, center: [-666.5, 0])
+    inner = rect(147 - 2 * wall, 1478 - 2 * wall, center: [-666.5, 0])
+    shape = outer - inner
+  }
+  cover = extrude(plan, 8024, both: true)
+  sketch cap_plan on xz(4012) { cap = rect(147, 1478, center: [-666.5, 0]) }
+  tail_cap = extrude(cap_plan, wall, down: true)
+  nose_cap = mirror(tail_cap, across: xz)
+  // 단열 블록이 지나는 창
+  sketch window_plan on yz(-590) { windows = repeat(rect(44, 184), at: grid(center: [0, 0], count: [45, 6], step: [180, 230])) }
+  windows = cut(window_plan, depth: 15)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

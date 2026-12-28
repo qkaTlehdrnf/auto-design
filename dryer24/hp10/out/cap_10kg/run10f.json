@@ -1,0 +1,94 @@
+[
+ {
+  "name": "10kg 23C 285",
+  "load_kg": 10.0,
+  "time_min": 289.8,
+  "energy_kWh": 2.295,
+  "condensate_kg": 5.66,
+  "max_Pc_bar": 15.95,
+  "max_Tdis_C": 62.1,
+  "airflow_m3h": 285.0,
+  "fan_W": 77.2,
+  "hz_mean": 56.3,
+  "final_moist_mean_pct": -1.57,
+  "final_moist_max_pct": 21.19,
+  "kw": {
+   "load": 10.0,
+   "drum_motor_W": 70.0,
+   "ctrl_W": 5.0,
+   "hz_warm": 56.3,
+   "hz_run": 45.0,
+   "fan_pf": 0.7579936149312376
+  },
+  "trips": []
+ },
+ {
+  "name": "5kg 23C 285",
+  "load_kg": 5.0,
+  "time_min": 166.9,
+  "energy_kWh": 1.312,
+  "condensate_kg": 2.9,
+  "max_Pc_bar": 15.94,
+  "max_Tdis_C": 62.6,
+  "airflow_m3h": 285.0,
+  "fan_W": 77.2,
+  "hz_mean": 56.3,
+  "final_moist_mean_pct": -2.95,
+  "final_moist_max_pct": 17.76,
+  "kw": {
+   "load": 5.0,
+   "drum_motor_W": 70.0,
+   "ctrl_W": 5.0,
+   "hz_warm": 56.3,
+   "hz_run": 45.0,
+   "fan_pf": 0.7579936149312376
+  },
+  "trips": []
+ },
+ {
+  "name": "10kg 23C 300",
+  "load_kg": 10.0,
+  "time_min": 289.2,
+  "energy_kWh": 2.348,
+  "condensate_kg": 5.71,
+  "max_Pc_bar": 20.29,
+  "max_Tdis_C": 61.8,
+  "airflow_m3h": 300.0,
+  "fan_W": 90.0,
+  "hz_mean": 56.3,
+  "final_moist_mean_pct": -2.36,
+  "final_moist_max_pct": 17.92,
+  "kw": {
+   "load": 10.0,
+   "drum_motor_W": 70.0,
+   "ctrl_W": 5.0,
+   "hz_warm": 56.3,
+   "hz_run": 45.0,
+   "fan_pf": 0.7705479452054794
+  },
+  "trips": []
+ },
+ {
+  "name": "5kg 23C 300",
+  "load_kg": 5.0,
+  "time_min": 162.7,
+  "energy_kWh": 1.314,
+  "condensate_kg": 2.88,
+  "max_Pc_bar": 20.77,
+  "max_Tdis_C": 61.8,
+  "airflow_m3h": 300.0,
+  "fan_W": 90.0,
+  "hz_mean": 56.3,
+  "final_moist_mean_pct": -2.93,
+  "final_moist_max_pct": 20.23,
+  "kw": {
+   "load": 5.0,
+   "drum_motor_W": 70.0,
+   "ctrl_W": 5.0,
+   "hz_warm": 56.3,
+   "hz_run": 45.0,
+   "fan_pf": 0.7705479452054794
+  },
+  "trips": []
+ }
+]

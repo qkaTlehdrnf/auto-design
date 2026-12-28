@@ -1,0 +1,282 @@
+[
+ {
+  "design": {
+   "w": 600,
+   "d": 640,
+   "h": 850,
+   "kg": 7,
+   "L": 105,
+   "volt": 120
+  },
+  "fit": "합격",
+  "markets": {
+   "US": {
+    "n": 4,
+    "low": 1169,
+    "median": 1549.0,
+    "high": 1699,
+    "our": 1399,
+    "cheaper": 1,
+    "allowed_cost_at_median": 695,
+    "same_voltage_120": [
+     1699
+    ]
+   },
+   "CA": {
+    "n": 3,
+    "low": 780,
+    "median": 853,
+    "high": 1195,
+    "our": 1299,
+    "cheaper": 3,
+    "allowed_cost_at_median": 309
+   },
+   "KR": {
+    "n": 2,
+    "low": 649660,
+    "median": 649830.0,
+    "high": 650000,
+    "our": 949000,
+    "cheaper": 2,
+    "allowed_cost_at_median": 355
+   },
+   "EU": {
+    "n": 8,
+    "low": 299,
+    "median": 362.0,
+    "high": 500,
+    "our": 779,
+    "cheaper": 8,
+    "allowed_cost_at_median": 240
+   },
+   "UK": {
+    "n": 5,
+    "low": 250,
+    "median": 434,
+    "high": 649,
+    "our": 679,
+    "cheaper": 5,
+    "allowed_cost_at_median": 324
+   },
+   "AU": {
+    "n": 43,
+    "low": 578,
+    "median": 1050,
+    "high": 3999,
+    "our": 1249,
+    "cheaper": 26,
+    "allowed_cost_at_median": 422
+   }
+  }
+ },
+ {
+  "design": {
+   "w": 600,
+   "d": 660,
+   "h": 850,
+   "kg": 10,
+   "L": 118,
+   "volt": 120
+  },
+  "fit": "합격",
+  "markets": {
+   "US": {
+    "n": 4,
+    "low": 1169,
+    "median": 1549.0,
+    "high": 1699,
+    "our": 1399,
+    "cheaper": 1,
+    "allowed_cost_at_median": 695,
+    "same_voltage_120": [
+     1699
+    ]
+   },
+   "CA": {
+    "n": 3,
+    "low": 780,
+    "median": 853,
+    "high": 1195,
+    "our": 1299,
+    "cheaper": 3,
+    "allowed_cost_at_median": 309
+   },
+   "KR": {
+    "n": 2,
+    "low": 580000,
+    "median": 820100.0,
+    "high": 1060200,
+    "our": 949000,
+    "cheaper": 1,
+    "allowed_cost_at_median": 436
+   },
+   "EU": {
+    "n": 13,
+    "low": 380,
+    "median": 524,
+    "high": 850,
+    "our": 779,
+    "cheaper": 11,
+    "allowed_cost_at_median": 344
+   },
+   "UK": {
+    "n": 3,
+    "low": 499,
+    "median": 749,
+    "high": 799,
+    "our": 679,
+    "cheaper": 1,
+    "allowed_cost_at_median": 554
+   },
+   "AU": {
+    "n": 6,
+    "low": 556,
+    "median": 1015.5,
+    "high": 1791,
+    "our": 1249,
+    "cheaper": 3,
+    "allowed_cost_at_median": 408
+   }
+  }
+ },
+ {
+  "design": {
+   "w": 650,
+   "d": 640,
+   "h": 850,
+   "kg": 10,
+   "L": 125,
+   "volt": 120
+  },
+  "fit": "탈락: 24인치 자리에 안 들어감",
+  "markets": {
+   "US": {
+    "n": 4,
+    "low": 1169,
+    "median": 1549.0,
+    "high": 1699,
+    "our": 1399,
+    "cheaper": 1,
+    "allowed_cost_at_median": 695,
+    "same_voltage_120": [
+     1699
+    ]
+   },
+   "CA": {
+    "n": 3,
+    "low": 780,
+    "median": 853,
+    "high": 1195,
+    "our": 1299,
+    "cheaper": 3,
+    "allowed_cost_at_median": 309
+   },
+   "KR": {
+    "n": 2,
+    "low": 580000,
+    "median": 820100.0,
+    "high": 1060200,
+    "our": 949000,
+    "cheaper": 1,
+    "allowed_cost_at_median": 436
+   },
+   "EU": {
+    "n": 13,
+    "low": 380,
+    "median": 524,
+    "high": 850,
+    "our": 779,
+    "cheaper": 11,
+    "allowed_cost_at_median": 344
+   },
+   "UK": {
+    "n": 3,
+    "low": 499,
+    "median": 749,
+    "high": 799,
+    "our": 679,
+    "cheaper": 1,
+    "allowed_cost_at_median": 554
+   },
+   "AU": {
+    "n": 6,
+    "low": 556,
+    "median": 1015.5,
+    "high": 1791,
+    "our": 1249,
+    "cheaper": 3,
+    "allowed_cost_at_median": 408
+   }
+  }
+ },
+ {
+  "design": {
+   "w": 686,
+   "d": 780,
+   "h": 990,
+   "kg": 20,
+   "L": 220,
+   "volt": 240
+  },
+  "fit": "탈락: 24인치 자리에 안 들어감",
+  "markets": {
+   "US": {
+    "n": 4,
+    "low": 1169,
+    "median": 1549.0,
+    "high": 1699,
+    "our": 1399,
+    "cheaper": 1,
+    "allowed_cost_at_median": 695,
+    "same_voltage_120": [
+     1699
+    ]
+   },
+   "CA": {
+    "n": 3,
+    "low": 780,
+    "median": 853,
+    "high": 1195,
+    "our": 1299,
+    "cheaper": 3,
+    "allowed_cost_at_median": 309
+   },
+   "KR": {
+    "n": 2,
+    "low": 580000,
+    "median": 820100.0,
+    "high": 1060200,
+    "our": 949000,
+    "cheaper": 1,
+    "allowed_cost_at_median": 436
+   },
+   "EU": {
+    "n": 13,
+    "low": 380,
+    "median": 524,
+    "high": 850,
+    "our": 779,
+    "cheaper": 11,
+    "allowed_cost_at_median": 344
+   },
+   "UK": {
+    "n": 3,
+    "low": 499,
+    "median": 749,
+    "high": 799,
+    "our": 679,
+    "cheaper": 1,
+    "allowed_cost_at_median": 554
+   },
+   "AU": {
+    "n": 6,
+    "low": 556,
+    "median": 1015.5,
+    "high": 1791,
+    "our": 1249,
+    "cheaper": 3,
+    "allowed_cost_at_median": 408
+   }
+  }
+ }
+]

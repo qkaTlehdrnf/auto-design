@@ -1,0 +1,1007 @@
+{
+ "threshold": {
+  "saw_min": 0.9,
+  "saw_max": 1.36,
+  "ball_min": 1.0,
+  "ball_max": 1.02,
+  "saw_curve": [
+   [
+    0.05,
+    0.904
+   ],
+   [
+    0.1,
+    1.0
+   ],
+   [
+    0.15,
+    1.107
+   ],
+   [
+    0.2,
+    1.227
+   ],
+   [
+    0.25,
+    1.364
+   ]
+  ],
+  "ball_curve": [
+   [
+    0.0,
+    1.0
+   ],
+   [
+    0.005,
+    1.01
+   ],
+   [
+    0.01,
+    1.021
+   ],
+   [
+    0.02,
+    1.042
+   ]
+  ]
+ },
+ "perf": {
+  "V1 톱니 램프(기준)": {
+   "dry": {
+    "dist": 12.64,
+    "time": 3.53,
+    "trips": 16,
+    "max_lock": 0.031,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 7.72,
+    "time": 2.14,
+    "trips": 15,
+    "max_lock": 0.003,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 16.22,
+    "time": 4.54,
+    "trips": 27,
+    "max_lock": 0.08,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 8.39,
+    "time": 2.33,
+    "trips": 20,
+    "max_lock": 0.007,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 21.51,
+    "time": 6.05,
+    "trips": 47,
+    "max_lock": 0.063,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 9.08,
+    "time": 2.52,
+    "trips": 26,
+    "max_lock": 0.03,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 46.39,
+    "time": 12.87,
+    "trips": 163,
+    "max_lock": 0.283,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 14.36,
+    "time": 4.02,
+    "trips": 56,
+    "max_lock": 0.077,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 13.93,
+    "time": 3.74,
+    "trips": 16,
+    "max_lock": 0.054,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "V1 톱니, 마찰 0.25(때 낀 상태)": {
+   "dry": {
+    "dist": 12.29,
+    "time": 3.43,
+    "trips": 15,
+    "max_lock": 0.067,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 7.57,
+    "time": 2.1,
+    "trips": 14,
+    "max_lock": 0.031,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 15.67,
+    "time": 4.38,
+    "trips": 25,
+    "max_lock": 0.134,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 8.22,
+    "time": 2.29,
+    "trips": 19,
+    "max_lock": 0.013,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 20.6,
+    "time": 5.79,
+    "trips": 43,
+    "max_lock": 0.135,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 8.89,
+    "time": 2.47,
+    "trips": 24,
+    "max_lock": 0.059,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 42.43,
+    "time": 11.9,
+    "trips": 141,
+    "max_lock": 0.432,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 13.91,
+    "time": 3.92,
+    "trips": 51,
+    "max_lock": 0.092,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 13.52,
+    "time": 3.61,
+    "trips": 15,
+    "max_lock": 0.109,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "V2 볼 램프": {
+   "dry": {
+    "dist": 12.62,
+    "time": 3.53,
+    "trips": 16,
+    "max_lock": 0.027,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 7.72,
+    "time": 2.14,
+    "trips": 15,
+    "max_lock": 0.004,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 16.19,
+    "time": 4.54,
+    "trips": 27,
+    "max_lock": 0.073,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 8.38,
+    "time": 2.33,
+    "trips": 20,
+    "max_lock": 0.008,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 21.46,
+    "time": 6.01,
+    "trips": 46,
+    "max_lock": 0.139,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 9.07,
+    "time": 2.52,
+    "trips": 26,
+    "max_lock": 0.025,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 46.21,
+    "time": 12.83,
+    "trips": 162,
+    "max_lock": 0.29,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 14.34,
+    "time": 4.02,
+    "trips": 56,
+    "max_lock": 0.064,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 13.91,
+    "time": 3.73,
+    "trips": 16,
+    "max_lock": 0.05,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "V3 롤러 마른 옆면": {
+   "dry": {
+    "dist": 11.55,
+    "time": 3.22,
+    "trips": 19,
+    "max_lock": 0.017,
+    "flip": false,
+    "roller_slip_s": 0.077
+   },
+   "dry+앞": {
+    "dist": 7.48,
+    "time": 2.07,
+    "trips": 20,
+    "max_lock": 0.002,
+    "flip": false,
+    "roller_slip_s": 0.034
+   },
+   "wet": {
+    "dist": 14.83,
+    "time": 4.15,
+    "trips": 33,
+    "max_lock": 0.02,
+    "flip": false,
+    "roller_slip_s": 0.129
+   },
+   "wet+앞": {
+    "dist": 8.2,
+    "time": 2.27,
+    "trips": 27,
+    "max_lock": 0.004,
+    "flip": false,
+    "roller_slip_s": 0.037
+   },
+   "gravel": {
+    "dist": 19.82,
+    "time": 5.56,
+    "trips": 58,
+    "max_lock": 0.021,
+    "flip": false,
+    "roller_slip_s": 0.212
+   },
+   "gravel+앞": {
+    "dist": 8.96,
+    "time": 2.48,
+    "trips": 36,
+    "max_lock": 0.005,
+    "flip": false,
+    "roller_slip_s": 0.015
+   },
+   "ice": {
+    "dist": 45.06,
+    "time": 12.41,
+    "trips": 222,
+    "max_lock": 0.124,
+    "flip": false,
+    "roller_slip_s": 0.107
+   },
+   "ice+앞": {
+    "dist": 14.33,
+    "time": 4.0,
+    "trips": 81,
+    "max_lock": 0.01,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 12.94,
+    "time": 3.47,
+    "trips": 20,
+    "max_lock": 0.137,
+    "flip": false,
+    "roller_slip_s": 0.25
+   }
+  },
+  "V3 롤러 젖은 옆면": {
+   "dry": {
+    "dist": 11.55,
+    "time": 3.22,
+    "trips": 19,
+    "max_lock": 0.017,
+    "flip": false,
+    "roller_slip_s": 0.163
+   },
+   "dry+앞": {
+    "dist": 7.48,
+    "time": 2.07,
+    "trips": 20,
+    "max_lock": 0.002,
+    "flip": false,
+    "roller_slip_s": 0.086
+   },
+   "wet": {
+    "dist": 14.83,
+    "time": 4.15,
+    "trips": 33,
+    "max_lock": 0.02,
+    "flip": false,
+    "roller_slip_s": 0.279
+   },
+   "wet+앞": {
+    "dist": 8.2,
+    "time": 2.27,
+    "trips": 27,
+    "max_lock": 0.004,
+    "flip": false,
+    "roller_slip_s": 0.119
+   },
+   "gravel": {
+    "dist": 19.82,
+    "time": 5.56,
+    "trips": 58,
+    "max_lock": 0.021,
+    "flip": false,
+    "roller_slip_s": 0.481
+   },
+   "gravel+앞": {
+    "dist": 8.96,
+    "time": 2.48,
+    "trips": 36,
+    "max_lock": 0.005,
+    "flip": false,
+    "roller_slip_s": 0.151
+   },
+   "ice": {
+    "dist": 45.06,
+    "time": 12.41,
+    "trips": 222,
+    "max_lock": 0.124,
+    "flip": false,
+    "roller_slip_s": 1.52
+   },
+   "ice+앞": {
+    "dist": 14.33,
+    "time": 4.0,
+    "trips": 81,
+    "max_lock": 0.01,
+    "flip": false,
+    "roller_slip_s": 0.26
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 12.78,
+    "time": 3.45,
+    "trips": 20,
+    "max_lock": 0.137,
+    "flip": false,
+    "roller_slip_s": 0.338
+   }
+  },
+  "V3 롤러 진흙": {
+   "dry": {
+    "dist": 9.28,
+    "time": 2.6,
+    "trips": 0,
+    "max_lock": 2.425,
+    "flip": false,
+    "roller_slip_s": 1.092
+   },
+   "dry+앞": {
+    "dist": 6.61,
+    "time": 1.83,
+    "trips": 0,
+    "max_lock": 1.686,
+    "flip": false,
+    "roller_slip_s": 1.099
+   },
+   "wet": {
+    "dist": 11.7,
+    "time": 3.3,
+    "trips": 0,
+    "max_lock": 3.141,
+    "flip": false,
+    "roller_slip_s": 1.098
+   },
+   "wet+앞": {
+    "dist": 7.3,
+    "time": 2.03,
+    "trips": 0,
+    "max_lock": 1.896,
+    "flip": false,
+    "roller_slip_s": 1.103
+   },
+   "gravel": {
+    "dist": 15.38,
+    "time": 4.36,
+    "trips": 0,
+    "max_lock": 4.211,
+    "flip": false,
+    "roller_slip_s": 1.104
+   },
+   "gravel+앞": {
+    "dist": 8.07,
+    "time": 2.25,
+    "trips": 0,
+    "max_lock": 2.126,
+    "flip": false,
+    "roller_slip_s": 1.108
+   },
+   "ice": {
+    "dist": 33.95,
+    "time": 9.68,
+    "trips": 0,
+    "max_lock": 9.538,
+    "flip": false,
+    "roller_slip_s": 1.116
+   },
+   "ice+앞": {
+    "dist": 13.06,
+    "time": 3.7,
+    "trips": 0,
+    "max_lock": 3.582,
+    "flip": false,
+    "roller_slip_s": 1.116
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 10.14,
+    "time": 2.75,
+    "trips": 0,
+    "max_lock": 2.575,
+    "flip": false,
+    "roller_slip_s": 1.242
+   }
+  },
+  "V3 롤러 진흙, 30 N": {
+   "dry": {
+    "dist": 11.55,
+    "time": 3.22,
+    "trips": 19,
+    "max_lock": 0.017,
+    "flip": false,
+    "roller_slip_s": 0.185
+   },
+   "dry+앞": {
+    "dist": 7.48,
+    "time": 2.07,
+    "trips": 20,
+    "max_lock": 0.002,
+    "flip": false,
+    "roller_slip_s": 0.097
+   },
+   "wet": {
+    "dist": 14.83,
+    "time": 4.15,
+    "trips": 33,
+    "max_lock": 0.02,
+    "flip": false,
+    "roller_slip_s": 0.317
+   },
+   "wet+앞": {
+    "dist": 8.2,
+    "time": 2.27,
+    "trips": 27,
+    "max_lock": 0.004,
+    "flip": false,
+    "roller_slip_s": 0.135
+   },
+   "gravel": {
+    "dist": 19.82,
+    "time": 5.56,
+    "trips": 58,
+    "max_lock": 0.021,
+    "flip": false,
+    "roller_slip_s": 0.546
+   },
+   "gravel+앞": {
+    "dist": 8.96,
+    "time": 2.48,
+    "trips": 36,
+    "max_lock": 0.005,
+    "flip": false,
+    "roller_slip_s": 0.175
+   },
+   "ice": {
+    "dist": 45.06,
+    "time": 12.41,
+    "trips": 222,
+    "max_lock": 0.124,
+    "flip": false,
+    "roller_slip_s": 1.772
+   },
+   "ice+앞": {
+    "dist": 14.33,
+    "time": 4.0,
+    "trips": 81,
+    "max_lock": 0.01,
+    "flip": false,
+    "roller_slip_s": 0.344
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 12.77,
+    "time": 3.44,
+    "trips": 20,
+    "max_lock": 0.138,
+    "flip": false,
+    "roller_slip_s": 0.363
+   }
+  },
+  "V4 유압 릴리프": {
+   "dry": {
+    "dist": 14.21,
+    "time": 3.94,
+    "trips": 16,
+    "max_lock": 0.04,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 8.01,
+    "time": 2.23,
+    "trips": 15,
+    "max_lock": 0.006,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 18.12,
+    "time": 5.06,
+    "trips": 28,
+    "max_lock": 0.036,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 8.63,
+    "time": 2.39,
+    "trips": 20,
+    "max_lock": 0.005,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 23.7,
+    "time": 6.62,
+    "trips": 49,
+    "max_lock": 0.065,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 9.26,
+    "time": 2.57,
+    "trips": 27,
+    "max_lock": 0.008,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 49.41,
+    "time": 13.61,
+    "trips": 182,
+    "max_lock": 0.284,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 14.57,
+    "time": 4.07,
+    "trips": 61,
+    "max_lock": 0.106,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 15.38,
+    "time": 4.17,
+    "trips": 17,
+    "max_lock": 0.007,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "V6 전자식 12펄스": {
+   "dry": {
+    "dist": 11.57,
+    "time": 3.75,
+    "trips": 10,
+    "max_lock": 0.248,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 7.06,
+    "time": 2.0,
+    "trips": 6,
+    "max_lock": 0.264,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 14.32,
+    "time": 5.32,
+    "trips": 12,
+    "max_lock": 0.343,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 7.68,
+    "time": 2.17,
+    "trips": 6,
+    "max_lock": 0.307,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 18.09,
+    "time": 5.68,
+    "trips": 14,
+    "max_lock": 0.344,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 8.39,
+    "time": 2.41,
+    "trips": 6,
+    "max_lock": 0.303,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 37.16,
+    "time": 12.42,
+    "trips": 24,
+    "max_lock": 0.549,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 13.3,
+    "time": 3.91,
+    "trips": 8,
+    "max_lock": 0.378,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 1,
+   "점프 0.15 s": {
+    "dist": 12.46,
+    "time": 3.54,
+    "trips": 10,
+    "max_lock": 0.296,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "V6 전자식 36펄스": {
+   "dry": {
+    "dist": 10.0,
+    "time": 3.01,
+    "trips": 16,
+    "max_lock": 0.159,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 6.78,
+    "time": 1.92,
+    "trips": 10,
+    "max_lock": 0.165,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 13.12,
+    "time": 8.01,
+    "trips": 18,
+    "max_lock": 0.195,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 7.41,
+    "time": 2.13,
+    "trips": 9,
+    "max_lock": 0.187,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 16.3,
+    "time": 8.26,
+    "trips": 21,
+    "max_lock": 0.257,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 8.11,
+    "time": 2.31,
+    "trips": 9,
+    "max_lock": 0.197,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 34.4,
+    "time": 10.5,
+    "trips": 33,
+    "max_lock": 0.336,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 13.08,
+    "time": 3.75,
+    "trips": 11,
+    "max_lock": 0.266,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 11.04,
+    "time": 3.26,
+    "trips": 17,
+    "max_lock": 0.174,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "V6 전자식 36펄스, 빠른 서보": {
+   "dry": {
+    "dist": 11.03,
+    "time": 3.53,
+    "trips": 27,
+    "max_lock": 0.13,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 6.98,
+    "time": 2.05,
+    "trips": 15,
+    "max_lock": 0.116,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 13.56,
+    "time": 4.13,
+    "trips": 33,
+    "max_lock": 0.141,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 7.56,
+    "time": 2.17,
+    "trips": 14,
+    "max_lock": 0.11,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 17.02,
+    "time": 6.9,
+    "trips": 34,
+    "max_lock": 0.227,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 8.19,
+    "time": 2.34,
+    "trips": 13,
+    "max_lock": 0.137,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 35.04,
+    "time": 11.19,
+    "trips": 51,
+    "max_lock": 0.255,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 13.14,
+    "time": 3.84,
+    "trips": 18,
+    "max_lock": 0.145,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "오작동 마른 50 N·m": 0,
+   "점프 0.15 s": {
+    "dist": 12.31,
+    "time": 3.52,
+    "trips": 25,
+    "max_lock": 0.166,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "V5 림(젖으면 패드 마찰 40%)": {
+   "dry": {
+    "dist": 11.88,
+    "time": 3.31,
+    "trips": 16,
+    "max_lock": 0.072,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry ABS 없음": {
+    "dist": 9.28,
+    "time": 2.6,
+    "trips": 0,
+    "max_lock": 2.425,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 12.42,
+    "time": 3.46,
+    "trips": 0,
+    "max_lock": 0.0,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet ABS 없음": {
+    "dist": 12.42,
+    "time": 3.46,
+    "trips": 0,
+    "max_lock": 0.0,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 18.35,
+    "time": 5.15,
+    "trips": 10,
+    "max_lock": 0.04,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel ABS 없음": {
+    "dist": 15.61,
+    "time": 4.39,
+    "trips": 0,
+    "max_lock": 4.062,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 41.56,
+    "time": 11.74,
+    "trips": 67,
+    "max_lock": 0.407,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice ABS 없음": {
+    "dist": 34.08,
+    "time": 9.7,
+    "trips": 0,
+    "max_lock": 9.488,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  },
+  "ABS 없음": {
+   "dry": {
+    "dist": 9.28,
+    "time": 2.6,
+    "trips": 0,
+    "max_lock": 2.425,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet": {
+    "dist": 11.7,
+    "time": 3.3,
+    "trips": 0,
+    "max_lock": 3.141,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel": {
+    "dist": 15.38,
+    "time": 4.36,
+    "trips": 0,
+    "max_lock": 4.211,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice": {
+    "dist": 33.95,
+    "time": 9.68,
+    "trips": 0,
+    "max_lock": 9.538,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "dry+앞": {
+    "dist": 6.61,
+    "time": 1.83,
+    "trips": 0,
+    "max_lock": 1.686,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "wet+앞": {
+    "dist": 7.3,
+    "time": 2.03,
+    "trips": 0,
+    "max_lock": 1.896,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "gravel+앞": {
+    "dist": 8.07,
+    "time": 2.25,
+    "trips": 0,
+    "max_lock": 2.126,
+    "flip": false,
+    "roller_slip_s": 0.0
+   },
+   "ice+앞": {
+    "dist": 13.06,
+    "time": 3.7,
+    "trips": 0,
+    "max_lock": 3.582,
+    "flip": false,
+    "roller_slip_s": 0.0
+   }
+  }
+ }
+}

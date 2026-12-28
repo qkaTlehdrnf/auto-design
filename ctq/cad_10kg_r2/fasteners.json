@@ -1,0 +1,3117 @@
+[
+ {
+  "name": "scr_sL_base_100",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 12,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   100.0,
+   30.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_sR_base_100",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 13,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   100.0,
+   30.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_sL_base_320",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 12,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   320.0,
+   30.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_sR_base_320",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 13,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   320.0,
+   30.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_sL_base_540",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 12,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   540.0,
+   30.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_sR_base_540",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 13,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   540.0,
+   30.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_rbh_L_380",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   566.0,
+   380.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbh_R_380",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   566.0,
+   380.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_rbh_L_600",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   566.0,
+   600.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbh_R_600",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   566.0,
+   600.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_rbh_L_820",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   566.0,
+   820.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbh_R_820",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   566.0,
+   820.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_fbh_L_300",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   51.0,
+   300.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_fbh_R_300",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   51.0,
+   300.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_fbh_L_450",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   51.0,
+   450.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_fbh_R_450",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   51.0,
+   450.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_fbh_L_600",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   51.0,
+   600.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_fbh_R_600",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   51.0,
+   600.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_fbh_L_740",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   0.0,
+   51.0,
+   740.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_fbh_R_740",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   600.0,
+   51.0,
+   740.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "front_bulkhead",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_rp_L_150",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   8.0,
+   647.0,
+   150.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_R_150",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   592.0,
+   647.0,
+   150.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_L_750",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   8.0,
+   647.0,
+   750.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "side_panel_L",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_R_750",
+  "spec": "ST4.2x9.5 태핑 [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   592.0,
+   647.0,
+   750.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "side_panel_R",
+  "clamps": [
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_base_247",
+  "spec": "ST4.2x9.5 태핑 (끝이 송풍기 하우징 앞 0.4 mm) [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 4.8,
+  "p": [
+   247.0,
+   648.6,
+   30.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "rear_panel_stiffener",
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_rp_base_353",
+  "spec": "ST4.2x9.5 태핑 (끝이 송풍기 하우징 앞 0.4 mm) [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 4.8,
+  "p": [
+   353.0,
+   648.6,
+   30.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "rear_panel_stiffener",
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "bolt_roller_1",
+  "spec": "M8x63 육각볼트 + 나일록 너트 (양쪽 지지 축), 토크 18±2 N·m, 스페이서 양 벽 밀착 확인 [머리 육각 13]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 8,
+  "L": 63,
+  "p": [
+   108.45,
+   59.8,
+   309.72
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": null,
+  "clamps": [
+   "front_bulkhead",
+   "roller_spacer_f_1",
+   "roller_spacer_r_1",
+   "roller_bracket_1"
+  ]
+ },
+ {
+  "name": "bolt_roller_1_nut",
+  "spec": "너트 M8",
+  "module": "M2",
+  "step": 19,
+  "kind": "nut",
+  "d": 8,
+  "L": 0,
+  "p": [
+   108.45,
+   120.5,
+   309.72
+  ],
+  "axis": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_rbr_1_a",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   78.71,
+   59.8,
+   300.73
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_1",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_rbr_1_b",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   104.76,
+   59.8,
+   278.87
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_1",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_rbr_1_a2",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   52.04,
+   59.8,
+   289.17
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_1",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_rbr_1_b2",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   129.6,
+   59.8,
+   278.92
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_1",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "bolt_roller_2",
+  "spec": "M8x63 육각볼트 + 나일록 너트 (양쪽 지지 축), 토크 18±2 N·m, 스페이서 양 벽 밀착 확인 [머리 육각 13]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 8,
+  "L": 63,
+  "p": [
+   491.55,
+   59.8,
+   309.72
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": null,
+  "clamps": [
+   "front_bulkhead",
+   "roller_spacer_f_2",
+   "roller_spacer_r_2",
+   "roller_bracket_2"
+  ]
+ },
+ {
+  "name": "bolt_roller_2_nut",
+  "spec": "너트 M8",
+  "module": "M2",
+  "step": 19,
+  "kind": "nut",
+  "d": 8,
+  "L": 0,
+  "p": [
+   491.55,
+   120.5,
+   309.72
+  ],
+  "axis": [
+   -0.0,
+   -1.0,
+   -0.0
+  ],
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_rbr_2_a",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   495.24,
+   59.8,
+   278.87
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_2",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_rbr_2_b",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   521.29,
+   59.8,
+   300.73
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_2",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_rbr_2_b2",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   547.96,
+   59.8,
+   289.17
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_2",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_rbr_2_a2",
+  "spec": "M5x8 나사 (브래킷 버링 탭) [머리 T25]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   470.4,
+   59.8,
+   278.92
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_2",
+  "clamps": [
+   "front_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_rbr_gus_1_285",
+  "spec": "ST4.2x9.5 태핑 (옆판 -> 브래킷 탭) [머리 T20]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   0.0,
+   80.0,
+   285.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_1",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbr_gus_1_318",
+  "spec": "ST4.2x9.5 태핑 (옆판 -> 브래킷 탭) [머리 T20]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   0.0,
+   80.0,
+   318.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_1",
+  "clamps": [
+   "side_panel_L"
+  ]
+ },
+ {
+  "name": "scr_rbr_gus_2_285",
+  "spec": "ST4.2x9.5 태핑 (옆판 -> 브래킷 탭) [머리 T20]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   600.0,
+   80.0,
+   285.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_2",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "scr_rbr_gus_2_318",
+  "spec": "ST4.2x9.5 태핑 (옆판 -> 브래킷 탭) [머리 T20]",
+  "module": "M2",
+  "step": 19,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 5,
+  "p": [
+   600.0,
+   80.0,
+   318.0
+  ],
+  "axis": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "roller_bracket_2",
+  "clamps": [
+   "side_panel_R"
+  ]
+ },
+ {
+  "name": "bolt_bh_1",
+  "spec": "M6x14 볼트 (하우징 주조 보스 탭)",
+  "module": "M2",
+  "step": 14,
+  "kind": "screw",
+  "d": 6,
+  "L": 14,
+  "p": [
+   333.59,
+   582.8,
+   571.59
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "bearing_housing",
+  "clamps": [
+   "bearing_doubler",
+   "rear_bulkhead"
+  ]
+ },
+ {
+  "name": "bolt_bh_2",
+  "spec": "M6x14 볼트 (하우징 주조 보스 탭)",
+  "module": "M2",
+  "step": 14,
+  "kind": "screw",
+  "d": 6,
+  "L": 14,
+  "p": [
+   266.41,
+   582.8,
+   571.59
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "bearing_housing",
+  "clamps": [
+   "bearing_doubler",
+   "rear_bulkhead"
+  ]
+ },
+ {
+  "name": "bolt_bh_3",
+  "spec": "M6x14 볼트 (하우징 주조 보스 탭)",
+  "module": "M2",
+  "step": 14,
+  "kind": "screw",
+  "d": 6,
+  "L": 14,
+  "p": [
+   266.41,
+   582.8,
+   504.41
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "bearing_housing",
+  "clamps": [
+   "bearing_doubler",
+   "rear_bulkhead"
+  ]
+ },
+ {
+  "name": "bolt_bh_4",
+  "spec": "M6x14 볼트 (하우징 주조 보스 탭)",
+  "module": "M2",
+  "step": 14,
+  "kind": "screw",
+  "d": 6,
+  "L": 14,
+  "p": [
+   333.59,
+   582.8,
+   504.41
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "bearing_housing",
+  "clamps": [
+   "bearing_doubler",
+   "rear_bulkhead"
+  ]
+ },
+ {
+  "name": "scr_bhr_1",
+  "spec": "ST4.2x25 태핑 (뒤판 보강 채널 + 뒤판 -> 하우징 통 보스) [머리 T20]",
+  "module": "M2",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 22,
+  "p": [
+   300.0,
+   659.0,
+   587.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "bearing_housing",
+  "clamps": [
+   "rear_panel_stiffener",
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_bhr_2",
+  "spec": "ST4.2x25 태핑 (뒤판 보강 채널 + 뒤판 -> 하우징 통 보스) [머리 T20]",
+  "module": "M2",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 22,
+  "p": [
+   257.56,
+   659.0,
+   513.5
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "bearing_housing",
+  "clamps": [
+   "rear_panel_stiffener",
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_bhr_3",
+  "spec": "ST4.2x25 태핑 (뒤판 보강 채널 + 뒤판 -> 하우징 통 보스) [머리 T20]",
+  "module": "M2",
+  "step": 28,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 22,
+  "p": [
+   342.44,
+   659.0,
+   513.5
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "bearing_housing",
+  "clamps": [
+   "rear_panel_stiffener",
+   "rear_panel"
+  ]
+ },
+ {
+  "name": "scr_drv_480",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M2",
+  "step": 1.3,
+  "kind": "screw",
+  "d": 5,
+  "L": 7,
+  "p": [
+   480.0,
+   396.0,
+   24.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "drive_bracket"
+  ]
+ },
+ {
+  "name": "scr_drv_570",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M2",
+  "step": 1.3,
+  "kind": "screw",
+  "d": 5,
+  "L": 7,
+  "p": [
+   570.0,
+   396.0,
+   24.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "drive_bracket"
+  ]
+ },
+ {
+  "name": "scr_cradle_500",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M2",
+  "step": 1.3,
+  "kind": "screw",
+  "d": 5,
+  "L": 6,
+  "p": [
+   500.0,
+   498.0,
+   23.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "drum_motor_cradle"
+  ]
+ },
+ {
+  "name": "scr_cradle_550",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M2",
+  "step": 1.3,
+  "kind": "screw",
+  "d": 5,
+  "L": 6,
+  "p": [
+   550.0,
+   498.0,
+   23.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "drum_motor_cradle"
+  ]
+ },
+ {
+  "name": "scr_mot_1",
+  "spec": "M5x8 나사 (모터 앞 브래킷 탭, 종류 통일 10 -> 8) [머리 T25]",
+  "module": "M2",
+  "step": 1.4,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   546.21,
+   382.0,
+   146.21
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "drum_motor",
+  "clamps": [
+   "drive_bracket"
+  ]
+ },
+ {
+  "name": "scr_mot_2",
+  "spec": "M5x8 나사 (모터 앞 브래킷 탭, 종류 통일 10 -> 8) [머리 T25]",
+  "module": "M2",
+  "step": 1.4,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   503.79,
+   382.0,
+   146.21
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "drum_motor",
+  "clamps": [
+   "drive_bracket"
+  ]
+ },
+ {
+  "name": "scr_mot_3",
+  "spec": "M5x8 나사 (모터 앞 브래킷 탭, 종류 통일 10 -> 8) [머리 T25]",
+  "module": "M2",
+  "step": 1.4,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   503.79,
+   382.0,
+   103.79
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "drum_motor",
+  "clamps": [
+   "drive_bracket"
+  ]
+ },
+ {
+  "name": "scr_mot_4",
+  "spec": "M5x8 나사 (모터 앞 브래킷 탭, 종류 통일 10 -> 8) [머리 T25]",
+  "module": "M2",
+  "step": 1.4,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   546.21,
+   382.0,
+   103.79
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "drum_motor",
+  "clamps": [
+   "drive_bracket"
+  ]
+ },
+ {
+  "name": "bolt_idler_pivot",
+  "spec": "M8 어깨볼트 (뒤에서) + E링 (벨트 면 앞쪽 공간이 없어서) [머리 육각 13]",
+  "module": "M2",
+  "step": 7,
+  "kind": "screw",
+  "d": 8,
+  "L": 10,
+  "p": [
+   545.0,
+   385.0,
+   215.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": null,
+  "clamps": [
+   "drive_bracket",
+   "idler_arm"
+  ]
+ },
+ {
+  "name": "bolt_idler_pivot_nut",
+  "spec": "너트 M8",
+  "module": "M2",
+  "step": 7,
+  "kind": "nut",
+  "d": 8,
+  "L": 0,
+  "p": [
+   545.0,
+   375.8,
+   215.0
+  ],
+  "axis": [
+   -0.0,
+   1.0,
+   -0.0
+  ],
+  "thread_into": null,
+  "clamps": []
+ },
+ {
+  "name": "scr_lift_90_205",
+  "spec": "ST4.8x13 저두 와셔 머리 태핑 (머리 Ø11 x 1.7, 드럼 밖에서). 12-26 CTF: 트러스 3.0 은 모듈 덮개와 2.46 mm 라 산포 ±2.3 에 닿을 수 있음",
+  "module": "M2",
+  "step": 16,
+  "kind": "screw",
+  "d": 4.8,
+  "L": 13,
+  "p": [
+   300.0,
+   205.0,
+   816.0
+  ],
+  "axis": [
+   -0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lift_90_475",
+  "spec": "ST4.8x13 저두 와셔 머리 태핑 (머리 Ø11 x 1.7, 드럼 밖에서). 12-26 CTF: 트러스 3.0 은 모듈 덮개와 2.46 mm 라 산포 ±2.3 에 닿을 수 있음",
+  "module": "M2",
+  "step": 16,
+  "kind": "screw",
+  "d": 4.8,
+  "L": 13,
+  "p": [
+   300.0,
+   475.0,
+   816.0
+  ],
+  "axis": [
+   -0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lift_210_205",
+  "spec": "ST4.8x13 저두 와셔 머리 태핑 (머리 Ø11 x 1.7, 드럼 밖에서). 12-26 CTF: 트러스 3.0 은 모듈 덮개와 2.46 mm 라 산포 ±2.3 에 닿을 수 있음",
+  "module": "M2",
+  "step": 16,
+  "kind": "screw",
+  "d": 4.8,
+  "L": 13,
+  "p": [
+   59.24,
+   205.0,
+   399.0
+  ],
+  "axis": [
+   0.866,
+   0.0,
+   0.5
+  ],
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lift_210_475",
+  "spec": "ST4.8x13 저두 와셔 머리 태핑 (머리 Ø11 x 1.7, 드럼 밖에서). 12-26 CTF: 트러스 3.0 은 모듈 덮개와 2.46 mm 라 산포 ±2.3 에 닿을 수 있음",
+  "module": "M2",
+  "step": 16,
+  "kind": "screw",
+  "d": 4.8,
+  "L": 13,
+  "p": [
+   59.24,
+   475.0,
+   399.0
+  ],
+  "axis": [
+   0.866,
+   0.0,
+   0.5
+  ],
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lift_330_205",
+  "spec": "ST4.8x13 저두 와셔 머리 태핑 (머리 Ø11 x 1.7, 드럼 밖에서). 12-26 CTF: 트러스 3.0 은 모듈 덮개와 2.46 mm 라 산포 ±2.3 에 닿을 수 있음",
+  "module": "M2",
+  "step": 16,
+  "kind": "screw",
+  "d": 4.8,
+  "L": 13,
+  "p": [
+   540.76,
+   205.0,
+   399.0
+  ],
+  "axis": [
+   -0.866,
+   0.0,
+   0.5
+  ],
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "scr_lift_330_475",
+  "spec": "ST4.8x13 저두 와셔 머리 태핑 (머리 Ø11 x 1.7, 드럼 밖에서). 12-26 CTF: 트러스 3.0 은 모듈 덮개와 2.46 mm 라 산포 ±2.3 에 닿을 수 있음",
+  "module": "M2",
+  "step": 16,
+  "kind": "screw",
+  "d": 4.8,
+  "L": 13,
+  "p": [
+   540.76,
+   475.0,
+   399.0
+  ],
+  "axis": [
+   -0.866,
+   0.0,
+   0.5
+  ],
+  "thread_into": "drum_lifters_x3",
+  "clamps": [
+   "drum_shell"
+  ]
+ },
+ {
+  "name": "bolt_cmp_1",
+  "spec": "M8x25 플랜지 볼트 (받침판 클린치 너트, 방진고무 슬리브) [머리 육각 13]",
+  "module": "M3",
+  "step": 3,
+  "kind": "screw",
+  "d": 8,
+  "L": 21,
+  "p": [
+   476.92,
+   163.08,
+   42.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_pallet",
+  "clamps": [
+   "cmp_sleeve_1",
+   "cmp_grommet_1",
+   "compressor_R290"
+  ]
+ },
+ {
+  "name": "bolt_cmp_2",
+  "spec": "M8x25 플랜지 볼트 (받침판 클린치 너트, 방진고무 슬리브) [머리 육각 13]",
+  "module": "M3",
+  "step": 3,
+  "kind": "screw",
+  "d": 8,
+  "L": 21,
+  "p": [
+   583.89,
+   149.0,
+   42.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_pallet",
+  "clamps": [
+   "cmp_sleeve_2",
+   "cmp_grommet_2",
+   "compressor_R290"
+  ]
+ },
+ {
+  "name": "bolt_cmp_3",
+  "spec": "M8x25 플랜지 볼트 (받침판 클린치 너트, 방진고무 슬리브) [머리 육각 13]",
+  "module": "M3",
+  "step": 3,
+  "kind": "screw",
+  "d": 8,
+  "L": 21,
+  "p": [
+   501.74,
+   51.1,
+   42.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_pallet",
+  "clamps": [
+   "cmp_sleeve_3",
+   "cmp_grommet_3",
+   "compressor_R290"
+  ]
+ },
+ {
+  "name": "scr_mod_141_25",
+  "spec": "M4x6 나사 (바닥판 웰드너트) + 평와셔 Ø11x1 (여유 구멍 Ø7.0) [머리 T20]",
+  "module": "M3",
+  "step": 2,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   141.0,
+   25.0,
+   24.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "hp_module_lower"
+  ]
+ },
+ {
+  "name": "scr_mod_145_270",
+  "spec": "M4x6 나사 (바닥판 웰드너트) [머리 T20]",
+  "module": "M3",
+  "step": 2,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   145.0,
+   270.0,
+   24.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "hp_module_lower"
+  ]
+ },
+ {
+  "name": "scr_mod_464_500",
+  "spec": "M4x6 나사 (바닥판 웰드너트) + 평와셔 Ø13x1 (여유 구멍 Ø8.5) [머리 T20]",
+  "module": "M3",
+  "step": 2,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   464.0,
+   500.0,
+   24.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "hp_module_lower"
+  ]
+ },
+ {
+  "name": "scr_mod_464_60",
+  "spec": "M4x6 나사 (받침판 클린치 너트) + 평와셔 Ø13x1 (여유 구멍 Ø8.5) [머리 T20]",
+  "module": "M3",
+  "step": 2,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   464.0,
+   60.0,
+   26.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_pallet",
+  "clamps": [
+   "hp_module_lower",
+   "base_pan"
+  ]
+ },
+ {
+  "name": "scr_mod_464_250",
+  "spec": "M4x6 나사 (받침판 클린치 너트) + 평와셔 Ø12x1 (여유 구멍 Ø7.5) [머리 T20]",
+  "module": "M3",
+  "step": 2,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   464.0,
+   250.0,
+   26.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_pallet",
+  "clamps": [
+   "hp_module_lower",
+   "base_pan"
+  ]
+ },
+ {
+  "name": "scr_pal_590_46",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M3",
+  "step": 1.7,
+  "kind": "screw",
+  "d": 5,
+  "L": 7,
+  "p": [
+   590.0,
+   46.0,
+   23.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "hp_pallet",
+   "base_doubler_cmp"
+  ]
+ },
+ {
+  "name": "scr_pal_572_178",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M3",
+  "step": 1.7,
+  "kind": "screw",
+  "d": 5,
+  "L": 7,
+  "p": [
+   572.0,
+   178.0,
+   23.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "hp_pallet",
+   "base_doubler_cmp"
+  ]
+ },
+ {
+  "name": "scr_pal_462_44",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M3",
+  "step": 1.7,
+  "kind": "screw",
+  "d": 5,
+  "L": 7,
+  "p": [
+   462.0,
+   44.0,
+   23.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "hp_pallet",
+   "base_doubler_cmp"
+  ]
+ },
+ {
+  "name": "scr_pal_490_184",
+  "spec": "M5x8 나사 (바닥판 웰드너트) [머리 T25]",
+  "module": "M3",
+  "step": 1.7,
+  "kind": "screw",
+  "d": 5,
+  "L": 7,
+  "p": [
+   490.0,
+   184.0,
+   23.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "hp_pallet",
+   "base_doubler_cmp"
+  ]
+ },
+ {
+  "name": "scr_palaux_599",
+  "spec": "M4x6 나사 (바닥판 웰드너트). 12-25: 587.5,599 는 보조 응축기·pipe_aux_out 이 공구를 막아 보조 응축기 받침 발 (579, 630) 으로. 받침판 뒤 발 (y586~612) 은 보조 응축기 브래킷 발 (y595~614) 이 덮고 (448, 615) 나사로 눌러 잡음. 관리: 토크 기록 + 카메라로 발 덮임 확인 [머리 T20]",
+  "module": "M3",
+  "step": 1.8,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   448.0,
+   615.0,
+   22.7
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "aux_bracket"
+  ]
+ },
+ {
+  "name": "scr_lid_158_120",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø13x1 (여유 구멍 Ø9.0) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   158.0,
+   120.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_158_330",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø11x1 (여유 구멍 Ø7.0) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   158.0,
+   330.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_158_430",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø11x1 (여유 구멍 Ø6.5) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   158.0,
+   430.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_158_535",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø10x1 (여유 구멍 Ø6.0) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   158.0,
+   535.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_447_120",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø13x1 (여유 구멍 Ø9.0) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   447.0,
+   120.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_447_330",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø11x1 (여유 구멍 Ø7.0) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   447.0,
+   330.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_447_430",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø10x1 (여유 구멍 Ø6.0) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   447.0,
+   430.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_447_535",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø10x1 (여유 구멍 Ø5.5) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   447.0,
+   535.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_220_537",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø10x1 (여유 구멍 Ø5.5) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   220.0,
+   537.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_320_537",
+  "spec": "PT 4x12 (플라스틱용 태핑) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   320.0,
+   537.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_lid_420_537",
+  "spec": "PT 4x12 (플라스틱용 태핑) + 평와셔 Ø10x1 (여유 구멍 Ø5.5) [머리 T20]",
+  "module": "M3",
+  "step": 5,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   420.0,
+   537.0,
+   249.5
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_module_lower",
+  "clamps": [
+   "hp_module_upper"
+  ]
+ },
+ {
+  "name": "scr_auxb_500",
+  "spec": "M4x6 나사 (바닥판 웰드너트) [머리 T20]",
+  "module": "M3",
+  "step": 1.8,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   500.0,
+   594.5,
+   22.7
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "aux_bracket"
+  ]
+ },
+ {
+  "name": "scr_auxb_550",
+  "spec": "M4x6 나사 (바닥판 웰드너트) [머리 T20]",
+  "module": "M3",
+  "step": 1.8,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   550.0,
+   594.5,
+   22.7
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "aux_bracket"
+  ]
+ },
+ {
+  "name": "scr_fan_170",
+  "spec": "PT 4x10 (바닥 아래에서, 지그 구멍) [머리 T20]",
+  "module": "M4",
+  "step": 8,
+  "kind": "screw",
+  "d": 4,
+  "L": 9,
+  "p": [
+   170.0,
+   598.0,
+   20.0
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "thread_into": "fan_housing_rear",
+  "clamps": [
+   "base_pan"
+  ]
+ },
+ {
+  "name": "scr_fanc_0",
+  "spec": "PT 4x12 + 평와셔 Ø10x1 (여유 구멍 Ø5.5) [머리 T20]",
+  "module": "M4",
+  "step": 8,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   205.7,
+   553.0,
+   257.46
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "fan_housing_rear",
+  "clamps": [
+   "fan_housing_front"
+  ]
+ },
+ {
+  "name": "scr_fanc_1",
+  "spec": "PT 4x12",
+  "module": "M4",
+  "step": 8,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   114.34,
+   553.0,
+   188.28
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "fan_housing_rear",
+  "clamps": [
+   "fan_housing_front"
+  ]
+ },
+ {
+  "name": "scr_fanc_2",
+  "spec": "PT 4x12 + 평와셔 Ø10x1 (여유 구멍 Ø5.5) [머리 T20]",
+  "module": "M4",
+  "step": 8,
+  "kind": "screw",
+  "d": 4,
+  "L": 12,
+  "p": [
+   117.97,
+   553.0,
+   86.2
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "fan_housing_rear",
+  "clamps": [
+   "fan_housing_front"
+  ]
+ },
+ {
+  "name": "scr_fanmot_0",
+  "spec": "M4x6 나사 [머리 T20]",
+  "module": "M4",
+  "step": 8,
+  "kind": "screw",
+  "d": 4,
+  "L": 5.5,
+  "p": [
+   225.0,
+   643.0,
+   180.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "fan_motor_extrotor",
+  "clamps": [
+   "fan_housing_rear"
+  ]
+ },
+ {
+  "name": "scr_fanmot_1",
+  "spec": "M4x6 나사 [머리 T20]",
+  "module": "M4",
+  "step": 8,
+  "kind": "screw",
+  "d": 4,
+  "L": 5.5,
+  "p": [
+   197.29,
+   643.0,
+   132.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "fan_motor_extrotor",
+  "clamps": [
+   "fan_housing_rear"
+  ]
+ },
+ {
+  "name": "scr_fanmot_2",
+  "spec": "M4x6 나사 [머리 T20]",
+  "module": "M4",
+  "step": 8,
+  "kind": "screw",
+  "d": 4,
+  "L": 5.5,
+  "p": [
+   252.71,
+   643.0,
+   132.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "fan_motor_extrotor",
+  "clamps": [
+   "fan_housing_rear"
+  ]
+ },
+ {
+  "name": "scr_duct_0",
+  "spec": "ST4.2x9.5 태핑 + 평와셔 Ø12x1 (여유 구멍 Ø7.3) [머리 T20]",
+  "module": "M4",
+  "step": 15,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   558.42,
+   588.0,
+   632.06
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_duct"
+  ]
+ },
+ {
+  "name": "scr_duct_1",
+  "spec": "ST4.2x9.5 태핑 + 평와셔 Ø12x1 (여유 구멍 Ø7.3) [머리 T20]",
+  "module": "M4",
+  "step": 15,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   437.5,
+   588.0,
+   776.16
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_duct"
+  ]
+ },
+ {
+  "name": "scr_duct_2",
+  "spec": "ST4.2x9.5 태핑 + 평와셔 Ø12x1 (여유 구멍 Ø7.3) [머리 T20]",
+  "module": "M4",
+  "step": 15,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   162.5,
+   588.0,
+   776.16
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_duct"
+  ]
+ },
+ {
+  "name": "scr_duct_3",
+  "spec": "ST4.2x9.5 태핑 + 평와셔 Ø12x1 (여유 구멍 Ø7.8) [머리 T20]",
+  "module": "M4",
+  "step": 15,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   41.58,
+   588.0,
+   632.06
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_duct"
+  ]
+ },
+ {
+  "name": "scr_duct_4",
+  "spec": "ST4.2x9.5 태핑 + 평와셔 Ø12x1 (여유 구멍 Ø7.8) [머리 T20]",
+  "module": "M4",
+  "step": 15,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   162.5,
+   588.0,
+   299.84
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_duct"
+  ]
+ },
+ {
+  "name": "scr_duct_5",
+  "spec": "ST4.2x9.5 태핑 + 평와셔 Ø12x1 (여유 구멍 Ø7.3) [머리 T20]",
+  "module": "M4",
+  "step": 15,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   538.16,
+   588.0,
+   400.5
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_duct"
+  ]
+ },
+ {
+  "name": "bolt_hinge_1_58_-20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   542.0,
+   -2.5,
+   420.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_1",
+  "clamps": [
+   "hinge_frame_leaf_1",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_1_92_-20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   508.0,
+   -2.5,
+   420.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_1",
+  "clamps": [
+   "hinge_frame_leaf_1",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_1_58_20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   542.0,
+   -2.5,
+   460.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_1",
+  "clamps": [
+   "hinge_frame_leaf_1",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_1_92_20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   508.0,
+   -2.5,
+   460.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_1",
+  "clamps": [
+   "hinge_frame_leaf_1",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_dleaf_1_130",
+  "spec": "M4x6 나사 (종류 통일 7 -> 6) [머리 T20]",
+  "module": "M6",
+  "step": 26,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   470.0,
+   -21.5,
+   440.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "door_outer",
+  "clamps": [
+   "hinge_door_leaf_1"
+  ]
+ },
+ {
+  "name": "scr_dleaf_1_150",
+  "spec": "M4x6 나사 (종류 통일 7 -> 6) [머리 T20]",
+  "module": "M6",
+  "step": 26,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   450.0,
+   -21.5,
+   440.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "door_outer",
+  "clamps": [
+   "hinge_door_leaf_1"
+  ]
+ },
+ {
+  "name": "bolt_hinge_2_58_-20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   542.0,
+   -2.5,
+   600.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_2",
+  "clamps": [
+   "hinge_frame_leaf_2",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_2_92_-20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   508.0,
+   -2.5,
+   600.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_2",
+  "clamps": [
+   "hinge_frame_leaf_2",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_2_58_20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   542.0,
+   -2.5,
+   640.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_2",
+  "clamps": [
+   "hinge_frame_leaf_2",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "bolt_hinge_2_92_20",
+  "spec": "M5x8 나사 (보강판 클린치 너트) [머리 T25]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 5,
+  "L": 8,
+  "p": [
+   508.0,
+   -2.5,
+   640.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "hinge_reinf_2",
+  "clamps": [
+   "hinge_frame_leaf_2",
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_dleaf_2_130",
+  "spec": "M4x6 나사 (종류 통일 7 -> 6) [머리 T20]",
+  "module": "M6",
+  "step": 26,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   470.0,
+   -21.5,
+   620.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "door_outer",
+  "clamps": [
+   "hinge_door_leaf_2"
+  ]
+ },
+ {
+  "name": "scr_dleaf_2_150",
+  "spec": "M4x6 나사 (종류 통일 7 -> 6) [머리 T20]",
+  "module": "M6",
+  "step": 26,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   450.0,
+   -21.5,
+   620.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "door_outer",
+  "clamps": [
+   "hinge_door_leaf_2"
+  ]
+ },
+ {
+  "name": "scr_catch_510",
+  "spec": "M3x6 나사 [머리 T10]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 3,
+  "L": 6,
+  "p": [
+   65.0,
+   0.0,
+   510.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "door_catch",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_catch_550",
+  "spec": "M3x6 나사 [머리 T10]",
+  "module": "M6",
+  "step": 22,
+  "kind": "screw",
+  "d": 3,
+  "L": 6,
+  "p": [
+   65.0,
+   0.0,
+   550.0
+  ],
+  "axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "thread_into": "door_catch",
+  "clamps": [
+   "front_panel"
+  ]
+ },
+ {
+  "name": "scr_ebox_56_30",
+  "spec": "M4x6 나사 (바닥판 웰드너트) [머리 T20]",
+  "module": "M7",
+  "step": 11.5,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   56.0,
+   30.0,
+   22.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_ebox_120_30",
+  "spec": "M4x6 나사 (바닥판 웰드너트) [머리 T20]",
+  "module": "M7",
+  "step": 11.5,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   120.0,
+   30.0,
+   22.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_ebox_32_300",
+  "spec": "M4x6 나사 (바닥판 웰드너트) [머리 T20]",
+  "module": "M7",
+  "step": 11.5,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   32.0,
+   300.0,
+   22.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_ebox_80_300",
+  "spec": "M4x6 나사 (바닥판 웰드너트) [머리 T20]",
+  "module": "M7",
+  "step": 11.5,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   80.0,
+   300.0,
+   22.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "ebox"
+  ]
+ },
+ {
+  "name": "scr_eboxlid_60",
+  "spec": "M4x6 나사 [머리 T20]",
+  "module": "M7",
+  "step": 11.6,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   19.0,
+   60.0,
+   140.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "ebox",
+  "clamps": [
+   "ebox_lid"
+  ]
+ },
+ {
+  "name": "scr_eboxlid_276",
+  "spec": "M4x6 나사 [머리 T20]",
+  "module": "M7",
+  "step": 11.6,
+  "kind": "screw",
+  "d": 4,
+  "L": 5,
+  "p": [
+   19.0,
+   276.0,
+   140.0
+  ],
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "thread_into": "ebox",
+  "clamps": [
+   "ebox_lid"
+  ]
+ },
+ {
+  "name": "scr_rbleg_1",
+  "spec": "ST4.2x9.5 태핑 (칸막이 버링 구멍) [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   13.0,
+   587.5,
+   275.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_bulkhead_leg"
+  ]
+ },
+ {
+  "name": "scr_rbleg_2",
+  "spec": "ST4.2x9.5 태핑 (칸막이 버링 구멍) [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   13.0,
+   587.5,
+   292.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_bulkhead_leg"
+  ]
+ },
+ {
+  "name": "scr_rbleg_3",
+  "spec": "ST4.2x9.5 태핑 (바닥판 버링 구멍) [머리 T20]",
+  "module": "M1",
+  "step": 14,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 6,
+  "p": [
+   13.0,
+   598.0,
+   22.7
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "base_pan",
+  "clamps": [
+   "rear_bulkhead_leg"
+  ]
+ },
+ {
+  "name": "scr_rbso_1",
+  "spec": "M4x70 나사 (칸막이 웰드너트) [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4,
+  "L": 66,
+  "p": [
+   40.0,
+   647.0,
+   300.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_panel",
+   "rb_standoff_1"
+  ]
+ },
+ {
+  "name": "scr_rbso_2",
+  "spec": "M4x70 나사 (칸막이 웰드너트) [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4,
+  "L": 66,
+  "p": [
+   140.0,
+   647.0,
+   270.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_panel",
+   "rb_standoff_2"
+  ]
+ },
+ {
+  "name": "scr_rbso_3",
+  "spec": "M4x70 나사 (칸막이 웰드너트) [머리 T20]",
+  "module": "M1",
+  "step": 28,
+  "kind": "screw",
+  "d": 4,
+  "L": 66,
+  "p": [
+   560.0,
+   647.0,
+   345.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "rear_panel",
+   "rb_standoff_3"
+  ]
+ },
+ {
+  "name": "scr_stf_top_247",
+  "spec": "ST4.2x9.5 태핑 (윗판 뒤 플랜지 버링) [머리 T20]",
+  "module": "M1",
+  "step": 29,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 4.8,
+  "p": [
+   247.0,
+   648.6,
+   840.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "top_panel",
+  "clamps": [
+   "rear_panel_stiffener"
+  ]
+ },
+ {
+  "name": "scr_stf_top_353",
+  "spec": "ST4.2x9.5 태핑 (윗판 뒤 플랜지 버링) [머리 T20]",
+  "module": "M1",
+  "step": 29,
+  "kind": "screw",
+  "d": 4.2,
+  "L": 4.8,
+  "p": [
+   353.0,
+   648.6,
+   840.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "top_panel",
+  "clamps": [
+   "rear_panel_stiffener"
+  ]
+ },
+ {
+  "name": "scr_pclip_1",
+  "spec": "M3x6 나사 (모듈 받침판 기둥 버링 탭, 공급사 장착) [머리 T10]",
+  "module": "M7",
+  "step": 10,
+  "kind": "screw",
+  "d": 3,
+  "L": 6,
+  "p": [
+   576.0,
+   260.0,
+   291.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_pallet",
+  "clamps": [
+   "dis_pclip_1"
+  ]
+ },
+ {
+  "name": "scr_pclip_2",
+  "spec": "M3x6 나사 (드럼 모터 받침판 탭 버링 탭) [머리 T10]",
+  "module": "M7",
+  "step": 10.5,
+  "kind": "screw",
+  "d": 3,
+  "L": 6,
+  "p": [
+   576.0,
+   480.0,
+   291.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "drive_bracket",
+  "clamps": [
+   "dis_pclip_2"
+  ]
+ }
+]

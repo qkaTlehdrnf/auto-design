@@ -1,0 +1,51 @@
+{
+  "nominal_gap": 0.0,
+  "mean_gap": 0.0,
+  "worst_case": {
+    "min": -0.1162,
+    "max": 0.1162,
+    "half_range": 0.1162
+  },
+  "rss": {
+    "min": -0.07031955631259344,
+    "max": 0.07031955631259344,
+    "half_range": 0.07031955631259344
+  },
+  "monte_carlo": {
+    "n": 200000,
+    "mean": 2.3794952488495963e-05,
+    "std": 0.023534343328684655,
+    "p0.135": -0.07124843698742211,
+    "p99.865": 0.07078815445061787
+  },
+  "contributors": [
+    {
+      "name": "Stop screw setting after adjust (sens 3.11)",
+      "half_tol": 0.0622,
+      "pct_rss": 78.23994305174685
+    },
+    {
+      "name": "Tail face squareness 0.1deg (offset at P1)",
+      "half_tol": 0.024,
+      "pct_rss": 11.64850632174145
+    },
+    {
+      "name": "R1 axle hole height in sear1",
+      "half_tol": 0.02,
+      "pct_rss": 8.089240501209341
+    },
+    {
+      "name": "R1 683ZZ radial play",
+      "half_tol": 0.01,
+      "pct_rss": 2.0223101253023352
+    }
+  ],
+  "spec": {
+    "lsl": -0.1,
+    "usl": 0.1,
+    "worst_case_ok": false,
+    "rss_ok": true,
+    "mc_reject_rate": 3e-05,
+    "mc_reject_ppm": 30.0
+  }
+}

@@ -1,0 +1,2412 @@
+{
+ "hp_module_lower": {
+  "material": "PP-T20",
+  "eps_steel_lo_pct": -0.352,
+  "eps_steel_hi_pct": 0.535,
+  "neighbors": [
+   {
+    "part": "base_pan",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.548,
+    "g_hi": 0.0,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "base_doubler_cmp",
+    "solid": 0,
+    "g0": 1.2,
+    "g_lo": 1.748,
+    "g_hi": 0.366,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "evaporator",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.0,
+    "eps": [
+     -0.488,
+     0.658
+    ]
+   },
+   {
+    "part": "condenser",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.0,
+    "eps": [
+     -0.488,
+     0.658
+    ]
+   },
+   {
+    "part": "hp_module_upper",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.331,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "fan_housing_front",
+    "solid": 0,
+    "g0": 1.0,
+    "g_lo": 1.547,
+    "g_hi": 0.453,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "plinth_filter_cassette",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.658,
+    "g_hi": 0.0,
+    "eps": [
+     -0.689,
+     0.5
+    ],
+    "interference_mm3": 3.07
+   },
+   {
+    "part": "condensate_pump",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.249,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "harness_drive",
+    "solid": 0,
+    "g0": 1.0,
+    "g_lo": 2.233,
+    "g_hi": 0.0,
+    "eps": [
+     -0.352,
+     0.535
+    ],
+    "interference_mm3": 24.86
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_mod_141_25",
+    "r_mm": 397.6,
+    "shift_mm": 2.127,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_mod_141_270",
+    "r_mm": 229.3,
+    "shift_mm": 1.227,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_mod_464_250",
+    "r_mm": 261.2,
+    "shift_mm": 1.398,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_mod_464_500",
+    "r_mm": 272.7,
+    "shift_mm": 1.459,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_120",
+    "r_mm": 283.2,
+    "shift_mm": 0.85,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_330",
+    "r_mm": 149.6,
+    "shift_mm": 0.449,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_430",
+    "r_mm": 160.7,
+    "shift_mm": 0.482,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_535",
+    "r_mm": 225.8,
+    "shift_mm": 0.677,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_120",
+    "r_mm": 300.8,
+    "shift_mm": 0.902,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_330",
+    "r_mm": 180.7,
+    "shift_mm": 0.542,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_430",
+    "r_mm": 190.1,
+    "shift_mm": 0.57,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_535",
+    "r_mm": 247.5,
+    "shift_mm": 0.743,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_220_537",
+    "r_mm": 199.5,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_320_537",
+    "r_mm": 192.0,
+    "shift_mm": 0.576,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_420_537",
+    "r_mm": 232.2,
+    "shift_mm": 0.697,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_pump_106",
+    "r_mm": 204.8,
+    "shift_mm": 1.096,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pump_144",
+    "r_mm": 168.9,
+    "shift_mm": 0.904,
+    "allow_mm": 0.2,
+    "ok": false
+   }
+  ],
+  "interferences": [
+   {
+    "part": "plinth_filter_cassette",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.658,
+    "g_hi": 0.0,
+    "eps": [
+     -0.689,
+     0.5
+    ],
+    "interference_mm3": 3.07
+   },
+   {
+    "part": "harness_drive",
+    "solid": 0,
+    "g0": 1.0,
+    "g_lo": 2.233,
+    "g_hi": 0.0,
+    "eps": [
+     -0.352,
+     0.535
+    ],
+    "interference_mm3": 24.86
+   }
+  ],
+  "fastener_fail": [
+   {
+    "name": "scr_mod_141_25",
+    "r_mm": 397.6,
+    "shift_mm": 2.127,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_mod_141_270",
+    "r_mm": 229.3,
+    "shift_mm": 1.227,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_mod_464_250",
+    "r_mm": 261.2,
+    "shift_mm": 1.398,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_mod_464_500",
+    "r_mm": 272.7,
+    "shift_mm": 1.459,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_120",
+    "r_mm": 283.2,
+    "shift_mm": 0.85,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_330",
+    "r_mm": 149.6,
+    "shift_mm": 0.449,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_430",
+    "r_mm": 160.7,
+    "shift_mm": 0.482,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_535",
+    "r_mm": 225.8,
+    "shift_mm": 0.677,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_120",
+    "r_mm": 300.8,
+    "shift_mm": 0.902,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_330",
+    "r_mm": 180.7,
+    "shift_mm": 0.542,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_430",
+    "r_mm": 190.1,
+    "shift_mm": 0.57,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_535",
+    "r_mm": 247.5,
+    "shift_mm": 0.743,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_220_537",
+    "r_mm": 199.5,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_320_537",
+    "r_mm": 192.0,
+    "shift_mm": 0.576,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_420_537",
+    "r_mm": 232.2,
+    "shift_mm": 0.697,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_pump_106",
+    "r_mm": 204.8,
+    "shift_mm": 1.096,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pump_144",
+    "r_mm": 168.9,
+    "shift_mm": 0.904,
+    "allow_mm": 0.2,
+    "ok": false
+   }
+  ]
+ },
+ "hp_module_upper": {
+  "material": "PP-T20",
+  "eps_steel_lo_pct": -0.352,
+  "eps_steel_hi_pct": 0.535,
+  "neighbors": [
+   {
+    "part": "hp_module_lower",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.368,
+    "g_hi": 0.0,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "evaporator",
+    "solid": 0,
+    "g0": 1.166,
+    "g_lo": 0.256,
+    "g_hi": 1.613,
+    "eps": [
+     -0.488,
+     0.658
+    ]
+   },
+   {
+    "part": "condenser",
+    "solid": 0,
+    "g0": 2.0,
+    "g_lo": 2.134,
+    "g_hi": 1.819,
+    "eps": [
+     -0.488,
+     0.658
+    ]
+   },
+   {
+    "part": "idler_pulley",
+    "solid": 0,
+    "g0": 1.177,
+    "g_lo": 1.774,
+    "g_hi": 0.585,
+    "eps": [
+     -0.458,
+     0.458
+    ]
+   },
+   {
+    "part": "ntc_evap_in",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.5,
+    "g_hi": 0.5,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "fan_housing_front",
+    "solid": 0,
+    "g0": 1.0,
+    "g_lo": 1.424,
+    "g_hi": 0.576,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "lint_housing",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.017,
+    "g_hi": 0.0,
+    "eps": [
+     -0.689,
+     0.5
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_lid_158_120",
+    "r_mm": 320.6,
+    "shift_mm": 0.962,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_330",
+    "r_mm": 166.5,
+    "shift_mm": 0.499,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_430",
+    "r_mm": 151.6,
+    "shift_mm": 0.455,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_535",
+    "r_mm": 198.8,
+    "shift_mm": 0.596,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_120",
+    "r_mm": 316.3,
+    "shift_mm": 0.949,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_330",
+    "r_mm": 158.0,
+    "shift_mm": 0.474,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_430",
+    "r_mm": 142.2,
+    "shift_mm": 0.427,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_535",
+    "r_mm": 191.7,
+    "shift_mm": 0.575,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_220_537",
+    "r_mm": 159.3,
+    "shift_mm": 0.478,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_320_537",
+    "r_mm": 133.9,
+    "shift_mm": 0.402,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_420_537",
+    "r_mm": 174.6,
+    "shift_mm": 0.524,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_lid_158_120",
+    "r_mm": 320.6,
+    "shift_mm": 0.962,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_330",
+    "r_mm": 166.5,
+    "shift_mm": 0.499,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_430",
+    "r_mm": 151.6,
+    "shift_mm": 0.455,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_158_535",
+    "r_mm": 198.8,
+    "shift_mm": 0.596,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_120",
+    "r_mm": 316.3,
+    "shift_mm": 0.949,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_330",
+    "r_mm": 158.0,
+    "shift_mm": 0.474,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_430",
+    "r_mm": 142.2,
+    "shift_mm": 0.427,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_447_535",
+    "r_mm": 191.7,
+    "shift_mm": 0.575,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_220_537",
+    "r_mm": 159.3,
+    "shift_mm": 0.478,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_320_537",
+    "r_mm": 133.9,
+    "shift_mm": 0.402,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lid_420_537",
+    "r_mm": 174.6,
+    "shift_mm": 0.524,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ]
+ },
+ "fan_housing_rear": {
+  "material": "PP-T20",
+  "eps_steel_lo_pct": -0.352,
+  "eps_steel_hi_pct": 0.535,
+  "neighbors": [
+   {
+    "part": "base_pan",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.33,
+    "g_hi": 0.0,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "rear_bulkhead",
+    "solid": 0,
+    "g0": 1.742,
+    "g_lo": 2.228,
+    "g_hi": 1.003,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "fan_housing_front",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.126,
+    "g_hi": 0.0,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "fan_motor_extrotor",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.225,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "rear_duct",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.414,
+    "g_hi": 0.0,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_fan_170",
+    "r_mm": 99.7,
+    "shift_mm": 0.533,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fan_225",
+    "r_mm": 98.4,
+    "shift_mm": 0.527,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fan_290",
+    "r_mm": 131.1,
+    "shift_mm": 0.702,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_0",
+    "r_mm": 149.4,
+    "shift_mm": 0.448,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_1",
+    "r_mm": 121.2,
+    "shift_mm": 0.363,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_2",
+    "r_mm": 97.7,
+    "shift_mm": 0.293,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanmot_0",
+    "r_mm": 82.9,
+    "shift_mm": 0.444,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanmot_1",
+    "r_mm": 48.1,
+    "shift_mm": 0.258,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanmot_2",
+    "r_mm": 71.5,
+    "shift_mm": 0.383,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_fan_170",
+    "r_mm": 99.7,
+    "shift_mm": 0.533,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fan_225",
+    "r_mm": 98.4,
+    "shift_mm": 0.527,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fan_290",
+    "r_mm": 131.1,
+    "shift_mm": 0.702,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_0",
+    "r_mm": 149.4,
+    "shift_mm": 0.448,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_1",
+    "r_mm": 121.2,
+    "shift_mm": 0.363,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_2",
+    "r_mm": 97.7,
+    "shift_mm": 0.293,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanmot_0",
+    "r_mm": 82.9,
+    "shift_mm": 0.444,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanmot_1",
+    "r_mm": 48.1,
+    "shift_mm": 0.258,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanmot_2",
+    "r_mm": 71.5,
+    "shift_mm": 0.383,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ]
+ },
+ "fan_housing_front": {
+  "material": "PP-T20",
+  "eps_steel_lo_pct": -0.352,
+  "eps_steel_hi_pct": 0.535,
+  "neighbors": [
+   {
+    "part": "base_pan",
+    "solid": 0,
+    "g0": 2.3,
+    "g_lo": 2.841,
+    "g_hi": 1.477,
+    "eps": [
+     -0.352,
+     0.535
+    ]
+   },
+   {
+    "part": "hp_module_lower",
+    "solid": 0,
+    "g0": 1.0,
+    "g_lo": 1.0,
+    "g_hi": 1.0,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "hp_module_upper",
+    "solid": 0,
+    "g0": 1.0,
+    "g_lo": 1.0,
+    "g_hi": 1.0,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "fan_housing_rear",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.009,
+    "g_hi": 0.0,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "fan_impeller_FC170x80",
+    "solid": 0,
+    "g0": 2.5,
+    "g_lo": 2.522,
+    "g_hi": 2.473,
+    "eps": [
+     -0.437,
+     0.532
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_fanc_0",
+    "r_mm": 99.9,
+    "shift_mm": 0.3,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_1",
+    "r_mm": 33.5,
+    "shift_mm": 0.101,
+    "allow_mm": 0.25,
+    "ok": true
+   },
+   {
+    "name": "scr_fanc_2",
+    "r_mm": 95.3,
+    "shift_mm": 0.286,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_fanc_0",
+    "r_mm": 99.9,
+    "shift_mm": 0.3,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_fanc_2",
+    "r_mm": 95.3,
+    "shift_mm": 0.286,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ]
+ },
+ "fan_impeller_FC170x80": {
+  "material": "PP-G20",
+  "eps_steel_lo_pct": -0.368,
+  "eps_steel_hi_pct": 0.457,
+  "neighbors": [
+   {
+    "part": "fan_housing_front",
+    "solid": 0,
+    "g0": 2.5,
+    "g_lo": 2.697,
+    "g_hi": 2.339,
+    "eps": [
+     -0.522,
+     0.427
+    ]
+   },
+   {
+    "part": "fan_motor_extrotor",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.166,
+    "eps": [
+     -0.368,
+     0.457
+    ]
+   }
+  ],
+  "fasteners": [],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "rear_duct": {
+  "material": "PP-T20",
+  "eps_steel_lo_pct": -0.352,
+  "eps_steel_hi_pct": 0.569,
+  "neighbors": [
+   {
+    "part": "rear_bulkhead",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.007,
+    "g_hi": 0.0,
+    "eps": [
+     -0.352,
+     0.569
+    ]
+   },
+   {
+    "part": "bearing_doubler_rear",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.0,
+    "eps": [
+     -0.352,
+     0.569
+    ]
+   },
+   {
+    "part": "bearing_housing",
+    "solid": 0,
+    "g0": 0.75,
+    "g_lo": 0.467,
+    "g_hi": 0.938,
+    "eps": [
+     -0.351,
+     0.54
+    ]
+   },
+   {
+    "part": "fan_housing_rear",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.88,
+    "g_hi": 0.0,
+    "eps": [
+     -0.3,
+     0.3
+    ]
+   },
+   {
+    "part": "ntc_air_in",
+    "solid": 0,
+    "g0": 3.0,
+    "g_lo": 2.404,
+    "g_hi": 2.104,
+    "eps": [
+     -0.352,
+     0.569
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_duct_0",
+    "r_mm": 250.3,
+    "shift_mm": 1.425,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_1",
+    "r_mm": 243.9,
+    "shift_mm": 1.388,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_2",
+    "r_mm": 261.0,
+    "shift_mm": 1.485,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_3",
+    "r_mm": 282.7,
+    "shift_mm": 1.609,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_4",
+    "r_mm": 288.2,
+    "shift_mm": 1.64,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_5",
+    "r_mm": 261.0,
+    "shift_mm": 1.485,
+    "allow_mm": 0.3,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_duct_0",
+    "r_mm": 250.3,
+    "shift_mm": 1.425,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_1",
+    "r_mm": 243.9,
+    "shift_mm": 1.388,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_2",
+    "r_mm": 261.0,
+    "shift_mm": 1.485,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_3",
+    "r_mm": 282.7,
+    "shift_mm": 1.609,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_4",
+    "r_mm": 288.2,
+    "shift_mm": 1.64,
+    "allow_mm": 0.3,
+    "ok": false
+   },
+   {
+    "name": "scr_duct_5",
+    "r_mm": 261.0,
+    "shift_mm": 1.485,
+    "allow_mm": 0.3,
+    "ok": false
+   }
+  ]
+ },
+ "lint_housing": {
+  "material": "PP",
+  "eps_steel_lo_pct": -0.588,
+  "eps_steel_hi_pct": 1.029,
+  "neighbors": [
+   {
+    "part": "front_bulkhead",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.49,
+    "g_hi": 0.517,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "hp_module_upper",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.48,
+    "g_hi": 0.0,
+    "eps": [
+     -0.517,
+     0.741
+    ]
+   },
+   {
+    "part": "front_lip_ring",
+    "solid": 0,
+    "g0": 1.7,
+    "g_lo": 1.69,
+    "g_hi": 1.717,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "lint_filter",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.133,
+    "g_hi": 0.457,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "ntc_air_out",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.881,
+    "g_hi": 0.0,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_lint_141",
+    "r_mm": 159.0,
+    "shift_mm": 1.636,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lint_459",
+    "r_mm": 159.0,
+    "shift_mm": 1.636,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_lint_141",
+    "r_mm": 159.0,
+    "shift_mm": 1.636,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_lint_459",
+    "r_mm": 159.0,
+    "shift_mm": 1.636,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ]
+ },
+ "lint_filter": {
+  "material": "PP",
+  "eps_steel_lo_pct": -0.588,
+  "eps_steel_hi_pct": 1.029,
+  "neighbors": [
+   {
+    "part": "lint_housing",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.553,
+    "g_hi": 0.341,
+    "eps": [
+     -0.45,
+     0.45
+    ]
+   },
+   {
+    "part": "moisture_bars",
+    "solid": 0,
+    "g0": 0.6,
+    "g_lo": 0.669,
+    "g_hi": 0.479,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   }
+  ],
+  "fasteners": [],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "plinth_filter_cassette": {
+  "material": "PP",
+  "eps_steel_lo_pct": -0.588,
+  "eps_steel_hi_pct": 0.684,
+  "neighbors": [
+   {
+    "part": "front_panel",
+    "solid": 0,
+    "g0": 1.02,
+    "g_lo": 1.697,
+    "g_hi": 0.319,
+    "eps": [
+     -0.588,
+     0.684
+    ]
+   },
+   {
+    "part": "hp_module_lower",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.859,
+    "g_hi": 0.107,
+    "eps": [
+     -0.517,
+     0.566
+    ]
+   },
+   {
+    "part": "harness_drive",
+    "solid": 0,
+    "g0": 2.801,
+    "g_lo": 3.266,
+    "g_hi": 2.313,
+    "eps": [
+     -0.588,
+     0.684
+    ]
+   }
+  ],
+  "fasteners": [],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "tank_housing": {
+  "material": "PP",
+  "eps_steel_lo_pct": -0.588,
+  "eps_steel_hi_pct": 0.505,
+  "neighbors": [
+   {
+    "part": "front_bulkhead",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.588,
+     0.505
+    ]
+   },
+   {
+    "part": "water_tank",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.232,
+    "eps": [
+     -0.45,
+     0.45
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_tankh_12",
+    "r_mm": 48.9,
+    "shift_mm": 0.287,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_tankh_107",
+    "r_mm": 48.9,
+    "shift_mm": 0.287,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_tankh_12",
+    "r_mm": 48.9,
+    "shift_mm": 0.287,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_tankh_107",
+    "r_mm": 48.9,
+    "shift_mm": 0.287,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ]
+ },
+ "door_outer": {
+  "material": "ABS",
+  "eps_steel_lo_pct": -0.351,
+  "eps_steel_hi_pct": 0.305,
+  "neighbors": [
+   {
+    "part": "front_panel",
+    "solid": 0,
+    "g0": 2.5,
+    "g_lo": 1.58,
+    "g_hi": 3.297,
+    "eps": [
+     -0.351,
+     0.305
+    ]
+   },
+   {
+    "part": "door_inner_bowl",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.007,
+    "g_hi": 0.0,
+    "eps": [
+     -0.284,
+     0.271
+    ]
+   },
+   {
+    "part": "hinge_door_leaf_1",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.041,
+    "eps": [
+     -0.351,
+     0.305
+    ]
+   },
+   {
+    "part": "hinge_door_leaf_2",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.041,
+    "eps": [
+     -0.351,
+     0.305
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_dleaf_1_130",
+    "r_mm": 155.1,
+    "shift_mm": 0.545,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_dleaf_1_150",
+    "r_mm": 140.7,
+    "shift_mm": 0.494,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_dleaf_2_130",
+    "r_mm": 146.7,
+    "shift_mm": 0.516,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_dleaf_2_150",
+    "r_mm": 131.4,
+    "shift_mm": 0.462,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_0",
+    "r_mm": 236.4,
+    "shift_mm": 0.671,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_1",
+    "r_mm": 225.9,
+    "shift_mm": 0.642,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_2",
+    "r_mm": 193.9,
+    "shift_mm": 0.551,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_3",
+    "r_mm": 153.1,
+    "shift_mm": 0.435,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_4",
+    "r_mm": 129.8,
+    "shift_mm": 0.369,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_5",
+    "r_mm": 147.3,
+    "shift_mm": 0.418,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_6",
+    "r_mm": 187.5,
+    "shift_mm": 0.533,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_7",
+    "r_mm": 222.1,
+    "shift_mm": 0.631,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_dleaf_1_130",
+    "r_mm": 155.1,
+    "shift_mm": 0.545,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_dleaf_1_150",
+    "r_mm": 140.7,
+    "shift_mm": 0.494,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_dleaf_2_130",
+    "r_mm": 146.7,
+    "shift_mm": 0.516,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_dleaf_2_150",
+    "r_mm": 131.4,
+    "shift_mm": 0.462,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_0",
+    "r_mm": 236.4,
+    "shift_mm": 0.671,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_1",
+    "r_mm": 225.9,
+    "shift_mm": 0.642,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_2",
+    "r_mm": 193.9,
+    "shift_mm": 0.551,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_3",
+    "r_mm": 153.1,
+    "shift_mm": 0.435,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_4",
+    "r_mm": 129.8,
+    "shift_mm": 0.369,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_5",
+    "r_mm": 147.3,
+    "shift_mm": 0.418,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_6",
+    "r_mm": 187.5,
+    "shift_mm": 0.533,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_7",
+    "r_mm": 222.1,
+    "shift_mm": 0.631,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ]
+ },
+ "door_inner_bowl": {
+  "material": "PC",
+  "eps_steel_lo_pct": -0.256,
+  "eps_steel_hi_pct": 0.435,
+  "neighbors": [
+   {
+    "part": "door_outer",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.01,
+    "g_hi": 0.0,
+    "eps": [
+     -0.327,
+     0.257
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_door_0",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_1",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_2",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_3",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_4",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_5",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_6",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_7",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_door_0",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_1",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_2",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_3",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_4",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_5",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_6",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   },
+   {
+    "name": "scr_door_7",
+    "r_mm": 183.0,
+    "shift_mm": 0.599,
+    "allow_mm": 0.25,
+    "ok": false
+   }
+  ]
+ },
+ "control_fascia": {
+  "material": "ABS",
+  "eps_steel_lo_pct": -0.351,
+  "eps_steel_hi_pct": 0.305,
+  "neighbors": [
+   {
+    "part": "side_panel_R",
+    "solid": 0,
+    "g0": 0.825,
+    "g_lo": 1.166,
+    "g_hi": 0.788,
+    "eps": [
+     -0.351,
+     0.305
+    ]
+   },
+   {
+    "part": "front_panel",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.014,
+    "g_hi": 0.0,
+    "eps": [
+     -0.351,
+     0.305
+    ]
+   },
+   {
+    "part": "controller_pcb",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.012,
+    "eps": [
+     -0.351,
+     0.305
+    ]
+   },
+   {
+    "part": "knob",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.021,
+    "g_hi": 0.0,
+    "eps": [
+     -0.264,
+     0.264
+    ]
+   },
+   {
+    "part": "button_cap_1",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.414,
+    "g_hi": 0.456,
+    "eps": [
+     -0.284,
+     0.271
+    ]
+   },
+   {
+    "part": "button_cap_2",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.433,
+    "g_hi": 0.464,
+    "eps": [
+     -0.284,
+     0.271
+    ]
+   },
+   {
+    "part": "button_cap_3",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.319,
+    "g_hi": 0.365,
+    "eps": [
+     -0.284,
+     0.271
+    ]
+   },
+   {
+    "part": "button_cap_4",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.414,
+    "g_hi": 0.456,
+    "eps": [
+     -0.284,
+     0.271
+    ]
+   },
+   {
+    "part": "display_lens",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.0,
+    "eps": [
+     -0.3,
+     0.288
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_fascia_300",
+    "r_mm": 105.1,
+    "shift_mm": 0.369,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_fascia_500",
+    "r_mm": 98.6,
+    "shift_mm": 0.346,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_250_780",
+    "r_mm": 153.5,
+    "shift_mm": 0.539,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_560_780",
+    "r_mm": 156.8,
+    "shift_mm": 0.551,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_250_812",
+    "r_mm": 155.4,
+    "shift_mm": 0.546,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_560_812",
+    "r_mm": 158.7,
+    "shift_mm": 0.558,
+    "allow_mm": 0.2,
+    "ok": false
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_fascia_300",
+    "r_mm": 105.1,
+    "shift_mm": 0.369,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_fascia_500",
+    "r_mm": 98.6,
+    "shift_mm": 0.346,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_250_780",
+    "r_mm": 153.5,
+    "shift_mm": 0.539,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_560_780",
+    "r_mm": 156.8,
+    "shift_mm": 0.551,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_250_812",
+    "r_mm": 155.4,
+    "shift_mm": 0.546,
+    "allow_mm": 0.2,
+    "ok": false
+   },
+   {
+    "name": "scr_pcb_560_812",
+    "r_mm": 158.7,
+    "shift_mm": 0.558,
+    "allow_mm": 0.2,
+    "ok": false
+   }
+  ]
+ },
+ "aux_fan_shroud": {
+  "material": "PP",
+  "eps_steel_lo_pct": -0.588,
+  "eps_steel_hi_pct": 0.505,
+  "neighbors": [
+   {
+    "part": "base_pan",
+    "solid": 0,
+    "g0": 1.5,
+    "g_lo": 2.109,
+    "g_hi": 0.977,
+    "eps": [
+     -0.588,
+     0.505
+    ]
+   },
+   {
+    "part": "aux_bracket",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.609,
+    "g_hi": 0.0,
+    "eps": [
+     -0.588,
+     0.505
+    ]
+   },
+   {
+    "part": "aux_fan_120",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.006,
+    "g_hi": 0.0,
+    "eps": [
+     -0.588,
+     0.505
+    ]
+   }
+  ],
+  "fasteners": [],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "door_catch": {
+  "material": "PA66",
+  "eps_steel_lo_pct": -0.838,
+  "eps_steel_hi_pct": 0.797,
+  "neighbors": [
+   {
+    "part": "front_panel",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.838,
+     0.797
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_catch_510",
+    "r_mm": 20.0,
+    "shift_mm": 0.168,
+    "allow_mm": 0.2,
+    "ok": true
+   },
+   {
+    "name": "scr_catch_550",
+    "r_mm": 20.0,
+    "shift_mm": 0.168,
+    "allow_mm": 0.2,
+    "ok": true
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "drum_lifters_x3": {
+  "material": "PP",
+  "eps_steel_lo_pct": -0.588,
+  "eps_steel_hi_pct": 1.029,
+  "neighbors": [
+   {
+    "part": "drum_shell",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.0,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 1,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 2,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 3,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.0,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 4,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 5,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 6,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.0,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 7,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   },
+   {
+    "part": "drum_shell",
+    "solid": 8,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.006,
+    "eps": [
+     -0.588,
+     1.029
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "scr_lift_90_200",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_90_470",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_90_200",
+    "r_mm": 0.0,
+    "shift_mm": 0.0,
+    "allow_mm": 0.35,
+    "ok": true
+   },
+   {
+    "name": "scr_lift_90_470",
+    "r_mm": 0.0,
+    "shift_mm": 0.0,
+    "allow_mm": 0.35,
+    "ok": true
+   },
+   {
+    "name": "scr_lift_210_200",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_210_470",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_210_200",
+    "r_mm": 0.0,
+    "shift_mm": 0.0,
+    "allow_mm": 0.35,
+    "ok": true
+   },
+   {
+    "name": "scr_lift_210_470",
+    "r_mm": 0.0,
+    "shift_mm": 0.0,
+    "allow_mm": 0.35,
+    "ok": true
+   },
+   {
+    "name": "scr_lift_330_200",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_330_470",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_330_200",
+    "r_mm": 0.0,
+    "shift_mm": 0.0,
+    "allow_mm": 0.35,
+    "ok": true
+   },
+   {
+    "name": "scr_lift_330_470",
+    "r_mm": 0.0,
+    "shift_mm": 0.0,
+    "allow_mm": 0.35,
+    "ok": true
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": [
+   {
+    "name": "scr_lift_90_200",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_90_470",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_210_200",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_210_470",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_330_200",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   },
+   {
+    "name": "scr_lift_330_470",
+    "r_mm": 135.0,
+    "shift_mm": 1.389,
+    "allow_mm": 0.35,
+    "ok": false
+   }
+  ]
+ },
+ "bearing_housing": {
+  "material": "ADC12",
+  "eps_steel_lo_pct": -0.128,
+  "eps_steel_hi_pct": 0.157,
+  "neighbors": [
+   {
+    "part": "rear_bulkhead",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.033,
+    "g_hi": 0.0,
+    "eps": [
+     -0.128,
+     0.157
+    ]
+   },
+   {
+    "part": "bearing_doubler_rear",
+    "solid": 0,
+    "g0": 1.414,
+    "g_lo": 1.487,
+    "g_hi": 1.327,
+    "eps": [
+     -0.128,
+     0.157
+    ]
+   },
+   {
+    "part": "bearing_doubler",
+    "solid": 0,
+    "g0": 1.2,
+    "g_lo": 1.233,
+    "g_hi": 1.16,
+    "eps": [
+     -0.128,
+     0.157
+    ]
+   },
+   {
+    "part": "bearing_6204",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.0,
+    "g_hi": 0.037,
+    "eps": [
+     -0.128,
+     0.157
+    ]
+   },
+   {
+    "part": "rear_panel",
+    "solid": 0,
+    "g0": 0.8,
+    "g_lo": 0.847,
+    "g_hi": 0.742,
+    "eps": [
+     -0.128,
+     0.157
+    ]
+   },
+   {
+    "part": "rear_duct",
+    "solid": 0,
+    "g0": 0.75,
+    "g_lo": 1.046,
+    "g_hi": 0.562,
+    "eps": [
+     -0.519,
+     0.33
+    ]
+   }
+  ],
+  "fasteners": [
+   {
+    "name": "bolt_bh_1",
+    "r_mm": 55.5,
+    "shift_mm": 0.087,
+    "allow_mm": 0.6,
+    "ok": true
+   },
+   {
+    "name": "bolt_bh_2",
+    "r_mm": 55.5,
+    "shift_mm": 0.087,
+    "allow_mm": 0.6,
+    "ok": true
+   },
+   {
+    "name": "bolt_bh_3",
+    "r_mm": 55.5,
+    "shift_mm": 0.087,
+    "allow_mm": 0.6,
+    "ok": true
+   },
+   {
+    "name": "bolt_bh_4",
+    "r_mm": 55.5,
+    "shift_mm": 0.087,
+    "allow_mm": 0.6,
+    "ok": true
+   },
+   {
+    "name": "scr_bhr_1",
+    "r_mm": 62.3,
+    "shift_mm": 0.098,
+    "allow_mm": 0.3,
+    "ok": true
+   },
+   {
+    "name": "scr_bhr_2",
+    "r_mm": 62.3,
+    "shift_mm": 0.098,
+    "allow_mm": 0.3,
+    "ok": true
+   },
+   {
+    "name": "scr_bhr_3",
+    "r_mm": 62.3,
+    "shift_mm": 0.098,
+    "allow_mm": 0.3,
+    "ok": true
+   }
+  ],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "knob": {
+  "material": "ABS",
+  "eps_steel_lo_pct": -0.351,
+  "eps_steel_hi_pct": 0.305,
+  "neighbors": [
+   {
+    "part": "control_fascia",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.024,
+    "g_hi": 0.0,
+    "eps": [
+     -0.264,
+     0.264
+    ]
+   }
+  ],
+  "fasteners": [],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "button_cap_1": {
+  "material": "PC",
+  "eps_steel_lo_pct": -0.256,
+  "eps_steel_hi_pct": 0.222,
+  "neighbors": [
+   {
+    "part": "control_fascia",
+    "solid": 0,
+    "g0": 0.5,
+    "g_lo": 0.511,
+    "g_hi": 0.483,
+    "eps": [
+     -0.243,
+     0.257
+    ]
+   },
+   {
+    "part": "controller_pcb",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.006,
+    "g_hi": 0.0,
+    "eps": [
+     -0.256,
+     0.222
+    ]
+   }
+  ],
+  "fasteners": [],
+  "interferences": [],
+  "fastener_fail": []
+ },
+ "display_lens": {
+  "material": "PMMA",
+  "eps_steel_lo_pct": -0.363,
+  "eps_steel_hi_pct": 0.328,
+  "neighbors": [
+   {
+    "part": "control_fascia",
+    "solid": 0,
+    "g0": 0.0,
+    "g_lo": 0.064,
+    "g_hi": 0.0,
+    "eps": [
+     -0.336,
+     0.348
+    ]
+   },
+   {
+    "part": "controller_pcb",
+    "solid": 0,
+    "g0": 1.0,
+    "g_lo": 1.006,
+    "g_hi": 0.994,
+    "eps": [
+     -0.363,
+     0.328
+    ]
+   }
+  ],
+  "fasteners": [],
+  "interferences": [],
+  "fastener_fail": []
+ }
+}

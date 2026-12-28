@@ -1,0 +1,68 @@
+{
+ "roller_h2.0": {
+  "nodes": 269358,
+  "elements": 144445,
+  "vm_max_MPa": 340.1,
+  "vm_max_at": [
+   2.9,
+   59.8,
+   255.4
+  ],
+  "vm_hole_edge_MPa": 29.0,
+  "axle_disp_mm": 0.949,
+  "solve_s": 101,
+  "yield_MPa": 205,
+  "old_design": {
+   "disp_mm": 5.2,
+   "vm_MPa": "470~740 (서버 2.5 mm 셸)"
+  }
+ },
+ "roller_h1.5": {
+  "nodes": 458582,
+  "elements": 248826,
+  "vm_max_MPa": 285.8,
+  "vm_max_at": [
+   102.9,
+   61.2,
+   335.1
+  ],
+  "vm_hole_edge_MPa": 46.9,
+  "axle_disp_mm": 1.243,
+  "solve_s": 247,
+  "yield_MPa": 205,
+  "old_design": {
+   "disp_mm": 5.2,
+   "vm_MPa": "470~740 (서버 2.5 mm 셸)"
+  }
+ },
+ "hinge_h1.0": {
+  "nodes": 180354,
+  "elements": 111595,
+  "vm_max_MPa": 99.8,
+  "vm_max_at": [
+   79.1,
+   -12.2,
+   605.1
+  ],
+  "vm_p99_MPa": 33.3,
+  "u_max_mm": 0.078,
+  "solve_s": 136,
+  "yield_MPa": 205,
+  "note": "핀을 구멍 지름으로 결합. 0.75 mm / 0.6 mm 메시는 메모리 15 GB 초과로 못 돌림"
+ },
+ "roller_v2_h2.0_post": {
+  "geometry": "앞벽 넓힘 (r276~350, ±44)",
+  "axle_disp_mm": 0.949,
+  "bulkhead_max_MPa": 118,
+  "bulkhead_p99_MPa": 40,
+  "bracket_max_MPa": 216,
+  "bracket_max_at": [
+   106.5,
+   63.6,
+   259.0
+  ],
+  "bracket_note": "U 굽힘 안쪽 모서리 (CAD 에 굽힘 R 없음) 특이점",
+  "bc_corner_excluded": "x<8, x>252, z>432 고정 경계 제외"
+ },
+ "roller_v1_note": "앞벽 좁은 안: h2.0 221 / h1.5 286 MPa 로 수렴 안 함, 칸막이 아래 가장자리 3 mm 밖 199~209 MPa, 처짐 1.236 / 1.243 mm"
+}

@@ -1,0 +1,300 @@
+"""고해상도 건조 시뮬레이션 (hp2 형상). 관 단위 열교환기 + 모세관·충전량 닫힘 사이클 + 빨래 덩어리 N 개.
+
+공기 순환: 드럼 -> 린트 -> (누설: 습한 공기 f 만큼 빠지고 실내 공기가 같은 양 들어옴) -> 증발기 -> 응축기 -> 팬(전기 손실 전부 공기로)
+          -> 세움관·뒤 덕트 (열 손실) -> 드럼.  풍량은 perf_air 의 팬 곡선 x 계통 저항 (필터 막힘 반영).
+빨래: 덩어리 N 개 (무게·처음 수분·바람 노출 정도가 다름). 드럼 공기는 완전 혼합(CSTR), 덩어리마다 열·물질 전달 (Lewis 수 1).
+      수분 활동도 a_w(X) 로 감률 건조, 낮은 수분에서 흡착열 가산.
+제어: 펌웨어와 같은 규칙 (보조 냉각팬 응축 66/62 C, 토출 105 C, 고압 26 bar, 드럼 입구 70 C, 수분 전극 종료 + 쿨다운 3 분).
+수분 전극: 매 5 초 덩어리 하나가 전극에 닿음 (무게 비례 무작위). 최근 2 분 동안 '젖음' 신호가 없으면 끝.
+"""
+import math, json, sys, os, time
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hx2 import *
+from hx2 import _T, _lnP
+import perf_air as PA
+
+EV = Coil("evap", 3, 8, 18.75, 58.6 / 3, 2.54, 256.0, nseg=8)
+CO = Coil("cond", 4, 7, 150.0 / 7, 76.8 / 4, 1.81, 256.0, Do=5.0, Di=4.6, nseg=8)   # Ø5 관 (CAD 와 같음)
+AUXC = Coil("aux", 2, 8, 21.25, 14.0, 2.0, 90.0, nseg=4, order="counter")
+
+DESIGN = dict(charge_g=None, cap_D=1.4e-3, cap_L=None)   # sizing.py 결과로 채움
+_dp = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "ref_design.json")
+if os.path.exists(_dp):
+    DESIGN.update(json.load(open(_dp)))
+
+class Cycle2:
+    def __init__(self, charge_g, cap_D, cap_L, Vd=DESIGN.get("Vd", 8.0), oil_kg=0.16, aux_pos=None, liq_D=None):
+        self.M = charge_g / 1000
+        self.aux_pos = aux_pos or DESIGN.get("aux_pos", "liquid")     # 'liquid' (과냉기) / 'discharge' (과열 제거기)
+        self.liq_D = liq_D or DESIGN.get("liq_D", 4.75e-3)
+        self.D, self.L = cap_D, cap_L
+        self.comp = Comp(Vd=Vd, oil_kg=oil_kg)
+        self.x = None
+        self.st = {}
+
+    def charge_lines(self, Pe, Pc, h1, h2, h4, T2):
+        se, sc = sat(Pe), sat(Pc)
+        M = 0.0
+        L, D = LINES["discharge"]; M += sc["rv"] * sc["T"] / (T2 + K0) * math.pi * D ** 2 / 4 * L
+        for key in ("cond_to_aux", "aux_to_drier"):
+            L, D = LINES[key]
+            if self.aux_pos == "liquid":
+                M += rho_ref(Pc, h4, sc) * math.pi * self.liq_D ** 2 / 4 * L
+            elif key == "cond_to_aux":      # 과열 제거기 배치: 이 관은 토출 기체, 다른 관은 액
+                M += sc["rv"] * 1.1 * math.pi * D ** 2 / 4 * L
+            else:
+                M += rho_ref(Pc, h4, sc) * math.pi * self.liq_D ** 2 / 4 * L
+        M += rho_ref(Pc, h4, sc) * V_DRIER_FREE
+        L, D = LINES["suction"]; M += rho_ref(Pe, h1, se) * math.pi * D ** 2 / 4 * L
+        # 압축기 쉘 (고압 쪽 로터리): 빈 공간 기체 + 기름에 녹은 양
+        Tsh = T2 - 8.0
+        M += sc["rv"] * sc["T"] / (Tsh + K0) * self.comp.Vf
+        Psat_sh = float(np.exp(np.interp(Tsh + K0, _T, _lnP)))
+        z = min(Pc / Psat_sh, 0.95)
+        w = 0.75 * z * 44.1 / (z * 44.1 + (1 - z) * 350)
+        M_oil = self.comp.oil * w / (1 - w)
+        return M, M_oil
+
+    def solve(self, air, guess=None, maxit=12):
+        """미지수 (Pe, Pc). 식: 모세관 유량 = 압축기 유량, 냉매량 = 충전량."""
+        Ta_e, wa_e, ma, Tamb, aux_on, foul_e, foul_c, volt = air
+        if guess is None:
+            guess = self.x or (sat_T_inv(Ta_e - 18), sat_T_inv(Ta_e + 22))
+        x = np.array(guess, float)
+        h1 = self.st.get("h1")
+        def F(x, keep=False):
+            Pe, Pc = x
+            Pe = min(max(Pe, 1.5e5), 20e5); Pc = min(max(Pc, Pe * 1.2), 40e5)
+            se = sat(Pe)
+            hh1 = h1 if h1 is not None else se["hv"] + 5 * se["cpv"]
+            out = None
+            for k in range(3):                      # 흡입 엔탈피 고정점
+                c = self.comp.run(Pe, Pc, hh1, se, volt)
+                m = c["m"]
+                T2 = T_of(Pc, c["h2"]) - K0
+                hd = c["h2"] - 3.0 * (T2 - Tamb) / m   # 토출관 방열 3 W/K
+                # 응축기 공기 입구 = 증발기 공기 출구. 냉매는 응축기 -> 증발기 순서라 지난번 증발기 출구값을 쓰고 되풀이
+                Ta_c, wa_c = self.st.get("evap_air_out", (Ta_e - 8, wa_e * 0.8))
+                ma_aux = 0.045 if aux_on else getattr(self, "aux_nat", 0.004)
+                if self.aux_pos == "liquid":
+                    rc = solve_coil(CO, "cond", Pc, hd, m, Ta_c, wa_c, ma, iters=5, state=self.st.get("co"), Twall_fouling=foul_c)
+                    ra = solve_coil(AUXC, "cond", rc["P_out"], rc["h_out"], m, Tamb, 0.008, ma_aux, iters=3, state=self.st.get("ax"))
+                    P4, h4 = ra["P_out"], ra["h_out"] - 0.5 * (T_of(ra["P_out"], ra["h_out"]) - K0 - Tamb) / m
+                else:
+                    ra = solve_coil(AUXC, "cond", Pc, hd, m, Tamb, 0.008, ma_aux, iters=3, state=self.st.get("ax"))
+                    rc = solve_coil(CO, "cond", ra["P_out"], ra["h_out"], m, Ta_c, wa_c, ma, iters=5, state=self.st.get("co"), Twall_fouling=foul_c)
+                    P4, h4 = rc["P_out"], rc["h_out"] - 0.5 * (T_of(rc["P_out"], rc["h_out"]) - K0 - Tamb) / m
+                mc = m_cap_hom(P4, h4, Pe, self.D, self.L)
+                Pin_e = Pe + self.st.get("dpe", 0.3e5)
+                re = solve_coil(EV, "evap", Pin_e, h4, m, Ta_e, wa_e, ma, iters=5, state=self.st.get("ev"), Twall_fouling=foul_e)
+                self.st["dpe"] = max(Pin_e - re["P_out"], 0.0)
+                hh1n = re["h_out"] + 6.0 * max(Tamb - (T_of(re["P_out"], re["h_out"]) - K0), 0) / m   # 흡입관 열 받음 6 W/K
+                self.st["evap_air_out"] = (re["Ta_out"], re["wa_out"])
+                if abs(hh1n - hh1) < 200:
+                    hh1 = hh1n; break
+                hh1 = hh1n
+            Ml, Moil = self.charge_lines(Pe, Pc, hh1, c["h2"], h4, T2)
+            x1 = c["x1"]
+            M_acc = (0.12e-3 * se["rl"] * min((1 - x1) / 0.1, 1.0)) if x1 < 1 else 0.0
+            Mtot = re["M"] + rc["M"] + ra["M"] + Ml + Moil + M_acc
+            r = np.array([(mc - m) / m, (Mtot - self.M) / self.M])
+            if keep:
+                out = dict(Pe=Pe, Pc=Pc, m=m, Wel=c["Wel"], T2=T2, x1=x1, ev=c["ev"], eis=c["eis"],
+                           Te=sat_T(Pe) - K0, Tc=sat_T(Pc) - K0, SH=T_of(Pe, hh1) - K0 - (sat_T(Pe) - K0),
+                           SC=sat_T(P4) - T_of(P4, h4), P4=P4, T3_liq=T_of(P4, h4) - K0, Qe=re["Q"], Qc=-rc["Q"], Qaux=-ra["Q"],
+                           evap=re, cond=rc, aux=ra, mc=mc, M=dict(evap=re["M"], cond=rc["M"], aux=ra["M"], lines_shell=Ml,
+                           oil=Moil, acc=M_acc, total=Mtot), dPe=self.st["dpe"], dPc=Pc - rc["P_out"])
+                self.st.update(h1=hh1, co=rc["grid"], ev=re["grid"], ax=ra["grid"])
+            return r, out
+        for k in range(maxit):
+            r, _ = F(x)
+            if np.max(np.abs(r)) < 0.004:
+                break
+            J = np.zeros((2, 2))
+            for i in range(2):
+                dx = x.copy(); dx[i] *= 1.004
+                J[:, i] = (F(dx)[0] - r) / (dx[i] - x[i])
+            try:
+                step = np.linalg.solve(J, -r)
+            except np.linalg.LinAlgError:
+                step = -r * x * 0.1
+            lim = 0.15 * x
+            step = np.clip(step, -lim, lim)
+            x = x + step
+        r, out = F(x, keep=True)
+        out["resid"] = r.tolist()
+        self.x = tuple(x)
+        return out
+
+def sat_T_inv(Tc):
+    return float(np.exp(np.interp(Tc + K0, _T, _lnP)))
+
+def a_w(X):
+    return 1.0 - math.exp(-(max(X, 0) / 0.045) ** 1.25)
+
+# ---------------------------------------------------------------- 건조 한 번
+SNAP = {}
+def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH_amb=0.55, f_leak=0.05, lint=0.0,
+        sponge=0.0, aux_ok=True, volt=230.0, charge_f=1.0, foul_e=1.0, foul_c=1.0, fan_ok=True, nl=30, seed=0,
+        tmax=300 * 60, dt=5.0, dtc=45.0, Xend_tol=0.02, fan_rpm=None, verbose=False, trace=False, drum_motor_W=135.0, aux_nat=0.004, fan_pf=1.0,
+        inv_loss=True, ctrl_W=9.5, snap_t=None, UA_cab=6.0, UA_duct=3.0):
+    rng = np.random.default_rng(seed)
+    cyc = Cycle2(DESIGN["charge_g"] * charge_f, DESIGN["cap_D"], DESIGN["cap_L"])
+    INV = DESIGN.get("inverter", False)
+    if INV:   # 12-24: 7 cc 인버터 에코 규칙 (펌웨어와 같음): 데우기 55 Hz -> 응축 60 C 처음 넘으면 45 Hz 상한 -> 64 C 넘으면 1 K 당 10 Hz 감속, 하한 35 Hz
+        cyc.comp.inverter = True; cyc.comp.em0 = 0.93
+        hz = 55.0; warm_done = False; hz_log = []
+    w_amb = RH_amb * w_sat(T_amb)
+    # 풍량 (팬 곡선 x 계통)
+    rpm = fan_rpm or PA.rpm_for(300 / 3600)["rpm"]
+    op = PA.operate(rpm, lint=lint, sponge_clog=sponge) if fan_ok else dict(Q_m3h=0.0, elec_W=0.0)
+    Q = op["Q_m3h"] / 3600
+    ma = Q * 1.08
+    P_fan = op["elec_W"] * fan_pf
+    # 빨래 덩어리
+    Md = load / (1 + regain)
+    mi = rng.lognormal(0, 0.35, nl); mi *= Md / mi.sum()
+    X = np.clip((X0 * (1 + regain) + regain) * (1 + 0.12 * rng.standard_normal(nl)), 0.2, 1.2)
+    # 바람 노출: 오래 가는 부분 (큰 빨래가 말림, sigma 0.25) x 뒤집힐 때마다 바뀌는 부분 (OU 과정, 5 분, sigma 0.45)
+    e_p = rng.lognormal(0, 0.25, nl)
+    zt = rng.standard_normal(nl)
+    def expo():
+        e_ = e_p * np.exp(0.45 * zt - 0.5 * 0.45 ** 2)
+        return e_ / ((e_ * mi).sum() / Md)
+    e = expo()
+    Xend_db = Xend * (1 + regain) + regain
+    hA_tot = 320.0 * (load / 7.0) ** 0.5 * (max(ma, 1e-3) / 0.09) ** 0.6
+    hA = hA_tot * (mi / Md) * e
+    kk = hA / cp_a
+    Tl = np.full(nl, T_amb)
+    # 금속 열용량: 드럼 9 kg 강, 덕트/모듈 플라스틱 6 kg, 열교환기 구리·알루미늄 4 kg
+    C_m = 9 * 500 + 6 * 1500 * 0.4 + 4 * 600
+    Tm = T_amb
+    # UA_cab 6.0, UA_duct 3.0 W/K 기본 (12-24 단열 민감도용 인자로 뺌)
+    Ta_in = T_amb; w_in = w_amb
+    T_out, w_out = T_amb, w_amb
+    comp, comp_t, aux = True, 0.0, False
+    t = 0.0; E = 0.0; water = 0.0; lastc = -1e9; s = None
+    phase = "dry"; t_cool = None; hist = []; contacts = []
+    mx = dict(Tin=0, Tcl=0, Tc=0, Tdis=0, Pc=0)
+    trips = []; log = []
+    Wel = 0.0; mcond = 0.0; T3 = T_amb; w3 = w_amb
+    t0 = time.time()
+    AUD = dict(leak_sens=0.0, leak_lat=0.0, cabinet=0.0, duct=0.0, aux=0.0, shell=0.0, cloth_lat=0.0, cond_water_lat=0.0)
+    while True:
+        zt = zt * math.exp(-dt / 300.0) + math.sqrt(1 - math.exp(-2 * dt / 300.0)) * rng.standard_normal(nl)
+        e = expo(); hA = hA_tot * (mi / Md) * e; kk = hA / cp_a
+        # --- 드럼 (CSTR)
+        ws_l = np.array([0.622 * a_w(xx - 0.0) * psat_w(tt) / (P_atm - a_w(xx) * psat_w(tt)) for xx, tt in zip(X - 0.0, Tl)])
+        ws_l = np.where(X > 1e-4, ws_l, w_out)
+        hA_m = 25.0
+        T_out = (ma * cp_a * Ta_in + (hA * Tl).sum() + hA_m * Tm) / (ma * cp_a + hA.sum() + hA_m) if ma > 0 else (hA * Tl).sum() / hA.sum()
+        w_out = (ma * w_in + (kk * ws_l).sum()) / (ma + kk.sum()) if ma > 0 else w_out
+        w_out = min(w_out, w_sat(T_out))
+        Ei = np.maximum(kk * (ws_l - w_out), np.where(X > 1e-4, -1e-6, 0))
+        Ei = np.where(X > 1e-5, Ei, np.minimum(Ei, 0))
+        hs = 2.45e6 * (1 + 0.6 * np.exp(-np.maximum(X - regain * 0.2, 0) / 0.03))   # 낮은 수분: 흡착열
+        Ql = hA * (T_out - Tl) - Ei * hs
+        Cl = mi * (1340 + X * 4186)
+        Tl = Tl + Ql / Cl * dt
+        X = np.maximum(X - Ei / mi * dt, 0.0)
+        Tm += (hA_m * (T_out - Tm) - UA_cab * (Tm - T_amb)) / C_m * dt
+        # --- 누설 + 증발기 입구
+        Ta_e = (1 - f_leak) * T_out + f_leak * T_amb
+        wa_e = (1 - f_leak) * w_out + f_leak * w_amb
+        # --- 사이클 (dtc 마다)
+        if phase == "dry" and comp and ma > 0:
+            if t - lastc >= dtc or s is None:
+                cyc.aux_nat = aux_nat
+                if INV:
+                    Tc_n = s["Tc"] - 1.0 if s is not None else 30.0
+                    if Tc_n > 60: warm_done = True
+                    base = 45.0 if warm_done else 55.0
+                    want = base - max(0.0, Tc_n - 62.0) * 10.0
+                    hz = max(35.0, min(want, hz + 0.5 * dtc)) if want > hz else max(35.0, want)
+                    cyc.comp.n = hz; hz_log.append(hz)
+                s = cyc.solve((Ta_e, wa_e, ma, T_amb, aux and aux_ok, foul_e, foul_c, volt))
+                lastc = t
+                T3, w3 = s["cond"]["Ta_out"], s["cond"]["wa_out"]
+                mcond = s["evap"]["cond_w"]; Wel = s["Wel"]
+        else:
+            if phase != "dry" or not comp:
+                T3, w3, mcond, Wel = Ta_e, wa_e, 0.0, 0.0
+        # --- 팬 열, 덕트 손실, 드럼 입구 (열 지연 40 s)
+        T3f = T3 + (P_fan * 0.92) / max(ma * cp_a, 1e-3) if ma > 0 else T3
+        T_tgt = T3f - UA_duct * (T3f - T_amb) / max(ma * cp_a, 1e-3)
+        Ta_in += (T_tgt - Ta_in) * dt / 40.0
+        w_in = w3
+        water += mcond * dt
+        AUD["leak_sens"] += f_leak * ma * cp_a * (T_out - T_amb) * dt
+        AUD["leak_lat"] += f_leak * ma * (w_out - w_amb) * 2.45e6 * dt
+        AUD["cabinet"] += UA_cab * (Tm - T_amb) * dt
+        AUD["duct"] += UA_duct * (T3f - T_amb) * dt
+        if s is not None and comp and phase == "dry":
+            AUD["aux"] += s["Qaux"] * dt; AUD["shell"] += 0.08 * s["Wel"] * dt
+        AUD["cloth_lat"] += float(Ei.sum()) * 2.45e6 * dt
+        P_aux = 3.6 if aux else 0.0
+        P_inv = (9.0 + 0.025 * Wel) if (INV and inv_loss and Wel > 0) else 0.0   # 12-24 전장 loss_map: 인버터 + PFC (35~55 Hz 에서 15~22 W)
+        E += (Wel + P_inv + P_fan + drum_motor_W + (ctrl_W if INV else 8.0 + 1.5) + P_aux) * dt
+        mx["Tin"] = max(mx["Tin"], Ta_in); mx["Tduct"] = max(mx.get("Tduct", 0.0), T3f); mx["Tcl"] = max(mx["Tcl"], Tl.max())
+        if snap_t is not None and abs(t - snap_t) < dt / 2 and s is not None:   # 12-24 성능 요청: 순간 열수지 한 줄 [W]
+            SNAP.update(t_min=t / 60, comp_W=Wel, inv_pfc_W=P_inv, fan_W=P_fan, drum_W=drum_motor_W, ctrl_W=(ctrl_W if INV else 9.5),
+                        cond_to_air_W=s["Qc"], evap_from_air_W=s.get("Qe", None), aux_reject_W=s["Qaux"], shell_loss_W=0.08 * s["Wel"],
+                        fan_heat_to_air_W=P_fan * 0.92, duct_loss_W=UA_duct * (T3f - T_amb), cabinet_loss_W=UA_cab * (Tm - T_amb),
+                        leak_sens_W=f_leak * ma * cp_a * (T_out - T_amb), leak_lat_W=f_leak * ma * (w_out - w_amb) * 2.45e6,
+                        air_to_cloth_sens_W=float((hA * (T_out - Tl)).sum()), evaporation_W=float((Ei * hs).sum()),
+                        cloth_storage_W=float((Ql).sum()), metal_W=hA_m * (T_out - Tm),
+                        drum_in_C=Ta_in, drum_out_C=T_out, w_out_gkg=w_out * 1e3, evap_in_C=Ta_e, cond_out_air_C=T3, Tc_C=s["Tc"], Te_C=s["Te"],
+                        SH_K=s["SH"], SC_K=s["SC"], Tdis_C=s["T2"], hz=(cyc.comp.n if INV else 48.0), airflow_kg_s=ma, cloth_T_mean_C=float((Tl * mi).sum() / Md),
+                        X_mean=float(((X * mi).sum() / Md - regain) / (1 + regain)), cond_water_g_h=mcond * 3.6e6)
+        # --- 보호·제어
+        comp_t += dt
+        if s is not None and comp and phase == "dry":
+            mx["Tc"] = max(mx["Tc"], s["Tc"]); mx["Tdis"] = max(mx["Tdis"], s["T2"]); mx["Pc"] = max(mx["Pc"], s["Pc"] / 1e5)
+            Tc_ntc = s["Tc"] - 1.0            # 응축기 중간 굽힘 NTC
+            if Tc_ntc >= 66: aux = True
+            elif Tc_ntc <= 62: aux = False
+            trip = None
+            if s["T2"] >= 105: trip = "토출 105 C"
+            elif s["Pc"] >= 26e5: trip = "고압 26 bar"
+            elif Ta_in >= 70: trip = "드럼 입구 70 C"
+            if trip and comp_t >= 180:
+                comp, comp_t = False, 0.0; trips.append((round(t / 60, 1), trip))
+        elif not comp and phase == "dry" and comp_t >= 180 and Ta_in < 62:
+            comp, comp_t = True, 0.0; s = None
+        # --- 수분 전극
+        if phase == "dry":
+            i = rng.choice(nl, p=mi / Md)
+            contacts.append((t, X[i] > Xend_db + Xend_tol))
+            while contacts and contacts[0][0] < t - 120:
+                contacts.pop(0)
+            if t > 600 and not any(c[1] for c in contacts):
+                phase, t_cool = "cool", t
+            if t >= tmax:
+                phase, t_cool = "cool", t; trips.append((round(t / 60, 1), "최대 시간"))
+        elif t - t_cool >= 180:
+            break
+        if trace and int(t) % 60 == 0:
+            log.append(dict(t=t / 60, Tin=Ta_in, Tout=T_out, Xm=float((X * mi).sum() / Md), Xmax=float(X.max()),
+                            Te=s["Te"] if s and comp and phase == "dry" else None, Tc=s["Tc"] if s and comp and phase == "dry" else None,
+                            Tdis=s["T2"] if s and comp and phase == "dry" else None, W=Wel, SH=s["SH"] if s and comp and phase == "dry" else None,
+                            SC=s["SC"] if s and comp and phase == "dry" else None, cond_gh=mcond * 3600, aux=aux,
+                            Mev=s["M"]["evap"] * 1000 if s else None, Mco=s["M"]["cond"] * 1000 if s else None))
+        if verbose and int(t) % 600 == 0:
+            print(name, round(t / 60), round(Ta_in, 1), round(float((X * mi).sum() / Md), 3), s and round(s["Tc"], 1), round(time.time() - t0), flush=True)
+        t += dt
+    wr = (Md * (X0 * (1 + regain) + regain)) - (X * mi).sum()
+    Xc = (X - regain) / (1 + regain)
+    Xmean = float(((X * mi).sum() / Md - regain) / (1 + regain))
+    res = dict(name=name, load_kg=load, time_min=round(t / 60, 1), energy_kWh=round(E / 3.6e6, 3),
+               kWh_per_kg=round(E / 3.6e6 / load, 3), water_removed_kg=round(float(wr), 2), condensate_kg=round(water, 2),
+               Cw_pct=round(100 * water / max(wr, 1e-6), 1), SMER=round(float(wr) / (E / 3.6e6), 2),
+               final_moist_mean_pct=round(100 * Xmean, 2), final_moist_max_pct=round(100 * float(Xc.max()), 2),
+               final_moist_min_pct=round(100 * float(Xc.min()), 2),
+               max_drum_in_C=round(mx["Tin"], 1), max_duct_air_C=round(mx.get("Tduct", 0.0), 1), max_cloth_C=round(mx["Tcl"], 1), max_Tc_C=round(mx["Tc"], 1),
+               max_Tdis_C=round(mx["Tdis"], 1), max_Pc_bar=round(mx["Pc"], 2), airflow_m3h=round(Q * 3600, 0), fan_W=round(P_fan, 1),
+               trips=trips, wall_s=round(time.time() - t0), audit_kWh={k: round(v / 3.6e6, 3) for k, v in AUD.items()},
+               final_moist_p95_pct=round(100 * float(np.percentile(Xc, 95)), 2), lumps_over_3pct=int((Xc > 0.03).sum()),
+               hz_mean=round(float(np.mean(hz_log)), 1) if INV and hz_log else None, hz_min=round(float(min(hz_log)), 1) if INV and hz_log else None)
+    return (res, log) if trace else res

@@ -1,0 +1,175 @@
+{
+ "static_clash": [],
+ "rotation": {
+  "clashes": [],
+  "drum_gaps": {
+   "lint_housing": 4.0,
+   "moisture_bars": 4.4,
+   "capillary_tube": 4.6,
+   "lint_filter": 7.0,
+   "hp_module_upper": 8.1,
+   "pipe_liquid": 9.4,
+   "pipe_discharge": 11.2,
+   "roller_axle_1": 11.9
+  },
+  "fan_gaps": {
+   "fan_scroll_housing": 2.8,
+   "fan_inlet_gasket": 5.8,
+   "hp_module_lower": 8.8,
+   "module_seal_gasket": 13.1,
+   "hp_module_upper": 14.3
+  }
+ },
+ "sweep": [
+  {
+   "step": 1,
+   "title": "바닥판과 조절 다리",
+   "moving": 5,
+   "collisions": []
+  },
+  {
+   "step": 2,
+   "title": "히트펌프 모듈 아래 하우징 (PP-T20 사출)",
+   "moving": 2,
+   "collisions": []
+  },
+  {
+   "step": 3,
+   "title": "압축기 (방진고무 위, 어큐뮬레이터 일체)",
+   "moving": 5,
+   "collisions": []
+  },
+  {
+   "step": 4,
+   "title": "증발기·응축기 (모듈에 위에서 내려 꽂음)",
+   "moving": 2,
+   "collisions": []
+  },
+  {
+   "step": 5,
+   "title": "모듈 위 덮개 (배관 꼭지가 덮개 구멍을 지나감)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 7,
+   "title": "드럼 모터와 받침",
+   "moving": 3,
+   "collisions": []
+  },
+  {
+   "step": 8,
+   "title": "아이들러 브래킷 (앞에서 모터 축에 끼워 밀어 넣음)",
+   "moving": 2,
+   "collisions": []
+  },
+  {
+   "step": 9,
+   "title": "송풍기 (작업대에서 하우징·임펠러·BLDC 모터 조립 후 위에서)",
+   "moving": 4,
+   "collisions": []
+  },
+  {
+   "step": 10,
+   "title": "보조 응축기와 냉각팬 (오른쪽 뒤 구석)",
+   "moving": 3,
+   "collisions": []
+  },
+  {
+   "step": 11,
+   "title": "응축수 섬프·펌프와 전기함",
+   "moving": 5,
+   "collisions": []
+  },
+  {
+   "step": 12,
+   "title": "왼쪽 옆판",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 13,
+   "title": "오른쪽 옆판",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 14,
+   "title": "뒤 칸막이 묶음 (베어링 하우징·펠트, 위에서)",
+   "moving": 4,
+   "collisions": []
+  },
+  {
+   "step": 15,
+   "title": "뒤 덕트·환형 플레넘 (뒤에서)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 16,
+   "title": "드럼 묶음 (앞에서 밀어 축을 베어링에)",
+   "moving": 5,
+   "collisions": []
+  },
+  {
+   "step": 17,
+   "title": "축 뒤에 스냅링 (뒤 덕트 가운데 구멍으로, 플라이어)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 19,
+   "title": "앞 칸막이 묶음 (롤러·린트 하우징·물통 하우징·수분 전극)",
+   "moving": 10,
+   "collisions": []
+  },
+  {
+   "step": 20,
+   "title": "앞판 묶음 (경첩·조작부)",
+   "moving": 4,
+   "collisions": []
+  },
+  {
+   "step": 21,
+   "title": "린트필터 (도어 입구 아래 슬롯에 위에서)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 22,
+   "title": "물통 서랍 (앞에서)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 23,
+   "title": "플린스 필터 카세트 (앞 아래 덮개 겸)",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 24,
+   "title": "문 묶음",
+   "moving": 4,
+   "collisions": []
+  },
+  {
+   "step": 25,
+   "title": "경첩 핀",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 26,
+   "title": "뒤판",
+   "moving": 1,
+   "collisions": []
+  },
+  {
+   "step": 27,
+   "title": "윗판",
+   "moving": 1,
+   "collisions": []
+  }
+ ]
+}

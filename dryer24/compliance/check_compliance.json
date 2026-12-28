@@ -1,0 +1,54 @@
+{
+ "KR QA 모델 B안": {
+  "R": 290,
+  "grade": 3,
+  "cut_for_2": "13 %",
+  "cut_for_1": "21 %"
+ },
+ "KR 설계 sim2 단열 후": {
+  "R": 350,
+  "grade": 3,
+  "cut_for_2": "28 %",
+  "cut_for_1": "34 %"
+ },
+ "EU_repair": {
+  "good": 9.71,
+  "bad": 8.84,
+  "bad_with_door_fixed": 9.22,
+  "limits": "A > 9.00, B 7.00~9.00"
+ },
+ "R290 120 g vs 140 g": {
+  "dehum_change_pct": [
+   -5.6,
+   -2.2,
+   -1.8,
+   -6.9,
+   -2.7,
+   -3.6
+  ],
+  "SH_K": [
+   9.4,
+   15.8
+  ]
+ },
+ "R290 130 g vs 140 g": {
+  "dehum_change_pct": [
+   -2.2,
+   -1.1,
+   -0.5,
+   -3.0,
+   -0.7,
+   -1.2
+  ],
+  "SH_K": [
+   8.1,
+   13.8
+  ]
+ },
+ "standby_W": {
+  "networked": 0.75,
+  "networked_limit": 2.0,
+  "off": 0.24,
+  "off_limit_EU_from_2027_05_09": 0.3
+ }
+}

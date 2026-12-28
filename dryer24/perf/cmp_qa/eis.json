@@ -1,0 +1,222 @@
+[
+ {
+  "name": "10kg 140g eisNone",
+  "load": 10.0,
+  "charge_g": 140,
+  "eis": null,
+  "time_min": 289.2,
+  "energy_kWh": 2.452,
+  "max_drum_in_C": 40.5,
+  "final_moist": -2.28,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.117,
+   "leak_lat": 0.444,
+   "cabinet": 0.128,
+   "duct": 0.25,
+   "aux": 0.398,
+   "shell": 0.12,
+   "cloth_lat": 4.341,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "5kg 140g eisNone",
+  "load": 5.0,
+  "charge_g": 140,
+  "eis": null,
+  "time_min": 162.7,
+  "energy_kWh": 1.368,
+  "max_drum_in_C": 40.5,
+  "final_moist": -2.79,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.075,
+   "leak_lat": 0.225,
+   "cabinet": 0.08,
+   "duct": 0.139,
+   "aux": 0.22,
+   "shell": 0.067,
+   "cloth_lat": 2.188,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "10kg 114g eisNone",
+  "load": 10.0,
+  "charge_g": 114,
+  "eis": null,
+  "time_min": 303.5,
+  "energy_kWh": 2.516,
+  "max_drum_in_C": 38.6,
+  "final_moist": -2.35,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.099,
+   "leak_lat": 0.408,
+   "cabinet": 0.108,
+   "duct": 0.236,
+   "aux": 0.414,
+   "shell": 0.121,
+   "cloth_lat": 4.346,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "5kg 114g eisNone",
+  "load": 5.0,
+  "charge_g": 114,
+  "eis": null,
+  "time_min": 166.9,
+  "energy_kWh": 1.376,
+  "max_drum_in_C": 38.6,
+  "final_moist": -2.47,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.063,
+   "leak_lat": 0.203,
+   "cabinet": 0.067,
+   "duct": 0.129,
+   "aux": 0.225,
+   "shell": 0.066,
+   "cloth_lat": 2.177,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "10kg 140g eis0.66",
+  "load": 10.0,
+  "charge_g": 140,
+  "eis": 0.66,
+  "time_min": 289.2,
+  "energy_kWh": 2.552,
+  "max_drum_in_C": 41.3,
+  "final_moist": -2.78,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.129,
+   "leak_lat": 0.466,
+   "cabinet": 0.141,
+   "duct": 0.261,
+   "aux": 0.412,
+   "shell": 0.128,
+   "cloth_lat": 4.375,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "5kg 140g eis0.66",
+  "load": 5.0,
+  "charge_g": 140,
+  "eis": 0.66,
+  "time_min": 159.6,
+  "energy_kWh": 1.398,
+  "max_drum_in_C": 41.4,
+  "final_moist": -2.77,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.079,
+   "leak_lat": 0.234,
+   "cabinet": 0.085,
+   "duct": 0.142,
+   "aux": 0.224,
+   "shell": 0.07,
+   "cloth_lat": 2.187,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "10kg 114g eis0.66",
+  "load": 10.0,
+  "charge_g": 114,
+  "eis": 0.66,
+  "time_min": 289.8,
+  "energy_kWh": 2.506,
+  "max_drum_in_C": 39.4,
+  "final_moist": -1.55,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.103,
+   "leak_lat": 0.419,
+   "cabinet": 0.113,
+   "duct": 0.237,
+   "aux": 0.414,
+   "shell": 0.124,
+   "cloth_lat": 4.292,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "5kg 114g eis0.66",
+  "load": 5.0,
+  "charge_g": 114,
+  "eis": 0.66,
+  "time_min": 166.9,
+  "energy_kWh": 1.433,
+  "max_drum_in_C": 39.4,
+  "final_moist": -2.97,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.07,
+   "leak_lat": 0.214,
+   "cabinet": 0.075,
+   "duct": 0.135,
+   "aux": 0.235,
+   "shell": 0.071,
+   "cloth_lat": 2.194,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "10kg 114g eis0.62",
+  "load": 10.0,
+  "charge_g": 114,
+  "eis": 0.62,
+  "time_min": 289.2,
+  "energy_kWh": 2.643,
+  "max_drum_in_C": 40.5,
+  "final_moist": -2.33,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.118,
+   "leak_lat": 0.447,
+   "cabinet": 0.129,
+   "duct": 0.252,
+   "aux": 0.436,
+   "shell": 0.135,
+   "cloth_lat": 4.344,
+   "cond_water_lat": 0.0
+  }
+ },
+ {
+  "name": "5kg 114g eis0.62",
+  "load": 5.0,
+  "charge_g": 114,
+  "eis": 0.62,
+  "time_min": 162.7,
+  "energy_kWh": 1.473,
+  "max_drum_in_C": 40.5,
+  "final_moist": -2.81,
+  "hz_mean": 56.3,
+  "fan_W": 101.8,
+  "audit": {
+   "leak_sens": 0.075,
+   "leak_lat": 0.226,
+   "cabinet": 0.081,
+   "duct": 0.139,
+   "aux": 0.241,
+   "shell": 0.075,
+   "cloth_lat": 2.189,
+   "cond_water_lat": 0.0
+  }
+ }
+]

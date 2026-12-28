@@ -1,0 +1,6 @@
+SH=0 LAT=0: sd_before 5.000000e+00 sd_low 2.019648e-02 sd_after -5.489779e-10 cmp_end 4.527307e-01 
+SH=1 LAT=0: sd_before 5.000000e+00 sd_low 2.019648e-02 sd_after -5.489452e-10 cmp_end 1.499948e+01 
+SH=2 LAT=0: sd_before 2.294094e-09 sd_low 1.698539e-04 sd_after 1.701946e-09 cmp_end 1.299990e+01 
+SH=0 LAT=1: sd_before 5.000000e+00 sd_low 2.003167e-02 sd_after 4.390454e-10 cmp_end 4.529312e-01 
+SH=1 LAT=1: sd_before 5.000000e+00 sd_low 2.003167e-02 sd_after 4.390454e-10 cmp_end 1.499948e+01 
+SH=2 LAT=1: sd_before 2.294094e-09 sd_low 1.698539e-04 sd_after 6.962830e-10 cmp_end 1.425093e+01 

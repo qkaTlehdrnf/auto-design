@@ -1,0 +1,28 @@
+partdown 2
+part "저온 링크 고리 304개" {
+  material "S2-glass epoxy" (density: 0.002 g/mm3)
+  color "#e8d36a"
+  made by layup
+  // why: 저온 상자를 상온 요람에 당겨 매달면서 열이 덜 새게 한다. 개수와 자리는 응력 해석과 같다. 단면은 큰 것 7 x 40, 작은 것 5.5 x 33 두 가닥(r4.4)
+  let eye = formula(r, is: slot(from: [-774, 0], to: [-654, 0], width: 2 * r))
+  sketch big_plan on xz(3510 + 20) { big = eye(29) - eye(22) }
+  big = extrude(big_plan, 40, down: true)
+  bigs = repeat(big, count: 40, by: [0, 180, 0])
+  sketch small_plan on xz(3510 + 16.5) { small = repeat(eye(20.5) - eye(15), at: [[0, 124], [0, 597], [0, 694], [0, -124], [0, -597], [0, -694]]) }
+  small = extrude(small_plan, 33, down: true)
+  smalls = repeat(small, count: 40, by: [0, 180, 0])
+  // 코일 끝 반원의 고리: 한쪽 끝에 큰 것 6개, 작은 것 6개
+  let up = 341 * sin(50 deg)
+  let out = 3648 + 341 * cos(50 deg)
+  sketch end_big_plan on xz(out + 20) { big = repeat(eye(29) - eye(22), at: [[0, 360 + up], [0, 360 - up], [0, up - 360], [0, -up - 360]]) }
+  end_big = extrude(end_big_plan, 40, down: true)
+  sketch end_small_plan on xz(3648 + 152 + 16.5) { small = repeat(eye(20.5) - eye(15), at: [[0, 541], [0, 179], [0, -179], [0, -541]]) }
+  end_small = extrude(end_small_plan, 33, down: true)
+  sketch tip_small_plan on xz(3885 + 16.5) { small = repeat(eye(20.5) - eye(15), at: [[0, 360], [0, -360]]) }
+  tip_small = extrude(tip_small_plan, 33, down: true)
+  sketch tip_plan on xy(360 - 20) { tip = move(eye(29) - eye(22), by: [0, -3989]) }
+  tip_big = extrude(tip_plan, 40)
+  tip_low = mirror(tip_big, across: xy)
+  nose_side = mirror(end_big + end_small + tip_small + tip_big + tip_low, across: xz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

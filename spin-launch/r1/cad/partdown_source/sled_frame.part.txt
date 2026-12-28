@@ -1,0 +1,87 @@
+partdown 2
+part "썰매 요람 (닫힌 고리)" {
+  material "Ti-6Al-4V"
+  color "#8fa3b0"
+  made by machine then weld
+  // why: 두께와 리브 모양은 응력 해석 r1 최종 치수(2026-12-24 14:47 UTC)
+  param strap_t: length = 3.3 in 2..12 "띠 두께"
+  param rib_t: length = 11 in 4..20 "리브 두께"
+  param front_t: length = 6 in 3..15 "코일 앞판 두께"
+  param back_t: length = 5 in 3..15 "코일 뒤판 두께"
+  param web_t: length = 5 in 3..15 "칸막이 두께"
+  // why: 발사체를 앞으로 놓아 무게중심(대략값)을 자석 힘 중심에 맞춘다
+  param ahead: length = 1440 in 0..2000 "발사체 앞쪽 이동"
+  let r_in = 405
+  let back_x = -614 + back_t
+  let mid_z = r_in + strap_t / 2
+
+  // 코일을 직접 받는 상자: 앞판, 뒤판, 가운데와 위아래 막음
+  sketch case_plan on xz(4000) {
+    skin = rect(705 + front_t + back_x, 1394, center: [(back_x - 705 - front_t) / 2, 0])
+    room_top = rect(91, 684, center: [-659.5, 348])
+    room_low = rect(91, 684, center: [-659.5, -348])
+    box = skin - room_top - room_low
+  }
+  case = extrude(case_plan, 8000, down: true)
+  sketch end_plan on xz(4000) { ends = rect(705 + front_t + back_x, 1394, center: [(back_x - 705 - front_t) / 2, 0]) }
+  tail_end = extrude(end_plan, 20, down: true)
+  nose_end = repeat(tail_end, count: 2, by: [0, 7980, 0])
+  // 코일 긴 다리 안쪽을 받치는 칸막이
+  sketch web_plan on xz(3800) { webs = repeat(rect(93, web_t, center: [-659.5, 0]), at: [[0, 121 + web_t / 2], [0, 599 - web_t / 2], [0, -121 - web_t / 2], [0, -599 + web_t / 2]]) }
+  webs = extrude(web_plan, 7600, down: true)
+
+  // why: 발사체가 바깥(+X)으로 미는 힘을 띠의 인장으로 코일 상자에 넘긴다
+  sketch strap_plan on xz(3350) {
+    outer_u = circle(r: r_in + strap_t) + rect(609, 2 * (r_in + strap_t), center: [-304.5, 0])
+    inner_u = circle(r: r_in) + rect(700, 2 * r_in, center: [-350, 0])
+    band = outer_u - inner_u
+  }
+  strap = extrude(strap_plan, 7240, down: true)
+
+  // 뒤쪽 리브: 코일 상자의 굽힘을 받는다. 바깥쪽 반원에는 리브가 없다
+  sketch rib_plan on xz(3960) {
+    back_beam = polygon([[-611, -mid_z], [-150, -mid_z], [-310, -382], [-430, -330], [-430, 330], [-310, 382], [-150, mid_z], [-611, mid_z]])
+    wing_top = polygon([[-611, mid_z], [-90, mid_z], [-90, 423], [-250, 438], [-530, 697], [-555, 727], [-711, 727], [-711, 695], [-611, 695]])
+    wing_low = polygon([[-611, -mid_z], [-90, -mid_z], [-90, -423], [-250, -438], [-530, -697], [-555, -727], [-711, -727], [-711, -695], [-611, -695]])
+    web = back_beam + wing_top + wing_low
+  }
+  first_rib = extrude(rib_plan, rib_t, both: true)
+  all_ribs = repeat(first_rib, count: 45, by: [0, 180, 0])
+  // 리브 안쪽 모서리 플랜지
+  sketch flange_plan on yz(-431) { flanges = repeat(rect(51, 660), at: row(from: [-3960, 0], to: [3960, 0], count: 45)) }
+  flanges = extrude(flange_plan, 7)
+  // 띠 바깥면의 낮은 고리 리브 (띠가 있는 구간만)
+  sketch ring_plan on xz(3240) {
+    hoop = circle(r: r_in + strap_t + 25) - circle(r: mid_z)
+    arc = hoop & rect(1000, 2000, center: [410, 0])
+  }
+  first_ring = extrude(ring_plan, rib_t, both: true)
+  all_rings = repeat(first_ring, count: 40, by: [0, 180, 0])
+  // 코일 상자 안의 짧은 칸막이 판
+  let dia_low = [[-706, 124], [-613, 124], [-613, 246], [-629, 216], [-660, 189], [-690, 216], [-706, 216]]
+  sketch dia_plan on xz(3780) {
+    a = polygon(dia_low)
+    b = move(mirror(polygon(dia_low), across: x), by: [0, 720])
+    c = mirror(a, across: x)
+    d = mirror(b, across: x)
+    all = a + b + c + d
+  }
+  first_dia = extrude(dia_plan, rib_t, both: true)
+  all_dias = repeat(first_dia, count: 43, by: [0, 180, 0])
+
+  // 저속 바퀴 다리와 받침
+  sketch saddle_plan on xz(3240 + 8) { saddle = rect(515, 270, center: [48.5, -335]) - circle(r: r_in + strap_t / 2) }
+  tail_saddle = extrude(saddle_plan, 16, down: true)
+  nose_saddle = repeat(tail_saddle, count: 2, by: [0, 6480, 0])
+  sketch leg_out_plan on yz(290) { legs = repeat(rect(200, 385, center: [0, -582.5], corner: 30), at: [[-3240, 0], [3240, 0]]) }
+  legs_out = extrude(leg_out_plan, 16)
+  sketch leg_in_plan on yz(-209) { legs = repeat(rect(200, 325, center: [0, -612.5], corner: 30), at: [[-3240, 0], [3240, 0]]) }
+  legs_in = extrude(leg_in_plan, 16)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat = place(origin: [0, ahead, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame travel = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame wheel_1 = place(origin: [250, -3240, -735], z: [0, 0, 1])
+  frame wheel_2 = place(origin: [250, 3240, -735], z: [0, 0, 1])
+  frame wheel_3 = place(origin: [-250, -3240, -735], z: [0, 0, 1])
+  frame wheel_4 = place(origin: [-250, 3240, -735], z: [0, 0, 1])
+}

@@ -1,0 +1,700 @@
+[
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "면 7 kg 정상",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 162.1,
+  "energy_kWh": 1.707,
+  "final_moist_pct": -1.3,
+  "tank_L": 3.57,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.3,
+  "max_dis_C": 78.3,
+  "max_cloth_C": 36.2,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 47.6,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 61.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.1,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    154.1,
+    "CONFIRM"
+   ],
+   [
+    159.1,
+    "COOL"
+   ],
+   [
+    162.1,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "다림질 7 kg (12 %)",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 131.3,
+  "energy_kWh": 1.386,
+  "final_moist_pct": 9.8,
+  "tank_L": 2.93,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.3,
+  "max_dis_C": 78.3,
+  "max_cloth_C": 34.9,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 48.2,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 61.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.4,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    123.3,
+    "CONFIRM"
+   ],
+   [
+    128.3,
+    "COOL"
+   ],
+   [
+    131.3,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "섬세 3 kg (드럼 입구 55 C 상한)",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 76.7,
+  "energy_kWh": 0.733,
+  "final_moist_pct": 0.3,
+  "tank_L": 1.52,
+  "compressor_starts": 1,
+  "max_drum_in_C": 50.3,
+  "max_dis_C": 73.5,
+  "max_cloth_C": 35.3,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 45.0,
+  "hz_mean": 45.0,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 57.8,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.4,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    71.2,
+    "CONFIRM"
+   ],
+   [
+    73.7,
+    "COOL"
+   ],
+   [
+    76.7,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "물통 3 L 남은 채 시작, 만수 정지 후 60분에 비움",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 162.1,
+  "energy_kWh": 1.707,
+  "final_moist_pct": -1.3,
+  "tank_L": 2.07,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.3,
+  "max_dis_C": 78.3,
+  "max_cloth_C": 36.2,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 47.6,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 61.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.1,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    154.1,
+    "CONFIRM"
+   ],
+   [
+    159.1,
+    "COOL"
+   ],
+   [
+    162.1,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "문 열림 30~35분",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 168.6,
+  "energy_kWh": 1.718,
+  "final_moist_pct": -1.3,
+  "tank_L": 3.58,
+  "compressor_starts": 2,
+  "max_drum_in_C": 51.3,
+  "max_dis_C": 77.1,
+  "max_cloth_C": 36.2,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 47.7,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 60.0,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.3,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    30.0,
+    "PAUSE_DOOR"
+   ],
+   [
+    35.0,
+    "RUN"
+   ],
+   [
+    160.6,
+    "CONFIRM"
+   ],
+   [
+    165.6,
+    "COOL"
+   ],
+   [
+    168.6,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": 4.0,
+  "hz_max_capped": 43.7,
+  "name": "필터 막힘 80% + 보조팬 고장",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 1,
+  "time_min": 229.9,
+  "energy_kWh": 2.252,
+  "final_moist_pct": -1.1,
+  "tank_L": 3.46,
+  "compressor_starts": 9,
+  "max_drum_in_C": 57.4,
+  "max_dis_C": 84.6,
+  "max_cloth_C": 39.0,
+  "first_comp_s": 4.0,
+  "hz_min": 35.0,
+  "hz_max": 55.0,
+  "hz_mean": 37.1,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 8,
+  "max_Tc_C": 66.8,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.2,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    221.9,
+    "CONFIRM"
+   ],
+   [
+    226.9,
+    "COOL"
+   ],
+   [
+    229.9,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": 4.0,
+  "hz_max_capped": 54.0,
+  "name": "팬 최대 3,600 rpm 붙음 (설계 보수 어림)",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 1,
+  "time_min": 211.5,
+  "energy_kWh": 2.119,
+  "final_moist_pct": -1.1,
+  "tank_L": 3.58,
+  "compressor_starts": 1,
+  "max_drum_in_C": 56.6,
+  "max_dis_C": 84.6,
+  "max_cloth_C": 38.6,
+  "first_comp_s": 4.0,
+  "hz_min": 35.0,
+  "hz_max": 55.0,
+  "hz_mean": 37.0,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 66.4,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.2,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    203.5,
+    "CONFIRM"
+   ],
+   [
+    208.5,
+    "COOL"
+   ],
+   [
+    211.5,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "드럼 입구 NTC 50분에 단선",
+  "end_state": "FAULT",
+  "error": 1,
+  "err_detail": 10,
+  "warn_filter": 0,
+  "time_min": 50.0,
+  "energy_kWh": 0.55,
+  "final_moist_pct": 42.0,
+  "tank_L": 1.11,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.3,
+  "max_dis_C": 78.3,
+  "max_cloth_C": 33.6,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 53.1,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 61.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 10.3,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    50.0,
+    "FAULT"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 0,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "고압 스위치 접점 고장(열림)",
+  "end_state": "FAULT",
+  "error": 2,
+  "err_detail": 35,
+  "warn_filter": 0,
+  "time_min": 10.0,
+  "energy_kWh": 0.046,
+  "final_moist_pct": 59.7,
+  "tank_L": 0.0,
+  "compressor_starts": 0,
+  "max_drum_in_C": 22.6,
+  "max_dis_C": 0,
+  "max_cloth_C": 21.9,
+  "first_comp_s": null,
+  "hz_min": null,
+  "hz_max": null,
+  "hz_mean": null,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 0,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 10.3,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    10.0,
+    "FAULT"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "화재: 드럼 출구 95 C (40분)",
+  "end_state": "FAULT",
+  "error": 4,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 40.0,
+  "energy_kWh": 0.443,
+  "final_moist_pct": 46.0,
+  "tank_L": 0.88,
+  "compressor_starts": 1,
+  "max_drum_in_C": 51.8,
+  "max_dis_C": 77.0,
+  "max_cloth_C": 32.8,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 54.8,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 59.9,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 10.3,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    40.0,
+    "FAULT"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "차고 실내 40 C (SW 고압 제한·자동 재기동)",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 144.6,
+  "energy_kWh": 1.408,
+  "final_moist_pct": -1.6,
+  "tank_L": 3.26,
+  "compressor_starts": 1,
+  "max_drum_in_C": 57.7,
+  "max_dis_C": 78.9,
+  "max_cloth_C": 44.2,
+  "first_comp_s": 4.0,
+  "hz_min": 35.0,
+  "hz_max": 42.5,
+  "hz_mean": 37.2,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 64.4,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.4,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    136.6,
+    "CONFIRM"
+   ],
+   [
+    141.6,
+    "COOL"
+   ],
+   [
+    144.6,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "열대 실내 43 C",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 146.7,
+  "energy_kWh": 1.388,
+  "final_moist_pct": -1.5,
+  "tank_L": 3.32,
+  "compressor_starts": 1,
+  "max_drum_in_C": 58.6,
+  "max_dis_C": 79.1,
+  "max_cloth_C": 45.8,
+  "first_comp_s": 4.0,
+  "hz_min": 35.0,
+  "hz_max": 37.7,
+  "hz_mean": 35.2,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 65.0,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.2,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    138.7,
+    "CONFIRM"
+   ],
+   [
+    143.7,
+    "COOL"
+   ],
+   [
+    146.7,
+    "DONE"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "IPM 팬 고장, 실내 35 C",
+  "end_state": "FAULT",
+  "error": 5,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 7.6,
+  "energy_kWh": 0.074,
+  "final_moist_pct": 57.1,
+  "tank_L": 0.17,
+  "compressor_starts": 1,
+  "max_drum_in_C": 52.0,
+  "max_dis_C": 76.8,
+  "max_cloth_C": 35.2,
+  "first_comp_s": 4.0,
+  "hz_min": 35.0,
+  "hz_max": 54.0,
+  "hz_mean": 40.9,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 60.3,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 6.7,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    7.6,
+    "FAULT"
+   ]
+  ]
+ },
+ {
+  "warn_lint_start": 0,
+  "blow_only": 0,
+  "comp_starts_any": 1,
+  "warn_sponge": 0,
+  "warn_filter_min": null,
+  "hz_max_capped": null,
+  "name": "문 열림 30~35분 후 재개 (기동 분리)",
+  "end_state": "DONE",
+  "error": 0,
+  "err_detail": 0,
+  "warn_filter": 0,
+  "time_min": 168.6,
+  "energy_kWh": 1.718,
+  "final_moist_pct": -1.3,
+  "tank_L": 3.58,
+  "compressor_starts": 2,
+  "max_drum_in_C": 51.3,
+  "max_dis_C": 77.1,
+  "max_cloth_C": 36.2,
+  "first_comp_s": 4.0,
+  "hz_min": 36.0,
+  "hz_max": 55.0,
+  "hz_mean": 47.7,
+  "time_in_skip_band_s": 0.0,
+  "simultaneous_starts": 0,
+  "soft_hp_trips": 0,
+  "max_Tc_C": 60.0,
+  "log_counts": {
+   "soft": 0
+  },
+  "reverse_share_pct": 11.3,
+  "events": [
+   [
+    0.0,
+    "RUN"
+   ],
+   [
+    30.0,
+    "PAUSE_DOOR"
+   ],
+   [
+    35.0,
+    "RUN"
+   ],
+   [
+    160.6,
+    "CONFIRM"
+   ],
+   [
+    165.6,
+    "COOL"
+   ],
+   [
+    168.6,
+    "DONE"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "name": "10kg aux_nat 0.004",
+  "time_min": 316.2,
+  "energy_kWh": 2.336,
+  "max_Pc_bar": 14.9,
+  "condensate_kg": 5.55
+ },
+ {
+  "name": "10kg aux_nat 0.013",
+  "time_min": 336.4,
+  "energy_kWh": 2.389,
+  "max_Pc_bar": 13.93,
+  "condensate_kg": 5.62
+ },
+ {
+  "name": "5kg aux_nat 0.004",
+  "time_min": 186.5,
+  "energy_kWh": 1.372,
+  "max_Pc_bar": 14.91,
+  "condensate_kg": 2.89
+ },
+ {
+  "name": "5kg aux_nat 0.013",
+  "time_min": 195.0,
+  "energy_kWh": 1.375,
+  "max_Pc_bar": 13.93,
+  "condensate_kg": 2.9
+ }
+]

@@ -1,0 +1,13 @@
+partdown 2
+part "썰매 초전도 권선" {
+  material "REBCO winding pack" (density: 0.0083 g/mm3)
+  mass 782000 g
+  color "#b8733a"
+  bought
+  // rough: 24개 회로를 한 덩어리로 그림. 3개 회로가 앞끝에서 1 m 짧은 것과 작은 간격 기울임은 그리지 않음
+  // why: 긴 다리 Z 30..119와 601..688, X -903..-816이 자기력과 응력 계산의 자리다
+  sketch plan on yz(-903) { track = slot(from: [-3648, 360], to: [3648, 360], width: 656) - slot(from: [-3648, 360], to: [3648, 360], width: 484) }
+  winding = extrude(plan, 87)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

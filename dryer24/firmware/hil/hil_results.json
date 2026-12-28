@@ -1,0 +1,50 @@
+[
+ {
+  "Q_m3h": 109,
+  "load_kg": 4.0,
+  "state": "DONE",
+  "time_min": 69.4,
+  "final_X": 0.032,
+  "energy_kWh": 2.64,
+  "max_heater_out_C": 84.3,
+  "exhaust_cycles": 0,
+  "vent_warnings": 0,
+  "highlimit_trips": 0
+ },
+ {
+  "Q_m3h": 89,
+  "load_kg": 4.0,
+  "state": "DONE",
+  "time_min": 70.5,
+  "final_X": 0.031,
+  "energy_kWh": 2.68,
+  "max_heater_out_C": 98.3,
+  "exhaust_cycles": 0,
+  "vent_warnings": 0,
+  "highlimit_trips": 0
+ },
+ {
+  "Q_m3h": 109,
+  "load_kg": 1.5,
+  "state": "DONE",
+  "time_min": 30.6,
+  "final_X": 0.022,
+  "energy_kWh": 1.05,
+  "max_heater_out_C": 84.3,
+  "exhaust_cycles": 0,
+  "vent_warnings": 0,
+  "highlimit_trips": 0
+ },
+ {
+  "Q_m3h": 40,
+  "load_kg": 4.0,
+  "state": "DONE",
+  "time_min": 155.0,
+  "final_X": 0.059,
+  "energy_kWh": 2.96,
+  "max_heater_out_C": 110.5,
+  "exhaust_cycles": 0,
+  "vent_warnings": 449,
+  "highlimit_trips": 0
+ }
+]

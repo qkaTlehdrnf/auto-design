@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자전거 ABS 래치 재설계</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering test report shown to a colleague, finding first
+   IDEA a lab bench test sheet: the release filmed in slow motion, then the numbers that back it
+   PICTURE the side-section release animation, large, with the four key figures beside it
+   COLOUR white, ink #0b0b10, signal green #00a862 band behind the figures, mist #eafaf2; night #07130d
+   TYPE Space Grotesk 500/700 for figures + Noto Sans KR for text
+   LAYOUT laptop: title across, video left 60% with figures column right; phone: title, video, figures in 2x2 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#4a4f57,#a9bdb1);--green:#00a862;--mist:light-dark(#eafaf2,#0e2419);--rule:light-dark(#d9dee3,#21392c);--panel:light-dark(#ffffff,#0b1c13);--red:light-dark(#c62828,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(30px,4.2vw,48px)/1.12 "Space Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font:700 clamp(22px,2.6vw,30px)/1.2 "Noto Sans KR",sans-serif;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h3{font:700 17px/1.35 "Noto Sans KR",sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;color:var(--mute);max-width:72ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);margin-top:20px;align-items:stretch}
+.vid{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.vid video,.vid img{display:block;width:100%;height:auto;background:#fff}
+.cap{font-size:14px;color:var(--mute);padding:10px 14px;margin:0}
+.figs{background:var(--green);color:#fff;border-radius:10px;padding:clamp(16px,2vw,24px);display:grid;grid-template-columns:1fr;gap:14px;align-content:start}
+.fig1{border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:12px}
+.fig1:last-child{border-bottom:0;padding-bottom:0}
+.num{font:700 clamp(30px,3.4vw,42px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.num small{font-size:.5em;font-weight:500;margin-left:4px}
+.lab{font-size:14px;line-height:1.45;margin-top:4px}
+.mist{background:var(--mist)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px);align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.card img{display:block;width:100%;height:auto;background:#fff}
+.card .cap{border-top:1px solid var(--rule)}
+ol.flow{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:10px}
+ol.flow li{counter-increment:f;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;align-items:start}
+ol.flow li::before{content:counter(f);font:700 15px/1 "Space Grotesk",sans-serif;background:var(--ink);color:var(--bg);border-radius:50%;width:1.9em;height:1.9em;display:grid;place-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--green);font-weight:700;white-space:nowrap}
+.warn{color:var(--red);font-weight:700;white-space:nowrap}
+.note{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px;flex-wrap:nowrap;margin-top:18px;padding-bottom:4px}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:14px}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--green);outline:none}
+code{font-size:14px;overflow-wrap:anywhere}
+ul.files{margin:0;padding-left:1.1em}
+ul.files li{margin-bottom:4px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig1{border-bottom:0;padding-bottom:0}}
+@media(max-width:720px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);text-align:left;color:var(--mute);font-weight:500}}
+@media(prefers-reduced-motion:reduce){video{display:none}.still{display:block!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>새 래치는 케이블 800 N을 붙잡고 있다가, 2 N으로 건드리면 3.5 ms 만에 풉니다</h1>
+  <p class="lede">자전거 간이 ABS의 래치(케이블 고정점을 붙잡았다 놓는 부분)를 다시 설계했습니다. 지난번 검증에서 나온 문제, 즉 2단 레버 응력 약 300 MPa와 앵커를 잡을 수 없던 2단 롤러 위치를 고쳤고, 그림과 수치는 모두 실제 CAD 치수로 돌린 시뮬레이션 결과입니다. 2026년 12월 6일.</p>
+  <div class="hero">
+   <div class="vid">
+    <video src="img/latch_release.mp4" autoplay muted loop playsinline poster="img/latch_latched.png" aria-label="래치가 풀리는 옆 단면 동작 시뮬레이션"></video>
+    <img class="still" src="img/latch_released.png" alt="풀린 상태 옆 단면" style="display:none">
+    <p class="cap">옆 단면 동작 시뮬레이션 (실제 치수, 시간은 늘려서 보여 줌). 보라색 트리거 핀이 파란 1단 레버를 0.6 mm 들어 올리면, 빨간 2단 레버가 들리며 초록 앵커가 4 mm 풀려 나갑니다.</p>
+   </div>
+   <div class="figs" aria-label="핵심 수치">
+    <div class="fig1"><div class="num">2.0<small>N</small></div><div class="lab">풀 때 필요한 방아쇠 힘. 케이블이 0 N이든 800 N이든 ±15% 안에서 거의 같음</div></div>
+    <div class="fig1"><div class="num">3.5<small>ms</small></div><div class="lab">방아쇠 후 앵커가 4 mm 풀려 나가는 시간 (목표 10 ms 이내)</div></div>
+    <div class="fig1"><div class="num">56<small>MPa</small></div><div class="lab">2단 레버 응력 (이전 설계 약 300 MPa)</div></div>
+    <div class="fig1"><div class="num">0.21<small>mm</small></div><div class="lab">공차가 가장 나쁘게 겹쳐도 남는 풀림 여유. 0보다 크면 반드시 풀림</div></div>
+   </div>
+  </div>
+  <nav class="scroll" aria-label="목차">
+   <a href="#how">어떻게 잡고 푸나</a><a href="#force">방아쇠 힘과 공차</a><a href="#stress">응력 해석</a><a href="#bike">자전거 전체 시뮬레이션</a><a href="#todo">남은 일</a><a href="#files">파일</a>
+  </nav>
+ </div>
+</header>
+
+<section class="band mist" id="how">
+ <div class="wrap two">
+  <div>
+   <h2>케이블 힘은 거의 전부 피벗 핀이 받고, 방아쇠에는 아주 조금만 남깁니다</h2>
+   <p>롤러 두 개로 힘을 두 번 줄이는 2단 롤러 방아쇠입니다. 핵심은 각 단에서 힘이 지나는 선을 피벗 바로 옆으로 보내는 것입니다.</p>
+   <ol class="flow">
+    <li><div><h3>앵커 톱니가 2단 롤러를 밉니다</h3>케이블 800 N이 앵커를 +X로 당기고, 앵커 위의 수직 톱니면이 2단 롤러(니들 베어링, 외경 10 mm)를 밉니다.</div></li>
+    <li><div><h3>2단 레버는 당겨지는 막대입니다</h3>롤러 축에서 피벗까지 15 mm짜리 인장 링크라서 800 N은 대부분 피벗 핀(d5)과 그 옆 리브 2장이 받습니다. 힘선이 피벗보다 0.5 mm 아래로 지나서 레버를 들어 올리려는 회전력 400 N·mm만 남습니다.</div></li>
+    <li><div><h3>위로 선 꼬리를 1단 롤러가 받칩니다</h3>그 회전력을 10.5 mm 위의 꼬리에서 1단 롤러(683ZZ 볼 베어링)가 38 N으로 받칩니다. 이 힘선은 1단 피벗을 정확히 지나서(사점), 케이블이 세게 당겨져도 1단 레버를 돌리지 않습니다.</div></li>
+    <li><div><h3>트리거 핀이 1단 레버를 0.6 mm 들면 풀립니다</h3>1단 롤러가 꼬리 모서리(걸림량 0.5 mm)를 넘어가면 꼬리가 롤러를 스스로 밀어 올리고, 2단 레버가 27° 들리며 앵커가 4 mm 풀립니다. 시뮬레이션에서 걸림은 없었습니다.</div></li>
+   </ol>
+  </div>
+  <div style="display:grid;gap:16px">
+   <div class="card"><img src="img/latch_3d_iso.png" alt="새 래치 부품 3D 그림"><p class="cap">새 래치 3D (하우징 생략). 초록 앵커와 톱니, 빨간 2단 레버(양쪽 판과 꼬리), 노란 롤러, 파란 1단 레버, 보라 트리거 핀, 회색 정지 나사.</p></div>
+   <div class="three" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="card"><img src="img/latch_latched.png" alt="잠긴 상태 옆 단면"><p class="cap">잠긴 상태</p></div>
+    <div class="card"><img src="img/latch_released.png" alt="풀린 상태 옆 단면"><p class="cap">풀린 상태 (앵커 4 mm 이동)</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="force">
+ <div class="wrap">
+  <h2>방아쇠 힘은 브레이크 세기에 거의 안 변하고, 공차가 나빠도 반드시 풀립니다</h2>
+  <p>CMU 공차 누적 스킬(tolerance-stackup)로 두 가지 핵심 치수를 확인했습니다. 2단의 풀림 여유는 0보다 커야 반드시 풀리고, 1단 사점 오차는 작을수록 방아쇠 힘이 케이블 장력에 덜 흔들립니다.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>확인한 치수</th><th class="n">설계값</th><th class="n">최악 조합</th><th class="n">통계적 범위 (3σ)</th><th>판정</th><th>가장 큰 원인</th></tr></thead>
+   <tbody>
+    <tr><td>2단 풀림 여유 (힘선과 피벗의 거리)</td><td class="n">0.50 mm</td><td class="n">0.21 ~ 0.79 mm</td><td class="n">0.39 ~ 0.61 mm</td><td class="ok">항상 풀림</td><td>톱니 면 직각도 (±0.3°)</td></tr>
+    <tr><td>1단 사점 오차</td><td class="n">0 mm</td><td class="n">±0.12 mm</td><td class="n">±0.07 mm</td><td class="ok">방아쇠 힘 ±15%</td><td>정지 나사 조정 (조립 때 맞춤)</td></tr>
+   </tbody>
+  </table></div>
+  <div class="two" style="margin-top:20px">
+   <div class="card"><img src="img/trigger_force.png" alt="케이블 장력에 따른 방아쇠 힘"><p class="cap">케이블 장력에 따른 방아쇠 힘. 사점 오차가 3σ 끝에 있어도 800 N에서 1.7~2.3 N.</p></div>
+   <div class="card"><img src="img/release_angles.png" alt="풀림 중 레버 각도"><p class="cap">앵커가 4 mm 가는 동안 두 레버의 각도. 위쪽 하우징과는 최소 5.5 mm 떨어져 있음.</p></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+   <div class="card"><img src="img/stack_e2_contrib.png" alt="2단 풀림 여유 공차 기여도"><p class="cap">2단 풀림 여유: 어떤 공차가 얼마나 기여하나</p></div>
+   <div class="card"><img src="img/stack_e2_hist.png" alt="2단 풀림 여유 분포"><p class="cap">2단 풀림 여유 분포 (20만 번 몬테카를로)</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band mist" id="stress">
+ <div class="wrap">
+  <h2>응력: 2단 레버가 300 MPa에서 56 MPa로 내려갔고, 모든 부품에 여유가 있습니다</h2>
+  <p>CMU 응력 해석 스킬(quick-fea)로 요소 크기를 두 번 바꿔 돌려서 결과가 수렴하는지 확인했습니다. 표의 응력은 구멍 모서리 같은 국부 최대값 대신, 수렴하는 상위 1% 값입니다.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>부품</th><th>하중</th><th class="n">응력 (상위 1%)</th><th class="n">처짐</th><th>재료 가정</th><th class="n">안전율</th></tr></thead>
+   <tbody><tr><td data-l="부품">2단 레버</td><td data-l="하중">롤러 축에 800 N (+X), 피벗과 꼬리 고정</td><td class="n" data-l="응력">56 MPa (요소 0.8 mm: 58)</td><td class="n" data-l="처짐">2.9 µm</td><td data-l="재료">합금강 4140 담금질 (항복 약 650 MPa)</td><td class="n ok" data-l="안전율">11.7</td></tr><tr><td data-l="부품">앵커 + 톱니</td><td data-l="하중">톱니 면에 800 N (-X), 배럴 자리 고정</td><td class="n" data-l="응력">196 MPa (요소 0.8 mm: 190)</td><td class="n" data-l="처짐">26.4 µm</td><td data-l="재료">침탄 경화강 심부 (항복 약 600 MPa)</td><td class="n ok" data-l="안전율">3.1</td></tr><tr><td data-l="부품">1단 레버</td><td data-l="하중">롤러 축에 38 N (-X), 피벗 고정</td><td class="n" data-l="응력">7 MPa</td><td class="n" data-l="처짐">0.3 µm</td><td data-l="재료">합금강 (항복 약 650 MPa)</td><td class="n ok" data-l="안전율">97.5</td></tr></tbody>
+  </table></div>
+  <p class="note" style="margin-top:8px">손계산으로 본 나머지: 2단 피벗 핀 d5 굽힘 약 104 MPa(경화 핀이면 안전율 6 이상), 하우징 리브(알루미늄 6061) 약 89 MPa(안전율 3.1), 톱니와 롤러 접촉 압력 약 910 MPa라서 앵커는 침탄 경화강이 필요합니다. 앵커의 상위 1% 응력은 톱니 뿌리의 날카로운 안쪽 모서리에서 나오므로, 반경 1 mm 필릿을 넣으면 더 내려갑니다. 앵커 그림의 빨간 점은 고정면 경계의 계산상 특이점이라 실제 응력이 아닙니다. 1단 레버는 응력이 7 MPa로 매우 낮아 요소 크기 한 번만 돌렸습니다.</p>
+  <div class="three" style="margin-top:16px"><div class="card"><img src="img/fea_sear2.png" alt="2단 레버 응력 분포"><p class="cap">2단 레버 응력 분포 (롤러 축에 800 N (+X), 피벗과 꼬리 고정)</p></div><div class="card"><img src="img/fea_anchor.png" alt="앵커 + 톱니 응력 분포"><p class="cap">앵커 + 톱니 응력 분포 (톱니 면에 800 N (-X), 배럴 자리 고정)</p></div><div class="card"><img src="img/fea_sear1.png" alt="1단 레버 응력 분포"><p class="cap">1단 레버 응력 분포 (롤러 축에 38 N (-X), 피벗 고정)</p></div></div>
+ </div>
+</section>
+
+<section class="band" id="bike">
+ <div class="wrap">
+  <h2>자전거 전체 시뮬레이션에서도 새 래치는 이전과 같은 결과입니다</h2>
+  <p>기존 3D 감지기 시뮬레이션(MuJoCo, 플라이휠과 램프 실제 형상)에 새 래치의 레버 위치, 트리거 핀 길이, 풀리는 각도를 넣고 뒷바퀴 제동을 다시 돌렸습니다. 방아쇠 힘을 ±15% 바꿔도 결과는 거의 같았고, 마른 노면 보통 제동(뒤 40, 60 N·m)과 정지 상태에서는 한 번도 잘못 풀리지 않았습니다.</p>
+  <div class="two">
+   <div class="card"><img src="img/sim3d_distance.png" alt="노면별 정지 거리"><p class="cap">25 km/h에서 정지 거리. 뒷바퀴 ABS는 바퀴가 굴러서 미끄러지지 않는 대신 잠긴 채 미끄러질 때보다 거리가 조금 깁니다 (지난번과 같은 결론).</p></div>
+   <div class="card"><img src="img/sim3d_trace.png" alt="젖은 노면 속도 기록"><p class="cap">젖은 노면 예: 장치가 없으면 0.1초 만에 바퀴가 잠기지만, 새 래치는 잠기기 직전마다 풀었다 다시 잡습니다.</p></div>
+  </div>
+  <div class="scroll" style="margin-top:16px"><table class="stack">
+   <thead><tr><th>노면, 브레이크 (N·m)</th><th class="n">장치 없음: 잠긴 시간</th><th class="n">이전 래치: 최장 잠김</th><th class="n">새 래치: 최장 잠김</th><th class="n">새 래치: 풀린 횟수</th></tr></thead>
+   <tbody><tr><td data-l="노면">마른, 뒤 200</td><td class="n" data-l="장치 없음">2.03 s</td><td class="n" data-l="이전 래치">0.00 s</td><td class="n" data-l="새 래치">0.00 s</td><td class="n" data-l="풀린 횟수">17</td></tr><tr><td data-l="노면">젖은, 뒤 150</td><td class="n" data-l="장치 없음">2.73 s</td><td class="n" data-l="이전 래치">0.07 s</td><td class="n" data-l="새 래치">0.11 s</td><td class="n" data-l="풀린 횟수">19</td></tr><tr><td data-l="노면">자갈, 뒤 150</td><td class="n" data-l="장치 없음">3.81 s</td><td class="n" data-l="이전 래치">0.12 s</td><td class="n" data-l="새 래치">0.29 s</td><td class="n" data-l="풀린 횟수">32</td></tr><tr><td data-l="노면">빙판, 뒤 150</td><td class="n" data-l="장치 없음">9.20 s</td><td class="n" data-l="이전 래치">0.88 s</td><td class="n" data-l="새 래치">1.07 s</td><td class="n" data-l="풀린 횟수">101</td></tr><tr><td data-l="노면">젖은, 뒤 150 + 앞 60</td><td class="n" data-l="장치 없음">1.75 s</td><td class="n" data-l="이전 래치">0.09 s</td><td class="n" data-l="새 래치">0.14 s</td><td class="n" data-l="풀린 횟수">14</td></tr><tr><td data-l="노면">마른, 뒤 150 + 앞 150</td><td class="n" data-l="장치 없음">1.15 s</td><td class="n" data-l="이전 래치">0.09 s</td><td class="n" data-l="새 래치">0.06 s</td><td class="n" data-l="풀린 횟수">16</td></tr></tbody>
+  </table></div>
+  <p class="note" style="margin-top:8px">자갈과 빙판에서는 새 래치의 최장 잠김이 이전보다 조금 깁니다(자갈 0.12 → 0.29초, 빙판 0.88 → 1.07초). 풀리려면 플라이휠이 조금 더 올라가야 해서입니다. 트리거 핀 아래 틈을 0.3에서 0.2 mm로 줄여 다시 돌려 보니 자갈은 0.21초로 줄었고(오작동 없음), 빙판은 1.08초로 그대로였습니다.</p>
+ </div>
+</section>
+
+<section class="band mist" id="todo">
+ <div class="wrap two">
+  <div>
+   <h2>남은 일</h2>
+   <ol class="flow">
+    <li><div><h3>재장전(다시 잡기) 동작</h3>풀린 앵커를 다시 밀어 넣고 롤러가 톱니 앞으로 떨어지는 동작은 아직 시뮬레이션하지 않았습니다. 기존 재장전 캠과 이어 붙여야 합니다.</div></li>
+    <li><div><h3>베어링 카탈로그 확인</h3>2단 롤러는 정적 정격 1.6 kN 이상(안전율 2), 1단 683ZZ는 0.1 kN 이상이면 됩니다. 구매 전에 제조사 값을 확인해야 합니다.</div></li>
+    <li><div><h3>레버 스프링 형상</h3>1단 레버를 누르는 비틀림 스프링(예압 18 N·mm)과 2단 복귀 스프링은 계산에만 넣었고 CAD에는 아직 없습니다.</div></li>
+   </ol>
+  </div>
+  <div id="files">
+   <h2>파일</h2>
+   <ul class="files">
+    <li>CAD 원본: <code>bike-abs/cad/build_cad.py</code>, 래치 치수 한곳: <code>bike-abs/cad/latch_geom.py</code></li>
+    <li>조립체와 부품 STEP/STL: <code>bike-abs/cad/</code>, 묶음 <code>bike-abs/bike_abs_cad.zip</code></li>
+    <li>래치 시뮬레이션: <code>bike-abs/latch/latch_sim.py</code> (힘, 동작, 영상), 공차 표 <code>stack_e1.csv</code>, <code>stack_e2.csv</code></li>
+    <li>응력 해석: <code>bike-abs/latch/fea/run_fea.sh</code></li>
+    <li>자전거 전체: <code>bike-abs/sim3d/latch_v2_check.py</code></li>
+    <li>고치기 전 파일: <code>bike-abs/backup_2026-12-06/</code></li>
+   </ul>
+   <p class="note" style="margin-top:10px">해석 도구는 CMU Barati Farimani 연구실의 공개 스킬(MIT 라이선스) 중 quick-fea, tolerance-stackup, machine-element-sizing을 썼습니다.</p>
+  </div>
+ </div>
+</section>
+</body>
+</html>

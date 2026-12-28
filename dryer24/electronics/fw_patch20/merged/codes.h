@@ -1,0 +1,158 @@
+// 자동 생성: service/codes/gen_codes.py <- codes.csv. 손으로 고치지 말 것
+#pragma once
+#include <stdint.h>
+enum { C_OK = 0,
+  C_FILTER = 1,   // H01 보풀 필터 막힘 (운전 끝 식힘 송풍의 회전수가 공장 기준보다 8 % 넘게 높은 것이 3번 이어짐)
+  C_TANK = 2,   // H02 물통이 가득 참
+  C_DOOR = 3,   // H03 문이 열려 있음 (살짝 열린 것 포함: 걸쇠 열림·홀 닫힘은 일시정지, 잠기지 않음)
+  C_COIL = 4,   // H04 바닥 스펀지나 열교환기에 보풀이 쌓임 (응축 온도 제한이 5번 이어져 끝난 때도). 또는 H01 이나 H09 경고 뒤에도 회전수가 높은 운전이 3번 이어짐 (횟수 잠정. 필터를 뺀 기록은 쓰지 않음)
+  C_HOT_ROOM = 5,   // H05 시작할 때부터 실내 35 °C 초과
+  C_VENT = 6,   // H06 운전 중 실내가 35 °C 를 넘음 (환기 부족)
+  C_TIMEOUT = 7,   // H07 최대 운전 시간까지 다 마르지 않음 (문·물통 정지 제외, 시간 건조 제외)
+  C_NO_FILTER = 8,   // H08 보풀 필터가 없음
+  C_BLOW_ONLY = 9,   // H09 막힘이 심함 (식힘 송풍 끝 1분의 회전수가 공장 기준보다 15 % 넘게 높고, 다음 시작 처음 60초에 다시 재어도 높음). 가열하지 않고 송풍만. 시작 때 재어 풀림 문턱 아래면 바로 가열. 시작 문턱은 시험으로 정함
+  C_DOOR_CHECK = 60,   // H60 문이 닫혔는지 확인하지 못함 (홀 센서가 닫힘에 붙어 열림을 못 본 때 포함)
+  C_COLD_ROOM = 61,   // H61 시작할 때 온도 센서 하나라도 5 °C 미만이거나, 추위 뒤 펌프 확인에서 물을 못 옮기거나, 첫 30분 안에 바닥 물받이 수위가 높음 (펌프가 아직 얼어 있음). 센서는 정상
+  C_NTC_AIR_IN = 10,   // E10 드럼 입구 공기 온도 센서 고장
+  C_NTC_AIR_OUT = 11,   // E11 드럼 출구 공기 온도 센서 고장
+  C_NTC_FIRE = 12,   // E12 화재 감지 온도 센서 고장
+  C_NTC_EVAP_IN = 13,   // E13 증발기 입구 관 온도 센서 고장
+  C_NTC_SUCTION = 14,   // E14 흡입관 온도 센서 고장
+  C_NTC_COND = 15,   // E15 응축 관 온도 센서 고장
+  C_NTC_DISCHARGE = 16,   // E16 토출관 온도 센서 고장
+  C_NTC_AMB = 17,   // E17 실내 온도 센서 고장
+  C_NTC_IPM = 18,   // E18 구동 소자 온도 센서 고장. 대기 중 값이 없으면 시작을 거부 (방이 5 °C 미만이면 H61 이 먼저)
+  C_MOIST = 19,   // E19 수분 전극의 선이나 커넥터 끊김. 시작할 때와 운전 중 10분마다 확인 (QA 12-27 KST). 자동 코스는 시작을 거부하고 운전 중이면 식힘 뒤 끝냄. 시간 건조만 허용하고 한 번에 최대 150분, 섬세 코스 60분 (QA 잠정). 시간 건조 중 끊기면 멈추지 않고 표시만. 오염은 여기에 넣지 않음
+  C_PUMP_OPEN = 20,   // E20 배수 펌프 단선
+  C_PUMP_JAM = 21,   // E21 배수 펌프가 물을 못 옮김. 바닥 물받이 수위가 5초 넘게 높아 압축기를 끄고, 펌프를 60초 더 돌려도 높음 (대기 중이면 펌프를 한 번 돌린 뒤에도 높음). 추위로 막힌 뒤 첫 30분이면 H61, H61 로 두 번 이어 멈추면 E21
+  C_BELT = 22,   // E22 드럼 벨트가 끊어짐 (모터는 도는데 드럼 회전이 안 보임. 한도는 3초와 정속 펄스 간격의 3.5배 가운데 긴 쪽, 방향 전환 뒤 약 5초는 세지 않음, QA 잠정)
+  C_DRUM_JAM = 23,   // E23 드럼이 걸림 (운전 중이면 드럼 회전이 3초 넘게 안 보이고 모터가 걸림)
+  C_DRUM_MOTOR = 24,   // E24 드럼 모터가 돌지 않음
+  C_BLOWER = 25,   // E25 송풍기가 돌지 않음 (운전 중이면 식힐 바람이 없어 모두 바로 끔)
+  C_IPM_FAN = 26,   // E26 방열판 팬 고장
+  C_AUX_FAN = 27,   // E27 보조 팬 고장
+  C_FLOAT = 28,   // E28 물 높이 플로트 걸림
+  C_DOOR_SENSOR = 29,   // E29 운전 중 "걸쇠 닫힘·홀 열림" 이 2초 넘음, 또는 한 채널이 여닫음 3번 동안 열림을 못 봄 (첫 번째는 H60). 걸쇠 열림·홀 닫힘은 문이 살짝 열린 것이라 H03
+  C_COMP_NOSTART = 30,   // E30 압축기가 돌지 않음
+  C_LEAK = 31,   // E31 냉매 부족 의심. 냉매 판정은 T20 마개 안 서비스 버튼을 함께 쓴 자가 점검에서만 함 (버튼 조합만으로는 안 돎). 뜨면 압축기 즉시 정지, 드럼과 주 송풍기 정지, 보조 팬은 최대로 계속 (QA 12-27 KST). 전원을 다시 넣어도 이어짐을 전장이 확인할 것
+  C_CAPILLARY = 32,   // E32 냉매 관 막힘 의심
+  C_DIS_OVERHEAT = 34,   // E34 토출관 과열이 여러 번 일어남
+  C_HP_OPEN = 35,   // E35 운전 중 고압 스위치가 작동해 열림 (수동 복귀 필요)
+  C_HP_WIRING = 36,   // E36 압축기가 돈 기록 없이 처음부터 고압 스위치가 열려 있음 (스위치·배선)
+  C_COMP_STOPS = 37,   // E37 압축기가 이유를 모르게 (과전류, 탈조, 구동 칩 재시작) 한 운전에 5번 멈춤. 회전 잃음, 느린 과부하, 기동 실패, 순간 과전류는 2번째 멈추면 바로 (다시 시도는 한 번뿐, QA 확정) (QA 잠정, 12-27 KST). 가열을 끝내고 식힘 송풍 뒤 끝냄. 1~2번째 운전은 잠그지 않음. 3번 운전 연속이면 (E39·E49 도 함께 셈) 가열만 잠금: 전원을 껐다 켜도 안 풀리고, 시작하면 압축기 없이 식힘·송풍만 돌며 E37 을 계속 보임. 서비스 모드에서만 풂 (서버·키 없음). 전원 끊김으로 설명되는 멈춤은 H38
+  C_POWER_UNSTABLE = 38,   // H38 짧은 전원 끊김이나 전압 저하로 압축기가 한 운전에 10번 넘게 멈춤 (QA 잠정). 가열을 끝내고 식힘 송풍 뒤 끝냄. 고장으로 세지 않음
+  C_COMP_TRIP = 39,   // E39 하드웨어 과전류 차단이 압축기 전원을 끊고 붙듦 (QA 12-27 KST). 다시 시도하지 않고 가열을 끝내 식힘 뒤 멈춤. 본체 시작 버튼을 누를 때만 풀리고 예약·원격·자가 점검으로는 안 풀림. E39 로 끝난 운전이 2번 연속이거나, E37·E49 와 섞여 3번 연속이면 E37 과 같은 가열 잠금 (사이에 정상 운전이 있으면 다시 셈). 몸통 밖 보호기는 없음. 번호는 서비스가 정함, 펌웨어 대기
+  C_LINE = 40,   // E40 전원 전압이 범위를 벗어남 (90~264 V)
+  C_IPM = 41,   // E41 구동 소자 고장
+  C_IPM_HOT = 42,   // E42 구동 소자 과열 (105 °C 초과)
+  C_REED = 43,   // E43 필터 감지 스위치 고장
+  C_SAFE_CIRCUIT = 44,   // E44 시작 전 안전 차단 회로 점검이 어긋나거나 확인하지 못함 (문 두 채널은 서로 같음)
+  C_FIRE_TEST = 45,   // E45 화재 비교기 자가 시험 실패 (화재 온도 센서 값은 정상)
+  C_SAFE_LOST = 46,   // E46 전기가 들어와 있는데 운전 중 안전 차단 전원 15 V 를 잃거나 두 MCU 통신이 끊김 (0.3초 넘는 정전은 고장이 아니라 대기로 감: app_events.csv, QA 12-27 KST. 화재 조건은 E50)
+  C_DRUM_HALL = 47,   // E47 드럼 회전 감지 고장. 모터와 벨트는 정상인데 홀 신호가 없거나, 신호 간격이 예상의 2배 (±30 %, 자석 하나 빠짐). 1배 ±35 % 는 정상
+  C_PRESSURE = 48,   // E48 대기압 센서 고장 (응답 없음, 60~108 kPa 밖, 또는 값이 굳음). 풍량은 마지막 정상값으로 계속
+  C_SHELL_HOT = 49,   // E49 압축기 몸통 온도가 하드웨어 차단 문턱 115 ±3 °C 를 넘어 압축기 전원을 끊음 (QA 12-27 KST). 다시 시도하지 않고 가열을 끝내 식힘 뒤 멈춤. 더운 방 안내로 가리지 않음. 몸통이 80 °C 아래로 식은 뒤 본체 시작 버튼으로만 풀림. 그 전에 누르면 거절하고 E49 유지, 횟수에 넣지 않음 (3초 동안 온도계 그림과 지금 몸통 온도, 그 뒤 E49). 2번 연속이거나 E37·E39 와 섞여 3번 연속이면 E37 과 같은 가열 잠금 (사이에 정상 운전이 있으면 다시 셈). 펌웨어 대기
+  C_FIRE = 50,   // E50 화재 정지 (잠김): 드럼 출구 90 °C 초과, 화재 비교기 작동, 또는 15 V 를 잃을 때나 직전 10초 안에 화재·드럼 출구 센서가 85 °C 이상이거나 화재 센서 단선
+  C_NTC_SHELL = 51,   // E51 압축기 몸통 온도 센서 단선, 단락, 또는 몸통에서 떨어진 것으로 의심 (토출관보다 훨씬 낮게 읽힘. 압축기가 20분 넘게 이어 돈 뒤 토출관보다 40 K 넘게 낮을 때, QA 잠정). 까닭 1 단선, 2 단락, 3 떨어짐을 기록에 남김 (QA 12-27 KST). 하드웨어가 압축기를 끄는 쪽으로 동작. 시작 전이면 시작 거부, 운전 중이면 식힘 뒤 멈춤. 센서를 고치면 풀림. 펌웨어 대기
+  C_COMP_SWITCH = 52,   // E52 압축기 전원을 끊는 스위치 (P-FET 2) 단락. 차단 0.2초 뒤에도 압축기 15 V 가 살아 있음 (QA 12-27 KST). 전체 차단으로 끊고 한 번에 바로 잠금 (QA 확정). 잠긴 동안 송풍·식힘만. E44 와 나눈 까닭: 이미 과전류나 과열이 난 뒤라 다시 시작을 권하면 안 되고 냄새·연기 문장이 필요. 펌웨어 대기
+  C_LOCK_BLANK = 53,   // E53 가열 잠금 기록이 비었거나 두 벌이 서로 다름. 보수 기판은 빈 채로 출고하므로 새 기판에서는 풀기 전까지 정상 (QA 확정 12-27 KST). 제품은 안전 쪽으로 가열을 잠금. 고객 화면에도 이 번호가 나옴 (E37 로 보이면 압축기 부품을 싣고 헛방문, QA). 대기 중 error 0 + 53. 잠깐 쓰던 E76 은 거둠 (70번대는 고객 화면에 못 냄)
+  C_POWER_HOT = 63,   // H63 정전으로 멈출 때 드럼 출구가 50 °C 를 넘었음. 식힘 없이 멈춰 빨래에 열이 남음 (기름 묻은 빨래는 스스로 데워질 수 있음, QA 12-27 KST). 문을 열면 사라짐
+  C_PREHEAT_BAN = 70,   // E70 압축기 예열 금지가 켜짐 (E31 뒤, 모듈 교체, 주 기판이나 조작 기판을 바꾸면 새것·중고와 상관없이 항상)
+  C_CAL_DIFF = 71,   // E71 주 기판과 조작 기판의 풍량 계수·회전수 기준 또는 제품 일련번호가 다름
+  C_CAL_NONE = 72,   // E72 공장 풍량 계수가 없음 (두 기판 교체, 송풍기 교체, 사본 깨짐), 또는 조작 기판에서 되살린 계수가 잰 풍량 어림과 안 맞음 (정상 운전 3번 뒤부터, 다시 잴 때까지 공장 계수를 계속 씀). 정상인데 뜨는 경우 약 1.2 % (전장 모형). 회전수 기준을 다시 재면 표시는 사라지고 기록만 남음
+  C_BLOWER_ASK = 73,   // E73 송풍기 특성 기록이 공장 때보다 10 % 넘게 갑자기 달라짐 (제어에는 안 씀)
+  C_DISCHARGE = 74,   // E74 운전 끝 방전 시험이 연속 3번 실패
+  C_COIL_SERVICE = 75,   // E75 최근 90회의 최저 회전수가 기준보다 4 % 이상 높음 (코일·스펀지 점검)
+  C_NTC = 10 };   // 10 + 센서 번호
+
+typedef struct { uint8_t num; const char* show; const char* ko; const char* en; } CodeText;
+static const CodeText CODE_TEXT[] = {
+  { 1, "H01", "보풀 필터를 비워 주세요", "Clean the lint filter" },
+  { 2, "H02", "물통을 비워 주세요", "Empty the water tank" },
+  { 3, "H03", "문을 닫아 주세요", "Close the door" },
+  { 4, "H04", "바닥 필터를 청소하고, 보풀 필터도 비워 주세요", "Clean the lower filter and empty the lint filter" },
+  { 5, "H05", "방이 더워 천천히 말립니다", "Room is hot. Drying slowly" },
+  { 6, "H06", "방이 더워졌습니다. 환기해 주세요", "Room is heating up. Open a door" },
+  { 7, "H07", "덜 말랐습니다. 필터 확인, 양 줄이기", "Still damp. Check filter, reduce load" },
+  { 8, "H08", "보풀 필터를 끼워 주세요", "Insert the lint filter" },
+  { 9, "H09", "보풀 필터를 비우세요. 그래도 나오면 바닥 필터를 청소하세요", "Empty the lint filter. If it repeats, clean the lower filter" },
+  { 60, "H60", "문을 활짝 열었다 닫아 주세요", "Open the door fully and close it" },
+  { 61, "H61", "너무 추워 시작 못 함. 5 °C 이상에서 쓰고 물통의 얼음을 확인하세요", "Too cold to start. Use above 5 °C (41 °F). Check the water tank for ice" },
+  { 10, "E10", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 11, "E11", "서비스에 연락해 주세요", "Contact service" },
+  { 12, "E12", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 13, "E13", "서비스에 연락해 주세요", "Contact service" },
+  { 14, "E14", "서비스에 연락해 주세요", "Contact service" },
+  { 15, "E15", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 16, "E16", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 17, "E17", "서비스에 연락해 주세요", "Contact service" },
+  { 18, "E18", "시작할 수 없습니다. 서비스에 연락해 주세요", "Cannot start. Please contact service" },
+  { 19, "E19", "마른 정도를 못 잽니다. 시간 건조만 됩니다", "Cannot sense dryness. Use Timed Dry only" },
+  { 20, "E20", "서비스에 연락해 주세요", "Contact service" },
+  { 21, "E21", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 22, "E22", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 23, "E23", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 24, "E24", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 25, "E25", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 26, "E26", "서비스에 연락해 주세요", "Contact service" },
+  { 27, "E27", "서비스에 연락해 주세요", "Contact service" },
+  { 28, "E28", "서비스에 연락해 주세요", "Contact service" },
+  { 29, "E29", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 30, "E30", "서비스에 연락해 주세요", "Contact service" },
+  { 31, "E31", "환기하고 나가서 서비스 연락", "Air the room, get out, call service" },
+  { 32, "E32", "서비스에 연락해 주세요", "Contact service" },
+  { 34, "E34", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 35, "E35", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 36, "E36", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 37, "E37", "가열이 멈춰 끝냈습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Heating stopped. If no smell or smoke, take laundry out" },
+  { 38, "H38", "전원이 불안정합니다. 설명서 H38을 보세요", "Unstable power. See H38 in the manual" },
+  { 39, "E39", "가열이 멈춰 끝냈습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Heating stopped. If no smell or smoke, take laundry out" },
+  { 40, "E40", "서비스에 연락해 주세요", "Contact service" },
+  { 41, "E41", "서비스에 연락해 주세요", "Contact service" },
+  { 42, "E42", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 43, "E43", "서비스에 연락해 주세요", "Contact service" },
+  { 44, "E44", "안전 점검 실패. 다시 해도 같으면 서비스 연락", "Safety check failed. If it repeats, call service" },
+  { 45, "E45", "안전 점검 실패. 다시 해도 같으면 서비스 연락", "Safety check failed. If it repeats, call service" },
+  { 46, "E46", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 47, "E47", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 48, "E48", "서비스에 연락해 주세요", "Contact service" },
+  { 49, "E49", "가열이 멈춰 끝냈습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Heating stopped. If no smell or smoke, take laundry out" },
+  { 50, "E50", "과열로 멈춤. 문을 열지 마세요", "Overheated. Do not open the door" },
+  { 51, "E51", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 52, "E52", "멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no smell or smoke, take laundry out" },
+  { 53, "E53", "가열이 잠겼습니다. 서비스에 연락하세요", "Heating is locked. Call service" },
+  { 63, "H63", "냄새·연기 없으면 빨래를 꺼내 펼치세요", "If no smell or smoke, take laundry out and spread it" },
+  { 70, "E70", "압축기 예열이 꺼져 있습니다. 냉매 누설을 확인하고 입력하세요", "Compressor preheat is off. Check for refrigerant leaks, then confirm" },
+  { 71, "E71", "두 기판의 저장값이 다릅니다. 쓸 값을 고르세요", "Stored values differ between boards. Choose which to use" },
+  { 72, "E72", "풍량 기준을 다시 재세요", "Measure the airflow baseline again" },
+  { 73, "E73", "송풍기 교체 확인", "Check: was the blower replaced?" },
+  { 74, "E74", "방전 경고. 전압을 재고 작업하세요", "Discharge warning. Measure voltage before work" },
+  { 75, "E75", "코일·스펀지 점검", "Check coil and sponge filter" },
+};
+enum { CODE_TEXT_N = 61 };
+
+// 펌웨어 상태 -> 화면 코드 하나. error 1~5 는 안에서만 쓰는 번호이며 화면에 내지 않는다. 0 = 표시 없음, 255 = 표에 없는 조합 (시험에서 불합격)
+// hot: 0 없음, C_HOT_ROOM, C_VENT. fault = ST_FAULT, tank/door = 물통·문 일시정지, lint = 운전 중 warn_lint (운전 끝 알림은 코드 없이 문구만)
+static inline uint8_t code_show(uint8_t error, uint8_t detail, uint8_t fault, uint8_t tank, uint8_t door, uint8_t hot, uint8_t lint, uint8_t blow_only, uint8_t warn_filter, uint8_t warn_sponge) {
+  if (error == 4) return C_FIRE;
+  if (error == 5) return C_IPM_HOT;
+  if (error == 2) { if (detail == C_DIS_OVERHEAT) return hot ? hot : C_DIS_OVERHEAT; return (detail == C_HP_OPEN || detail == C_HP_WIRING) ? detail : 255; }   // 더운 방이면 34 는 기록에만. 35·36 은 가리지 않음
+  if (error == 1) return (detail == C_DOOR_SENSOR || detail == C_NTC_SHELL || detail == C_COMP_SWITCH || detail == C_PUMP_JAM || detail == C_BELT || detail == C_BLOWER || detail == C_DRUM_HALL || detail == C_DRUM_MOTOR || detail == C_DRUM_JAM || detail == C_SAFE_CIRCUIT || detail == C_FIRE_TEST || detail == C_SAFE_LOST || (detail >= 10 && detail <= 18)) ? detail : 255;
+  if (fault) return 255;
+  if (error == 3 && (detail == C_COMP_STOPS || detail == C_POWER_UNSTABLE || detail == C_COMP_TRIP || detail == C_SHELL_HOT || detail == C_COMP_SWITCH || detail == C_MOIST)) return detail;   // 운전을 식힘 뒤 끝냄. 더운 방·물통 안내에 가려지지 않음
+  if (detail == C_POWER_HOT) return C_POWER_HOT;   // 정전 뒤 뜨거운 빨래. 물통·필터 안내보다 먼저, 문을 열면 펌웨어가 지움
+  if (tank) return C_TANK;
+  if (door) return C_DOOR;
+  if (detail == C_DOOR_SENSOR || detail == C_DOOR_CHECK) return C_DOOR_CHECK;   // 대기 중에는 고객 안내, 3번 이어지면 error 1 과 함께 E29
+  if (lint == 2) return C_NO_FILTER;
+  if (blow_only) return C_BLOW_ONLY;
+  if (detail == C_COLD_ROOM) return C_COLD_ROOM;   // 시작 거부. 센서 고장이면 17 이 대신 나옴
+  if (detail == C_NTC_AMB || detail == C_MOIST || detail == C_LOCK_BLANK) return detail;   // 센서 고장은 더운 방 안내보다 먼저
+  if (hot) return hot;
+  if (error == 3) return detail == C_COIL ? C_COIL : C_TIMEOUT;   // 응축 온도 제한 5번 (detail 4) 은 바닥 필터 청소 (QA 12-26)
+  if (error) return 255;
+  if (detail) return 255;
+  if (lint == 1 || warn_filter) return C_FILTER;
+  if (warn_sponge) return C_COIL;
+  return 0;
+}

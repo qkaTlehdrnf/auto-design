@@ -1,0 +1,52 @@
+{
+ "V2_ball_ramp": {
+  "parts": 21,
+  "bbox_mm": [
+   106,
+   74,
+   64
+  ],
+  "mass_g": 415,
+  "clashes": []
+ },
+ "V3_tire_roller": {
+  "parts": 22,
+  "bbox_mm": [
+   94,
+   124,
+   69
+  ],
+  "mass_g": 412,
+  "clashes": []
+ },
+ "V4_hydraulic": {
+  "parts": 7,
+  "bbox_mm": [
+   44,
+   54,
+   24
+  ],
+  "mass_g": 69,
+  "clashes": []
+ },
+ "V5_rim_noodle": {
+  "parts": 7,
+  "bbox_mm": [
+   58,
+   16,
+   18
+  ],
+  "mass_g": 27,
+  "clashes": []
+ },
+ "V6_electronic": {
+  "parts": 10,
+  "bbox_mm": [
+   124,
+   44,
+   26
+  ],
+  "mass_g": 128,
+  "clashes": []
+ }
+}

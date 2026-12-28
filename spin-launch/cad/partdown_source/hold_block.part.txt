@@ -1,0 +1,11 @@
+partdown 2
+part "앞으로 밀림을 막는 블록" {
+  material "Ti-6Al-4V"
+  color "#d9534f"
+  made by machine
+  // why: 링 안에서 비상 제동할 때(최대 3 g) 발사체가 앞으로 밀려 나가지 않게 접힌 꼬리 스커트의 창에 걸린다
+  // rough: 자리만 보이는 단순 블록. 빼는 장치는 설계하지 않음. 75 mm 빼면 발사체가 앞으로 나갈 길이 열린다
+  sketch plan on xz(-45) { block = rect(120, 105, center: [-120, 387.5]) }
+  block = extrude(plan, 90)
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

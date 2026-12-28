@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24인치 건조기 설계</title>
+<meta name="claude:search" content="24인치(폭 600 mm) 배기식 전기 의류 건조기의 제작용 설계 보고서. 돌려 볼 수 있는 3D 모델, 열·풍량 계산, 건조 시뮬레이션, 배선도, 펌웨어 시험 결과, 부품표와 조립·시험 순서를 한 페이지에 담은 엔지니어링 데이터시트 형식.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ecf8);--mut:light-dark(#4a5060,#a7b0c6);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcef,#27304d);--blue:#1240e0;--red:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans KR",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+header{background:var(--blue);color:#fff}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header .w{padding-top:26px;padding-bottom:22px}
+h1{font:600 clamp(30px,5vw,48px)/1.05 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 10px}
+header p{margin:0;max-width:820px;font-size:17px;opacity:.95}
+nav{border-bottom:1px solid var(--line);background:var(--bg)}
+nav .w{display:flex;gap:18px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
+nav a{color:var(--blue);text-decoration:none;font-weight:600;font-size:14px;flex:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+model-viewer{width:100%;height:min(62vh,560px);background:var(--zone);border:1px solid var(--line)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);align-self:start}
+.kv div{background:var(--bg);padding:12px 14px}
+.kv b{display:block;font:600 26px/1.1 "Space Grotesk",sans-serif;color:var(--blue)}
+.kv span{font-size:13px;color:var(--mut)}
+section{padding:26px 0;border-top:1px solid var(--line)}
+h2{font:600 28px/1.15 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 12px}
+h3{font-size:17px;margin:18px 0 6px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.g2,.g4{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--zone);border:1px solid var(--line);padding:8px}
+figure img,figure svg{width:100%;height:auto;display:block;background:#fff}
+figcaption{font-size:13px;color:var(--mut);padding:6px 2px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--zone);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:#1d7a3a;font-weight:600}.bad{color:var(--red);font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--zone);border:1px solid var(--line);padding:6px 10px;font-size:14px}
+.flow i{color:var(--blue);font-style:normal;font-weight:700}
+.warn{border-left:4px solid var(--red);background:light-dark(#fff3f1,#2a1513);padding:12px 14px;margin:12px 0}
+ol li,ul li{margin:4px 0}
+p{max-width:78ch}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="w">
+<h1>24인치 배기식 전기 건조기: 4 kg을 70분에 말리는 제작용 설계</h1>
+<p>폭 600 mm 빌트인 규격, 가정용 220 V 16 A 콘센트 하나로 돌아갑니다. 계산, 시뮬레이션, 간섭 검사, 펌웨어 시험까지 통과했고, 남은 일은 실물 제작과 첫 시운전에서 모델 값을 맞추는 것입니다.</p>
+</div></header>
+<nav><div class="w">
+<a href="#model">3D 모델</a><a href="#how">작동 원리</a><a href="#calc">사양 계산</a><a href="#sim">건조 시뮬레이션</a><a href="#safety">안전 장치</a><a href="#wiring">배선과 펌웨어</a><a href="#bom">부품표</a><a href="#build">제작·시험 순서</a><a href="#limits">한계</a>
+</div></nav>
+<main class="w">
+<div class="hero" id="model">
+<model-viewer src="model.json" camera-controls auto-rotate shadow-intensity="0.6" exposure="1.05" camera-orbit="-35deg 70deg 2.2m" alt="24인치 건조기 3D 조립 모델"></model-viewer>
+<div class="kv">
+<div><b>600×600×850</b><span>외형 mm (24인치 규격)</span></div>
+<div><b>101 L</b><span>드럼 Ø540 × 440 mm</span></div>
+<div><b>4 kg</b><span>정격 건조 용량 (면)</span></div>
+<div><b>70 분</b><span>4 kg, 탈수 후 수분 60% 기준</span></div>
+<div><b>2.7 kWh</b><span>1회 전력량 (모델 추정)</span></div>
+<div><b>11.1 A</b><span>최대 전류, 16 A 회로의 70%</span></div>
+<div><b>47.6 rpm</b><span>드럼 회전수, 임계속도의 83%</span></div>
+<div><b>109 m³/h</b><span>풍량, 정압 101 Pa</span></div>
+<div><b>101종</b><span>세부 부품, 체결부 136개, 조립 검사 전부 통과</span></div>
+<div><b>3중</b><span>과열 보호: 컨트롤러, 하이리밋, 온도퓨즈</span></div>
+</div>
+</div>
+<p style="font-size:13px;color:var(--mut)">모델은 마우스로 돌리고 확대할 수 있습니다. 앞판과 옆판 때문에 속이 안 보이면 아래 절개 렌더를 보세요.</p>
+<div class="g4">
+<figure><img src="img/render_exterior.png" alt="외관"><figcaption>외관</figcaption></figure>
+<figure><img src="img/render_cutaway.png" alt="절개"><figcaption>드럼, 벨트, 린트필터 서랍</figcaption></figure>
+<figure><img src="img/render_rear.png" alt="뒷면"><figcaption>히터 박스, 흡기 플레넘, 베어링</figcaption></figure>
+<figure><img src="img/render_bottom.png" alt="드럼 아래"><figcaption>모터, 송풍기, 린트 덕트, 배기</figcaption></figure>
+</div>
+
+<section id="how"><h2>공기는 뒤 위에서 들어와 앞 아래로 나갑니다</h2>
+<div class="flow"><span>뒤판 위 루버</span><i>→</i><span>히터 2.2 kW (+62 K)</span><i>→</i><span>흡기 플레넘</span><i>→</i><span>드럼 뒤판 구멍 353개</span><i>→</i><span>빨래</span><i>→</i><span>앞 칸막이 그릴</span><i>→</i><span>린트필터 서랍</span><i>→</i><span>송풍기 Ø150</span><i>→</i><span>Ø100 배기 덕트, 실외</span></div>
+<p>모터 하나가 양쪽 축으로 두 가지 일을 합니다. 앞 축은 송풍기 임펠러를 직접 돌리고, 뒤 축의 Ø15 풀리가 폴리V 벨트로 드럼 바깥을 감아 36:1로 감속합니다. 드럼은 뒤쪽 가운데 축(6204 베어링)과 앞쪽 아래 롤러 2개로 받칩니다. 드럼 안 리프터 3개가 빨래를 들어 올렸다 떨어뜨립니다.</p>
+<p>송풍기가 드럼 뒤에서 공기를 빨아내는 흡입식이라 캐비닛 안이 약간 음압이 되고, 린트와 습기가 기계실로 새지 않습니다.</p>
+</section>
+
+<section id="calc"><h2>모터와 히터는 여유가 있고, 전류는 16 A 회로 안에 듭니다</h2>
+<div class="g2">
+<div class="scroll"><table class="stack"><thead><tr><th>항목</th><th>값</th><th>판단 근거</th></tr></thead><tbody>
+<tr><td>드럼 임계속도</td><td class="n">57.6 rpm</td><td>√(g/r), 이 속도면 빨래가 벽에 붙음</td></tr>
+<tr><td>드럼 운전속도</td><td class="n">47.6 rpm</td><td>임계의 83%, 빨래가 떨어지며 섞임</td></tr>
+<tr><td>드럼 필요 토크</td><td class="n">11.7 N·m</td><td>젖은 빨래 6.4 kg 편심 + 마찰</td></tr>
+<tr><td>모터 정격 / 필요 토크</td><td class="n">1.03 / 0.35 N·m</td><td class="ok">여유 2.9배</td></tr>
+<tr><td>모터 축 부하</td><td class="n">73 W</td><td>정격 186 W (1/4 HP)</td></tr>
+<tr><td>벨트</td><td class="n">4PJ 1846</td><td>장력차 43 N, 아이들러 스프링으로 조정</td></tr>
+<tr><td>히터</td><td class="n">22 Ω, 2.2 kW</td><td>공기 온도 +62 K → 출구 약 84 °C</td></tr>
+<tr><td>전체 전류</td><td class="n">11.1 A</td><td class="ok">16 A 연속 한도 12.8 A 이하</td></tr>
+<tr><td>열로 증발 가능량</td><td class="n">1.98 kg/h</td><td>공기 운반 한계 8.9 kg/h보다 작아서 열이 속도를 정함</td></tr>
+<tr><td>드럼 롤러 하중</td><td class="n">약 40 N씩</td><td>608ZZ 정정격 1.37 kN 대비 매우 작음</td></tr>
+</tbody></table></div>
+<figure><img src="img/fan_system.png" alt="팬 곡선과 시스템 곡선"><figcaption>송풍기 곡선과 덕트 저항 곡선의 교점이 운전점입니다. 필터가 막히고 덕트가 4 m가 되면 89 m³/h로 떨어집니다. 임펠러를 처음 Ø180으로 잡았지만 간섭 검사에서 드럼 아래에 안 들어가서 Ø150×60으로 줄였고, 그 값으로 다시 계산했습니다.</figcaption></figure>
+</div>
+</section>
+
+<section id="sim"><h2>4 kg은 70분, 1.5 kg은 31분에 끝나고 정상 운전에선 보호 장치가 한 번도 안 걸립니다</h2>
+<figure><img src="img/sim_dry.png" alt="건조 시뮬레이션"><figcaption>집중질량 모델: 빨래와 드럼의 온도, 수분비, 드럼을 지나는 공기의 열·물질 교환(효과도 0.8), 면 섬유 흡습 곡선. 아래 오른쪽은 배기구가 막힌 고장 상황입니다.</figcaption></figure>
+<div class="scroll"><table class="stack"><thead><tr><th>조건</th><th>시간</th><th>전력량</th><th>히터 출구 최고</th><th>빨래 최고</th><th>결과</th></tr></thead><tbody>
+<tr><td>정상 4 kg</td><td class="n">70.5 분</td><td class="n">2.70 kWh</td><td class="n">84 °C</td><td class="n">39 °C</td><td class="ok">수분 센서로 종료</td></tr>
+<tr><td>린트필터 막힘 (89 m³/h)</td><td class="n">71.7 분</td><td class="n">2.74 kWh</td><td class="n">98 °C</td><td class="n">42 °C</td><td class="ok">정상 종료</td></tr>
+<tr><td>소량 1.5 kg</td><td class="n">30.9 분</td><td class="n">1.08 kWh</td><td class="n">84 °C</td><td class="n">40 °C</td><td class="ok">정상 종료</td></tr>
+<tr><td>추운 베란다 5 °C, 습도 80%</td><td class="n">93.8 분</td><td class="n">3.65 kWh</td><td class="n">67 °C</td><td class="n">32 °C</td><td class="ok">느리지만 종료</td></tr>
+<tr><td>배기구 막힘 (40 m³/h)</td><td class="n">152 분</td><td class="n">3.13 kWh</td><td class="n">112 °C</td><td class="n">41 °C</td><td>컨트롤러가 110 °C에서 히터를 끄고 경고음</td></tr>
+<tr><td>배기 막힘 + SSR 붙음</td><td class="n">141 분</td><td class="n">3.10 kWh</td><td class="n">120 °C</td><td class="n">42 °C</td><td>하이리밋이 대신 끊음</td></tr>
+<tr><td>배기 막힘 + SSR 붙음 + 하이리밋 고장</td><td class="n">-</td><td class="n">-</td><td class="n">152 °C</td><td class="n">24 °C</td><td class="bad">온도퓨즈가 영구 차단 (설계 의도대로)</td></tr>
+</tbody></table></div>
+<p>정상 4 kg 기준 건조 빨래 1 kg당 0.68 kWh입니다. 다만 드럼 안 열·물질 교환 효과도 0.8과 면 흡습 곡선은 가정값이라, 첫 시운전에서 무게와 전력량을 재서 맞춰야 합니다.</p>
+</section>
+
+<section id="safety"><h2>과열 보호는 세 겹이고, 바깥 두 겹은 소프트웨어와 무관합니다</h2>
+<div class="g4">
+<div><h3>1. 컨트롤러</h3><p>히터 출구 NTC가 110 °C면 SSR을 끄고, 4번째부터는 "배기 막힘" 경고음을 냅니다. 배기 62 °C 사이클링도 여기서 합니다.</p></div>
+<div><h3>2. 하이리밋 120 °C</h3><p>히터 박스 위 바이메탈 서모스탯(자동 복귀). SSR이 붙거나 펌웨어가 멈춰도 동작합니다.</p></div>
+<div><h3>3. 온도퓨즈 152 °C</h3><p>하이리밋까지 고장 난 마지막 경우에 영구 차단. 교체해야 다시 켜집니다.</p></div>
+<div><h3>4. 인터록</h3><p>도어 스위치가 전원 전체를 끊고, 모터 릴레이 K1의 두 번째 접점이 히터와 직렬이라 모터가 안 돌면 히터도 못 켭니다.</p></div>
+</div>
+</section>
+
+<section id="wiring"><h2>배선도와 펌웨어</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 470" font-family="Inter, Arial, sans-serif" font-size="13" xmlns:c2pa="http://c2pa.org/manifest">
+  <style>
+    .w{stroke:#111;stroke-width:2;fill:none}.s{stroke:#c0392b;stroke-width:2.5;fill:none}.b{fill:#fff;stroke:#111;stroke-width:1.6}
+    .r{fill:#ffe9e6;stroke:#c0392b;stroke-width:1.6}.c{fill:#eef2ff;stroke:#1240e0;stroke-width:1.6}.t{fill:#111}.n{fill:#555;font-size:11px}
+    .lv{stroke:#1240e0;stroke-width:1.4;stroke-dasharray:5 4;fill:none}
+  </style>
+  <!-- rails -->
+  <text x="18" y="40" class="t" font-weight="600">L 220 V</text>
+  <text x="18" y="440" class="t" font-weight="600">N</text>
+  <line x1="80" y1="36" x2="80" y2="436" class="w"/>
+  <line x1="940" y1="36" x2="940" y2="436" class="w"/>
+  <line x1="80" y1="436" x2="940" y2="436" class="w"/>
+  <!-- main fuse + door switch -->
+  <line x1="80" y1="36" x2="110" y2="36" class="w"/>
+  <rect x="110" y="24" width="70" height="24" class="b"/><text x="122" y="41" class="t">퓨즈 15A</text>
+  <line x1="180" y1="36" x2="215" y2="36" class="w"/>
+  <rect x="215" y="24" width="96" height="24" class="r"/><text x="222" y="41" class="t">도어 스위치</text>
+  <line x1="311" y1="36" x2="360" y2="36" class="w"/>
+  <circle cx="360" cy="36" r="3" fill="#111"/>
+  <!-- motor branch -->
+  <line x1="360" y1="36" x2="360" y2="110" class="w"/>
+  <line x1="360" y1="110" x2="420" y2="110" class="w"/>
+  <rect x="420" y="98" width="80" height="24" class="c"/><text x="428" y="115" class="t">K1-a 릴레이</text>
+  <line x1="500" y1="110" x2="620" y2="110" class="w"/>
+  <circle cx="660" cy="110" r="26" class="b"/><text x="648" y="115" class="t" font-weight="600">M</text>
+  <text x="600" y="150" class="n">1/4 HP 4극 220 V 콘덴서 운전형, 양축</text>
+  <text x="600" y="164" class="n">운전 콘덴서 6 µF 450 V</text>
+  <line x1="686" y1="110" x2="940" y2="110" class="w"/>
+  <!-- heater branch -->
+  <line x1="360" y1="110" x2="360" y2="250" class="s"/>
+  <line x1="360" y1="250" x2="380" y2="250" class="s"/>
+  <rect x="380" y="238" width="88" height="24" class="r"/><text x="386" y="255" class="t">온도퓨즈 152°C</text>
+  <line x1="468" y1="250" x2="485" y2="250" class="s"/>
+  <rect x="485" y="238" width="96" height="24" class="r"/><text x="490" y="255" class="t">하이리밋 120°C</text>
+  <line x1="581" y1="250" x2="596" y2="250" class="s"/>
+  <rect x="596" y="238" width="54" height="24" class="c"/><text x="602" y="255" class="t">K1-b</text>
+  <line x1="650" y1="250" x2="664" y2="250" class="w"/>
+  <rect x="664" y="238" width="44" height="24" class="c"/><text x="674" y="255" class="t">K2</text>
+  <line x1="708" y1="250" x2="722" y2="250" class="w"/>
+  <rect x="722" y="238" width="60" height="24" class="c"/><text x="732" y="255" class="t">SSR</text>
+  <line x1="782" y1="250" x2="800" y2="250" class="w"/>
+  <path d="M800 250 l8 -10 l10 20 l10 -20 l10 20 l10 -20 l10 20 l8 -10" class="w"/>
+  <text x="790" y="285" class="n">히터 22 Ω, 2.2 kW</text>
+  <line x1="866" y1="250" x2="940" y2="250" class="w"/>
+  <text x="380" y="225" class="n" fill="#c0392b">빨간 선: 컨트롤러와 상관없이 항상 걸려 있는 안전 장치</text>
+  <!-- PSU and controller -->
+  <line x1="80" y1="340" x2="120" y2="340" class="w"/>
+  <rect x="120" y="326" width="120" height="28" class="b"/><text x="128" y="345" class="t">AC-DC 5 V 3 W</text>
+  <line x1="240" y1="340" x2="290" y2="340" class="w"/>
+  <rect x="290" y="310" width="170" height="64" class="c"/><text x="302" y="332" class="t" font-weight="600">ESP32 컨트롤러</text>
+  <text x="302" y="350" class="n">NTC 배기 / NTC 히터 출구</text>
+  <text x="302" y="364" class="n">수분 전극봉 / 버튼 / 부저</text>
+  <line x1="180" y1="354" x2="180" y2="436" class="w"/>
+  <path d="M460 330 C 470 200, 460 120, 460 122" class="lv"/>
+  <path d="M460 342 C 560 320, 620 280, 622 262" class="lv"/>
+  <path d="M460 352 C 600 340, 680 300, 686 262" class="lv"/>
+  <path d="M460 362 C 640 360, 740 300, 752 262" class="lv"/>
+  <text x="490" y="400" class="n">파란 점선: 컨트롤러 신호 (K1 코일, K2 코일, SSR 입력 3~32 V DC)</text>
+  <text x="490" y="416" class="n">외함 접지(PE)는 모든 금속판·모터·히터 박스에 연결, 콘센트는 누전차단기 회로 사용</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjMDdkY2E2My1kZjkxLTQzZjEtOTE1Mi04MDE2MzRjNmJiZTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNuZg6TBxJtSY9CAjIGLOZkAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo3MzY2ZjViYS1iNjZiLTQ2ZmYtOTQzNi05NDM4MTk3MTEyYmNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoMU3+Ft9LtSSpX4YiUrG+FAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggGavM/29ePjJOWRq1JwK+oKUZgNVIdsej3wRUzk15u1ukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFnmc1EFYxK2Q8flqWmv78sAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIGuVKEiRGGjHNiZw7wFxI/omeQdCiFBfO/krMvoo3uZtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRDyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmMwN2RjYTYzLWRmOTEtNDNmMS05MTUyLTgwMTYzNGM2YmJlMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmEwNjMxOWVjLWZmYTMtNDk2MS1hZmRhLWVlMzRmNjJiOWE3NnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAZq8z/b14+Mk5ZGrUnAr6gpRmA1Uh2x6PfBFTOTXm7W6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg0PTOKIrGR/i5MZgiBTLDiLR+G+n5W/P933PA4Cc3iGSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggVefLs/20UKwg7EwnrU9G3uBWIE8tmV0mRM0uWxpa9il0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQM/vAhpGK6DI7SfISIiKxW4XHHsDGi9ao9kdfln4FDfAJc6RI0tjCOLB+rQTVeMwUOD85z+fR8X0KAQElIBBKtA=</c2pa:manifest></metadata></svg>
+<figcaption>220 V 회로. 빨간 선의 부품은 컨트롤러가 어떤 상태든 항상 히터와 직렬입니다.</figcaption></figure>
+<p>컨트롤러는 ESP32 DevKit 하나입니다. 펌웨어 <code>firmware/dryer24/dryer24.ino</code>의 제어 규칙은 시뮬레이션과 같습니다. 펌웨어 코드를 그대로 PC에서 컴파일해 가상 건조기 모델에 연결해 끝까지 돌려 봤습니다 (<code>firmware/hil/</code>).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>펌웨어 시험 (HIL)</th><th>종료 상태</th><th>시간</th><th>최종 수분</th><th>전력량</th><th>배기 막힘 경고</th></tr></thead><tbody>
+<tr><td>정상 4 kg</td><td class="ok">DONE</td><td class="n">69.4 분</td><td class="n">3.2%</td><td class="n">2.64 kWh</td><td class="n">0</td></tr>
+<tr><td>필터 막힘 4 kg</td><td class="ok">DONE</td><td class="n">70.5 분</td><td class="n">3.1%</td><td class="n">2.68 kWh</td><td class="n">0</td></tr>
+<tr><td>소량 1.5 kg</td><td class="ok">DONE</td><td class="n">30.6 분</td><td class="n">2.2%</td><td class="n">1.05 kWh</td><td class="n">0</td></tr>
+<tr><td>배기 막힘</td><td>150분 타임아웃 후 DONE</td><td class="n">155 분</td><td class="n">5.9%</td><td class="n">2.96 kWh</td><td class="n">449 (경고음 울림)</td></tr>
+</tbody></table></div>
+<p>실제 ESP32 보드용 컴파일은 이 작업 환경에서 Arduino 패키지 서버에 접속이 막혀 못 했습니다. 표준 C++ 컴파일러로는 경고 없이 컴파일됩니다.</p>
+</section>
+
+<section id="bom"><h2>부품표 요약: 자체 제작은 판금과 플라스틱, 나머지는 건조기 수리용 범용 부품입니다</h2>
+<p style="font-size:13px;color:var(--mut)">아래는 v1 기준 요약입니다. 세부 설계 후 전체 목록(부품 101종 + 체결 규격 25종)은 패키지의 detail/out/bom.csv에 있습니다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>분류</th><th>부품 (CAD 이름)</th><th>사양</th><th>수량</th><th>구하는 방법</th></tr></thead><tbody>
+<tr><td>외함</td><td>side_panel_L/R, top_panel, front_panel, rear_panel</td><td>SECC 0.8 mm, 분체도장</td><td class="n">5</td><td>레이저 절단 + 절곡 외주</td></tr>
+<tr><td>외함</td><td>base_pan</td><td>SECC 1.2 mm, 앞뒤 채널</td><td class="n">1</td><td>레이저 + 절곡</td></tr>
+<tr><td>칸막이</td><td>front_bulkhead / rear_bulkhead</td><td>1.0 / 1.2 mm, 립 링·베어링 하우징·플랜지</td><td class="n">2</td><td>레이저 + 롤 벤딩 링 용접</td></tr>
+<tr><td>드럼</td><td>drum</td><td>STS430 0.6 mm 원통 Ø540×440 (전개 1,697×440), 뒤판 1.0 mm에 Ø6 구멍 353개, 축 S45C Ø20</td><td class="n">1</td><td>판금 외주, 심 용접, 질량 5.7 kg</td></tr>
+<tr><td>드럼</td><td>drum_lifters_PP</td><td>PP 또는 PETG, 중공 벽 1.5 mm, M5 볼트 3개씩</td><td class="n">3</td><td>3D 프린팅 가능</td></tr>
+<tr><td>지지</td><td>bearing_6204, trunnion_eclip</td><td>6204-2RS, E링 20</td><td class="n">1</td><td>베어링 상사</td></tr>
+<tr><td>지지</td><td>drum_roller_L/R</td><td>Ø50×18 롤러, 608ZZ 내장, 축 Ø8</td><td class="n">2</td><td>건조기 드럼 롤러 범용품</td></tr>
+<tr><td>지지</td><td>펠트 실</td><td>드럼 뒤 Ø544/520, 앞 립 띠</td><td class="n">2</td><td>건조기 펠트 실 범용품</td></tr>
+<tr><td>구동</td><td>motor_quarterHP</td><td>1/4 HP 186 W, 4극 220 V 60 Hz 콘덴서 운전형, 양축 Ø8, 운전 콘덴서 6 µF 450 V</td><td class="n">1</td><td>산업용 소형 모터</td></tr>
+<tr><td>구동</td><td>motor_pulley_4PJ, drum_belt_4PJ1846</td><td>4PJ 풀리 유효 Ø15, 벨트 4PJ 1846 (세부 설계에서 다시 계산, ±40 mm 허용)</td><td class="n">1</td><td>건조기 벨트 범용품</td></tr>
+<tr><td>구동</td><td>idler_pulley, idler_arm</td><td>Ø50 아이들러 + 스프링 암</td><td class="n">1</td><td>건조기 아이들러 범용품</td></tr>
+<tr><td>공기</td><td>blower_impeller_D150</td><td>시로코 Ø150×60, 축 구멍 Ø8 D컷</td><td class="n">1</td><td>송풍기 임펠러 범용품</td></tr>
+<tr><td>공기</td><td>blower_scroll, blower_outlet_transition, lint_duct, inlet_plenum</td><td>아연도 0.6 mm 또는 ASA 3D 프린팅 (배기 60 °C 이하)</td><td class="n">4</td><td>판금 / 3D 프린팅</td></tr>
+<tr><td>공기</td><td>lint_filter</td><td>서랍 프레임 + 스테인리스 메시 #60</td><td class="n">1</td><td>3D 프린팅 + 메시</td></tr>
+<tr><td>공기</td><td>exhaust_duct_D100</td><td>Ø100 알루미늄 덕트 + 실외 후드</td><td class="n">1</td><td>철물점</td></tr>
+<tr><td>열</td><td>heater_coil, heater_box, heater_insulator</td><td>니크롬 코일 220 V 2.2 kW (22 Ω), 운모·세라믹 지지</td><td class="n">1</td><td>건조기 히터 범용품</td></tr>
+<tr><td>안전</td><td>highlimit_thermostat</td><td>바이메탈 120 °C NC 자동 복귀, 250 V 16 A</td><td class="n">1</td><td>KSD301 계열</td></tr>
+<tr><td>안전</td><td>thermal_fuse</td><td>152 °C, 정격 15 A 이상 (히터 전류 10 A)</td><td class="n">1</td><td>온도퓨즈</td></tr>
+<tr><td>전기</td><td>K1 / K2 / SSR</td><td>DPDT 16 A 5 V 코일 / SPST 16 A / 25 A 제로크로스 SSR + 방열판</td><td class="n">각 1</td><td>전자부품상</td></tr>
+<tr><td>전기</td><td>controller_pcb</td><td>ESP32 DevKitC, AC-DC 5 V 3 W, 트랜지스터 릴레이 드라이버, 부저</td><td class="n">1</td><td>전자부품상</td></tr>
+<tr><td>센서</td><td>ntc_exhaust / ntc_heater_outlet</td><td>NTC 10k B3950 프로브 / 100k B3950 유리봉 (250 °C)</td><td class="n">각 1</td><td>전자부품상</td></tr>
+<tr><td>센서</td><td>moisture_sensor_bars</td><td>스테인리스 전극봉 2개, 1 MΩ 풀업</td><td class="n">1조</td><td>건조기 수분 센서 범용품</td></tr>
+<tr><td>전기</td><td>door_switch, 퓨즈, 전원선</td><td>마이크로스위치 16 A NO, 퓨즈 15 A, 2.5 mm² 3심 + 16 A 플러그</td><td class="n">각 1</td><td>전자부품상</td></tr>
+<tr><td>기타</td><td>door, door_hinge, knob, foot_1~4</td><td>문 Ø420, 자석 래치, 조절발 M10</td><td class="n">-</td><td>판금 / 3D 프린팅</td></tr>
+</tbody></table></div>
+<p style="font-size:13px;color:var(--mut)">가격은 아직 조사하지 않았습니다.</p>
+</section>
+
+<section id="build"><h2>제작은 기계부, 공기 통로, 전기 순으로 하고, 히터는 맨 마지막에 연결합니다</h2>
+<div class="g2">
+<div><h3>조립</h3><ol>
+<li>바닥판에 모터 받침, 모터, 송풍기(스크롤·임펠러·전환 덕트), 린트 덕트, 배기 덕트를 답니다.</li>
+<li>뒤 칸막이에 6204 베어링과 펠트 실, 앞 칸막이에 롤러 2개와 수분 전극봉을 답니다.</li>
+<li>드럼에 리프터를 볼트로 달고, 벨트를 드럼에 걸친 채 뒤 축을 베어링에 넣고 DIN471 Ø20 스냅링으로 고정합니다.</li>
+<li>앞 칸막이를 롤러가 드럼 앞 테두리를 받치도록 세우고, 벨트를 아이들러와 모터 풀리에 겁니다.</li>
+<li>흡기 플레넘과 히터 박스, 하이리밋, 온도퓨즈, 두 NTC를 답니다.</li>
+<li>옆판, 앞판, 뒤판, 상판을 닫고 모든 금속판을 접지선으로 묶습니다.</li>
+</ol></div>
+<div><h3>시험 (항목마다 통과해야 다음으로)</h3><ol>
+<li>히터 저항 22 Ω ±5%, 절연저항 2 MΩ 이상 (500 V 메거).</li>
+<li>히터 선을 뺀 채 모터만: 드럼 47~48 rpm, 벨트 미끄럼 없음.</li>
+<li>배기구 풍속 약 3.9 m/s (Ø100에서 109 m³/h).</li>
+<li>수분 센서 교정: 젖은 수건과 마른 수건의 ADC 비율을 읽어 <code>MOIST_DRY_RATIO</code> 설정.</li>
+<li>히터 연결 후 빈 드럼 10분, 히터 출구 84 °C 근처인지 확인.</li>
+<li>배기구를 일부러 막고 110 °C 차단과 경고음 확인. SSR 입력을 강제로 켜고 하이리밋 120 °C 개방 확인.</li>
+<li>면 수건 4 kg을 탈수 후 무게 재고 건조, 시간과 전력량을 시뮬레이션과 비교해 모델 값 보정.</li>
+</ol></div>
+</div>
+<div class="warn"><b>시운전 주의.</b> 220 V에 2.2 kW 히터가 들어가는 장치라 잘못 만들면 화재와 감전 위험이 있습니다. 누전차단기가 있는 회로에 꽂고, 접지를 확인하고, 첫 몇 번은 옆에서 지켜보세요. 배기는 반드시 실외로 빼야 합니다 (습기와 린트). 개인 제작품이라 KC 인증 제품이 아닙니다.</div>
+</section>
+
+<section id="detail"><h2>세부 부품 101종을 하나씩 설계했고, 설계한 순서대로 실제로 조립이 됩니다</h2>
+<p>v1 모델(49개)을 제작용으로 다시 그렸습니다. 판금은 플랜지, 체결 구멍, 웰드너트, 클린칭 스터드 자리까지 넣고 전개도를 뽑았고, 사출·3D 프린팅 부품은 보스와 나사 자리, 가공품(드럼 축 허브, 베어링 하우징, 아이들러 축)은 선반 형상으로 만들었습니다. 표준품 48종(6204·608·6000 베어링, 모터, SSR, KSD301 등)은 실제 치수로 넣었습니다. 나사·볼트·너트 136개도 각각 실제 길이로 모델링해서 검사했습니다.</p>
+<video src="img/assembly.mp4" controls muted playsinline poster="img/step_25.jpg" style="width:100%;border:1px solid var(--line);background:#fff"></video>
+<p style="font-size:13px;color:var(--mut)">25단계 조립 순서. 부품은 검사에 쓴 그 경로로 들어옵니다.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>검사</th><th>방법</th><th>결과</th></tr></thead><tbody>
+<tr><td data-l="검사">정적 간섭</td><td data-l="방법">B-rep 불리언, 모든 부품 쌍</td><td data-l="결과">0건</td></tr>
+<tr><td data-l="검사">체결 정렬</td><td data-l="방법">나사 몸통이 관통 구멍을 지나고, 나사산 부분이 탭·너트·웰드너트에 걸리고, 머리·너트가 면에 앉는지</td><td data-l="결과">136/136 통과</td></tr>
+<tr><td data-l="검사">회전체 틈</td><td data-l="방법">드럼·임펠러를 한 바퀴 돌린 궤적과 주변 부품</td><td data-l="결과">간섭 0, 최소 틈 드럼 5.2 mm, 임펠러 2.0 mm</td></tr>
+<tr><td data-l="검사">삽입 경로</td><td data-l="방법">각 단계 부품을 정해진 방향으로 밀어 넣으며 이미 조립된 부품과 충돌 검사</td><td data-l="결과">25단계 모두 충돌 0</td></tr>
+<tr><td data-l="검사">공구 접근</td><td data-l="방법">나사 축 방향으로 드라이버 비트(Ø9×140 mm)가 들어갈 공간</td><td data-l="결과">막힘 0</td></tr>
+</tbody></table></div>
+<p>검사에서 실제로 걸려서 고친 것들이 설계 내용의 대부분입니다. 예를 들어 위에서 내리던 송풍기 하우징이 모터 축에 걸려 앞에서 밀어 넣는 경로로 바꿨고, 앞 칸막이가 옆판 앞 플랜지에 걸려 플랜지를 위아래 탭으로 줄였고, 리프터 나사 머리가 드럼 회전 때 송풍기를 3.6 mm 파고들어 리프터 위치를 옮겼고, 아이들러 피벗 볼트는 모터 때문에 드라이버가 안 들어가 뒤에서 끼우게 뒤집었고, 전기함 뚜껑은 배선 뒤 별도 단계로 뺐습니다. 벨트도 실제 풀리 위치로 다시 계산해 4PJ 1846 (드럼 감김 287°)이 됐습니다.</p>
+<div class="g4">
+<figure><img src="img/step_07.jpg" alt="단계 6"><figcaption>단계 6 모터, 송풍기 자리, 아이들러</figcaption></figure>
+<figure><img src="img/step_15.jpg" alt="단계 14"><figcaption>단계 14 뒤 칸막이 묶음</figcaption></figure>
+<figure><img src="img/step_16.jpg" alt="단계 15"><figcaption>단계 15 드럼을 앞에서 밀어 넣음</figcaption></figure>
+<figure><img src="img/step_25.jpg" alt="완성"><figcaption>단계 24 윗판, 완성</figcaption></figure>
+</div>
+<div class="g2" style="margin-top:12px">
+<figure><img src="img/drawing_sample1.png" alt="도면 예 드럼 허브"><figcaption>도면 예: 드럼 축 허브 (S45C 선반)</figcaption></figure>
+<figure><img src="img/drawing_sample2.png" alt="도면 예 바닥판"><figcaption>도면 예: 바닥판과 전개도 (DXF 같이 나옴)</figcaption></figure>
+</div>
+<p>자체 제작 부품 53종은 도면 PDF 53장(3면도, 등각도, 재질, 공법, 질량, 조립 단계)으로, 판금 14종은 굽힘 공제(K 0.44, 내측 R = 두께)를 넣은 전개도 DXF로 나왔습니다. 전체 부품표는 bom.csv입니다.</p>
+</section>
+
+<section id="limits"><h2>아직 확인하지 못한 것</h2>
+<ul>
+<li>열·물질 교환 효과도 0.8과 면 흡습 곡선, 팬 곡선은 가정값입니다. 실측으로 맞추기 전까지 건조 시간은 ±20% 정도로 보세요.</li>
+<li>송풍기 스크롤은 나선 근사형입니다. 기성 임펠러를 구한 뒤 그 제품의 스크롤에 맞추는 편이 좋습니다.</li>
+<li>도면 PDF는 3면도와 외형·질량·전개 치수까지이고, 공차와 세부 치수 기입은 없습니다. 외주는 STEP + DXF로 맡기는 것을 전제로 했습니다.</li>
+<li>조립 검사는 강체 기준입니다. 벨트, 개스킷, 전선은 휘는 부품이라 경로 검사에서 뺐고, 전선 배치(하네스)는 설계하지 않았습니다.</li>
+<li>구조 해석은 하지 않았습니다. 하중이 작아서(롤러당 약 40 N) 필요성은 낮습니다.</li>
+<li>ESP32 실기 컴파일은 못 했습니다 (위 펌웨어 절 참고).</li>
+</ul>
+</section>
+</main>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+</body></html>

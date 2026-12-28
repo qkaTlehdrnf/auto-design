@@ -1,0 +1,5751 @@
+{
+ "case": "건조기 D2-B 외형 (확정)",
+ "rule_hits": {
+  "T01": 23,
+  "T02": 16,
+  "T03": 2,
+  "T04": 1,
+  "T05": 13,
+  "D01": 1,
+  "D02": 0,
+  "D03": 1,
+  "Q01": 2,
+  "Q02": 0,
+  "Q03": 0,
+  "Q04": 7,
+  "Q05": 1,
+  "Q06": 1,
+  "Q07": 1,
+  "T08": 2,
+  "S01": 5,
+  "D04": 1
+ },
+ "parts": 172,
+ "seams": 24,
+ "counts": {
+  "후보": 109,
+  "A": 34,
+  "B": 34,
+  "CTQ": 46
+ },
+ "no_material": [
+  "aux_fan_damper_flap_1",
+  "aux_fan_damper_flap_2",
+  "aux_fan_damper_flap_3",
+  "aux_fan_damper_flap_4",
+  "aux_fan_damper_flap_5",
+  "aux_fan_damper_frame",
+  "dis_pclip",
+  "emi_filter",
+  "ipm_spreader",
+  "rb_standoff_4",
+  "rb_standoff_5",
+  "run_capacitor"
+ ],
+ "ctf": [
+  {
+   "id": "F001",
+   "kind": "손 끼임",
+   "title": "문 여는 동안 좁아지는 틈 (110도에서, 겉면 점의 14 %)",
+   "parts": [
+    "door_lens",
+    "door_ring",
+    "door_trim"
+   ],
+   "nom": 2.1,
+   "lsl": 8.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 9,
+   "occ": 9,
+   "det": 5,
+   "rpn": 405,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "8 mm 이상이던 틈이 8 mm 아래로 줄면 손가락이 끼임 (디자인 P1, QA)",
+   "src": "프로젝트",
+   "how": "손가락 모형 (Ø8) 을 대고 천천히 여닫기",
+   "at": [
+    532.8,
+    -35.8,
+    569.8
+   ],
+   "note": "",
+   "checked": true,
+   "rule": "D04",
+   "dept": "디자인",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "문 유리창",
+    "문 뒤 고리",
+    "문 금속 테"
+   ]
+  },
+  {
+   "id": "F002",
+   "kind": "빼기 경로",
+   "title": "린트 필터: 빠지는 문 각도 90~120도, 그 밖에는 문 안쪽 볼에 걸림",
+   "parts": [
+    "lint_filter",
+    "door_bowl"
+   ],
+   "nom": 44.44,
+   "lsl": 100.0,
+   "usl": null,
+   "unit": "% 각도",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 8,
+   "occ": 9,
+   "det": 5,
+   "rpn": 360,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "매번 청소하는 필터. 문을 반만 열어도 빠져야 함",
+   "src": "계산",
+   "how": "문을 여러 각도에 두고 실물로 빼 보기",
+   "at": null,
+   "note": "",
+   "checked": true,
+   "rule": "D01",
+   "dept": "디자인",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "린트 필터",
+    "문 안쪽 볼"
+   ]
+  },
+  {
+   "id": "F003",
+   "kind": "기능 요구",
+   "title": "문 여는 힘 (밖에서)",
+   "parts": [
+    "door_catch",
+    "door_gasket",
+    "latch_hook"
+   ],
+   "nom": 33.0,
+   "lsl": null,
+   "usl": 22.0,
+   "unit": "N",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 8,
+   "occ": 9,
+   "det": 5,
+   "rpn": 360,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "ADA 309.4: 5 lbf(22.2 N) 이하. 지금 설계는 25~40 N",
+   "src": "규격",
+   "how": "손끝 자리에서 푸시풀 게이지, 전수 또는 하루 5대",
+   "at": null,
+   "note": "",
+   "rule": "S01",
+   "dept": "인증·규제",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "문 걸쇠",
+    "문 가스켓",
+    "걸쇠 고리"
+   ]
+  },
+  {
+   "id": "F004",
+   "kind": "틈 치수 없음",
+   "title": "서랍 유리 띠–물통 서랍 틈 치수를 정해야 함 (CAD 틈 0)",
+   "parts": [
+    "band_drawer",
+    "drawer"
+   ],
+   "nom": 0.0,
+   "lsl": 0.1,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.87,
+   "worst": 1.94,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": -0.12,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "따로 만든 두 부품이 틈 0 으로 그려져 있으면 산포만큼 겹치거나 벌어짐",
+   "src": "계산",
+   "how": "필러 게이지",
+   "at": [
+    1.8,
+    -3.0,
+    848.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T03",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "서랍 유리 띠",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "서랍 유리 띠",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F005",
+   "kind": "틈 치수 없음",
+   "title": "본체–아래 여닫이 판 틈 치수를 정해야 함 (CAD 틈 0)",
+   "parts": [
+    "body",
+    "kick_flap"
+   ],
+   "nom": 0.0,
+   "lsl": 0.1,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.81,
+   "worst": 2.58,
+   "thermal": [
+    -0.34,
+    0.42
+   ],
+   "cpk": -0.55,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "따로 만든 두 부품이 틈 0 으로 그려져 있으면 산포만큼 겹치거나 벌어짐",
+   "src": "계산",
+   "how": "필러 게이지",
+   "at": [
+    599.6,
+    0.9,
+    250.9
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T03",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "본체",
+    "아래 여닫이 판"
+   ],
+   "parts_ko": [
+    "본체",
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F006",
+   "kind": "사출 외관",
+   "title": "노브 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "knob"
+   ],
+   "nom": 2.9,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "겉면 살두께 3.4 mm, 뒤에 붙은 가장 두꺼운 리브·보스 9.9 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    300.0,
+    0.0,
+    810.0
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "노브"
+   ]
+  },
+  {
+   "id": "F007",
+   "kind": "사출 외관",
+   "title": "문 금속 테 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "door_trim"
+   ],
+   "nom": 3.08,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "겉면 살두께 3.2 mm, 뒤에 붙은 가장 두꺼운 리브·보스 9.9 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    524.5,
+    0.0,
+    467.0
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "문 금속 테"
+   ]
+  },
+  {
+   "id": "F008",
+   "kind": "움직임 간격",
+   "title": "버튼 누름: 전원 버튼과 조작부 배선 최소 간격 (0 mm에서)",
+   "parts": [
+    "button_power",
+    "harness_ui"
+   ],
+   "nom": -2.55,
+   "lsl": 0.15,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.14,
+   "worst": 0.2,
+   "thermal": [
+    -0.0,
+    0.01
+   ],
+   "cpk": -19.15,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "눌렀을 때 끼어 멈추지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    249.0,
+    2.0,
+    802.4
+   ],
+   "note": "부딪힘",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "전원 버튼",
+    "조작부 배선"
+   ],
+   "parts_ko": [
+    "전원 버튼",
+    "조작부 배선"
+   ]
+  },
+  {
+   "id": "F009",
+   "kind": "속 비침",
+   "title": "틈 사이로 조작 기판이 보임",
+   "parts": [
+    "controller_pcb"
+   ],
+   "nom": 2.2,
+   "lsl": null,
+   "usl": 0.3,
+   "unit": "cm²",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 6,
+   "occ": 9,
+   "det": 5,
+   "rpn": 270,
+   "grade": "A",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "완성품에서 속 부품이 보이면 안 됨",
+   "src": "가정",
+   "how": "조명 500 lx, 60 cm, 정면과 45도 눈 검사",
+   "at": null,
+   "note": "속 부품을 어둡게 하거나 가림턱을 둠",
+   "view": "앞",
+   "rule": "D03",
+   "dept": "디자인",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작 기판"
+   ]
+  },
+  {
+   "id": "F010",
+   "kind": "움직임 간격",
+   "title": "문: 문쪽 경첩과 몸체쪽 경첩 최소 간격 (95도에서)",
+   "parts": [
+    "hinge_door",
+    "hinge_fixed"
+   ],
+   "nom": 1.0,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.41,
+   "worst": 1.27,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": -0.0,
+   "sev": 8,
+   "occ": 9,
+   "det": 5,
+   "rpn": 360,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    528.4,
+    -21.1,
+    501.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문쪽 경첩",
+    "몸체쪽 경첩"
+   ],
+   "parts_ko": [
+    "문쪽 경첩",
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "id": "F011",
+   "kind": "움직임 간격",
+   "title": "문: 문 유리창과 몸체쪽 경첩 최소 간격 (10도에서)",
+   "parts": [
+    "door_lens",
+    "hinge_fixed"
+   ],
+   "nom": 1.1,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.7,
+   "worst": 2.73,
+   "thermal": [
+    -0.05,
+    0.06
+   ],
+   "cpk": 0.07,
+   "sev": 8,
+   "occ": 9,
+   "det": 5,
+   "rpn": 360,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    526.2,
+    -28.7,
+    509.3
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 유리창",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩"
+   ],
+   "parts_ko": [
+    "문 유리창",
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "id": "F012",
+   "kind": "이음새 틈",
+   "title": "조작부 유리 띠–서랍 유리 띠 틈",
+   "parts": [
+    "band_control",
+    "band_drawer"
+   ],
+   "nom": 2.0,
+   "lsl": 1.7,
+   "usl": 2.3,
+   "unit": "mm",
+   "rss": 0.92,
+   "worst": 3.43,
+   "thermal": [
+    -0.52,
+    0.64
+   ],
+   "cpk": -0.37,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    148.0,
+    -3.0,
+    848.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 유리 띠",
+    "조작부 덧판",
+    "본체",
+    "서랍 유리 띠"
+   ],
+   "parts_ko": [
+    "조작부 유리 띠",
+    "서랍 유리 띠"
+   ]
+  },
+  {
+   "id": "F013",
+   "kind": "이음새 틈",
+   "title": "조작부 유리 띠–시작 버튼 틈",
+   "parts": [
+    "band_control",
+    "button_start"
+   ],
+   "nom": 0.4,
+   "lsl": 0.2,
+   "usl": 0.6,
+   "unit": "mm",
+   "rss": 0.81,
+   "worst": 2.25,
+   "thermal": [
+    -0.26,
+    0.21
+   ],
+   "cpk": -0.08,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    580.4,
+    -3.3,
+    809.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 유리 띠",
+    "조작부 덧판",
+    "본체",
+    "시작 버튼"
+   ],
+   "parts_ko": [
+    "조작부 유리 띠",
+    "시작 버튼"
+   ]
+  },
+  {
+   "id": "F014",
+   "kind": "이음새 틈",
+   "title": "서랍 유리 띠–물통 서랍 틈",
+   "parts": [
+    "band_drawer",
+    "drawer"
+   ],
+   "nom": 0.3,
+   "lsl": 0.0,
+   "usl": 0.6,
+   "unit": "mm",
+   "rss": 1.07,
+   "worst": 2.88,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": 0.28,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    146.5,
+    -3.0,
+    777.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "서랍 유리 띠",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "서랍 유리 띠",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F015",
+   "kind": "이음새 틈",
+   "title": "본체–조작부 덧판 틈",
+   "parts": [
+    "body",
+    "control_skin"
+   ],
+   "nom": 0.8,
+   "lsl": 0.3,
+   "usl": 1.3,
+   "unit": "mm",
+   "rss": 0.74,
+   "worst": 1.82,
+   "thermal": [
+    -0.18,
+    0.22
+   ],
+   "cpk": 0.38,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "면 맞춤 ±0.5 (QA R21)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    596.0,
+    -1.9,
+    654.6
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "본체",
+    "조작부 덧판"
+   ],
+   "parts_ko": [
+    "본체",
+    "조작부 덧판"
+   ]
+  },
+  {
+   "id": "F016",
+   "kind": "이음새 틈",
+   "title": "본체–문 금속 테 틈",
+   "parts": [
+    "body",
+    "door_trim"
+   ],
+   "nom": 3.96,
+   "lsl": 2.96,
+   "usl": 4.96,
+   "unit": "mm",
+   "rss": 1.04,
+   "worst": 3.6,
+   "thermal": [
+    -0.66,
+    0.8
+   ],
+   "cpk": 0.19,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "원 둘레 틈 4 ±1 mm (디자인 P2·생산기술 발의, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    62.4,
+    -35.8,
+    575.9
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "본체",
+    "몸체쪽 경첩",
+    "문쪽 경첩",
+    "문 뒤 고리",
+    "문 금속 테"
+   ],
+   "parts_ko": [
+    "본체",
+    "문 금속 테"
+   ]
+  },
+  {
+   "id": "F017",
+   "kind": "이음새 틈",
+   "title": "본체–아래 여닫이 판 틈 (2곳)",
+   "parts": [
+    "body",
+    "kick_flap"
+   ],
+   "nom": 0.8,
+   "lsl": 0.1,
+   "usl": 1.5,
+   "unit": "mm",
+   "rss": 0.76,
+   "worst": 2.52,
+   "thermal": [
+    -0.31,
+    0.38
+   ],
+   "cpk": 0.43,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "빼고 여는 앞면, 단차 ±0.5 는 QA 기준",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    9.5,
+    -3.0,
+    250.4
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 2,
+   "chain": [
+    "본체",
+    "아래 여닫이 판"
+   ],
+   "parts_ko": [
+    "본체",
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F018",
+   "kind": "이음새 틈",
+   "title": "조작부 덧판–문 금속 테 틈",
+   "parts": [
+    "control_skin",
+    "door_trim"
+   ],
+   "nom": 3.96,
+   "lsl": 2.96,
+   "usl": 4.96,
+   "unit": "mm",
+   "rss": 0.96,
+   "worst": 4.41,
+   "thermal": [
+    -0.38,
+    0.47
+   ],
+   "cpk": 0.56,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "원 둘레 틈 4 ±1 mm (디자인 P2·생산기술 발의, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    238.5,
+    -35.8,
+    764.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 덧판",
+    "본체",
+    "몸체쪽 경첩",
+    "문쪽 경첩",
+    "문 뒤 고리",
+    "문 금속 테"
+   ],
+   "parts_ko": [
+    "조작부 덧판",
+    "문 금속 테"
+   ]
+  },
+  {
+   "id": "F019",
+   "kind": "이음새 틈",
+   "title": "조작부 덧판–물통 서랍 틈",
+   "parts": [
+    "control_skin",
+    "drawer"
+   ],
+   "nom": 2.0,
+   "lsl": 1.3,
+   "usl": 2.7,
+   "unit": "mm",
+   "rss": 1.17,
+   "worst": 3.88,
+   "thermal": [
+    -0.61,
+    0.75
+   ],
+   "cpk": -0.04,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "빼고 여는 앞면, 단차 ±0.5 는 QA 기준",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    148.0,
+    -3.0,
+    722.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 덧판",
+    "본체",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "조작부 덧판",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F020",
+   "kind": "이음새 틈",
+   "title": "문 유리창–문 금속 테 틈",
+   "parts": [
+    "door_lens",
+    "door_trim"
+   ],
+   "nom": 0.3,
+   "lsl": 0.0,
+   "usl": 1.3,
+   "unit": "mm",
+   "rss": 0.91,
+   "worst": 1.85,
+   "thermal": [
+    -0.43,
+    0.35
+   ],
+   "cpk": -0.14,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "원 둘레 틈 4 ±1 mm (디자인 P2·생산기술 발의, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    99.3,
+    -35.8,
+    634.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 유리창",
+    "문 뒤 고리",
+    "문 금속 테"
+   ],
+   "parts_ko": [
+    "문 유리창",
+    "문 금속 테"
+   ]
+  },
+  {
+   "id": "F021",
+   "kind": "이음새 틈",
+   "title": "문 금속 테–물통 서랍 틈",
+   "parts": [
+    "door_trim",
+    "drawer"
+   ],
+   "nom": 3.98,
+   "lsl": 2.98,
+   "usl": 4.98,
+   "unit": "mm",
+   "rss": 1.11,
+   "worst": 5.67,
+   "thermal": [
+    -0.76,
+    0.93
+   ],
+   "cpk": 0.06,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "원 둘레 틈 4 ±1 mm (디자인 P2·생산기술 발의, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    91.3,
+    -35.8,
+    653.6
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 금속 테",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "본체",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "문 금속 테",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F022",
+   "kind": "움직임 간격",
+   "title": "버튼 누름: 시작 버튼과 조작부 유리 띠 최소 간격 (0 mm에서)",
+   "parts": [
+    "button_start",
+    "band_control"
+   ],
+   "nom": 0.4,
+   "lsl": 0.15,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.57,
+   "worst": 1.88,
+   "thermal": [
+    -0.14,
+    0.17
+   ],
+   "cpk": 0.19,
+   "sev": 7,
+   "occ": 9,
+   "det": 5,
+   "rpn": 315,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "눌렀을 때 끼어 멈추지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    560.2,
+    0.0,
+    797.1
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "시작 버튼",
+    "본체",
+    "조작부 덧판",
+    "조작부 유리 띠"
+   ],
+   "parts_ko": [
+    "시작 버튼",
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F023",
+   "kind": "움직임 간격",
+   "title": "문: 문 금속 테와 몸체쪽 경첩 최소 간격 (10도에서)",
+   "parts": [
+    "door_trim",
+    "hinge_fixed"
+   ],
+   "nom": 1.5,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.63,
+   "worst": 2.55,
+   "thermal": [
+    -0.01,
+    0.01
+   ],
+   "cpk": 0.77,
+   "sev": 8,
+   "occ": 7,
+   "det": 5,
+   "rpn": 280,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    526.3,
+    -29.1,
+    502.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 금속 테",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩"
+   ],
+   "parts_ko": [
+    "문 금속 테",
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "id": "F024",
+   "kind": "움직임 간격",
+   "title": "드럼: 드럼 통과 히트펌프 하우징 위 최소 간격 (0도에서)",
+   "parts": [
+    "drum_shell",
+    "hp_module_upper"
+   ],
+   "nom": 4.0,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 2.46,
+   "worst": 14.65,
+   "thermal": [
+    -0.35,
+    1.07
+   ],
+   "cpk": 0.87,
+   "sev": 8,
+   "occ": 7,
+   "det": 5,
+   "rpn": 280,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "도는 드럼은 빨래 무게로 처져도 닿으면 안 됨",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    300.0,
+    170.1,
+    260.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "드럼 통",
+    "드럼 뒤판",
+    "드럼 스파이더",
+    "드럼 축",
+    "베어링",
+    "베어링 하우징",
+    "뒤판",
+    "바닥판",
+    "히트펌프 하우징 아래",
+    "히트펌프 하우징 위"
+   ],
+   "parts_ko": [
+    "드럼 통",
+    "히트펌프 하우징 위"
+   ]
+  },
+  {
+   "id": "F025",
+   "kind": "움직임 간격",
+   "title": "드럼: 드럼 앞 테와 히트펌프 하우징 위 최소 간격 (180도에서)",
+   "parts": [
+    "drum_front_ring",
+    "hp_module_upper"
+   ],
+   "nom": 4.6,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 2.84,
+   "worst": 17.31,
+   "thermal": [
+    -0.35,
+    1.07
+   ],
+   "cpk": 0.97,
+   "sev": 8,
+   "occ": 7,
+   "det": 5,
+   "rpn": 280,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "도는 드럼은 빨래 무게로 처져도 닿으면 안 됨",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    300.0,
+    99.1,
+    260.6
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "드럼 앞 테",
+    "드럼 통",
+    "드럼 뒤판",
+    "드럼 스파이더",
+    "드럼 축",
+    "베어링",
+    "베어링 하우징",
+    "뒤판",
+    "바닥판",
+    "히트펌프 하우징 아래",
+    "히트펌프 하우징 위"
+   ],
+   "parts_ko": [
+    "드럼 앞 테",
+    "히트펌프 하우징 위"
+   ]
+  },
+  {
+   "id": "F026",
+   "kind": "이음새 단차",
+   "title": "조작부 유리 띠–시작 버튼 단차",
+   "parts": [
+    "band_control",
+    "button_start"
+   ],
+   "nom": -0.25,
+   "lsl": -0.45,
+   "usl": -0.05,
+   "unit": "mm",
+   "rss": 0.27,
+   "worst": 0.88,
+   "thermal": [
+    -0.0,
+    0.0
+   ],
+   "cpk": 0.75,
+   "sev": 7,
+   "occ": 7,
+   "det": 5,
+   "rpn": 245,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    567.5,
+    -3.3,
+    824.3
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 유리 띠",
+    "조작부 덧판",
+    "본체",
+    "시작 버튼"
+   ],
+   "parts_ko": [
+    "조작부 유리 띠",
+    "시작 버튼"
+   ]
+  },
+  {
+   "id": "F027",
+   "kind": "이음새 틈",
+   "title": "서랍 유리 띠–본체 겹친 틈",
+   "parts": [
+    "band_drawer",
+    "body"
+   ],
+   "nom": 3.0,
+   "lsl": 2.7,
+   "usl": 3.3,
+   "unit": "mm",
+   "rss": 0.38,
+   "worst": 1.02,
+   "thermal": [
+    -0.01,
+    0.0
+   ],
+   "cpk": 0.77,
+   "sev": 7,
+   "occ": 7,
+   "det": 5,
+   "rpn": 245,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    132.0,
+    -3.0,
+    834.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "서랍 유리 띠",
+    "본체"
+   ],
+   "parts_ko": [
+    "서랍 유리 띠",
+    "본체"
+   ]
+  },
+  {
+   "id": "F028",
+   "kind": "이음새 틈",
+   "title": "본체–물통 서랍 틈 (2곳)",
+   "parts": [
+    "body",
+    "drawer"
+   ],
+   "nom": 0.8,
+   "lsl": 0.1,
+   "usl": 1.5,
+   "unit": "mm",
+   "rss": 0.82,
+   "worst": 2.66,
+   "thermal": [
+    -0.09,
+    0.11
+   ],
+   "cpk": 0.72,
+   "sev": 7,
+   "occ": 7,
+   "det": 5,
+   "rpn": 245,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "빼고 여는 앞면, 단차 ±0.5 는 QA 기준",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    4.5,
+    -2.7,
+    654.6
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 2,
+   "chain": [
+    "본체",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "본체",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F029",
+   "kind": "이음새 단차",
+   "title": "본체–물통 서랍 단차 (2곳)",
+   "parts": [
+    "body",
+    "drawer"
+   ],
+   "nom": 0.0,
+   "lsl": -0.5,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": 0.57,
+   "worst": 1.93,
+   "thermal": [
+    -0.0,
+    0.01
+   ],
+   "cpk": 0.86,
+   "sev": 7,
+   "occ": 7,
+   "det": 5,
+   "rpn": 245,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "빼고 여는 앞면, 단차 ±0.5 는 QA 기준",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    84.5,
+    -3.0,
+    654.6
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 2,
+   "chain": [
+    "본체",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "본체",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F030",
+   "kind": "이음새 단차",
+   "title": "조작부 덧판–물통 서랍 단차",
+   "parts": [
+    "control_skin",
+    "drawer"
+   ],
+   "nom": 0.0,
+   "lsl": -0.5,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": 0.54,
+   "worst": 2.64,
+   "thermal": [
+    -0.0,
+    0.0
+   ],
+   "cpk": 0.92,
+   "sev": 7,
+   "occ": 7,
+   "det": 5,
+   "rpn": 245,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "빼고 여는 앞면, 단차 ±0.5 는 QA 기준",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    148.0,
+    -3.0,
+    722.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 덧판",
+    "본체",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "조작부 덧판",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F031",
+   "kind": "이음새 틈",
+   "title": "문 금속 테–손가락 막이 틈",
+   "parts": [
+    "door_trim",
+    "finger_guard"
+   ],
+   "nom": 5.32,
+   "lsl": 4.32,
+   "usl": 6.32,
+   "unit": "mm",
+   "rss": 0.98,
+   "worst": 3.78,
+   "thermal": [
+    -0.06,
+    0.07
+   ],
+   "cpk": 0.95,
+   "sev": 7,
+   "occ": 7,
+   "det": 5,
+   "rpn": 245,
+   "grade": "A",
+   "verdict": "공차로 못 맞춤",
+   "action": "공차를 조이고 관리",
+   "basis": "원 둘레 틈 4 ±1 mm (디자인 P2·생산기술 발의, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    542.1,
+    -35.8,
+    546.7
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 금속 테",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "본체",
+    "손가락 막이"
+   ],
+   "parts_ko": [
+    "문 금속 테",
+    "손가락 막이"
+   ]
+  },
+  {
+   "id": "F032",
+   "kind": "기능 요구",
+   "title": "문 여는 힘 (드럼 안에서, 갇힘 방지)",
+   "parts": [
+    "door_catch",
+    "door_gasket",
+    "latch_hook"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 60.0,
+   "unit": "N",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 10,
+   "occ": 4,
+   "det": 5,
+   "rpn": 200,
+   "grade": "A",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "CAD 부품 메모: 안에서 60 N 이하, 규격 한도 70 N",
+   "src": "프로젝트",
+   "how": "안쪽 가운데를 밀어 측정, 전수",
+   "at": null,
+   "note": "",
+   "rule": "S01",
+   "dept": "인증·규제",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "문 걸쇠",
+    "문 가스켓",
+    "걸쇠 고리"
+   ]
+  },
+  {
+   "id": "F033",
+   "kind": "모서리",
+   "title": "손 닿는 금속판 2장 모서리 버",
+   "parts": [
+    "body",
+    "base_pan"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.1,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 9,
+   "occ": 4,
+   "det": 5,
+   "rpn": 180,
+   "grade": "A",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "사용자가 다치는 위험 (손 베임)",
+   "src": "가정",
+   "how": "버 높이 측정, 접음(헴) 눈 검사",
+   "at": null,
+   "note": "",
+   "proc": "프레스: 전단 간격·금형 연마 주기, 헴 접기",
+   "rule": "Q06",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "본체",
+    "바닥판"
+   ]
+  },
+  {
+   "id": "F034",
+   "kind": "접지",
+   "title": "손 닿는 금속판 2장 접지 저항",
+   "parts": [
+    "body",
+    "base_pan"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.1,
+   "unit": "Ω",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 9,
+   "occ": 4,
+   "det": 2,
+   "rpn": 72,
+   "grade": "A",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "IEC 60335-1 27.5 (0.1 Ω 이하)",
+   "src": "규격",
+   "how": "접지 도통 시험 전수",
+   "at": null,
+   "note": "",
+   "proc": "조립: 톱니 와셔, 맨 금속 자리",
+   "rule": "Q05",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "본체",
+    "바닥판"
+   ]
+  },
+  {
+   "id": "F035",
+   "kind": "틈 고르기",
+   "title": "본체–물통 서랍 틈이 자리마다 다름 (설계값 2.4~3.3)",
+   "parts": [
+    "body",
+    "drawer"
+   ],
+   "nom": 0.92,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 5,
+   "occ": 9,
+   "det": 5,
+   "rpn": 225,
+   "grade": "B",
+   "verdict": "기준 벗어남",
+   "action": "설계값부터 고치기",
+   "basis": "빼고 여는 앞면, 단차 ±0.5 는 QA 기준",
+   "src": "프로젝트",
+   "how": "틈 게이지 최대-최소",
+   "at": [
+    2.3,
+    -1.6,
+    655.1
+   ],
+   "note": "",
+   "view": "왼쪽",
+   "rule": "T04",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "본체",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F036",
+   "kind": "이음새 단차",
+   "title": "본체–아래 여닫이 판 단차 (3곳)",
+   "parts": [
+    "body",
+    "kick_flap"
+   ],
+   "nom": 1.34,
+   "lsl": 0.84,
+   "usl": 1.84,
+   "unit": "mm",
+   "rss": 1.08,
+   "worst": 3.0,
+   "thermal": [
+    -0.45,
+    0.55
+   ],
+   "cpk": -0.04,
+   "sev": 5,
+   "occ": 9,
+   "det": 5,
+   "rpn": 225,
+   "grade": "B",
+   "verdict": "공차로 못 맞춤",
+   "action": "위치를 직접 잡는 자리(멈춤턱·맞춤핀) 만들기",
+   "basis": "빼고 여는 앞면, 단차 ±0.5 는 QA 기준",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    0.2,
+    -1.0,
+    248.8
+   ],
+   "note": "",
+   "view": "왼쪽",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 3,
+   "chain": [
+    "본체",
+    "아래 여닫이 판"
+   ],
+   "parts_ko": [
+    "본체",
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F037",
+   "kind": "움직임 간격",
+   "title": "드럼: 드럼 리프터와 히트펌프 하우징 위 최소 간격 (180도에서)",
+   "parts": [
+    "drum_lifters_x3",
+    "hp_module_upper"
+   ],
+   "nom": 5.02,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 2.58,
+   "worst": 15.57,
+   "thermal": [
+    -0.76,
+    2.12
+   ],
+   "cpk": 1.07,
+   "sev": 8,
+   "occ": 5,
+   "det": 5,
+   "rpn": 200,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "도는 드럼은 빨래 무게로 처져도 닿으면 안 됨",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    315.0,
+    170.5,
+    261.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "드럼 리프터",
+    "드럼 통",
+    "드럼 뒤판",
+    "드럼 스파이더",
+    "드럼 축",
+    "베어링",
+    "베어링 하우징",
+    "뒤판",
+    "바닥판",
+    "히트펌프 하우징 아래",
+    "히트펌프 하우징 위"
+   ],
+   "parts_ko": [
+    "드럼 리프터",
+    "히트펌프 하우징 위"
+   ]
+  },
+  {
+   "id": "F038",
+   "kind": "실 눌림",
+   "title": "문 가스켓 눌림량 (문 안쪽 볼–본체 사이)",
+   "parts": [
+    "door_gasket",
+    "door_bowl",
+    "body"
+   ],
+   "nom": 2.5,
+   "lsl": 1.0,
+   "usl": 4.0,
+   "unit": "mm",
+   "rss": 1.15,
+   "worst": 5.36,
+   "thermal": [
+    -0.04,
+    0.05
+   ],
+   "cpk": 1.26,
+   "sev": 8,
+   "occ": 5,
+   "det": 5,
+   "rpn": 200,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "자유 6, 공칭 압축 2.5 mm (CAD 부품 메모). 한계 1.0~4.0 은 가정",
+   "src": "가정",
+   "how": "눌림 자국 폭, 루프 누설 시험",
+   "at": [
+    300.0,
+    -2.0,
+    735.0
+   ],
+   "note": "",
+   "axis": "눌림",
+   "rule": "Q07",
+   "dept": "QA",
+   "count": 1,
+   "chain": [
+    "문 안쪽 볼",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "본체"
+   ],
+   "parts_ko": [
+    "문 가스켓",
+    "문 안쪽 볼",
+    "본체"
+   ]
+  },
+  {
+   "id": "F039",
+   "kind": "이음새 단차",
+   "title": "조작부 유리 띠–서랍 유리 띠 단차",
+   "parts": [
+    "band_control",
+    "band_drawer"
+   ],
+   "nom": 0.0,
+   "lsl": -0.5,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": 0.42,
+   "worst": 1.97,
+   "thermal": [
+    -0.0,
+    0.0
+   ],
+   "cpk": 1.18,
+   "sev": 7,
+   "occ": 5,
+   "det": 5,
+   "rpn": 175,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    148.0,
+    -3.0,
+    777.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 유리 띠",
+    "조작부 덧판",
+    "본체",
+    "서랍 유리 띠"
+   ],
+   "parts_ko": [
+    "조작부 유리 띠",
+    "서랍 유리 띠"
+   ]
+  },
+  {
+   "id": "F040",
+   "kind": "이음새 틈",
+   "title": "조작부 유리 띠–조작부 덧판 틈",
+   "parts": [
+    "band_control",
+    "control_skin"
+   ],
+   "nom": 0.3,
+   "lsl": 0.0,
+   "usl": 0.6,
+   "unit": "mm",
+   "rss": 0.24,
+   "worst": 0.63,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": 1.25,
+   "sev": 7,
+   "occ": 5,
+   "det": 5,
+   "rpn": 175,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    599.5,
+    2.0,
+    777.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 유리 띠",
+    "조작부 덧판"
+   ],
+   "parts_ko": [
+    "조작부 유리 띠",
+    "조작부 덧판"
+   ]
+  },
+  {
+   "id": "F041",
+   "kind": "이음새 단차",
+   "title": "서랍 유리 띠–본체 단차",
+   "parts": [
+    "band_drawer",
+    "body"
+   ],
+   "nom": 3.0,
+   "lsl": 2.5,
+   "usl": 3.5,
+   "unit": "mm",
+   "rss": 0.38,
+   "worst": 1.02,
+   "thermal": [
+    -0.01,
+    0.0
+   ],
+   "cpk": 1.3,
+   "sev": 7,
+   "occ": 5,
+   "det": 5,
+   "rpn": 175,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    132.0,
+    -3.0,
+    834.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "서랍 유리 띠",
+    "본체"
+   ],
+   "parts_ko": [
+    "서랍 유리 띠",
+    "본체"
+   ]
+  },
+  {
+   "id": "F042",
+   "kind": "이음새 단차",
+   "title": "서랍 유리 띠–물통 서랍 단차 (2곳)",
+   "parts": [
+    "band_drawer",
+    "drawer"
+   ],
+   "nom": 0.0,
+   "lsl": -0.5,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": 0.44,
+   "worst": 1.26,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": 1.12,
+   "sev": 7,
+   "occ": 5,
+   "det": 5,
+   "rpn": 175,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    146.5,
+    -3.0,
+    777.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 2,
+   "chain": [
+    "서랍 유리 띠",
+    "물통 서랍"
+   ],
+   "parts_ko": [
+    "서랍 유리 띠",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F043",
+   "kind": "이음새 단차",
+   "title": "본체–조작부 덧판 단차",
+   "parts": [
+    "body",
+    "control_skin"
+   ],
+   "nom": 0.0,
+   "lsl": -0.5,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": 0.44,
+   "worst": 1.2,
+   "thermal": [
+    -0.0,
+    0.0
+   ],
+   "cpk": 1.13,
+   "sev": 7,
+   "occ": 5,
+   "det": 5,
+   "rpn": 175,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "면 맞춤 ±0.5 (QA R21)",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    599.5,
+    2.0,
+    654.6
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "본체",
+    "조작부 덧판"
+   ],
+   "parts_ko": [
+    "본체",
+    "조작부 덧판"
+   ]
+  },
+  {
+   "id": "F044",
+   "kind": "이음새 틈",
+   "title": "본체–손가락 막이 겹친 틈",
+   "parts": [
+    "body",
+    "finger_guard"
+   ],
+   "nom": 5.24,
+   "lsl": 4.74,
+   "usl": 5.74,
+   "unit": "mm",
+   "rss": 0.37,
+   "worst": 0.69,
+   "thermal": [
+    -0.03,
+    0.03
+   ],
+   "cpk": 1.27,
+   "sev": 7,
+   "occ": 5,
+   "det": 5,
+   "rpn": 175,
+   "grade": "B",
+   "verdict": "빠듯함",
+   "action": "공차를 조이고 관리",
+   "basis": "면 맞춤 ±0.5 (QA R21)",
+   "src": "프로젝트",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    553.7,
+    -19.4,
+    492.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "본체",
+    "손가락 막이"
+   ],
+   "parts_ko": [
+    "본체",
+    "손가락 막이"
+   ]
+  },
+  {
+   "id": "F045",
+   "kind": "기능 요구",
+   "title": "공기 누설 (새 제품)",
+   "parts": [
+    "door_gasket",
+    "front_felt_seal",
+    "lint_felt_bridge",
+    "module_seal_gasket",
+    "rear_felt_seal"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 2.0,
+   "unit": "%",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 8,
+   "occ": 4,
+   "det": 7,
+   "rpn": 224,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "QA 기준: 새 제품 2 % 이하, 마모 뒤 5 % 이하",
+   "src": "프로젝트",
+   "how": "보충 유량 시험, 첫 3개월 하루 5대",
+   "at": null,
+   "note": "",
+   "rule": "S01",
+   "dept": "인증·규제",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "문 가스켓",
+    "앞 펠트 실",
+    "린트 다리 띠",
+    "모듈 가스켓",
+    "뒤 펠트 실"
+   ]
+  },
+  {
+   "id": "F046",
+   "kind": "움직임 간격",
+   "title": "드럼: 드럼 앞 테와 린트 다리 스프링 최소 간격 (0도에서)",
+   "parts": [
+    "drum_front_ring",
+    "lint_bridge_spring"
+   ],
+   "nom": 4.0,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 8,
+   "occ": 4,
+   "det": 5,
+   "rpn": 160,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "도는 드럼은 빨래 무게로 처져도 닿으면 안 됨",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    153.0,
+    95.0,
+    322.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "드럼 앞 테",
+    "린트 다리 스프링"
+   ]
+  },
+  {
+   "id": "F047",
+   "kind": "기능 요구",
+   "title": "물통에서 물이 새지 않음",
+   "parts": [
+    "drawer"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.0,
+   "unit": "mL",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 8,
+   "occ": 4,
+   "det": 5,
+   "rpn": 160,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "바닥에 물이 떨어지면 안 됨",
+   "src": "가정",
+   "how": "가득 채워 빼고 10도 기울임, 공기압 누설 전수",
+   "at": null,
+   "note": "",
+   "rule": "S01",
+   "dept": "인증·규제",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F048",
+   "kind": "이음새 틈",
+   "title": "표시창–조작부 유리 띠 틈",
+   "parts": [
+    "display_lens",
+    "band_control"
+   ],
+   "nom": 0.3,
+   "lsl": 0.1,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    449.8,
+    -3.0,
+    810.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "표시창",
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F049",
+   "kind": "이음새 단차",
+   "title": "표시창–조작부 유리 띠 단차",
+   "parts": [
+    "display_lens",
+    "band_control"
+   ],
+   "nom": -0.0,
+   "lsl": -0.2,
+   "usl": 0.2,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    449.8,
+    -3.0,
+    810.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "표시창",
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F050",
+   "kind": "이음새 틈",
+   "title": "노브–조작부 유리 띠 틈",
+   "parts": [
+    "knob",
+    "band_control"
+   ],
+   "nom": 2.2,
+   "lsl": 2.0,
+   "usl": 2.4,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    273.9,
+    -22.0,
+    810.5
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "노브",
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F051",
+   "kind": "이음새 틈",
+   "title": "조작부 유리 띠–선택 버튼 틈 (3곳)",
+   "parts": [
+    "band_control",
+    "button_opt_1",
+    "button_opt_2",
+    "button_opt_3"
+   ],
+   "nom": 0.4,
+   "lsl": 0.2,
+   "usl": 0.6,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    486.4,
+    -3.1,
+    810.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 3,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠",
+    "선택 버튼 1",
+    "선택 버튼 2",
+    "선택 버튼 3"
+   ]
+  },
+  {
+   "id": "F052",
+   "kind": "이음새 단차",
+   "title": "조작부 유리 띠–선택 버튼 단차 (3곳)",
+   "parts": [
+    "band_control",
+    "button_opt_1",
+    "button_opt_2",
+    "button_opt_3"
+   ],
+   "nom": -0.1,
+   "lsl": -0.3,
+   "usl": 0.1,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    486.4,
+    -3.1,
+    810.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 3,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠",
+    "선택 버튼 1",
+    "선택 버튼 2",
+    "선택 버튼 3"
+   ]
+  },
+  {
+   "id": "F053",
+   "kind": "이음새 틈",
+   "title": "조작부 유리 띠–전원 버튼 틈",
+   "parts": [
+    "band_control",
+    "button_power"
+   ],
+   "nom": 0.4,
+   "lsl": 0.2,
+   "usl": 0.6,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    237.8,
+    -3.1,
+    811.8
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠",
+    "전원 버튼"
+   ]
+  },
+  {
+   "id": "F054",
+   "kind": "이음새 단차",
+   "title": "조작부 유리 띠–전원 버튼 단차",
+   "parts": [
+    "band_control",
+    "button_power"
+   ],
+   "nom": -0.1,
+   "lsl": -0.3,
+   "usl": 0.1,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    237.8,
+    -3.1,
+    811.8
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠",
+    "전원 버튼"
+   ]
+  },
+  {
+   "id": "F055",
+   "kind": "겉면 휨",
+   "title": "표시창 겉면 평면도 (길이 103 mm)",
+   "parts": [
+    "display_lens"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "면 맞춤 ±0.5 를 지키려면 부품 휨이 그 안이어야 함",
+   "src": "프로젝트",
+   "how": "3차원 측정 또는 레이저 스캔",
+   "at": null,
+   "note": "휨 해석이 있어야 예측됨",
+   "proc": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "rule": "Q04",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "표시창"
+   ]
+  },
+  {
+   "id": "F056",
+   "kind": "겉면 휨",
+   "title": "조작부 유리 띠 겉면 평면도 (길이 451 mm)",
+   "parts": [
+    "band_control"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "면 맞춤 ±0.5 를 지키려면 부품 휨이 그 안이어야 함",
+   "src": "프로젝트",
+   "how": "3차원 측정 또는 레이저 스캔",
+   "at": null,
+   "note": "휨 해석이 있어야 예측됨",
+   "proc": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "rule": "Q04",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F057",
+   "kind": "겉면 휨",
+   "title": "서랍 유리 띠 겉면 평면도 (길이 145 mm)",
+   "parts": [
+    "band_drawer"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "면 맞춤 ±0.5 를 지키려면 부품 휨이 그 안이어야 함",
+   "src": "프로젝트",
+   "how": "3차원 측정 또는 레이저 스캔",
+   "at": null,
+   "note": "휨 해석이 있어야 예측됨",
+   "proc": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "rule": "Q04",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "서랍 유리 띠"
+   ]
+  },
+  {
+   "id": "F058",
+   "kind": "겉면 휨",
+   "title": "조작부 덧판 겉면 평면도 (길이 451 mm)",
+   "parts": [
+    "control_skin"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "면 맞춤 ±0.5 를 지키려면 부품 휨이 그 안이어야 함",
+   "src": "프로젝트",
+   "how": "3차원 측정 또는 레이저 스캔",
+   "at": null,
+   "note": "휨 해석이 있어야 예측됨",
+   "proc": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "rule": "Q04",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 덧판"
+   ]
+  },
+  {
+   "id": "F059",
+   "kind": "겉면 휨",
+   "title": "문 금속 테 겉면 평면도 (길이 480 mm)",
+   "parts": [
+    "door_trim"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "면 맞춤 ±0.5 를 지키려면 부품 휨이 그 안이어야 함",
+   "src": "프로젝트",
+   "how": "3차원 측정 또는 레이저 스캔",
+   "at": null,
+   "note": "휨 해석이 있어야 예측됨",
+   "proc": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "rule": "Q04",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "문 금속 테"
+   ]
+  },
+  {
+   "id": "F060",
+   "kind": "겉면 휨",
+   "title": "물통 서랍 겉면 평면도 (길이 473 mm)",
+   "parts": [
+    "drawer"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "면 맞춤 ±0.5 를 지키려면 부품 휨이 그 안이어야 함",
+   "src": "프로젝트",
+   "how": "3차원 측정 또는 레이저 스캔",
+   "at": null,
+   "note": "휨 해석이 있어야 예측됨",
+   "proc": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "rule": "Q04",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F061",
+   "kind": "겉면 휨",
+   "title": "아래 여닫이 판 겉면 평면도 (길이 600 mm)",
+   "parts": [
+    "kick_flap"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "면 맞춤 ±0.5 를 지키려면 부품 휨이 그 안이어야 함",
+   "src": "프로젝트",
+   "how": "3차원 측정 또는 레이저 스캔",
+   "at": null,
+   "note": "휨 해석이 있어야 예측됨",
+   "proc": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "rule": "Q04",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F062",
+   "kind": "움직임 간격",
+   "title": "노브: 노브와 노브 받침 최소 간격 (270도에서)",
+   "parts": [
+    "knob",
+    "knob_seat"
+   ],
+   "nom": 0.39,
+   "lsl": 0.2,
+   "usl": null,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "돌릴 때 긁히지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    276.7,
+    -0.8,
+    800.9
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "노브",
+    "노브 받침"
+   ]
+  },
+  {
+   "id": "F063",
+   "kind": "움직임 간격",
+   "title": "노브: 노브와 본체 최소 간격 (0도에서)",
+   "parts": [
+    "knob",
+    "body"
+   ],
+   "nom": 0.8,
+   "lsl": 0.2,
+   "usl": null,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "돌릴 때 긁히지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    296.9,
+    -0.8,
+    834.8
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "노브",
+    "본체"
+   ]
+  },
+  {
+   "id": "F064",
+   "kind": "움직임 간격",
+   "title": "버튼 누름: 선택 버튼 2와 조작부 유리 띠 최소 간격 (0 mm에서)",
+   "parts": [
+    "button_opt_2",
+    "band_control"
+   ],
+   "nom": 0.4,
+   "lsl": 0.15,
+   "usl": null,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "눌렀을 때 끼어 멈추지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    512.4,
+    -1.5,
+    806.4
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "선택 버튼 2",
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F065",
+   "kind": "움직임 간격",
+   "title": "버튼 누름: 전원 버튼과 조작부 유리 띠 최소 간격 (0 mm에서)",
+   "parts": [
+    "button_power",
+    "band_control"
+   ],
+   "nom": 0.4,
+   "lsl": 0.15,
+   "usl": null,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "눌렀을 때 끼어 멈추지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    249.7,
+    -3.0,
+    802.7
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "전원 버튼",
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F066",
+   "kind": "기능 요구",
+   "title": "문 처짐 (세로 하중을 건 뒤)",
+   "parts": [
+    "hinge_reinf_1",
+    "hinge_reinf_2",
+    "door_ring",
+    "hinge_door",
+    "hinge_fixed",
+    "hinge_pin"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 1.0,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 5,
+   "rpn": 140,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "처지면 문 둘레 틈이 위아래로 달라짐",
+   "src": "가정",
+   "how": "문 끝에 하중 뒤 틈 다시 측정",
+   "at": null,
+   "note": "하중과 경첩 해석이 있어야 예측됨",
+   "rule": "S01",
+   "dept": "인증·규제",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "경첩 보강판 1",
+    "경첩 보강판 2",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "경첩 핀"
+   ]
+  },
+  {
+   "id": "F067",
+   "kind": "색 맞춤",
+   "title": "흰색 #ECEAE4: 맞닿은 부품끼리 색 차이 ΔE00",
+   "parts": [
+    "body",
+    "control_skin",
+    "drawer",
+    "kick_flap"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 1.0,
+   "unit": "ΔE00",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 3,
+   "rpn": 84,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "QA 색 기준 (2026-12-26): ΔE00 1.0, 광택 5 GU, Δb* 차 0.8",
+   "src": "프로젝트",
+   "how": "분광측색계 D65·A·TL84, 부품 묶음마다",
+   "at": null,
+   "note": "재질이 다른 맞닿음 5곳",
+   "rule": "Q01",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "본체",
+    "조작부 덧판",
+    "물통 서랍",
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F068",
+   "kind": "색 맞춤",
+   "title": "검은 유리 띠: 맞닿은 부품끼리 색 차이 ΔE00",
+   "parts": [
+    "band_control",
+    "band_drawer",
+    "door_lens"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 1.0,
+   "unit": "ΔE00",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 4,
+   "det": 3,
+   "rpn": 84,
+   "grade": "B",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "QA 색 기준 (2026-12-26): ΔE00 1.0, 광택 5 GU, Δb* 차 0.8",
+   "src": "프로젝트",
+   "how": "분광측색계 D65·A·TL84, 부품 묶음마다",
+   "at": null,
+   "note": "재질이 다른 맞닿음 0곳",
+   "rule": "Q01",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠",
+    "서랍 유리 띠",
+    "문 유리창"
+   ]
+  },
+  {
+   "id": "F069",
+   "kind": "색 바램",
+   "title": "흰색 #ECEAE4: 햇빛·열 시험 뒤 재질별 누런빛 차이 Δb*",
+   "parts": [
+    "body",
+    "control_skin",
+    "drawer",
+    "kick_flap"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 0.8,
+   "unit": "Δb*",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 6,
+   "occ": 4,
+   "det": 7,
+   "rpn": 168,
+   "grade": "C",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "QA 색 기준 (2026-12-26): ΔE00 1.0, 광택 5 GU, Δb* 차 0.8",
+   "src": "프로젝트",
+   "how": "제논 300 h, 70 °C 500 h 뒤 측색",
+   "at": null,
+   "note": "",
+   "rule": "Q03",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "본체",
+    "조작부 덧판",
+    "물통 서랍",
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F070",
+   "kind": "이음새 틈",
+   "title": "노브–본체 틈",
+   "parts": [
+    "knob",
+    "body"
+   ],
+   "nom": 3.0,
+   "lsl": 2.8,
+   "usl": 3.2,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 5,
+   "occ": 4,
+   "det": 5,
+   "rpn": 100,
+   "grade": "C",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "작은 조작부는 눈 가까이에서 봄",
+   "src": "가정",
+   "how": "틈 게이지 또는 화상 측정, 이음새마다 4점",
+   "at": [
+    299.5,
+    -1.5,
+    850.0
+   ],
+   "note": "",
+   "view": "위",
+   "axis": "틈",
+   "rule": "T01",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "노브",
+    "본체"
+   ]
+  },
+  {
+   "id": "F071",
+   "kind": "광택 맞춤",
+   "title": "흰색 #ECEAE4: 광택 차이",
+   "parts": [
+    "body",
+    "control_skin",
+    "drawer",
+    "kick_flap"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 5.0,
+   "unit": "GU",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 6,
+   "occ": 4,
+   "det": 3,
+   "rpn": 72,
+   "grade": "C",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "QA 색 기준 (2026-12-26): ΔE00 1.0, 광택 5 GU, Δb* 차 0.8",
+   "src": "프로젝트",
+   "how": "광택계 60도 (아주 무광은 85도)",
+   "at": null,
+   "note": "",
+   "rule": "Q02",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "본체",
+    "조작부 덧판",
+    "물통 서랍",
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F072",
+   "kind": "광택 맞춤",
+   "title": "검은 유리 띠: 광택 차이",
+   "parts": [
+    "band_control",
+    "band_drawer",
+    "door_lens"
+   ],
+   "nom": null,
+   "lsl": null,
+   "usl": 5.0,
+   "unit": "GU",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 6,
+   "occ": 4,
+   "det": 3,
+   "rpn": 72,
+   "grade": "C",
+   "verdict": "예측 못 함",
+   "action": "해석이나 시험으로 값 얻기",
+   "basis": "QA 색 기준 (2026-12-26): ΔE00 1.0, 광택 5 GU, Δb* 차 0.8",
+   "src": "프로젝트",
+   "how": "광택계 60도 (아주 무광은 85도)",
+   "at": null,
+   "note": "",
+   "rule": "Q02",
+   "dept": "QA",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠",
+    "서랍 유리 띠",
+    "문 유리창"
+   ]
+  },
+  {
+   "id": "F073",
+   "kind": "움직임 간격",
+   "title": "문: 문 금속 테와 손가락 막이 최소 간격 (125도에서)",
+   "parts": [
+    "door_trim",
+    "finger_guard"
+   ],
+   "nom": 2.03,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.69,
+   "worst": 3.28,
+   "thermal": [
+    -0.06,
+    0.07
+   ],
+   "cpk": 1.41,
+   "sev": 8,
+   "occ": 3,
+   "det": 5,
+   "rpn": 120,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    531.5,
+    -7.4,
+    490.2
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 금속 테",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "본체",
+    "손가락 막이"
+   ],
+   "parts_ko": [
+    "문 금속 테",
+    "손가락 막이"
+   ]
+  },
+  {
+   "id": "F074",
+   "kind": "움직임 간격",
+   "title": "드럼: 드럼 앞 테와 린트 하우징 최소 간격 (0도에서)",
+   "parts": [
+    "drum_front_ring",
+    "lint_housing"
+   ],
+   "nom": 4.0,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 1.51,
+   "worst": 9.95,
+   "thermal": [
+    -0.05,
+    0.29
+   ],
+   "cpk": 1.62,
+   "sev": 8,
+   "occ": 3,
+   "det": 5,
+   "rpn": 120,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "도는 드럼은 빨래 무게로 처져도 닿으면 안 됨",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    150.0,
+    95.0,
+    310.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "드럼 앞 테",
+    "드럼 통",
+    "드럼 뒤판",
+    "드럼 스파이더",
+    "드럼 축",
+    "베어링",
+    "베어링 하우징",
+    "뒤 칸막이",
+    "본체",
+    "앞 칸막이",
+    "린트 하우징"
+   ],
+   "parts_ko": [
+    "드럼 앞 테",
+    "린트 하우징"
+   ]
+  },
+  {
+   "id": "F075",
+   "kind": "움직임 간격",
+   "title": "송풍 날개: 송풍 날개와 송풍기 앞 하우징 최소 간격 (0도에서)",
+   "parts": [
+    "fan_impeller_FC170x80",
+    "fan_housing_front"
+   ],
+   "nom": 2.5,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.7,
+   "worst": 2.03,
+   "thermal": [
+    -0.04,
+    0.04
+   ],
+   "cpk": 1.36,
+   "sev": 8,
+   "occ": 3,
+   "det": 5,
+   "rpn": 120,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "도는 날개가 하우징에 닿지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    277.8,
+    553.5,
+    178.5
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "송풍 날개",
+    "fan_motor_extrotor",
+    "송풍기 뒤 하우징",
+    "송풍기 앞 하우징"
+   ],
+   "parts_ko": [
+    "송풍 날개",
+    "송풍기 앞 하우징"
+   ]
+  },
+  {
+   "id": "F076",
+   "kind": "실 눌림",
+   "title": "앞 펠트 실 눌림량 (앞 칸막이–드럼 앞 테 사이)",
+   "parts": [
+    "front_felt_seal",
+    "front_bulkhead",
+    "drum_front_ring"
+   ],
+   "nom": 6.3,
+   "lsl": 3.3,
+   "usl": 8.7,
+   "unit": "mm",
+   "rss": 1.53,
+   "worst": 9.38,
+   "thermal": [
+    0.0,
+    0.16
+   ],
+   "cpk": 1.47,
+   "sev": 8,
+   "occ": 3,
+   "det": 5,
+   "rpn": 120,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "실당 축력 3~15 N, 1.5 N/mm, 공칭 9.5 N (QA)를 눌림으로 환산하면 2.0~10.0, 앞뒤 여유를 위해 5~13 N",
+   "src": "프로젝트",
+   "how": "3곳 축력 ±20 %, 평탄도 0.5 mm",
+   "at": [
+    564.9,
+    81.2,
+    553.3
+   ],
+   "note": "",
+   "axis": "눌림",
+   "rule": "Q07",
+   "dept": "QA",
+   "count": 1,
+   "chain": [
+    "앞 칸막이",
+    "본체",
+    "뒤 칸막이",
+    "베어링 하우징",
+    "베어링",
+    "드럼 축",
+    "드럼 스파이더",
+    "드럼 뒤판",
+    "드럼 통",
+    "드럼 앞 테"
+   ],
+   "parts_ko": [
+    "앞 펠트 실",
+    "앞 칸막이",
+    "드럼 앞 테"
+   ]
+  },
+  {
+   "id": "F077",
+   "kind": "움직임 간격",
+   "title": "문: 문 가스켓과 본체 최소 간격 (5도에서)",
+   "parts": [
+    "door_gasket",
+    "body"
+   ],
+   "nom": 1.83,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.47,
+   "worst": 3.06,
+   "thermal": [
+    -0.0,
+    0.0
+   ],
+   "cpk": 1.75,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    503.1,
+    -1.8,
+    535.1
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 가스켓",
+    "본체"
+   ],
+   "parts_ko": [
+    "문 가스켓",
+    "본체"
+   ]
+  },
+  {
+   "id": "F078",
+   "kind": "움직임 간격",
+   "title": "문: 문 가스켓과 몸체쪽 경첩 최소 간격 (5도에서)",
+   "parts": [
+    "door_gasket",
+    "hinge_fixed"
+   ],
+   "nom": 2.63,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.43,
+   "worst": 3.46,
+   "thermal": [
+    -0.0,
+    0.0
+   ],
+   "cpk": 3.83,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    503.1,
+    -1.8,
+    535.1
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 가스켓",
+    "본체",
+    "몸체쪽 경첩"
+   ],
+   "parts_ko": [
+    "문 가스켓",
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "id": "F079",
+   "kind": "움직임 간격",
+   "title": "문: 문 가스켓과 경첩 보강판 1 최소 간격 (5도에서)",
+   "parts": [
+    "door_gasket",
+    "hinge_reinf_1"
+   ],
+   "nom": 3.17,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.47,
+   "worst": 3.64,
+   "thermal": [
+    -0.0,
+    0.0
+   ],
+   "cpk": 4.61,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    496.9,
+    -2.4,
+    480.1
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 가스켓",
+    "본체",
+    "경첩 보강판 1"
+   ],
+   "parts_ko": [
+    "문 가스켓",
+    "경첩 보강판 1"
+   ]
+  },
+  {
+   "id": "F080",
+   "kind": "움직임 간격",
+   "title": "문: 문 뒤 고리와 몸체쪽 경첩 최소 간격 (5도에서)",
+   "parts": [
+    "door_ring",
+    "hinge_fixed"
+   ],
+   "nom": 4.01,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.68,
+   "worst": 2.11,
+   "thermal": [
+    -0.02,
+    0.03
+   ],
+   "cpk": 4.41,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    507.8,
+    -9.4,
+    530.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩"
+   ],
+   "parts_ko": [
+    "문 뒤 고리",
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "id": "F081",
+   "kind": "움직임 간격",
+   "title": "문: 문 유리창과 손가락 막이 최소 간격 (125도에서)",
+   "parts": [
+    "door_lens",
+    "finger_guard"
+   ],
+   "nom": 4.14,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.84,
+   "worst": 3.71,
+   "thermal": [
+    -0.28,
+    0.23
+   ],
+   "cpk": 3.4,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    539.4,
+    -24.5,
+    486.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 유리창",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "본체",
+    "손가락 막이"
+   ],
+   "parts_ko": [
+    "문 유리창",
+    "손가락 막이"
+   ]
+  },
+  {
+   "id": "F082",
+   "kind": "움직임 간격",
+   "title": "문: 문 금속 테와 본체 최소 간격 (125도에서)",
+   "parts": [
+    "door_trim",
+    "body"
+   ],
+   "nom": 4.27,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.67,
+   "worst": 2.89,
+   "thermal": [
+    -0.03,
+    0.04
+   ],
+   "cpk": 4.84,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    525.2,
+    -4.3,
+    530.0
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 금속 테",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "본체"
+   ],
+   "parts_ko": [
+    "문 금속 테",
+    "본체"
+   ]
+  },
+  {
+   "id": "F083",
+   "kind": "움직임 간격",
+   "title": "문: 문 안쪽 볼과 몸체쪽 경첩 최소 간격 (5도에서)",
+   "parts": [
+    "door_bowl",
+    "hinge_fixed"
+   ],
+   "nom": 4.75,
+   "lsl": 1.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.7,
+   "worst": 2.45,
+   "thermal": [
+    -0.02,
+    0.46
+   ],
+   "cpk": 5.29,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "문은 설계 범위 끝까지 닿지 않고 열려야 함 (D2-B 125도, 이전 외형 130도)",
+   "src": "프로젝트",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    505.5,
+    -6.6,
+    524.8
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 안쪽 볼",
+    "문 뒤 고리",
+    "문쪽 경첩",
+    "몸체쪽 경첩"
+   ],
+   "parts_ko": [
+    "문 안쪽 볼",
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "id": "F084",
+   "kind": "움직임 간격",
+   "title": "드럼: 드럼 축과 베어링 하우징 최소 간격 (270도에서)",
+   "parts": [
+    "drum_hub",
+    "bearing_housing"
+   ],
+   "nom": 2.96,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.53,
+   "worst": 1.08,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": 2.76,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "도는 드럼은 빨래 무게로 처져도 닿으면 안 됨",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    289.2,
+    576.0,
+    524.8
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "드럼 축",
+    "베어링",
+    "베어링 하우징"
+   ],
+   "parts_ko": [
+    "드럼 축",
+    "베어링 하우징"
+   ]
+  },
+  {
+   "id": "F085",
+   "kind": "움직임 간격",
+   "title": "드럼: 드럼 통과 린트 하우징 최소 간격 (0도에서)",
+   "parts": [
+    "drum_shell",
+    "lint_housing"
+   ],
+   "nom": 5.0,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 1.57,
+   "worst": 9.93,
+   "thermal": [
+    -0.05,
+    0.3
+   ],
+   "cpk": 2.19,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "도는 드럼은 빨래 무게로 처져도 닿으면 안 됨",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    150.0,
+    96.0,
+    306.4
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "드럼 통",
+    "드럼 뒤판",
+    "드럼 스파이더",
+    "드럼 축",
+    "베어링",
+    "베어링 하우징",
+    "뒤 칸막이",
+    "본체",
+    "앞 칸막이",
+    "린트 하우징"
+   ],
+   "parts_ko": [
+    "드럼 통",
+    "린트 하우징"
+   ]
+  },
+  {
+   "id": "F086",
+   "kind": "움직임 간격",
+   "title": "송풍 날개: 송풍 날개와 송풍기 뒤 하우징 최소 간격 (0도에서)",
+   "parts": [
+    "fan_impeller_FC170x80",
+    "fan_housing_rear"
+   ],
+   "nom": 4.0,
+   "lsl": 1.5,
+   "usl": null,
+   "unit": "mm",
+   "rss": 0.49,
+   "worst": 1.23,
+   "thermal": [
+    -0.04,
+    0.04
+   ],
+   "cpk": 5.03,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "도는 날개가 하우징에 닿지 않아야 함",
+   "src": "가정",
+   "how": "필러 게이지, 끝까지 천천히 움직여 봄",
+   "at": [
+    204.4,
+    629.0,
+    65.8
+   ],
+   "note": "",
+   "axis": "간격",
+   "rule": "T05",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "송풍 날개",
+    "fan_motor_extrotor",
+    "송풍기 뒤 하우징"
+   ],
+   "parts_ko": [
+    "송풍 날개",
+    "송풍기 뒤 하우징"
+   ]
+  },
+  {
+   "id": "F087",
+   "kind": "실 눌림",
+   "title": "뒤 펠트 실 눌림량 (뒤 칸막이–드럼 뒤판 사이)",
+   "parts": [
+    "rear_felt_seal",
+    "rear_bulkhead",
+    "drum_rear_head"
+   ],
+   "nom": 6.3,
+   "lsl": 3.3,
+   "usl": 8.7,
+   "unit": "mm",
+   "rss": 1.41,
+   "worst": 7.1,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": 1.7,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "위와 같음",
+   "src": "프로젝트",
+   "how": "뒤 평균 9.5±1.5 N",
+   "at": [
+    300.0,
+    560.4,
+    792.0
+   ],
+   "note": "",
+   "axis": "눌림",
+   "rule": "Q07",
+   "dept": "QA",
+   "count": 1,
+   "chain": [
+    "뒤 칸막이",
+    "베어링 하우징",
+    "베어링",
+    "드럼 축",
+    "드럼 스파이더",
+    "드럼 뒤판"
+   ],
+   "parts_ko": [
+    "뒤 펠트 실",
+    "뒤 칸막이",
+    "드럼 뒤판"
+   ]
+  },
+  {
+   "id": "F088",
+   "kind": "실 눌림",
+   "title": "모듈 가스켓 눌림량 (히트펌프 하우징 아래–히트펌프 하우징 위 사이)",
+   "parts": [
+    "module_seal_gasket",
+    "hp_module_lower",
+    "hp_module_upper"
+   ],
+   "nom": 2.5,
+   "lsl": 1.5,
+   "usl": 3.2,
+   "unit": "mm",
+   "rss": 0.33,
+   "worst": 1.1,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": 2.1,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "D 프로파일 자유 4.0, 설치 1.5. 한계는 가정",
+   "src": "가정",
+   "how": "모듈 누설 시험",
+   "at": [
+    302.5,
+    12.0,
+    245.8
+   ],
+   "note": "",
+   "axis": "눌림",
+   "rule": "Q07",
+   "dept": "QA",
+   "count": 1,
+   "chain": [
+    "히트펌프 하우징 아래",
+    "히트펌프 하우징 위"
+   ],
+   "parts_ko": [
+    "모듈 가스켓",
+    "히트펌프 하우징 아래",
+    "히트펌프 하우징 위"
+   ]
+  },
+  {
+   "id": "F089",
+   "kind": "이음새 단차",
+   "title": "조작부 유리 띠–조작부 덧판 단차",
+   "parts": [
+    "band_control",
+    "control_skin"
+   ],
+   "nom": 0.0,
+   "lsl": -0.5,
+   "usl": 0.5,
+   "unit": "mm",
+   "rss": 0.21,
+   "worst": 0.65,
+   "thermal": [
+    0.0,
+    0.0
+   ],
+   "cpk": 2.42,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    154.0,
+    -3.0,
+    777.0
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "조작부 유리 띠",
+    "조작부 덧판"
+   ],
+   "parts_ko": [
+    "조작부 유리 띠",
+    "조작부 덧판"
+   ]
+  },
+  {
+   "id": "F090",
+   "kind": "이음새 단차",
+   "title": "문 유리창–문 금속 테 단차",
+   "parts": [
+    "door_lens",
+    "door_trim"
+   ],
+   "nom": -3.39,
+   "lsl": -4.39,
+   "usl": -2.39,
+   "unit": "mm",
+   "rss": 0.31,
+   "worst": 0.86,
+   "thermal": [
+    -0.01,
+    0.01
+   ],
+   "cpk": 3.17,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "여유 있음",
+   "action": "일반 관리",
+   "basis": "원 둘레 틈 4 ±1 mm (디자인 P2·생산기술 발의, QA 확인 전)",
+   "src": "프로젝트",
+   "how": "단차 게이지 또는 레이저 단면 측정",
+   "at": [
+    313.5,
+    -35.8,
+    755.7
+   ],
+   "note": "",
+   "view": "앞",
+   "axis": "단차",
+   "rule": "T02",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": [
+    "문 유리창",
+    "문 뒤 고리",
+    "문 금속 테"
+   ],
+   "parts_ko": [
+    "문 유리창",
+    "문 금속 테"
+   ]
+  },
+  {
+   "id": "F091",
+   "kind": "빼기 경로",
+   "title": "물통 서랍: 빠지는 문 각도 0~120도",
+   "parts": [
+    "band_drawer",
+    "drawer"
+   ],
+   "nom": 100.0,
+   "lsl": 100.0,
+   "usl": null,
+   "unit": "% 각도",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "문이 어떤 각도로 열려 있어도 빠져야 함",
+   "src": "계산",
+   "how": "문을 여러 각도에 두고 실물로 빼 보기",
+   "at": null,
+   "note": "",
+   "checked": true,
+   "rule": "D01",
+   "dept": "디자인",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "서랍 유리 띠",
+    "물통 서랍"
+   ]
+  },
+  {
+   "id": "F092",
+   "kind": "빼기 경로",
+   "title": "흡입구 필터 카세트: 빠지는 문 각도 0~120도",
+   "parts": [
+    "plinth_filter_cassette"
+   ],
+   "nom": 100.0,
+   "lsl": 100.0,
+   "usl": null,
+   "unit": "% 각도",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 8,
+   "occ": 2,
+   "det": 5,
+   "rpn": 80,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "사용자가 청소하는 필터",
+   "src": "계산",
+   "how": "문을 여러 각도에 두고 실물로 빼 보기",
+   "at": null,
+   "note": "",
+   "checked": true,
+   "rule": "D01",
+   "dept": "디자인",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "필터 카세트"
+   ]
+  },
+  {
+   "id": "F093",
+   "kind": "사출 외관",
+   "title": "표시창 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "display_lens"
+   ],
+   "nom": 0.0,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "겉면 살두께 3.0 mm, 뒤에 붙은 가장 두꺼운 리브·보스 0.0 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    397.5,
+    -3.0,
+    810.0
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "표시창"
+   ]
+  },
+  {
+   "id": "F094",
+   "kind": "사출 외관",
+   "title": "조작부 유리 띠 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "band_control"
+   ],
+   "nom": 0.0,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "겉면 살두께 3.0 mm, 뒤에 붙은 가장 두꺼운 리브·보스 0.0 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    221.0,
+    -3.0,
+    817.0
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "id": "F095",
+   "kind": "사출 외관",
+   "title": "서랍 유리 띠 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "band_drawer"
+   ],
+   "nom": 0.0,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "겉면 살두께 3.0 mm, 뒤에 붙은 가장 두꺼운 리브·보스 0.0 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    101.5,
+    -3.0,
+    802.5
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "서랍 유리 띠"
+   ]
+  },
+  {
+   "id": "F096",
+   "kind": "사출 외관",
+   "title": "시작 버튼 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "button_start"
+   ],
+   "nom": 0.0,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "겉면 살두께 5.2 mm, 뒤에 붙은 가장 두꺼운 리브·보스 0.0 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    565.5,
+    -3.1,
+    810.0
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "시작 버튼"
+   ]
+  },
+  {
+   "id": "F097",
+   "kind": "사출 외관",
+   "title": "조작부 덧판 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "control_skin"
+   ],
+   "nom": 0.0,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "겉면 살두께 3.0 mm, 뒤에 붙은 가장 두꺼운 리브·보스 0.0 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    171.5,
+    -3.0,
+    740.0
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "조작부 덧판"
+   ]
+  },
+  {
+   "id": "F098",
+   "kind": "사출 외관",
+   "title": "아래 여닫이 판 겉면 뒤 리브·보스 두께 비 (싱크 자국)",
+   "parts": [
+    "kick_flap"
+   ],
+   "nom": 0.0,
+   "lsl": null,
+   "usl": 0.6,
+   "unit": "배",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "겉면 살두께 2.5 mm, 뒤에 붙은 가장 두꺼운 리브·보스 0.0 mm. 리브는 살두께의 0.6배 이하가 통상 기준",
+   "src": "가정",
+   "how": "초물 단면 또는 CT, 겉면 싱크 눈 검사",
+   "at": [
+    4.0,
+    -1.9,
+    142.0
+   ],
+   "note": "",
+   "checked": true,
+   "proc": "사출: 보압·게이트 위치·금형 온도차",
+   "rule": "T08",
+   "dept": "CTF·CTQ",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "id": "F099",
+   "kind": "손 닿음",
+   "title": "문 열기: 가장자리에서 10 mm 안쪽 손끝 공간",
+   "parts": [
+    "door_gasket",
+    "door_bowl",
+    "door_lens"
+   ],
+   "nom": 32.6,
+   "lsl": 16.0,
+   "usl": null,
+   "unit": "mm",
+   "rss": null,
+   "worst": null,
+   "thermal": null,
+   "cpk": null,
+   "sev": 7,
+   "occ": 2,
+   "det": 5,
+   "rpn": 70,
+   "grade": "C",
+   "verdict": "확인됨",
+   "action": "일반 관리",
+   "basis": "손끝 두께 약 16 mm 가 들어가야 당길 수 있음",
+   "src": "가정",
+   "how": "손가락 모형 게이지",
+   "at": [
+    58.1,
+    -35.8,
+    525.9
+   ],
+   "note": "",
+   "checked": true,
+   "rule": "D02",
+   "dept": "디자인",
+   "count": 1,
+   "chain": null,
+   "parts_ko": [
+    "문 가스켓",
+    "문 안쪽 볼",
+    "문 유리창"
+   ]
+  }
+ ],
+ "ctq": [
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 이음새 모서리까지 치수",
+   "nom": 145.5,
+   "tol": 0.5,
+   "need": 0.17,
+   "parents": [
+    "F005",
+    "F015",
+    "F016",
+    "F017",
+    "F027",
+    "F028",
+    "F029",
+    "F036",
+    "F041",
+    "F043",
+    "F044"
+   ],
+   "share": 67,
+   "infl": 4.679609047914166,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q001",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "drawer"
+   ],
+   "name": "물통 서랍: 기준점에서 이음새 모서리까지 치수",
+   "nom": 75.0,
+   "tol": 0.75,
+   "need": 0.19,
+   "parents": [
+    "F004",
+    "F014",
+    "F019",
+    "F021",
+    "F028",
+    "F029",
+    "F030",
+    "F042"
+   ],
+   "share": 75,
+   "infl": 3.3042332426499526,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q002",
+   "tight": true,
+   "part_ko": [
+    "물통 서랍"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "door_trim"
+   ],
+   "name": "문 금속 테: 기준점에서 이음새 모서리까지 치수",
+   "nom": 259.3,
+   "tol": 0.78,
+   "need": 0.32,
+   "parents": [
+    "F016",
+    "F018",
+    "F020",
+    "F021",
+    "F031"
+   ],
+   "share": 64,
+   "infl": 2.791498297809869,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q003",
+   "tight": true,
+   "part_ko": [
+    "문 금속 테"
+   ]
+  },
+  {
+   "type": "부품",
+   "part": [
+    "door_catch",
+    "latch_hook"
+   ],
+   "name": "문 걸쇠 유지력",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": "가스켓 반력보다 크고 22 N 아래로 정할 것 (둘이 겹쳐 재설계 필요)",
+   "parents": [
+    "F003",
+    "F032"
+   ],
+   "share": null,
+   "sev": 10,
+   "unit": "",
+   "how": "푸시풀 게이지",
+   "id": "Q004",
+   "part_ko": [
+    "문 걸쇠",
+    "걸쇠 고리"
+   ]
+  },
+  {
+   "type": "공정",
+   "part": [
+    "base_pan",
+    "body"
+   ],
+   "name": "조립: 톱니 와셔, 맨 금속 자리",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": null,
+   "parents": [
+    "F034"
+   ],
+   "share": null,
+   "sev": 9,
+   "unit": "",
+   "how": "공정 조건 기록",
+   "id": "Q005",
+   "part_ko": [
+    "바닥판",
+    "본체"
+   ]
+  },
+  {
+   "type": "공정",
+   "part": [
+    "base_pan",
+    "body"
+   ],
+   "name": "프레스: 전단 간격·금형 연마 주기, 헴 접기",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": null,
+   "parents": [
+    "F033"
+   ],
+   "share": null,
+   "sev": 9,
+   "unit": "",
+   "how": "공정 조건 기록",
+   "id": "Q006",
+   "part_ko": [
+    "바닥판",
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "band_control"
+   ],
+   "name": "조작부 유리 띠: 기준점에서 이음새 모서리까지 치수",
+   "nom": 222.3,
+   "tol": 0.67,
+   "need": 0.06,
+   "parents": [
+    "F012",
+    "F013",
+    "F022",
+    "F026",
+    "F040"
+   ],
+   "share": 61,
+   "infl": 1.6451656983380325,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q007",
+   "tight": true,
+   "part_ko": [
+    "조작부 유리 띠"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "kick_flap"
+   ],
+   "name": "아래 여닫이 판: 기준점에서 이음새 모서리까지 치수",
+   "nom": 175.9,
+   "tol": 0.53,
+   "need": 0.45,
+   "parents": [
+    "F005",
+    "F017",
+    "F036"
+   ],
+   "share": 69,
+   "infl": 1.2709232373764947,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q008",
+   "tight": true,
+   "part_ko": [
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "control_skin"
+   ],
+   "name": "조작부 덧판: 기준점에서 이음새 모서리까지 치수",
+   "nom": 137.9,
+   "tol": 0.41,
+   "need": 0.09,
+   "parents": [
+    "F015",
+    "F019",
+    "F040"
+   ],
+   "share": 43,
+   "infl": 0.9174520441830949,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q009",
+   "tight": true,
+   "part_ko": [
+    "조작부 덧판"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "drawer"
+   ],
+   "name": "물통 서랍: 기준점에서 서랍 유리 띠 체결점까지 위치",
+   "nom": 59.5,
+   "tol": 1.45,
+   "need": 1.22,
+   "parents": [
+    "F004",
+    "F014",
+    "F039",
+    "F042"
+   ],
+   "share": 31,
+   "infl": 0.9026301218702673,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q010",
+   "tight": true,
+   "part_ko": [
+    "물통 서랍"
+   ]
+  },
+  {
+   "type": "부품",
+   "part": [
+    "hinge_reinf_1",
+    "hinge_reinf_2",
+    "hinge_door",
+    "hinge_fixed",
+    "hinge_pin"
+   ],
+   "name": "경첩 축 놀음과 강성",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": "핀 틈 0.1 mm 이하 (가정)",
+   "parents": [
+    "F066"
+   ],
+   "share": null,
+   "sev": 7,
+   "unit": "",
+   "how": "핀·구멍 치수, 하중 처짐",
+   "id": "Q011",
+   "part_ko": [
+    "경첩 보강판 1",
+    "경첩 보강판 2",
+    "문쪽 경첩",
+    "몸체쪽 경첩",
+    "경첩 핀"
+   ]
+  },
+  {
+   "type": "부품",
+   "part": [
+    "door_gasket"
+   ],
+   "name": "문 가스켓 굳기와 반력",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": "걸쇠 자리 21~67 N (QA 어림)",
+   "parents": [
+    "F003",
+    "F045"
+   ],
+   "share": null,
+   "sev": 8,
+   "unit": "",
+   "how": "압축 시험",
+   "id": "Q012",
+   "part_ko": [
+    "문 가스켓"
+   ]
+  },
+  {
+   "type": "부품",
+   "part": [
+    "drawer"
+   ],
+   "name": "물통 살두께 가장 얇은 곳",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": "0.8 mm 이상 (가정)",
+   "parents": [
+    "F047"
+   ],
+   "share": null,
+   "sev": 8,
+   "unit": "",
+   "how": "초음파 두께계",
+   "id": "Q013",
+   "part_ko": [
+    "물통 서랍"
+   ]
+  },
+  {
+   "type": "공정",
+   "part": [
+    "band_control",
+    "band_drawer",
+    "control_skin",
+    "display_lens",
+    "door_trim",
+    "drawer",
+    "kick_flap"
+   ],
+   "name": "사출: 금형 온도차 3 K 이하, 냉각 고르게",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": null,
+   "parents": [
+    "F055",
+    "F056",
+    "F057",
+    "F058",
+    "F059",
+    "F060",
+    "F061"
+   ],
+   "share": null,
+   "sev": 7,
+   "unit": "",
+   "how": "공정 조건 기록",
+   "id": "Q014",
+   "part_ko": [
+    "조작부 유리 띠",
+    "서랍 유리 띠",
+    "조작부 덧판",
+    "표시창",
+    "문 금속 테",
+    "물통 서랍",
+    "아래 여닫이 판"
+   ]
+  },
+  {
+   "type": "공정",
+   "part": [
+    "door_trim",
+    "knob"
+   ],
+   "name": "사출: 보압·게이트 위치·금형 온도차",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": null,
+   "parents": [
+    "F006",
+    "F007"
+   ],
+   "share": null,
+   "sev": 7,
+   "unit": "",
+   "how": "공정 조건 기록",
+   "id": "Q015",
+   "part_ko": [
+    "문 금속 테",
+    "노브"
+   ]
+  },
+  {
+   "type": "부품",
+   "part": [
+    "front_felt_seal",
+    "rear_felt_seal"
+   ],
+   "name": "펠트 실 예압",
+   "nom": null,
+   "tol": null,
+   "need": null,
+   "spec": "9.5 N, 한 자리 3~15 N",
+   "parents": [
+    "F045"
+   ],
+   "share": null,
+   "sev": 8,
+   "unit": "",
+   "how": "3곳 축력",
+   "id": "Q016",
+   "part_ko": [
+    "앞 펠트 실",
+    "뒤 펠트 실"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 서랍 유리 띠 체결점까지 위치",
+   "nom": 307.4,
+   "tol": 0.8,
+   "need": 0.46,
+   "parents": [
+    "F027",
+    "F039",
+    "F041"
+   ],
+   "share": 27,
+   "infl": 0.6501038224384876,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q017",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "body",
+    "button_start"
+   ],
+   "name": "본체–시작 버튼 조립 위치 (맞댐)",
+   "nom": null,
+   "tol": 1.0,
+   "need": 1.0,
+   "parents": [
+    "F013",
+    "F022"
+   ],
+   "share": 39,
+   "infl": 0.5855631176512215,
+   "sev": 7,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q018",
+   "tight": false,
+   "part_ko": [
+    "본체",
+    "시작 버튼"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "bearing_6204",
+    "drum_hub"
+   ],
+   "name": "베어링–드럼 축 조립 위치 (맞댐)",
+   "nom": null,
+   "tol": 1.0,
+   "need": 0.65,
+   "parents": [
+    "F024",
+    "F025",
+    "F037"
+   ],
+   "share": 17,
+   "infl": 0.5670730895556089,
+   "sev": 8,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q019",
+   "tight": true,
+   "part_ko": [
+    "베어링",
+    "드럼 축"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "bearing_6204",
+    "bearing_housing"
+   ],
+   "name": "베어링–베어링 하우징 조립 위치 (맞댐)",
+   "nom": null,
+   "tol": 1.0,
+   "need": 0.65,
+   "parents": [
+    "F024",
+    "F025",
+    "F037"
+   ],
+   "share": 17,
+   "infl": 0.5670332409130083,
+   "sev": 8,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q020",
+   "tight": true,
+   "part_ko": [
+    "베어링",
+    "베어링 하우징"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 문 걸쇠 체결점까지 위치",
+   "nom": 252.4,
+   "tol": 0.5,
+   "need": 0.47,
+   "parents": [
+    "F038"
+   ],
+   "share": 46,
+   "infl": 0.5225419774572296,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q021",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 조작부 덧판 체결점까지 위치",
+   "nom": 142.4,
+   "tol": 0.8,
+   "need": 0.55,
+   "parents": [
+    "F022",
+    "F030",
+    "F043"
+   ],
+   "share": 33,
+   "infl": 0.5188761258919952,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q022",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "door_lens"
+   ],
+   "name": "문 유리창: 기준점에서 이음새 모서리까지 치수",
+   "nom": 40.0,
+   "tol": 0.3,
+   "need": 0.3,
+   "parents": [
+    "F011",
+    "F020"
+   ],
+   "share": 30,
+   "infl": 0.5105548582674916,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q023",
+   "tight": false,
+   "part_ko": [
+    "문 유리창"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "button_power"
+   ],
+   "name": "전원 버튼: 기준점에서 이음새 모서리까지 치수",
+   "nom": 2.8,
+   "tol": 0.1,
+   "need": 0.1,
+   "parents": [
+    "F008"
+   ],
+   "share": 50,
+   "infl": 0.5,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q024",
+   "tight": false,
+   "part_ko": [
+    "전원 버튼"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "harness_ui"
+   ],
+   "name": "조작부 배선: 기준점에서 이음새 모서리까지 치수",
+   "nom": 0.8,
+   "tol": 0.1,
+   "need": 0.1,
+   "parents": [
+    "F008"
+   ],
+   "share": 50,
+   "infl": 0.5,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q025",
+   "tight": false,
+   "part_ko": [
+    "조작부 배선"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "hinge_fixed"
+   ],
+   "name": "몸체쪽 경첩: 기준점에서 이음새 모서리까지 치수",
+   "nom": 29.0,
+   "tol": 0.2,
+   "need": 0.12,
+   "parents": [
+    "F010",
+    "F011",
+    "F023"
+   ],
+   "share": 24,
+   "infl": 0.47862879226406885,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q026",
+   "tight": true,
+   "part_ko": [
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 시작 버튼 체결점까지 위치",
+   "nom": 239.4,
+   "tol": 0.8,
+   "need": 0.45,
+   "parents": [
+    "F022",
+    "F026"
+   ],
+   "share": 32,
+   "infl": 0.46937519274183515,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q027",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "door_ring"
+   ],
+   "name": "문 뒤 고리: 기준점에서 문쪽 경첩 체결점까지 위치",
+   "nom": 184.4,
+   "tol": 0.57,
+   "need": 0.33,
+   "parents": [
+    "F011",
+    "F023",
+    "F031"
+   ],
+   "share": 16,
+   "infl": 0.42470800247279245,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q028",
+   "tight": true,
+   "part_ko": [
+    "문 뒤 고리"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "door_ring",
+    "hinge_door"
+   ],
+   "name": "문 뒤 고리–문쪽 경첩 조립 위치 (나사 구멍 여유)",
+   "nom": null,
+   "tol": 0.3,
+   "need": 0.17,
+   "parents": [
+    "F011",
+    "F023"
+   ],
+   "share": 16,
+   "infl": 0.33219490869206125,
+   "sev": 8,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q029",
+   "tight": true,
+   "part_ko": [
+    "문 뒤 고리",
+    "문쪽 경첩"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "band_control",
+    "control_skin"
+   ],
+   "name": "조작부 유리 띠–조작부 덧판 조립 위치 (걸쇠 여유)",
+   "nom": null,
+   "tol": 0.2,
+   "need": 0.19,
+   "parents": [
+    "F040"
+   ],
+   "share": 33,
+   "infl": 0.3311553635937404,
+   "sev": 7,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q030",
+   "tight": true,
+   "part_ko": [
+    "조작부 유리 띠",
+    "조작부 덧판"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "hinge_door"
+   ],
+   "name": "문쪽 경첩: 기준점에서 문 뒤 고리 체결점까지 위치",
+   "nom": 23.6,
+   "tol": 0.3,
+   "need": 0.17,
+   "parents": [
+    "F011",
+    "F023"
+   ],
+   "share": 16,
+   "infl": 0.33019676642497453,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q031",
+   "tight": true,
+   "part_ko": [
+    "문쪽 경첩"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "drum_hub",
+    "drum_spider"
+   ],
+   "name": "드럼 축–드럼 스파이더 조립 위치 (맞댐)",
+   "nom": null,
+   "tol": 1.0,
+   "need": 0.65,
+   "parents": [
+    "F024",
+    "F025",
+    "F037"
+   ],
+   "share": 10,
+   "infl": 0.3291494878491364,
+   "sev": 8,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q032",
+   "tight": true,
+   "part_ko": [
+    "드럼 축",
+    "드럼 스파이더"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 손가락 막이 체결점까지 위치",
+   "nom": 212.6,
+   "tol": 0.5,
+   "need": 0.36,
+   "parents": [
+    "F031",
+    "F044"
+   ],
+   "share": 19,
+   "infl": 0.28100914689250345,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q033",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "hinge_door"
+   ],
+   "name": "문쪽 경첩: 기준점에서 이음새 모서리까지 치수",
+   "nom": 29.0,
+   "tol": 0.2,
+   "need": 0.2,
+   "parents": [
+    "F010"
+   ],
+   "share": 24,
+   "infl": 0.2688469164419527,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q034",
+   "tight": false,
+   "part_ko": [
+    "문쪽 경첩"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "hinge_fixed"
+   ],
+   "name": "몸체쪽 경첩: 기준점에서 경첩 핀 체결점까지 위치",
+   "nom": 4.2,
+   "tol": 0.3,
+   "need": 0.17,
+   "parents": [
+    "F011",
+    "F023"
+   ],
+   "share": 12,
+   "infl": 0.25453248596641675,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q035",
+   "tight": true,
+   "part_ko": [
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "band_drawer",
+    "body"
+   ],
+   "name": "서랍 유리 띠–본체 조립 위치 (맞댐)",
+   "nom": null,
+   "tol": 1.0,
+   "need": 1.0,
+   "parents": [
+    "F012"
+   ],
+   "share": 19,
+   "infl": 0.18535529213647678,
+   "sev": 7,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q036",
+   "tight": false,
+   "part_ko": [
+    "서랍 유리 띠",
+    "본체"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "body",
+    "finger_guard"
+   ],
+   "name": "본체–손가락 막이 조립 위치 (맞댐)",
+   "nom": null,
+   "tol": 1.0,
+   "need": 0.71,
+   "parents": [
+    "F031"
+   ],
+   "share": 16,
+   "infl": 0.1588045270817091,
+   "sev": 7,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q037",
+   "tight": true,
+   "part_ko": [
+    "본체",
+    "손가락 막이"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 조작부 유리 띠 체결점까지 위치",
+   "nom": 163.4,
+   "tol": 0.8,
+   "need": 0.45,
+   "parents": [
+    "F026"
+   ],
+   "share": 14,
+   "infl": 0.14485397398335884,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q038",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "button_start"
+   ],
+   "name": "시작 버튼: 기준점에서 이음새 모서리까지 치수",
+   "nom": 2.8,
+   "tol": 0.1,
+   "need": 0.06,
+   "parents": [
+    "F026"
+   ],
+   "share": 14,
+   "infl": 0.14220458787763046,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q039",
+   "tight": true,
+   "part_ko": [
+    "시작 버튼"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "drawer"
+   ],
+   "name": "물통 서랍: 기준점에서 본체 체결점까지 위치",
+   "nom": 69.5,
+   "tol": 0.77,
+   "need": 0.5,
+   "parents": [
+    "F029"
+   ],
+   "share": 14,
+   "infl": 0.14197840507934112,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q040",
+   "tight": true,
+   "part_ko": [
+    "물통 서랍"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "body"
+   ],
+   "name": "본체: 기준점에서 물통 서랍 체결점까지 위치",
+   "nom": 307.4,
+   "tol": 0.5,
+   "need": 0.32,
+   "parents": [
+    "F029"
+   ],
+   "share": 14,
+   "infl": 0.1415597599838978,
+   "sev": 7,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q041",
+   "tight": true,
+   "part_ko": [
+    "본체"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "hinge_fixed"
+   ],
+   "name": "몸체쪽 경첩: 기준점에서 문쪽 경첩 체결점까지 위치",
+   "nom": 0.7,
+   "tol": 0.3,
+   "need": 0.3,
+   "parents": [
+    "F010"
+   ],
+   "share": 12,
+   "infl": 0.13481032642970264,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q042",
+   "tight": false,
+   "part_ko": [
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "hinge_door"
+   ],
+   "name": "문쪽 경첩: 기준점에서 몸체쪽 경첩 체결점까지 위치",
+   "nom": 4.4,
+   "tol": 0.3,
+   "need": 0.3,
+   "parents": [
+    "F010"
+   ],
+   "share": 12,
+   "infl": 0.134809208196375,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q043",
+   "tight": false,
+   "part_ko": [
+    "문쪽 경첩"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "hinge_door",
+    "hinge_fixed"
+   ],
+   "name": "문쪽 경첩–몸체쪽 경첩 조립 위치 (핀 여유)",
+   "nom": null,
+   "tol": 0.3,
+   "need": 0.3,
+   "parents": [
+    "F010"
+   ],
+   "share": 12,
+   "infl": 0.134809208196375,
+   "sev": 8,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q044",
+   "tight": false,
+   "part_ko": [
+    "문쪽 경첩",
+    "몸체쪽 경첩"
+   ]
+  },
+  {
+   "type": "치수",
+   "part": [
+    "drum_lifters_x3"
+   ],
+   "name": "드럼 리프터: 기준점에서 이음새 모서리까지 치수",
+   "nom": 269.0,
+   "tol": 0.81,
+   "need": 0.65,
+   "parents": [
+    "F037"
+   ],
+   "share": 10,
+   "infl": 0.11197693400672658,
+   "sev": 8,
+   "unit": "mm",
+   "how": "3차원 측정",
+   "id": "Q045",
+   "tight": true,
+   "part_ko": [
+    "드럼 리프터"
+   ]
+  },
+  {
+   "type": "조립",
+   "part": [
+    "hinge_fixed",
+    "hinge_pin"
+   ],
+   "name": "몸체쪽 경첩–경첩 핀 조립 위치 (맞댐)",
+   "nom": null,
+   "tol": 1.0,
+   "need": 0.58,
+   "parents": [
+    "F023"
+   ],
+   "share": 8,
+   "infl": 0.0926750764154577,
+   "sev": 8,
+   "unit": "mm",
+   "how": "지그 위치·구멍 위치도 측정",
+   "id": "Q046",
+   "tight": true,
+   "part_ko": [
+    "몸체쪽 경첩",
+    "경첩 핀"
+   ]
+  }
+ ],
+ "sec": 46
+}

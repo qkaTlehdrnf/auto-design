@@ -1,0 +1,17 @@
+#include "panel_cmd.h"
+#include "selftest_gate.h"
+uint8_t panel_cmd_ok(const PanelCtx* x, uint8_t cmd, const uint8_t* d, uint8_t len) {
+  if (len && !d) return 0;
+  switch (cmd) {
+    case PC_STATUS: case PC_STOP: return len == 0u;
+    case PC_COURSE: return len == 1u && x->idle && x->st_level == STL_NONE && d[0] < x->courses;
+    case PC_REMOTE_START: return len == 0u && x->idle && x->remote_armed && x->st_level == STL_NONE;
+    case PC_SCHEDULE: return len == 2u && x->idle && x->remote_armed && x->st_level == STL_NONE && (uint16_t)(d[0] | d[1] << 8) <= 1440u;   // 분, 24 h 까지
+    case PC_LOG_READ: return len == 2u;
+    case PC_CAL_COPY: return len == 36u && x->cal_waiting;           // 사본 32 + 짝 표식 4 (preheat_lock). 내용은 cal_sync 가 번호·CRC·범위로 다시 거름
+    case PC_SERVICE_ITEM: if (len != 1u || !x->idle || d[0] == 0u || d[0] >= SI_END || stg_moves(d[0])) return 0;   // 움직이는 시험은 본체 시작 버튼으로만 (QA 12-26)
+      return d[0] <= SI_LAST_FREE ? x->st_level >= STL_GENERAL : x->st_level == STL_REFRIG;   // 값을 바꾸는 항목은 T20 안 서비스 버튼까지
+    case PC_TIMED: return len == 2u && x->idle && x->st_level == STL_NONE && (uint16_t)(d[0] | d[1] << 8) <= 360u;   // RL78 이 hp_set_timed 로 최대 시간과 E19 상한까지 다시 자름
+    default: return 0;
+  }
+}

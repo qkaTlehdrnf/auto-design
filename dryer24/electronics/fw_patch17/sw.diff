@@ -1,0 +1,113 @@
+--- /mnt/project-files/dryer24/hp10/firmware/comp_guard.h	2026-12-26 22:44:34.488181000 +0000
++++ comp_guard.h	2026-12-26 22:43:35.678236515 +0000
+@@ -10,7 +10,7 @@
+ #define CG_PWR_MS 500u        // 멈추기 앞 이 안에 전원 끊김을 봤으면 전원 때문
+ enum { CG_F_FAULT = 1, CG_F_IN_LOW = 2, CG_F_OC = 4 };   // OC: 과전류 차단 (기사가 압축기를 다시 돌려도 되는지 가름, QA 12-26). FAULT: 15 V 상실·버스 저전압.
+ //   // fault 비트. IN_LOW 는 입력으로만 정함: 입력이 멀쩡한데 버스만 낮으면 PFC·기판 고장이므로 FAULT
+-enum { CS_NONE = 0, CS_OC, CS_POWER, CS_STALL, CS_START, CS_RESTART, CS_SUPPLY, CS_OC_BIT = 0x80 };   // 멈춘 까닭: 과전류, 전원 끊김, 회전 잃음, 기동 실패, 칩 재시작, 15 V·버스 상실. OC_BIT 는 다른 까닭이라도 그 순간 과전류가 있었으면 기록에 더함
++enum { CS_NONE = 0, CS_OC, CS_POWER, CS_STALL, CS_START, CS_RESTART, CS_SUPPLY, CS_OC_BIT = 0x80, CS_LOW_BIT = 0x40, CS_WHY_MASK = 0x3F };   // 멈춘 까닭: 과전류, 전원 끊김, 회전 잃음, 기동 실패, 칩 재시작, 15 V·버스 상실. OC_BIT 는 다른 까닭이라도 그 순간 과전류가 있었으면 기록에 더함. LOW_BIT: 전류 보호 (7~10) 가 멈췄는데 입력도 잠깐 낮았음 (기록용, QA 12-27)
+ typedef struct { uint8_t st, cause, oc; uint16_t t, off, low; } CompGuard;   // low: 전원 끊김을 본 뒤 남은 ms
+ // cmd_hz: RL78 지령 (통신이 끊기면 0), turning: axis_mon 이 확인한 압축기 회전, fault: CG_F_FAULT (전류 차단·15 V 상실·버스 저전압) | CG_F_IN_LOW (입력 끊김, 이것만으로는 안 멈춤). 반환 1 = PWM 을 내도 됨
+ uint8_t comp_guard_1ms(CompGuard* g, float cmd_hz, uint8_t turning, uint8_t fault);
+--- /mnt/project-files/dryer24/hp10/firmware/comp_sup.c	2026-12-26 22:44:34.530038000 +0000
++++ comp_sup.c	2026-12-26 22:45:00.415207241 +0000
+@@ -8,9 +8,11 @@
+   if (in->oc) b |= CG_F_OC;
+   if (!(in->v_in >= CG_IN_LOW_V)) b |= CG_F_IN_LOW;
+   s->pwm = comp_guard_1ms(&s->g, in->cmd_hz, s->mon.turning, b);
++  const uint8_t dip = p && s->g.st == CG_LOST && s->g.cause == CS_POWER && !s->snap.seen;
++  if (dip) s->g.cause = CS_SUPPLY;   // 전류 보호가 끊은 것은 입력이 잠깐 낮았어도 전원 탓이 아님 (인증 12-27). 회전 잃음·기동 실패는 그대로
+   const uint8_t id = s->snap.id;
+   comp_snap_1ms(&s->snap, &s->g, in->cmd_hz, in->i_peak, in->v_bus);
+-  if (s->snap.id != id && p && s->g.cause == CS_SUPPLY) s->snap.why = (uint8_t)(cp_why(&s->prot) | (s->snap.why & CS_OC_BIT));   // 전류 보호가 멈춘 것: 까닭 7~10
++  if (s->snap.id != id && p && s->g.cause == CS_SUPPLY) s->snap.why = (uint8_t)(cp_why(&s->prot) | (dip ? CS_LOW_BIT : 0) | (s->snap.why & CS_OC_BIT));   // 전류 보호가 멈춘 것: 까닭 7~10
+   s->hold = sd_snap_1ms(&s->sd, &s->snap);
+   if (p && s->g.st == CG_OFF) comp_prot_ack(&s->prot);               // 지령 0 을 본 뒤에만 풂. 열은 남음
+   return s->pwm;
+--- /mnt/project-files/dryer24/hp10/firmware/hp_ctrl.c	2026-12-26 22:44:35.938454000 +0000
++++ hp_ctrl.c	2026-12-26 22:43:35.679269587 +0000
+@@ -286,7 +286,7 @@
+     }
+   }
+   if (s_sh_hot && t - s_sh_hot >= SHELL_HOT_MS) { trip_end(c, in, ERRD_SHELL_HOT, t); return; }
+-  if (s_lost && s_rec_ok && (s_rec.why & 0x7Fu) == WHY_SLOWCUT && door_ok && in->hp_switch_ok) {   // 15 V 스위치가 붙어 있어도 앎. SD 는 몸통 비교기도 누르므로 까닭 11 만으로 E39 라 하지 않음
++  if (s_lost && s_rec_ok && (s_rec.why & 0x3Fu) == WHY_SLOWCUT && door_ok && in->hp_switch_ok) {   // 15 V 스위치가 붙어 있어도 앎. SD 는 몸통 비교기도 누르므로 까닭 11 만으로 E39 라 하지 않음
+     if (nan) { s_lost = 0; return; }
+     trip_end(c, in, fit && s_sh_pk >= SHELL_WHY_C ? ERRD_SHELL_HOT : ERRD_COMP_TRIP, t); return;
+   }
+@@ -300,7 +300,7 @@
+   if (!s_lost) return;
+   if (!door_ok || !in->hp_switch_ok || (c->state != ST_RUN && c->state != ST_CONFIRM)) { s_lost = 0; return; }   // 문 열림·고압 스위치·다른 정지는 제 코드가 있음
+   if (t - s_lost_t < LOST_CHK_MS) return;
+-  const uint8_t pwr = s_lost == 2; s_lost = 0;
++  const uint8_t lw = s_rec_ok ? s_rec.why & 0x3Fu : 0, pwr = s_lost == 2 && !(lw >= 7u && lw <= 10u); s_lost = 0;   // 전류 보호 (까닭 7~10) 가 끊은 것은 입력이 낮았어도 전원 탓으로 보지 않음 (인증 12-27)
+   if (!pwr && (isnan(in->t_hs) || in->t_hs >= HS_KNOWN_C)) return;
+   rec_put();
+   if (pwr) {
+@@ -308,7 +308,7 @@
+     if (++s_lost_pwr_n > LOST_PWR_MAX) comp_end(c, in, ERRD_POWER_UNSTABLE, t);
+   } else {
+     if (hp_log.comp_lost_n < 65535u) hp_log.comp_lost_n++;
+-    const uint8_t w = s_rec_ok ? s_rec.why & 0x7Fu : 0;
++    const uint8_t w = s_rec_ok ? s_rec.why & 0x3Fu : 0;
+     if (w == 1u || w == 3u || w == 4u || w == 7u || (s_rec_ok && (s_rec.why & 0x80u))) s_lost_ret++;   // comp_guard.h CS_OC (다른 까닭과 겹친 것 포함), CS_STALL, CS_START, 느린 과부하 (comp_prot.h)
+     if (++s_lost_n >= LOST_MAX || s_lost_ret >= LOST_RET_MAX) { comp_end(c, in, ERRD_COMP_STOPS, t); end_run_n(); }
+   }
+--- /mnt/project-files/dryer24/hp10/firmware/test_sd.c	2026-12-26 22:44:38.815059000 +0000
++++ test_sd.c	2026-12-26 22:45:00.415487808 +0000
+@@ -12,10 +12,10 @@
+   run(4, 0, 0); ck("4 ms 눌림은 무시", pwm && !s.low); run(10, 1, 0); for (int i = 0; i < 200; i++) { run(1, 0, 0); run(1, 1, 0); } ck("1 ms 떨림 200번 무시", pwm && !s.low);
+   run(6, 0, 0); ck("6 ms: PWM 끔, 알림", !pwm && s.low); ck("까닭을 정하기 전에는 기록을 안 보냄", hold && !sent); run(100, 0, 0); ck("0.1초: 까닭 11 로 처음 보냄", sent == 11 && !hold && !(r.why & CS_OC_BIT));
+   run(5000, 0, 0); ck("붙들려도 그대로", sent == 11 && r.id == 1 && !pwm); run(1000, 1, 0); ck("풀려도 지령이 이어지면 다시 안 돌림", !pwm && !s.low); cmd = 0; run(300, 1, 0); cmd = 45; run(100, 1, 0); ck("지령 0 뒤에는 돎", pwm);
+-  fresh(); run(1, 0, CG_F_OC); run(200, 1, 0); ck("순간 과전류 (SD 1 ms): 까닭 1", (sent & 0x7F) == CS_OC && !pwm);
++  fresh(); run(1, 0, CG_F_OC); run(200, 1, 0); ck("순간 과전류 (SD 1 ms): 까닭 1", (sent & CS_WHY_MASK) == CS_OC && !pwm);
+   fresh(); run(1, 0, CG_F_OC); run(200, 0, 0); ck("과전류와 함께 길게 눌림: 11 + 과전류 표시", sent == (11 | CS_OC_BIT));
+   fresh(); run(50, 0, 0); run(200, 1, 0); ck("50 ms 만 눌림 (문 여닫기 같은 것): 15 V 상실 쪽", sent == CS_SUPPLY);
+-  memset(&s, 0, sizeof s); memset(&g, 0, sizeof g); memset(&r, 0, sizeof r); sent = 0; cmd = 0; run(300, 1, 0); run(300, 0, 0); ck("시작 점검 (멈춘 채 눌림): 낮음만 알리고 기록 없음", s.low && !r.left && !sent); cmd = 45; run(50, 0, 0); ck("눌린 채 지령이 오면 안 돌림, 11 아님", !pwm && (r.why & 0x7F) != 11); run(20, 1, 0); ck("풀림을 5 ms 뒤 앎", !s.low);
++  memset(&s, 0, sizeof s); memset(&g, 0, sizeof g); memset(&r, 0, sizeof r); sent = 0; cmd = 0; run(300, 1, 0); run(300, 0, 0); ck("시작 점검 (멈춘 채 눌림): 낮음만 알리고 기록 없음", s.low && !r.left && !sent); cmd = 45; run(50, 0, 0); ck("눌린 채 지령이 오면 안 돌림, 11 아님", !pwm && (r.why & CS_WHY_MASK) != 11); run(20, 1, 0); ck("풀림을 5 ms 뒤 앎", !s.low);
+   uint8_t f[LINK_LEN], q = 0; RxStat x; AxisMon d = {0}, b = {0}; for (int i = 0; i < 2; i++) { rx_status_make_sd(f, &q, &d, &b, 230, 15, 15, 50, 0, (uint8_t)i); ck("묶음의 SD 표시", link_unpack(f, &x) && x.flags == (i ? RXF_SD_LOW : 0)); }
+   rx_status_make(f, &q, &d, &b, 230, 15, 15, 50, 0); ck("옛 함수는 낮지 않음 (제품은 거부)", link_unpack(f, &x) && !x.flags);
+   printf("차단 핀 읽기 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+--- /mnt/project-files/dryer24/hp10/firmware/test_trip.c	2026-12-26 22:44:38.912798000 +0000
++++ test_trip.c	2026-12-26 22:43:35.694175936 +0000
+@@ -12,8 +12,8 @@
+ static float inv(float T, int d) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if ((d ? ntc_dis_c(m) : ntc_c(m)) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
+ static float invs(float T) { float lo = 0.03f, hi = 0.998f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if (ntc_shell_c(m) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
+ static int n, bad; static void ck(const char* s, uint32_t d, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (끊김 %u ms)\n", s, d); } }
+-static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static float tsh = 70; static int slow, slowq, dry, shf, shc, shbad, cmpdead, pf2, o2on, o2off, sdcut, sdfit, tdisr, aarm, adel, arem; static int rxfirst, loose, moved, resets; static int sdpin = 1; static float ths = 55; static float tdis0 = 40; static int sump, pre, dlag, hps = 1, phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
+-static void comp(int alive, int mains) { int r = 0; if (!alive) rx_reset(); else r = rx_50ms(o.hp.comp ? o.hp.comp_hz : 0, mains ? 230.f : 0.f, vc, sqrtf(2 * E / 660e-6f), sdpin);
++static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static float tsh = 70; static int slow, slowq, dry, shf, shc, shbad, cmpdead, pf2, o2on, o2off, sdcut, sdfit, tdisr, aarm, adel, arem; static int rxfirst, loose, moved, resets; static int sdpin = 1; static float vsag = 230; static float ths = 55; static float tdis0 = 40; static int sump, pre, dlag, hps = 1, phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
++static void comp(int alive, int mains) { int r = 0; if (!alive) rx_reset(); else r = rx_50ms(o.hp.comp ? o.hp.comp_hz : 0, mains ? vsag : 0.f, vc, sqrtf(2 * E / 660e-6f), sdpin);
+   if (r && !phys) { if (t_off && t - t_off < 180000u) early++; t_run = t; } if (!r && phys) { t_off = t ? t : 1; stops++; } phys = r; }
+ static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
+   noff = mains ? 0 : noff + 50; int run = vf > 10 && (o.hp.fan_pct || o.hp.drum_dir); if (mains) E = Emax; else E -= (run && E > Em ? 700.f : 4.f) * .05f; if (E < 0) E = 0;
+@@ -24,7 +24,7 @@
+   int sup = !(loose && noff > 200); const int O2 = o2on || (!o2off && hps && !shc && !o.safe.tst_hps); uint8_t e1 = sup && door && q && !in.cmp_fire, e2; if (!e1) slowq = 0; else if (slow) slowq = 1; slow = 0; e2 = e1 && ((!slowq && O2) || pf2); vf = e1 ? 15 : vf * .43f; vc = e2 ? 15 : vc * .43f;
+   sdpin = !(e1 && !sdcut && (slowq || !O2));
+   float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = t; }
+-  fan += ((mot ? 28.f * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? 28.f * o.hp.fan_pct : 0, fan, mains ? 230.f : 0.f, vf, vc, ths) && !(rxfirst && noff > 500)) in.frame = f;
++  fan += ((mot ? 28.f * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? 28.f * o.hp.fan_pct : 0, fan, mains ? vsag : 0.f, vf, vc, ths) && !(rxfirst && noff > 500)) in.frame = f;
+   in.moist_pct = dry ? 1 : 60; in.r_drum_in = inv(o.hp.comp ? 58 : 30, 0); in.r_drum_out = in.r_fire = inv(tdo, 0); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? (tdisr ? tdisr : 70) : tdis0, 1); in.r_amb = inv(23, 0);
+   app_step(&a, &in, &o); if (trip == 1) ocp = 1; else if (trip) mf = M_V15; comp(!(rxfirst && noff > 500), mains); trip = 0; moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
+ static int go(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
+@@ -53,6 +53,11 @@
+   static const struct { int m; uint8_t why; } W[] = {{M_STALL, CS_STALL}, {M_OVER, 7}, {1001, CS_OC | CS_OC_BIT}}; for (int i = 0; i < 3; i++) { begin(); const uint32_t y = W[i].why; ck("멈춤", y, stall(W[i].m)); ck("모터 칩이 정한 까닭", y, WHY == y); ck("한 번: 이어서 운전", y, o.hp.state == ST_RUN && !o.hp.error); go(230000, 1, 1, 0); ck("3분 뒤 다시 돎", y, phys && !early); stall(W[i].m); ck("두 번째: E37", y, o.hp.state == ST_COOL && SHOW == 37 && hp_log.comp_lost_n == 2 && hp_log.comp_end_run == 1); }
+   begin(); app_new_program(&a, PRG_COTTON); go(200000, 1, 1, 0); mf = M_NOSTART; PRESS(60000); ck("기동 실패 한 번", 0, WHY == CS_START && hp_log.comp_lost_n == 1 && !o.hp.error); go(230000, 1, 1, 0); ck("두 번째 기동 실패: E37", 0, SHOW == 37 && !early && hp_log.comp_end_run == 1); mf = M_OK;
+   for (int r = 1; r <= 3; r++) { if (r == 1) begin(); else { app_new_program(&a, PRG_COTTON); PRESS(300000); } trip = 1; go(230000, 1, 1, 0); trip = 1; go(1000, 1, 1, 0); ck("순간 과전류 (모터 칩이 보낸 기록 그대로): 2번이면 E37, 3번 운전이면 잠금", (uint32_t)r, SHOW == 37 && hp_log.comp_end_run == r && hp_log.comp_lock == (r == 3)); go(600000, 1, 1, 0); }
++  // 인증 12-27: 과부하로 끊기 바로 앞에 입력이 잠깐 80 V 로 낮아짐 (버스는 버팀) -> 그래도 과부하로 셈, 2번이면 E37
++  for (int d = 0; d < 2; d++) { begin(); for (int k = 0; k < 2; k++) { mf = M_OVER; int j = 0; for (; j < 1800 && su.prot.heat < (d ? .9985f : .994f); j++) go(50, 1, 1, 0); const int up = phys; vsag = 80; go(100, 1, 1, 0); vsag = 230; const int was = stops - !phys; for (j = 0; j < 40 && stops == was; j++) go(50, 1, 1, 0); mf = M_OK; go(1000, 1, 1, 0); ck("입력이 떨어진 채 과부하: 까닭 7 + 입력 낮음 표시, 전원 탓 아님", (uint32_t)(10 * d + k), up && WHY == (7 | CS_LOW_BIT) && hp_log.comp_lost_n == k + 1 && !hp_log.comp_lost_pwr_n); if (!k) go(230000, 1, 1, 0); } ck("두 번째: E37", (uint32_t)d, SHOW == 37 && hp_log.comp_end_run == 1); }
++  // QA 12-27: 구속된 채 모터 칩이 되풀이 재시작 (열 기억이 지워짐). 재시작마다 3분 대기, 5번째에 E37, 3번 운전이면 가열 잠금
++  { begin(); uint32_t on = 0, all = 0; int runs = 0, st5 = 0; for (int r = 0; r < 3; r++) { if (r) { app_new_program(&a, PRG_COTTON); PRESS(1000); } const int s0 = stops; for (int j = 0; j < 40000 && o.hp.state != ST_COOL && o.hp.state != ST_DONE; j++) { mf = phys && t - t_run >= 7000 ? M_RESET : M_NOSTART; go(50, 1, 1, 0); all += 50; on += phys ? 50 : 0; } st5 += stops - s0 == 5; runs += SHOW == 37; mf = M_OK; go(600000, 1, 1, 0); }
++    ck("재시작 겹친 구속: 운전마다 5번 뒤 E37", (uint32_t)st5, st5 == 3 && runs == 3 && !early); ck("3번 운전이면 가열 잠금", 0, hp_log.comp_lock); ck("전류가 흐른 시간 비율 5 % 아래", on * 1000 / all, on * 20 < all); if (getenv("DBG")) printf("구속 + 재시작: 전류 %u s / %u s\n", on / 1000, all / 1000); hp_service_clear_comp(); }
+   static const struct { int m; uint8_t why; } V[] = {{1000, 0}, {M_RESET, CS_RESTART}, {M_BUS, CS_SUPPLY}, {M_V15, CS_SUPPLY}, {M_PHASE, 8}, {M_AMP0, 9}, {M_AMPOFF, 10}}; for (int i = 0; i < 7; i++) { begin(); const uint32_t y = 10u * (uint32_t)i + V[i].why; for (int k = 0; k < 4; k++) { ck("멈춤", y, stall(V[i].m)); ck("모터 칩이 정한 까닭 (0 은 기록을 못 받음)", y, WHY == V[i].why); go(230000, 1, 1, 0); } ck("다른 까닭 4번: 전처럼 이어서", y, o.hp.state == ST_RUN && phys && !o.hp.error); stall(V[i].m); ck("5번째: E37", y, SHOW == 37); }
+   // 불필요한 E39 가 나지 않아야 하는 때
+   begin(); for (int k = 0; k < 20; k++) { go(100u + 50u * (uint32_t)(k % 7), 0, 1, 0); go(1000, 1, 1, 0); } go(5000, 1, 1, 0); ck("짧은 정전 20번: E39 아님", 0, !hp_log.comp_trip_n);
+@@ -99,7 +104,7 @@
+   // 모터 칩이 SD 를 읽어 만든 기록 그대로 (sd_sense.c): 느린 차단이 까닭 11 로 오고, P-FET 2 단락이 겹쳐도 0.6초 안에 공통 15 V 를 끊음
+   begin(); TRIP(3000); ck("느린 차단: 읽은 까닭 11, E39", 0, su.snap.why == 11 && SHOW == 39 && !phys);
+   begin(); pf2 = 1; go(60000, 1, 1, 0); { uint32_t t0 = t; slow = 1; int k2 = 0; for (; k2 < 40 && vf > 5; k2++) go(50, 1, 1, 0); ck("P-FET 2 단락 + 느린 차단: 읽은 기록만으로 0.6초 안", t - t0, vf < 5 && t - t0 <= 600u); go(3000, 1, 1, 0); ck("E52", 0, SHOW == 52 && !phys); } pf2 = 0; hp_service_clear_comp();
+-  begin(); trip = 1; go(3000, 1, 1, 0); ck("순간 과전류는 11 이 아님", 0, (su.snap.why & 0x7F) == CS_OC && SHOW != 39);
++  begin(); trip = 1; go(3000, 1, 1, 0); ck("순간 과전류는 11 이 아님", 0, (su.snap.why & CS_WHY_MASK) == CS_OC && SHOW != 39);
+   sdfit = 0;
+   shf = 0; shbad = 1; begin(); go(60000, 1, 1, 0); ck("몸통 NTC 없는 판: 영향 없음", 0, phys && !o.hp.error);
+   printf("압축기 보호 E39·E49·E51·E52 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }

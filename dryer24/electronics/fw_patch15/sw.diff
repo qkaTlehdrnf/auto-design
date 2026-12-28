@@ -1,0 +1,357 @@
+--- /mnt/project-files/dryer24/hp10/firmware/hp_ctrl.c	2026-12-26 22:24:01.111321000 +0000
++++ hp_ctrl.c	2026-12-26 22:28:01.306276284 +0000
+@@ -286,7 +286,10 @@
+     }
+   }
+   if (s_sh_hot && t - s_sh_hot >= SHELL_HOT_MS) { trip_end(c, in, ERRD_SHELL_HOT, t); return; }
+-  if (s_lost && s_rec_ok && (s_rec.why & 0x7Fu) == WHY_SLOWCUT && door_ok && in->hp_switch_ok) { trip_end(c, in, ERRD_COMP_TRIP, t); return; }   // 15 V 스위치가 붙어 있어도 앎
++  if (s_lost && s_rec_ok && (s_rec.why & 0x7Fu) == WHY_SLOWCUT && door_ok && in->hp_switch_ok) {   // 15 V 스위치가 붙어 있어도 앎. SD 는 몸통 비교기도 누르므로 까닭 11 만으로 E39 라 하지 않음
++    if (nan) { s_lost = 0; return; }
++    trip_end(c, in, fit && s_sh_pk >= SHELL_WHY_C ? ERRD_SHELL_HOT : ERRD_COMP_TRIP, t); return;
++  }
+   if (!s_c15_off || !door_ok || !in->hp_switch_ok) { s_trip_on = 0; return; }
+   if (!s_trip_on) { if (!c->comp && !s_lost && !(c->state == ST_PREHEAT && s_pre_on)) return; s_trip_on = 1; s_trip_t = t; return; }
+   if (t - s_trip_t < TRIP_CHK_MS) return;
+--- /mnt/project-files/dryer24/hp10/firmware/ntc_conv.c	2026-12-26 22:24:01.665071000 +0000
++++ ntc_conv.c	2026-12-26 22:28:01.309230069 +0000
+@@ -1,4 +1,5 @@
+ #include "ntc_conv.h"
++#include "sensor_const.h"   // 부품표에서 만듦 (QA 규칙 12-27). 저항 값을 여기에 손으로 쓰지 말 것
+ #include <math.h>
+ #define T25 298.15f
+ static float conv(float ratio, float r25, float b, float r_up) {
+@@ -7,18 +8,18 @@
+ }
+ float ntc_c(float ratio) {
+   if (!(ratio > NTC_SHORT_RATIO && ratio < NTC_OPEN_RATIO)) return NAN;   // NAN 입력도 여기서 걸림
+-  return conv(ratio, 10000.0f, 3977.0f, 24900.0f);
++  return conv(ratio, NTC_AIR_OHM, NTC_AIR_B, RUP_AIR_OHM);
+ }
+ float ntc_shell_c(float ratio) {   // 인증·QA 12-27: 115 °C 문턱 공차를 줄이려고 당김 1 kohm (최악 112.2~117.9 °C, 10 kohm 이면 110~120)
+   if (!(ratio > 0.02f && ratio < 0.9985f)) return NAN;   // 0.9985 = 약 -46 °C. 하드웨어 비교기는 0.9825 (-9 °C) 부터 끊김으로 봄 -> 추위 거절 (H61) 이 먼저여야 함
+-  return conv(ratio, 10000.0f, 3977.0f, 1000.0f);
++  return conv(ratio, NTC_SHELL_OHM, NTC_SHELL_B, RUP_SHELL_OHM);
+ }
+ float ntc_dis_c(float ratio) {
+   if (!(ratio > 0.005f && ratio < NTC_OPEN_RATIO)) return NAN;
+-  return conv(ratio, 10000.0f, 3977.0f, 10000.0f);
++  return conv(ratio, NTC_DIS_OHM, NTC_DIS_B, RUP_DIS_OHM);
+ }
+ // STGIB10CH60TS-L 의 상수와 당김 저항은 회로도를 그릴 때 자료표로 확정
+ float ntc_ipm_c(float ratio) {
+   if (!(ratio > 0.002f && ratio < 0.992f)) return NAN;   // 0.992 = 약 3.1 Mohm = 약 -37 °C
+-  return conv(ratio, 85000.0f, 4092.0f, 24900.0f);
++  return conv(ratio, NTC_IPM_OHM, NTC_IPM_B, RUP_IPM_OHM);
+ }
+--- /mnt/project-files/dryer24/hp10/firmware/rx_status.c	2026-12-26 22:24:02.183432000 +0000
++++ rx_status.c	2026-12-26 22:28:01.311272798 +0000
+@@ -10,7 +10,8 @@
+   m->rpm = m->turning ? s : 0.0f;
+ }
+ static float lim(float v, float hi) { return v > 0.0f ? (v < hi ? v : hi) : 0.0f; }   // NaN -> 0 (전원 없음 쪽)
+-void rx_status_make(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* d, const AxisMon* b, float v_in, float vf, float vc, float hs, uint8_t comp_stop) {
+-  RxStat s; s.seq = ++*seq; s.flags = (uint8_t)((d->turning ? RXF_DRUM_TURN : 0) | (comp_stop ? RXF_COMP_STOP : 0) | (comp_stop == 2 ? RXF_COMP_PWR : 0)); s.v_in = lim(v_in, 400.0f); s.v15_fan = lim(vf, 30.0f); s.v15_comp = lim(vc, 30.0f);
++void rx_status_make_sd(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* d, const AxisMon* b, float v_in, float vf, float vc, float hs, uint8_t comp_stop, uint8_t sd_low) {
++  RxStat s; s.seq = ++*seq; s.flags = (uint8_t)((d->turning ? RXF_DRUM_TURN : 0) | (comp_stop ? RXF_COMP_STOP : 0) | (comp_stop == 2 ? RXF_COMP_PWR : 0) | (sd_low ? RXF_SD_LOW : 0)); s.v_in = lim(v_in, 400.0f); s.v15_fan = lim(vf, 30.0f); s.v15_comp = lim(vc, 30.0f);
+   s.t_hs = (hs > -60.0f && hs < 200.0f) ? hs : NAN; s.fan_rpm = lim(b->rpm, 6000.0f); link_pack(f, &s);
+ }
++void rx_status_make(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* d, const AxisMon* b, float v_in, float vf, float vc, float hs, uint8_t comp_stop) { rx_status_make_sd(f, seq, d, b, v_in, vf, vc, hs, comp_stop, 0); }
+--- /mnt/project-files/dryer24/hp10/firmware/rx_status.h	2026-12-26 22:24:02.214493000 +0000
++++ rx_status.h	2026-12-26 22:28:01.313364593 +0000
+@@ -8,5 +8,6 @@
+ typedef struct { uint16_t cnt; uint8_t turning; float rpm; } AxisMon;
+ // 느린 쪽 확인: 도는 것으로 바꾸려면 on_ms, 안 도는 것으로 바꾸려면 off_ms 이어져야 함
+ void axis_mon_1ms(AxisMon* m, const AxisCfg* c, float rpm_cmd, float rpm_est, float emf_v, uint8_t driving);
+-void rx_status_make(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* drum, const AxisMon* blower, float v_in, float v15_fan, float v15_comp, float t_hs, uint8_t comp_stop);
++void rx_status_make(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* drum, const AxisMon* blower, float v_in, float v15_fan, float v15_comp, float t_hs, uint8_t comp_stop);   // SD 를 모름 -> 낮지 않음 -> 제품은 시작 점검에서 거부
++void rx_status_make_sd(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* drum, const AxisMon* blower, float v_in, float v15_fan, float v15_comp, float t_hs, uint8_t comp_stop, uint8_t sd_low);   // 제품은 이것을 쓸 것. sd_low: SdSense.low
+ #endif
+--- /mnt/project-files/dryer24/hp10/firmware/comp_prot.h	2026-12-26 22:23:59.926635000 +0000
++++ comp_prot.h	2026-12-26 22:28:01.315388806 +0000
+@@ -8,7 +8,7 @@
+ #define CP_TAU_S     60.0f     // 열 모형 시정수. 4.5 A 면 처음부터 약 42 초
+ #define CP_FAST_A    5.0f      // 이만큼 2 초면 바로
+ #define CP_MIN_A     0.15f     // 도는데 세 상이 모두 이 아래면 빠짐
+-// 까닭 11 (WHY_SLOWCUT, hp_ctrl.c): IPM 의 SD 가 100 ms 넘게 눌림 = 하드웨어 느린 차단. 읽는 코드는 아직 없음
++// 까닭 11 (WHY_SLOWCUT, hp_ctrl.c): IPM 의 SD 가 100 ms 넘게 눌림 = 하드웨어 느린 차단. sd_sense.c
+ #define CP_OFFSET_A  0.5f      // 끈 동안 읽은 값이 이보다 크면 전류 읽기 고장
+ enum { CP_OK = 0, CP_OVERLOAD, CP_PHASE, CP_OPEN, CP_SENSOR };   // comp_guard 의 까닭 (CS_*) 뒤에 7~10 으로 보냄: cp_why(). RL78 은 7 (과부하) 을 회전 잃음처럼 2번에 끝냄 (hp_ctrl.c)
+ typedef struct { float heat; uint16_t fast, phase, open, sens; uint8_t trip; } CompProt;   // heat 는 멈춰도 저절로 식기만 하고 지워지지 않음
+--- /mnt/project-files/dryer24/hp10/firmware/test_trip.c	2026-12-26 22:24:03.855570000 +0000
++++ test_trip.c	2026-12-26 22:28:01.317396469 +0000
+@@ -4,6 +4,7 @@
+ #include "rl78_app.h"
+ #include "ntc_conv.h"
+ #include "comp_guard.h"
++#include "sd_sense.h"
+ #include "codes.h"
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -12,8 +13,8 @@
+ static float inv(float T, int d) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if ((d ? ntc_dis_c(m) : ntc_c(m)) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
+ static float invs(float T) { float lo = 0.03f, hi = 0.998f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if (ntc_shell_c(m) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
+ static int n, bad; static void ck(const char* s, uint32_t d, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (끊김 %u ms)\n", s, d); } }
+-static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static float tsh = 70; static int slow, slowq, dry, shf, shc, shbad, cmpdead, pf2, o2on, o2off, sdcut, sdfit, tdisr, aarm, adel, arem; static int rxfirst, loose, moved, resets; static CompGuard cg; static CompSnap sn; static float ths = 55; static float tdis0 = 40; static int sump, pre, dlag, hps = 1, phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
+-static void comp(int alive, int fault) { int r = 0; if (!alive) { memset(&cg, 0, sizeof cg); memset(&sn, 0, sizeof sn); } else for (int k = 0; k < 50; k++) { r = comp_guard_1ms(&cg, o.hp.comp ? o.hp.comp_hz : 0, phys && t - t_run > 2000, (uint8_t)fault); comp_snap_1ms(&sn, &cg, o.hp.comp_hz, fault & CG_F_OC ? 21.f : 6.f, sqrtf(2 * E / 660e-6f)); }
++static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static float tsh = 70; static int slow, slowq, dry, shf, shc, shbad, cmpdead, pf2, o2on, o2off, sdcut, sdfit, tdisr, aarm, adel, arem; static int rxfirst, loose, moved, resets; static CompGuard cg; static CompSnap sn; static SdSense ss; static int sdpin = 1, sdhold; static float ths = 55; static float tdis0 = 40; static int sump, pre, dlag, hps = 1, phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
++static void comp(int alive, int fault) { int r = 0; if (!alive) { memset(&cg, 0, sizeof cg); memset(&sn, 0, sizeof sn); memset(&ss, 0, sizeof ss); } else for (int k = 0; k < 50; k++) { { const uint8_t sb = sd_sense_1ms(&ss, (uint8_t)sdpin, cg.st == CG_START || cg.st == CG_RUN); r = comp_guard_1ms(&cg, o.hp.comp ? o.hp.comp_hz : 0, phys && t - t_run > 2000, (uint8_t)(fault | sb)); } comp_snap_1ms(&sn, &cg, o.hp.comp_hz, fault & CG_F_OC ? 21.f : 6.f, sqrtf(2 * E / 660e-6f)); sdhold = sd_snap_1ms(&ss, &sn); }
+   if (r && !phys) { if (t_off && t - t_off < 180000u) early++; t_run = t; } if (!r && phys) { t_off = t ? t : 1; stops++; } phys = r; }
+ static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
+   noff = mains ? 0 : noff + 50; int run = vf > 10 && (o.hp.fan_pct || o.hp.drum_dir); if (mains) E = Emax; else E -= (run && E > Em ? 700.f : 4.f) * .05f; if (E < 0) E = 0;
+@@ -22,8 +23,9 @@
+   in.start_btn = (uint8_t)btn; in.shell_fit = (uint8_t)shf; in.sd_fit = (uint8_t)sdfit; in.r_shell = shbad == 1 ? 1.f : shbad == 2 ? 0.f : invs(tsh); if (shf) { if (shbad || tsh < -9 || (tsh > 115 && !cmpdead)) shc = 1; else if (tsh < 95) shc = 0; } else shc = 0; if (aarm) in.arm_remote_btn = in.arm_sched_btn = 1; if (adel) { in.delay_min = (uint16_t)adel; in.delay_local = 1; } in.remote_req = (uint8_t)arem; aarm = adel = arem = 0; in.hp_switch_ok = (uint8_t)hps; in.sump_hi = (uint8_t)sump; in.preheat_ok = (uint8_t)pre; in.filter_in = 255;
+   in.cmp_fire = o.safe.tst_fire; tfire = in.cmp_fire ? tfire + 50 : 0; if (!door || o.safe.latch_clr || tfire >= 1200) q = 0; else if (btn && !pb) q = 1; pb = (uint8_t)btn; in.latch_q = q;
+   int sup = !(loose && noff > 200); const int O2 = o2on || (!o2off && hps && !shc && !o.safe.tst_hps); uint8_t e1 = sup && door && q && !in.cmp_fire, e2; if (!e1) slowq = 0; else if (slow) slowq = 1; slow = 0; e2 = e1 && ((!slowq && O2) || pf2); vf = e1 ? 15 : vf * .43f; vc = e2 ? 15 : vc * .43f;
++  sdpin = !(e1 && !sdcut && (slowq || !O2));
+   float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = t; }
+-  fan += ((mot ? 28.f * o.hp.fan_pct : 0) - fan) * .03f; if (t % 100u < 50u) { RxStat r = {++sq, (uint8_t)((tg > 0 ? RXF_DRUM_TURN : 0) | (uint8_t[]){0, RXF_COMP_STOP, RXF_COMP_STOP | RXF_COMP_PWR}[comp_guard_flag(&cg, o.hp.comp ? o.hp.comp_hz : 0)] | (e1 && !sdcut && (slowq || !O2) ? RXF_SD_LOW : 0)), mains ? 230.f : 0.f, vf, vc, ths, fan}; link_pack(f, &r); in.frame = rxfirst && noff > 500 ? NULL : f; } else if (sn.left && !(rxfirst && noff > 500)) { sn.left--; stop_pack(f, sn.id, sn.why, sn.r_hz, sn.r_amp, sn.r_vbus); in.frame = f; }
++  fan += ((mot ? 28.f * o.hp.fan_pct : 0) - fan) * .03f; if (t % 100u < 50u) { RxStat r = {++sq, (uint8_t)((tg > 0 ? RXF_DRUM_TURN : 0) | (uint8_t[]){0, RXF_COMP_STOP, RXF_COMP_STOP | RXF_COMP_PWR}[comp_guard_flag(&cg, o.hp.comp ? o.hp.comp_hz : 0)] | (ss.low ? RXF_SD_LOW : 0)), mains ? 230.f : 0.f, vf, vc, ths, fan}; link_pack(f, &r); in.frame = rxfirst && noff > 500 ? NULL : f; } else if (sn.left && !sdhold && !(rxfirst && noff > 500)) { sn.left--; stop_pack(f, sn.id, sn.why, sn.r_hz, sn.r_amp, sn.r_vbus); in.frame = f; }
+   in.moist_pct = dry ? 1 : 60; in.r_drum_in = inv(o.hp.comp ? 58 : 30, 0); in.r_drum_out = in.r_fire = inv(tdo, 0); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? (tdisr ? tdisr : 70) : tdis0, 1); in.r_amb = inv(23, 0);
+   app_step(&a, &in, &o); comp(!(rxfirst && noff > 500), (vc < 10 || E <= Em ? CG_F_FAULT : 0) | (trip == 1 ? CG_F_OC : trip ? CG_F_FAULT : 0) | (mains ? 0 : CG_F_IN_LOW)); trip = 0; moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
+ static int go(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
+@@ -37,7 +39,7 @@
+ #ifdef HP_PRODUCT   // 인증: 설정이 0 이어도 점검을 건너뛰지 않아야 함
+   shf = sdfit = 0; ck("제품 빌드 표시", 0, app_product_build() == 1); begin(); ck("정상 시작", 0, phys); app_new_program(&a, PRG_COTTON); sdcut = 1; PRESS(5000); ck("설정 0, SD 길 끊김: 그래도 거부", 0, !phys && safe_log.last == SF_SD); sdcut = 0; app_new_program(&a, PRG_COTTON); shbad = 1; PRESS(5000); ck("설정 0, 몸통 센서 끊김: 그래도 E51", 0, !phys && SHOW == 51); printf("제품 빌드 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
+ #endif
+-  t = 1000; begin(); TRIP(400); ck("0.4초: 아직 E39 아님", 0, SHOW != 39); go(1000, 1, 1, 0); ck("느린 차단: 바로 끝냄, 식힘", 0, o.hp.state == ST_COOL && SHOW == 39 && !phys && o.hp.fan_pct == 60 && hp_log.comp_trip && hp_log.comp_trip_n == 1 && !hp_log.comp_lost_n && !hp_log.comp_lock);
++  t = 1000; begin(); TRIP(100); ck("0.1초: 까닭을 아직 모름, E39 아님", 0, SHOW != 39); go(1000, 1, 1, 0); ck("느린 차단: 바로 끝냄, 식힘", 0, o.hp.state == ST_COOL && SHOW == 39 && !phys && o.hp.fan_pct == 60 && hp_log.comp_trip && hp_log.comp_trip_n == 1 && !hp_log.comp_lost_n && !hp_log.comp_lock);
+   go(600000, 1, 1, 0); ck("다시 안 돎, 끝난 뒤에도 E39", 0, o.hp.state == ST_DONE && !phys && SHOW == 39 && hp_log.comp_trip);
+   a.pw.sched_armed = a.pw.remote_armed = 1; a.pw.delay_on = 1; a.pw.t_delay_end = t + 500; go(3000, 1, 0, 0); go(5000, 1, 1, 0); ck("예약·원격 허용이 지워짐, 안 돎", 0, !phys && !a.pw.sched_armed && !a.pw.remote_armed && !a.pw.delay_on && hp_log.comp_trip);
+   { SafeLog z = safe_log; app_init(&a, PRG_COTTON); memset(&o, 0, sizeof o); q = 0; go(3000, 1, 0, 0); go(3000, 1, 1, 0); safe_log = z; } ck("전원을 껐다 켜도 E39 가 남음", 0, SHOW == 39 && hp_log.comp_trip && !phys);
+@@ -93,6 +95,10 @@
+   for (int f = 0; f < 2; f++) { begin(); o2on = 1; go(60000, 1, 1, 0); const int ran = phys; if (f) tsh = 124; else hps = 0; uint32_t t0 = t; int k2 = 0; for (; k2 < 40 && vf > 5; k2++) go(50, 1, 1, 0); ck("운전 중 옵토 2 고착 켜짐 + 고압 스위치·몸통: 펌웨어가 공통 15 V 를 0.4초 안에 끊음", (uint32_t)f, ran && vf < 5 && t - t0 <= 400u); go(3000, 1, 1, 0); ck("그 뒤 전부 멈춤, 잠금", (uint32_t)f, !phys && hp_log.comp_lock); o2on = 0; hps = 1; tsh = 70; hp_service_clear_hps(1); }
+   // 옵토 2 고착 + 구속 (인증): 1차 쪽 느린 차단은 옵토 2 와 무관
+   shf = 1; begin(); o2on = 1; go(60000, 1, 1, 0); { const int ran = phys; TRIP(1500); ck("옵토 2 고착 켜짐 + 느린 과전류: 하드웨어가 끊고 E39", 0, ran && !phys && SHOW == 39 && hp_log.comp_trip); } o2on = 0;
++  // 모터 칩이 SD 를 읽어 만든 기록 그대로 (sd_sense.c): 느린 차단이 까닭 11 로 오고, P-FET 2 단락이 겹쳐도 0.6초 안에 공통 15 V 를 끊음
++  begin(); TRIP(3000); ck("느린 차단: 읽은 까닭 11, E39", 0, sn.why == 11 && SHOW == 39 && !phys);
++  begin(); pf2 = 1; go(60000, 1, 1, 0); { uint32_t t0 = t; slow = 1; int k2 = 0; for (; k2 < 40 && vf > 5; k2++) go(50, 1, 1, 0); ck("P-FET 2 단락 + 느린 차단: 읽은 기록만으로 0.6초 안", t - t0, vf < 5 && t - t0 <= 600u); go(3000, 1, 1, 0); ck("E52", 0, SHOW == 52 && !phys); } pf2 = 0; hp_service_clear_comp();
++  begin(); trip = 1; go(3000, 1, 1, 0); ck("순간 과전류는 11 이 아님", 0, (sn.why & 0x7F) == CS_OC && SHOW != 39);
+   sdfit = 0;
+   shf = 0; shbad = 1; begin(); go(60000, 1, 1, 0); ck("몸통 NTC 없는 판: 영향 없음", 0, phys && !o.hp.error);
+   printf("압축기 보호 E39·E49·E51·E52 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+--- /mnt/project-files/dryer24/hp10/firmware/test_all.sh	2026-12-26 22:24:02.507562000 +0000
++++ test_all.sh	2026-12-26 22:28:01.319355159 +0000
+@@ -47,12 +47,13 @@
+ ct "지역 고장" "" test_region_fault.c hp_region.c
+ ct "지역 규칙" "" test_region.c hp_region.c
+ ct "예약·원격·자동 끔 연결" "-DHP_10KG" test_power_app.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_guard.c hp_region.c
+-ct "압축기 보호 E39·E49·E51·E52" "-DHP_10KG" test_trip.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_guard.c hp_region.c
+-ct "제품 빌드에서 점검 건너뛰기 막기" "-DHP_10KG -DHP_PRODUCT" test_trip.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_guard.c hp_region.c
++ct "압축기 보호 E39·E49·E51·E52" "-DHP_10KG" test_trip.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_guard.c sd_sense.c hp_region.c
++ct "제품 빌드에서 점검 건너뛰기 막기" "-DHP_10KG -DHP_PRODUCT" test_trip.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_guard.c sd_sense.c hp_region.c
+ ct "10 kg 빌드 기본값" "-DHP_10KG" test_build10.c hp_ctrl.c
+-for p in "대기압:test_press.c press.c" "점검 문지기:test_gate.c selftest_gate.c" "EEPROM 배치:test_eeprom.c" "압축기 전류 보호 (RX26T):test_prot.c comp_prot.c comp_guard.c" "송풍 지령:test_blow.c blow_cmd.c" "보정 저장:test_cal.c cal_store.c" "예열 금지:test_plock.c preheat_lock.c" "조작 기판 명령:test_panel.c panel_cmd.c selftest_gate.c" "서비스 코드 보기:test_svc.c svc_codes.c" "토크 상수:test_ke.c ke_meas.c" "압축기 멈춤 감시:test_guard.c comp_guard.c" "점검 중 원격 막기:test_wifi_gate.c wifi_gate.c hp_region.c"; do
++for p in "대기압:test_press.c press.c" "점검 문지기:test_gate.c selftest_gate.c" "EEPROM 배치:test_eeprom.c" "압축기 전류 보호 (RX26T):test_prot.c comp_prot.c comp_guard.c" "차단 핀 읽기 (RX26T):test_sd.c sd_sense.c comp_guard.c rx_status.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c" "송풍 지령:test_blow.c blow_cmd.c" "보정 저장:test_cal.c cal_store.c" "예열 금지:test_plock.c preheat_lock.c" "조작 기판 명령:test_panel.c panel_cmd.c selftest_gate.c" "서비스 코드 보기:test_svc.c svc_codes.c" "토크 상수:test_ke.c ke_meas.c" "압축기 멈춤 감시:test_guard.c comp_guard.c" "점검 중 원격 막기:test_wifi_gate.c wifi_gate.c hp_region.c"; do
+   ct "${p%%:*}" "" ${p#*:}; done
+ N=$((N+1)); if python3 ext/service/gen_codes.py --check hp_ctrl.h > "$T/g" 2>&1; then echo "합격 [코드 표 일치] $(tail -1 $T/g)"; else echo "불합격 [코드 표 일치] $(tail -2 $T/g)"; K=$((K+1)); fi
++N=$((N+1)); if python3 ext/electronics/gen_sensor.py --check > "$T/g" 2>&1; then echo "합격 [센서 상수와 부품표] $(tail -1 $T/g)"; else echo "불합격 [센서 상수와 부품표] $(tail -2 $T/g)"; K=$((K+1)); fi
+ gcc -std=c99 -O2 -w -shared -fPIC -o libhpctrl.so hp_ctrl.c -lm || { echo "불합격 [HIL 라이브러리 빌드]"; K=$((K+1)); }
+ pt "HIL 문" hil_door.py
+ pt "HIL 고장 식힘" hil_fault_cool.py
+--- /mnt/project-files/dryer24/hp10/firmware/sync_ext.sh	2026-12-26 22:24:02.463538000 +0000
++++ sync_ext.sh	2026-12-26 22:28:01.321313226 +0000
+@@ -5,6 +5,7 @@
+ mkdir -p ext/compliance ext/electronics ext/service
+ cp $R/compliance/test_fault_stop.c $R/compliance/test_door_restart.c ext/compliance/
+ cp $R/electronics/fw_patch4/test_points.c ext/electronics/
++cp $R/electronics/sensor/gen_sensor.py $R/electronics/chip_bom.csv ext/electronics/   # 센서 상수의 원본 (부품표가 바뀌면 python3 ext/electronics/gen_sensor.py)
+ cp $R/service/codes/test_reach.c $R/service/codes/test_codes.c $R/service/codes/gen_codes.py $R/service/codes/*.csv ext/service/
+ mkdir -p ext/hp; cp $R/hp/hpmodel.py ext/hp/   # HIL 플랜트 모형
+ echo "ext 복사 끝"
+--- /mnt/project-files/dryer24/hp10/firmware/sd_sense.c	1970-01-01 00:00:00.000000000 +0000
++++ sd_sense.c	2026-12-26 22:28:01.323234137 +0000
+@@ -0,0 +1,17 @@
++#include "sd_sense.h"
++uint8_t sd_sense_1ms(SdSense* s, uint8_t pin, uint8_t on) {
++  const uint8_t low = !pin;
++  if (low == s->low) { s->cnt = 0; if (!s->low) s->was_on = 0; }
++  else {
++    if (low && !s->cnt) s->was_on = on != 0;                       // 눌리기 시작한 순간에 돌고 있었나
++    if (++s->cnt >= SD_DEB_MS) { s->low = low; s->cnt = 0; s->held = 0; if (!low) s->was_on = 0; }
++  }
++  if (s->low && s->held < 60000u) s->held++;
++  return s->low ? CG_F_FAULT : 0;
++}
++uint8_t sd_snap_1ms(const SdSense* s, CompSnap* r) {
++  if (!r->left || !s->was_on) return 0;
++  if (!s->low) return s->cnt != 0;                                 // 막 눌린 참: 5 ms 안에 갈림
++  if (s->held < SD_SLOW_MS) return 1;
++  r->why = (uint8_t)(SD_WHY_SLOW | (r->why & CS_OC_BIT)); return 0;
++}
+--- /mnt/project-files/dryer24/hp10/firmware/sd_sense.h	1970-01-01 00:00:00.000000000 +0000
++++ sd_sense.h	2026-12-26 22:28:01.325205401 +0000
+@@ -0,0 +1,15 @@
++// RX26T: 압축기 IPM 의 차단 핀 (SD, 낮으면 정지) 을 읽는다 (전장 12-27, 인증·QA: 시제품 전 필수). 1 ms 마다
++// 쓰임 둘: 시작 점검의 "고압 줄 끊기" 때 SD 가 정말 낮아졌는지 RL78 에 알림 (RXF_SD_LOW), 운전 중 길게 눌린 것을 하드웨어 느린 차단 (까닭 11) 으로 가름
++// 순간 과전류 때 IPM 이 스스로 누르는 것은 1 ms 안에 풀리므로 (10 kohm x 3.3 nF) 걸러진다. 그 정지는 PWM 의 과전류 입력이 맡음
++#ifndef SD_SENSE_H
++#define SD_SENSE_H
++#include "comp_guard.h"
++#define SD_DEB_MS   5u      // 이만큼 이어져야 바뀜
++#define SD_SLOW_MS  100u    // 돌던 중 이만큼 눌려 있으면 까닭 11
++#define SD_WHY_SLOW 11u     // hp_ctrl.c 의 WHY_SLOWCUT 과 같아야 함
++typedef struct { uint8_t low, was_on, cnt; uint16_t held; } SdSense;   // 0 으로 지운 상태 = 높음. 그래서 핀이 높은 쪽으로 고착되면 시작 점검이 거부함
++// pin: SD 핀을 직접 읽은 값 (1 높음), on: 압축기 PWM 을 내는 중. 반환 = comp_guard 에 더할 비트. comp_guard_1ms 앞에 부름
++uint8_t sd_sense_1ms(SdSense* s, uint8_t pin, uint8_t on);
++// comp_snap_1ms 바로 뒤에 부름. 까닭을 11 로 바꿈. 반환 1 = 멈춤 기록을 아직 보내지 말 것 (까닭을 정하는 중, 최대 0.1 초)
++uint8_t sd_snap_1ms(const SdSense* s, CompSnap* r);
++#endif
+--- /mnt/project-files/dryer24/hp10/firmware/test_sd.c	1970-01-01 00:00:00.000000000 +0000
++++ test_sd.c	2026-12-26 22:28:01.327378947 +0000
+@@ -0,0 +1,21 @@
++// 차단 핀 읽기 (sd_sense.c) 시험. 전장 12-27
++#include "sd_sense.h"
++#include "rx_status.h"
++#include <stdio.h>
++#include <string.h>
++static int n, bad; static void ck(const char* s, int ok) { n++; if (!ok) { bad++; printf("불합격 %s\n", s); } }
++static SdSense s; static CompGuard g; static CompSnap r; static int pwm, hold, sent; static float cmd;
++static void run(int ms, int pin, int bits) { for (int i = 0; i < ms; i++) { const uint8_t b = sd_sense_1ms(&s, (uint8_t)pin, g.st == CG_START || g.st == CG_RUN); pwm = comp_guard_1ms(&g, cmd, 1, (uint8_t)(b | bits)); comp_snap_1ms(&r, &g, 45, 6, 380); hold = sd_snap_1ms(&s, &r); if (r.left && !hold && !sent) sent = r.why; } }
++static void fresh(void) { memset(&s, 0, sizeof s); memset(&g, 0, sizeof g); memset(&r, 0, sizeof r); sent = 0; cmd = 0; run(300, 1, 0); cmd = 45; run(3000, 1, 0); }
++int main(void) {
++  fresh(); ck("정상 운전", pwm && !s.low && !r.left);
++  run(4, 0, 0); ck("4 ms 눌림은 무시", pwm && !s.low); run(10, 1, 0); for (int i = 0; i < 200; i++) { run(1, 0, 0); run(1, 1, 0); } ck("1 ms 떨림 200번 무시", pwm && !s.low);
++  run(6, 0, 0); ck("6 ms: PWM 끔, 알림", !pwm && s.low); ck("까닭을 정하기 전에는 기록을 안 보냄", hold && !sent); run(100, 0, 0); ck("0.1초: 까닭 11 로 처음 보냄", sent == 11 && !hold && !(r.why & CS_OC_BIT));
++  run(5000, 0, 0); ck("붙들려도 그대로", sent == 11 && r.id == 1 && !pwm); run(1000, 1, 0); ck("풀려도 지령이 이어지면 다시 안 돌림", !pwm && !s.low); cmd = 0; run(300, 1, 0); cmd = 45; run(100, 1, 0); ck("지령 0 뒤에는 돎", pwm);
++  fresh(); run(1, 0, CG_F_OC); run(200, 1, 0); ck("순간 과전류 (SD 1 ms): 까닭 1", (sent & 0x7F) == CS_OC && !pwm);
++  fresh(); run(1, 0, CG_F_OC); run(200, 0, 0); ck("과전류와 함께 길게 눌림: 11 + 과전류 표시", sent == (11 | CS_OC_BIT));
++  fresh(); run(50, 0, 0); run(200, 1, 0); ck("50 ms 만 눌림 (문 여닫기 같은 것): 15 V 상실 쪽", sent == CS_SUPPLY);
++  memset(&s, 0, sizeof s); memset(&g, 0, sizeof g); memset(&r, 0, sizeof r); sent = 0; cmd = 0; run(300, 1, 0); run(300, 0, 0); ck("시작 점검 (멈춘 채 눌림): 낮음만 알리고 기록 없음", s.low && !r.left && !sent); cmd = 45; run(50, 0, 0); ck("눌린 채 지령이 오면 안 돌림, 11 아님", !pwm && (r.why & 0x7F) != 11); run(20, 1, 0); ck("풀림을 5 ms 뒤 앎", !s.low);
++  uint8_t f[LINK_LEN], q = 0; RxStat x; AxisMon d = {0}, b = {0}; for (int i = 0; i < 2; i++) { rx_status_make_sd(f, &q, &d, &b, 230, 15, 15, 50, 0, (uint8_t)i); ck("묶음의 SD 표시", link_unpack(f, &x) && x.flags == (i ? RXF_SD_LOW : 0)); }
++  rx_status_make(f, &q, &d, &b, 230, 15, 15, 50, 0); ck("옛 함수는 낮지 않음 (제품은 거부)", link_unpack(f, &x) && !x.flags);
++  printf("차단 핀 읽기 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+--- /mnt/project-files/dryer24/hp10/firmware/sensor_const.h	1970-01-01 00:00:00.000000000 +0000
++++ sensor_const.h	2026-12-26 22:28:01.329600472 +0000
+@@ -0,0 +1,17 @@
++// 자동으로 만든 파일. 손으로 고치지 말 것. 부품표 chip_bom.csv 의 [이름] 줄 -> ext/electronics/gen_sensor.py
++#pragma once
++#define NTC_AIR_OHM 10000.0f
++#define NTC_AIR_B 3977.0f
++#define RUP_AIR_OHM 24900.0f
++#define NTC_DIS_OHM 10000.0f
++#define NTC_DIS_B 3977.0f
++#define RUP_DIS_OHM 10000.0f
++#define NTC_SHELL_OHM 10000.0f
++#define NTC_SHELL_B 3977.0f
++#define RUP_SHELL_OHM 1000.0f
++#define DIV_SHELL_T_OHM 1780.0f
++#define DIV_SHELL_M_OHM 66500.0f
++#define DIV_SHELL_B_OHM 30900.0f
++#define NTC_IPM_OHM 85000.0f
++#define NTC_IPM_B 4092.0f
++#define RUP_IPM_OHM 24900.0f
+--- /mnt/project-files/dryer24/hp10/firmware/ext/electronics/gen_sensor.py	1970-01-01 00:00:00.000000000 +0000
++++ ext/electronics/gen_sensor.py	2026-12-26 22:28:01.379607161 +0000
+@@ -0,0 +1,54 @@
++#!/usr/bin/env python3
++"""부품표 (chip_bom.csv) 의 센서와 저항 값에서 펌웨어 상수 sensor_const.h 를 만듦 (QA 규칙 12-27).
++  python3 gen_sensor.py           만들기 (부품표를 바꾼 뒤)
++  python3 gen_sensor.py --check   다르면 종료 코드 1. 펌웨어 빌드의 첫 단계로 부를 것
++부품표 칸: 기능 = "[이름] ...", 부품의 첫 값 = 저항 ("1 kΩ", "24.9 kΩ"), NTC 는 "10 kΩ, B 3977"."""
++import csv, math, os, re, sys
++H = os.path.dirname(os.path.abspath(__file__)); FW = os.path.normpath(H + "/../.."); BOM = H + "/chip_bom.csv"
++LIVE = os.path.normpath(FW + "/../../electronics/chip_bom.csv")     # 프로젝트 폴더에서 돌 때만 있음
++NEED = ("NTC_AIR", "RUP_AIR", "NTC_DIS", "RUP_DIS", "NTC_SHELL", "RUP_SHELL", "DIV_SHELL_T", "DIV_SHELL_M", "DIV_SHELL_B", "NTC_IPM", "RUP_IPM")
++def die(m): print("불합격 센서 상수: " + m); sys.exit(1)
++def read(path):
++    d = {}
++    for r in csv.DictReader(open(path, encoding="utf-8-sig")):
++        m = re.match(r"\[(\w+)\]", r["기능"])
++        if not m: continue
++        k, p = m[1], r["부품"]
++        v = re.match(r"([\d.]+) (k?)Ω", p); b = re.search(r"B (\d+)", p)
++        if not v: die(f"{k}: 저항 값을 못 읽음 ({p})")
++        if k in d: die(f"{k} 가 부품표에 두 번")
++        if k.startswith("NTC") and not b: die(f"{k}: B 상수가 없음")
++        d[k] = (float(v[1]) * (1000 if v[2] else 1), int(b[1]) if b else 0)
++    miss = [k for k in NEED if k not in d]; extra = [k for k in d if k not in NEED]
++    if miss or extra: die(f"부품표에 없음 {miss}, 모르는 이름 {extra}")
++    return d
++def header(d):
++    L = ["// 자동으로 만든 파일. 손으로 고치지 말 것. 부품표 chip_bom.csv 의 [이름] 줄 -> ext/electronics/gen_sensor.py", "#pragma once"]
++    for k in NEED:
++        L.append(f"#define {k}_OHM {d[k][0]:.1f}f")
++        if d[k][1]: L.append(f"#define {k}_B {d[k][1]:.1f}f")
++    return "\n".join(L) + "\n"
++def temp(d, n, r, up=None): R = d["RUP_" + n][0] * r / (1 - r); return 1 / (1 / 298.15 + math.log(R / d["NTC_" + n][0]) / d["NTC_" + n][1]) - 273.15
++def physics(d):
++    """값이 서로 맞기만 하고 함께 틀린 경우를 잡음: 펌웨어의 단선·단락 한계와 하드웨어 비교기 문턱을 온도로 바꿔 봄"""
++    src = open(FW + "/ntc_conv.c", encoding="utf-8").read(); hd = open(FW + "/ntc_conv.h", encoding="utf-8").read()
++    if re.search(r"conv\(ratio,[^)]*\d\.\d", src): die("ntc_conv.c 에 손으로 쓴 저항 값이 있음")
++    mac = dict(re.findall(r"#define (NTC_\w+_RATIO)\s+([\d.]+)f", hd))
++    out = []
++    for n, fn, lo, hi in (("AIR", "ntc_c", -40, 125), ("DIS", "ntc_dis_c", -30, 130), ("SHELL", "ntc_shell_c", -40, 150), ("IPM", "ntc_ipm_c", -30, 150)):
++        m = re.search(fn + r"\(float ratio\) \{.*?ratio > (\w[\w.]*) && ratio < (\w[\w.]*)\)", src, re.S)
++        if not m: die(fn + " 의 단선·단락 한계를 못 읽음")
++        s, o = (float(mac.get(x, x.rstrip("f"))) for x in m.groups()); to, ts = temp(d, n, o), temp(d, n, s)
++        out.append(f"{n} {to:.0f}~{ts:.0f}")
++        if to > lo or ts < hi: die(f"{n}: 읽히는 범위 {to:.0f}~{ts:.0f} °C 가 필요한 {lo}~{hi} °C 를 못 덮음")
++    t, m_, b = (d["DIV_SHELL_" + x][0] for x in "TMB"); S = t + m_ + b; hot, cold = temp(d, "SHELL", b / S), temp(d, "SHELL", (m_ + b) / S)
++    if abs(hot - 115) > .5: die(f"몸통 비교기 문턱 {hot:.1f} °C (115 ±0.5 여야 함)")
++    if not -12 < cold < 0: die(f"몸통 비교기 끊김 문턱 {cold:.1f} °C (−12~0 여야 함)")
++    return f"읽히는 온도 {', '.join(out)} °C, 몸통 비교기 {hot:.1f} / {cold:.1f} °C"
++if __name__ == "__main__":
++    d = read(BOM); h = header(d); p = FW + "/sensor_const.h"
++    if "--check" in sys.argv:
++        if os.path.exists(LIVE) and read(LIVE) != d: die("ext 의 부품표 사본이 전장 부품표와 다름. sync_ext.sh 를 돌리고 다시 만들 것")
++        if not os.path.exists(p) or open(p, encoding="utf-8").read() != h: die("sensor_const.h 가 부품표와 다름. gen_sensor.py 를 돌릴 것")
++    else: open(p, "w", encoding="utf-8").write(h)
++    print("센서 상수 일치.", physics(d))
+--- /mnt/project-files/dryer24/hp10/firmware/ext/electronics/chip_bom.csv	1970-01-01 00:00:00.000000000 +0000
++++ ext/electronics/chip_bom.csv	2026-12-26 22:28:01.382104649 +0000
+@@ -0,0 +1,55 @@
++﻿기판,기능,부품,제조사,수량,공개가 USD/개,추정가 USD/개,추정 소계 USD,비고
++주 기판,모터 3개 제어 MCU,"R5F526T9AGFP (RX26T, 100핀, 105 °C)",Renesas,1,3.26,2.3,2.3,공개가: Renesas 1천 개. 핀 배치 확인되면 64핀 R5F526T9AGFM 2.87
++주 기판,건조 제어·안전 MCU,"R7F100GLG3CFB#BA0 (RL78/G23, 64핀, 105 °C)",Renesas,1,,0.9,0.9,"48핀 형제품 1천 개 1.07~1.16. 끝자리 #AA0 은 단종이라 주문 금지, #BA0 만 (공급 2036-12까지)"
++주 기판,압축기 인버터 IPM,STGIB10CH60TS-L (600 V 15 A),ST,1,9.13,4.5,4.5,"공개가: LCSC 소량가, 재고 없음, 납기 22주"
++주 기판,송풍기·드럼 인버터 IPM,STGIPQ3H60T-HZS (600 V 3 A),ST,2,3.58,2.4,4.8,"공개가: 같은 칩 -HZ 형 5,400개"
++주 기판,PFC 제어기,UCC28180DR,TI,1,0.834,0.45,0.45,공개가: DigiKey 1천 개
++주 기판,PFC MOSFET,"IPW60R099P7 (600 V, TO-247)",Infineon,1,2.14,1.5,1.5,공개가: Octopart 1천 개
++주 기판,PFC 다이오드,650 V 6 A SiC (STPSC6H065D 급),ST 등,1,,0.55,0.55,2개사 이상 호환
++주 기판,정류 브리지,1000 V 25 A (GBU/GBJ 25 A 급),범용,1,,0.5,0.5,방열판에 부착. 12-26: 600 V → 1000 V (300 Vac 바리스터 제한 전압이 약 775 V 라 600 V 는 서지에 부족)
++주 기판,보조 전원,ICE5QR2280BG (800 V 플라이백),Infineon,1,,0.65,0.65,형제품 0680BG LCSC 1.29
++주 기판,"5 V 강압 (안전 저압 쪽, 고압 쪽)",AP63205WU,Diodes,2,,0.15,0.3,
++주 기판,수분 전극 앞단 연산 증폭기,TLV9002,TI,1,,0.12,0.12,입력 전류 5 pA 급
++주 기판,화재 하드웨어 비교기,LM2903,범용,1,,0.06,0.06,MCU와 별개로 동작
++주 기판,"절연 옵토 (통신 2, 차단 2, 전원 귀환 1)","CNY65 급 (연면·공간 14 mm 초과, −55~85 °C)",Vishay,5,1.834,0.8,4.0,"12-26 QA 필수: 500 V 칸 거리 (막은 띠 안 10 mm). 공개가는 LCSC 소량. 원가 후보: TLP785F (8 mm, 어림 0.10) + 기판 도포를 시험소가 인정하면 −3.5 $. 방열판에서 멀리 (85 °C 한도)"
++주 기판,전원 기준,TL431I 또는 Q 등급 (C 등급 0~70 °C 금지),범용,1,,0.04,0.04,
++주 기판,부하 스위치·차단 스위치,"60 V N-FET 4개, 30 V P-FET 2개",범용,6,,0.04,0.24,
++주 기판,돌입 전류 우회 릴레이,"밀폐형 16 A 24 V, 60079-15 시험 성적서",범용,1,,0.7,0.7,R290 점화원 방지: 상품 설명의 밀폐형만으로는 안 됨. 성적서품 +0.4 어림은 구매 원가에
++주 기판,입력 퓨즈,"T16 A 250 V 세라믹 (후보, 돌입·단락 시험으로 확정)",범용,1,,0.2,0.2,12-26 추가: 부품표에 빠져 있었음
++주 기판,서지 바리스터 (L-N),300 Vac Ø14 (471 급),범용,1,,0.12,0.12,12-26 추가: IEC 61000-4-5 시험으로 확정
++주 기판,압축기 몸통 온도 비교기,"NTC 10k + 판 스프링 + 전선 2 + 비교기, 115 ±3 °C",범용,1,,0.7,0.7,"12-27 추가 (QA 필수). 내장 보호기 압축기를 찾으면 뺌. 어림, 견적 아님"
++주 기판,압축기 느린 과부하 하드웨어 차단,"LM2901 급 (−40~125 °C) 2개, 상별 저항 63 mΩ 3개, 시간 콘덴서, 래치, 시험 입력",범용,1,,0.45,0.45,"12-26 추가 (QA·인증): 몸통 밖 보호기 대신. 어림, 견적 아님. comp_protect/README.md"
++주 기판,돌입 전류 제한 PTC,50 Ω 급 (우회 릴레이와 짝),범용,1,,0.25,0.25,12-26 추가: 우회 릴레이만 있고 저항 소자가 빠져 있었음
++주 기판,방습 코팅,고압부·MCU 주변 선택 도포,범용,1,,0.4,0.4,12-26 추가 후보: 결로·보풀 시험 결과로 확정
++주 기판,시작 래치·두 갈래 차단·시작 전 점검,"74HC74 급 D 플립플롭, 트랜지스터, 저항, 전용 선",범용,1,,0.4,0.4,12-26 추가: safety/safety_circuit.md. 옵토·P-FET 는 위 줄에 포함
++주 기판,버스 능동 방전·표시등 2개·측정 단자,"600 V급 이상 소형 MOSFET, 12 kΩ ±1 % 3 W 3개, LED 2개, 구멍형 단자 3개",범용,1,,0.3,0.3,12-26 추가: safety/discharge.md. 60 s 안에 60 V 아래 (QA)
++주 기판,X 콘덴서 방전 칩,CAP300DG (CAPZero-3),Power Integrations,1,0.31,0.35,0.35,"12-26 추가: 저항 포함. 생산 중 (구매, 유통 자료). −10 °C 아래는 범위 밖이라 CAP400DG (−40~125 °C) 를 함께 견적. IEC 60335 부품 인증 확인 필요"
++주 기판,X 콘덴서 방전 저항 (예비),"750 kΩ ±1 %, X 콘덴서 합 0.47 µF ±10 % 이하",범용,0,,0.03,0.0,"예비, 소계 0. 방전 칩의 부품 인증을 확인할 때까지 유지 (QA 12-26)"
++주 기판,커넥터: 교류 입력,최대 12 A/핀 (0.2 A 초과),범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,커넥터: 압축기 3상,최대 2.7 A/핀 (0.2 A 초과),범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,커넥터: 송풍기·드럼 모터 3상,"최대 약 1 A/핀, 기동 어림 (0.2 A 초과)",범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,커넥터: 펌프 24 V,0.5 A (0.2 A 초과),범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,커넥터: 보조 팬 24 V,0.25 A (0.2 A 초과),범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,"히터 릴레이 A·B, 커넥터 (예비)","기본 판은 달지 않음 (빈 자리만). 히터 판: 밀폐형 24 V 16 A 급 2개 + 60079-15 성적서, 커넥터 11.4 A/핀",범용,0,,0.0,0.0,"12-26 QA·구매: 기본 판 미실장, 릴레이 사이 도체도 부품 없이 비움. 하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,커넥터: 조작부,"24 V 로 보내면 약 0.1 A, 5 V 면 약 0.5 A. 24 V 로 정함",범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,커넥터: IPM 팬 24 V,"0.06 A (0.2 A 이하, 같은 등급으로 통일)",범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,커넥터: 센서·문·고압 스위치·시작 버튼·시리얼,"20 mA 이하 (0.2 A 이하, 같은 등급으로 통일)",범용,1,,0.0,0.0,"하우징 GWFI 850 / GWIT 775 °C, V-0 (QA 필수 12-26). 값은 구매 +1.0 $ 에 있음"
++주 기판,드럼 회전·문 둘째 채널 홀 센서,"늘 읽는 형 홀 센서 2개 (켜짐 3.5 mT 급, 저전력 간헐형 금지), 드럼 자석 2개, 문 자석 1개, 하네스 공용",범용,1,,0.0,0.0,QA 필수 12-26. 값은 구매 원가표 (+0.45 $) 에 있음
++주 기판,대기압 센서 (송풍 밀도 보정),"SPL06-001 / SPA06-003 급, I2C, −40~85 °C",Goertek,1,0.6625,0.3,0.3,12-26 추가: blower_flow.md. 공개가는 LCSC 소량 시작가
++주 기판,안전 저압 24 V 과전압 소자,30 V 급 TVS,범용,1,,0.05,0.05,12-26 추가: 되먹임 고장 때 안전 저압 유지
++주 기판,바깥 시리얼 단자·서비스 단추,"4핀 매립형, 저압 단추, 정전기 보호, 선, 마개",범용,1,,0.25,0.25,12-26 추가: serial_port.md. 완성품 출하 검사·서비스용
++조작 기판,화면·Wi-Fi,"ESP32-S3-WROOM-1 (85 °C 형, R8·R16V 제외)",Espressif,1,,2.2,2.2,"기존 선정 유지, 안전 기능은 맡기지 않음"
++조작 기판,화면 구동 칩,"HT1621B (32칸 x 4공통, 2.4~5.2 V, −40~85 °C)",Holtek,1,,0.36,0.36,"12-27 추가: 부품표에 빠져 있었음. LCSC 시작가 0.3609 $ (12-01 확인), 구매 어림 0.2. 3.3 V 로 구동하므로 LCD 는 3.3 V 에서 대비가 나오는 것으로 견적"
++조작 기판,화면 뒤 조명,흰색 LED 3개 + 저항 + 도광판,범용,1,,0.25,0.25,12-27 추가: 부품표에 빠져 있었음. 네거티브 VA 는 뒤 조명이 있어야 보임. 값은 구매 어림
++주 기판,[NTC_AIR] 공기·냉매관 온도 센서,"10 kΩ, B 3977, ±1 %",범용,7,,0.0,0.0,"펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0. 드럼 입구·출구, 응축기, 흡입, 증발기 입구, 실내, 화재"
++주 기판,[RUP_AIR] 위 센서의 당김 저항,24.9 kΩ ±1 %,범용,7,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0
++주 기판,[NTC_DIS] 토출관 온도 센서,"10 kΩ, B 3977, ±1 %",범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0
++주 기판,[RUP_DIS] 토출관 센서 당김 저항,10 kΩ ±1 %,범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0
++주 기판,[NTC_SHELL] 압축기 몸통 온도 센서,"10 kΩ, B 3977, ±1 %",범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0. 비교기 줄에 포함
++주 기판,[RUP_SHELL] 몸통 센서 당김 저항,1 kΩ ±1 %,범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0. QA 12-27
++주 기판,[DIV_SHELL_T] 몸통 비교기 나눔 저항 위,1.78 kΩ ±1 %,범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0
++주 기판,[DIV_SHELL_M] 몸통 비교기 나눔 저항 가운데,66.5 kΩ ±1 %,범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0
++주 기판,[DIV_SHELL_B] 몸통 비교기 나눔 저항 아래,30.9 kΩ ±1 %,범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0. 되돌림 저항이 문턱을 옮기는 몫은 회로도에서 다시 봄
++주 기판,[NTC_IPM] 압축기 IPM 안의 온도 센서,"85 kΩ, B 4092",범용,1,,0.0,0.0,"펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0. IPM 안에 들어 있음, 자료표로 다시 확인"
++주 기판,[RUP_IPM] IPM 센서 당김 저항,24.9 kΩ ±1 %,범용,1,,0.0,0.0,펌웨어 상수의 원본 (gen_sensor.py). 값은 모듈·수동부품 줄에 이미 포함이라 0
++조작 기판,3.3 V 전원,24 V 입력 소형 강압 (3.3 V 1 A 급),범용,1,,0.15,0.15,12-26 변경: 조작부 커넥터 전류를 0.2 A 아래로 낮추려고 5 V 선형 전원 대신

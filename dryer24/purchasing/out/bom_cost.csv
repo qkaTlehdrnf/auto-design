@@ -1,0 +1,148 @@
+﻿부품,모듈,구분,재질,질량 kg,재료/구매 $,가공 $,표면처리 $,금형 $,금형 상각 $/대,대당 원가 $ (한국 생산),공정,메모
+compressor_R290,M3,cots,-,,42.0,0.0,0.0,0,0.0,44.94,COTS,"건조기용 R290 로터리 8 cc 정속, PTC·OLP 포함 (2026-12-20 성능 부서 결정 9.5 -> 8 cc, 9.5 cc 는 44 $). 가정"
+조립·시험 인건비 (52 분),ASM,labor,,,0,24.033,0,0,0.0,24.033,,부품 142x7 s + 나사 179x6 s + 와셔 2 s + 경납 10x35 s + 시험 6 분 + 기타 4 분
+drum_motor,M2,cots,-,,16.5,0.0,0.0,0,0.0,17.655,COTS,"BLDC 75 W + 드라이버(주 PCB) - 2026-12-20 성능 부서 채택, 유도전동기 13.5 $ + 정역 릴레이 대비 +3 $"
+fan_motor_extrotor,M4,cots,-,,14.0,0.0,0.0,0,0.0,14.98,COTS,외장 로터 BLDC 120 W (드라이버는 주 PCB)
+main_pcb,M7,special,FR4 1.6,,11.5,2.4,0.0,0,0.0,14.317,,"릴레이 25 A, 정역 릴레이, BLDC 드라이버(IPM), SSR, 전원부 - 부품 11.5 + SMT/THT 1.5 (가정)"
+evaporator,M3,special,Cu Ø7x0.25 내면홈관 + Al 친수 코팅 핀 0.11,,7.286,5.248,0.0,0,0.0,12.91,,"증발기 3열 {'cu_kg': 0.37, 'al_kg': 0.358}"
+condenser,M3,special,Cu Ø5x0.2 내면홈관 + Al 핀 0.11,,6.422,5.894,0.0,0,0.0,12.686,,"응축기 {'cu_kg': 0.246, 'al_kg': 0.571}"
+drum_shell,M2,sheet,STS430 스테인리스 0.6,4.19,6.884,4.432,0.0,28750,0.192,11.847,press, 엠보·롤·심용접
+aux_condenser,M3,special,Cu Ø7 + Al 핀 2.0,,2.979,4.512,0.0,0,0.0,7.716,,"보조 응축기 {'cu_kg': 0.125, 'al_kg': 0.23}"
+controller_pcb,M6,special,FR4 1.6,,5.8,1.44,0.0,0,0.0,7.457,,ESP32-S3 모듈 2.2 + 표시부 + 엔코더 (가정)
+side_panel_L,M1,sheet,SECC 아연도 강판 0.8,3.535,3.185,0.432,3.314,23486,0.157,7.295,press,
+side_panel_R,M1,sheet,SECC 아연도 강판 0.8,3.535,3.185,0.432,3.314,23486,0.157,7.295,press,
+rear_panel,M1,sheet,SECC 아연도 강판 0.8,3.048,2.747,0.88,2.858,31286,0.209,6.888,press,
+drum_rear_head,M2,sheet,STS430 스테인리스 1.5,3.088,5.073,1.392,0.0,18517,0.123,6.783,press, Ø6 x 704 천공(멀티 펀치)
+front_panel,M1,sheet,SECC 아연도 강판 0.8,3.048,2.747,0.712,2.858,27086,0.181,6.687,press,
+condensate_pump,M5,cots,-,,5.5,0.0,0.0,0,0.0,5.885,COTS,15 W 응축수 펌프 + 플로트
+bearing_housing,M1,diecast,ADC12,0.379,1.188,4.16,0.0,44800,0.299,5.807,diecast,다이캐스트 + H7 보링
+포장 (골판지 5겹 + EPS 완충 + PE 백),PKG,pack,,,5.2,0,0,6400,0.043,5.399,,
+harness_drive,M7,cots,-,,5.0,0.0,0.0,0,0.0,5.35,COTS,
+체결 부품 179개,-,fastener,,,4.99,0,0,0,0.0,5.34,COTS,와셔 36개 포함
+door_outer,M6,inject,ABS + 도장 (래치 훅 일체),0.522,0.841,0.343,3.36,95770,0.638,5.318,inject,"ABS {'clamp_t': 552, 'cycle_s': 19.7, 'sliders': 2, 'cav': 1}"
+top_panel,M1,sheet,SECC 아연도 강판 0.8,2.485,2.239,0.432,2.33,20650,0.138,5.288,press,
+R290 140 g + 충전·헬륨 리크·성능 시험,M3,process,R290,0.14,0.84,4.16,0.0,0,0.0,5.15,,
+base_pan,M1,sheet,SECC 아연도 강판 1.2,4.028,3.629,0.728,0.0,21881,0.146,4.634,press,
+front_felt_seal,M2,special,내열 아라미드 펠트,,3.63,0.56,0.0,0,0.0,4.316,,표준 아라미드 펠트 약 0.13 m2 x 26 $/m2 (가정) + 예압 3 mm EPDM 폼 받침 0.23 $ (QA 영구변형 크면 웨이브 링 +0.4) + 접착
+rear_bulkhead,M1,sheet,SECC 아연도 강판 1.2,3.65,3.288,0.544,0.0,22319,0.149,4.096,press,
+front_bulkhead,M1,sheet,SECC 아연도 강판 1.2,3.231,2.911,0.544,0.0,22248,0.148,3.707,press,
+rear_duct,M4,inject,PP-T20 (탤크 20 %) 내열 등급 (열팽창: PP 1.5e-4 -> 8e-5),1.046,1.36,1.001,0.0,163900,1.093,3.525,inject,"PP-T20 {'clamp_t': 890, 'cycle_s': 18.7, 'sliders': 4, 'cav': 1} + 2분할 + 진동용착 지그"
+rear_felt_seal,M1,special,내열 아라미드 펠트,,2.77,0.56,0.0,0,0.0,3.43,,표준 아라미드 펠트 약 0.10 m2 x 26 $/m2 (가정) + 예압 3 mm EPDM 폼 받침 0.17 $ (QA 영구변형 크면 웨이브 링 +0.4) + 접착
+hp_switch,M3,cots,-,,3.2,0.0,0.0,0,0.0,3.424,COTS,26 bar 수동 복귀
+hp_module_lower,M3,inject,PP-T20 (탤크 20 %),1.696,2.205,0.412,0.0,81290,0.542,3.238,inject,"PP-T20 {'clamp_t': 669, 'cycle_s': 21.1, 'sliders': 2, 'cav': 1}"
+drum_spider,M2,sheet,SPCC 냉연 강판 3.0 (아연 니켈 도금),1.203,0.918,0.32,1.733,12817,0.085,3.145,press,
+drum_hub,M2,special,S45C,,0.3,2.56,0.0,0,0.0,2.946,,S45C 선반 + 스냅링 홈
+rear_panel_stiffener,M1,sheet,SECC 아연도 강판 1.6,1.66,1.496,0.752,0.0,16355,0.109,2.425,press,
+door_inner_bowl,M6,inject,PC 투명,0.592,1.476,0.342,0.0,78654,0.524,2.397,inject,"PC {'clamp_t': 535, 'cycle_s': 20.0, 'sliders': 0, 'cav': 1}"
+emi_filter,M7,cots,-,,2.2,0.0,0.0,0,0.0,2.354,COTS,
+harness_ui,M7,cots,-,,2.2,0.0,0.0,0,0.0,2.354,COTS,
+water_tank,M5,special,PP 투명,,0.721,1.44,0.0,0,0.0,2.226,,블로우 성형 (벽 부피 추정 40 %) + 손잡이 사출 + 자석 플로트
+power_cord,M7,cots,-,,2.0,0.0,0.0,0,0.0,2.14,COTS,3x1.5 1.8 m 인증품
+bearing_doubler_rear,M1,sheet,SPCC 냉연 강판 2.0,1.429,1.09,0.752,0.0,15696,0.105,2.002,press,
+pipe_aux_out,M3,pipe,Cu Ø6.35x0.8,0.076,1.099,0.72,0.0,0,0.0,1.874,pipe,절단·벤딩·경납
+pipe_discharge,M3,pipe,Cu Ø6.35x0.8,0.075,1.089,0.72,0.0,0,0.0,1.863,pipe,절단·벤딩·경납
+ebox,M7,sheet,SECC 아연도 강판 1.0,0.949,0.855,0.752,0.0,16175,0.108,1.763,press,
+aux_fan_120,M3,cots,-,,1.6,0.0,0.0,0,0.0,1.712,COTS,DC 12 V 120x25 축류팬
+drum_belt,M2,cots,EPDM 폴리V,,1.5,0.0,0.0,0,0.0,1.605,COTS,4PJ 2075
+hp_module_upper,M3,inject,PP-T20 (탤크 20 %),0.571,0.742,0.273,0.0,65408,0.436,1.481,inject,"PP-T20 {'clamp_t': 616, 'cycle_s': 14.7, 'sliders': 0, 'cav': 1}"
+pipe_suction,M3,pipe,Cu Ø9.52x0.8,0.046,0.666,0.72,0.0,0,0.0,1.428,pipe,절단·벤딩·경납
+door_gasket,M6,special,실리콘,,0.9,0.48,0.0,0,0.0,1.421,,실리콘 벌브 약 1.3 m
+run_capacitor,M7,cots,-,,1.3,0.0,0.0,0,0.0,1.391,COTS,8 cc 압축기용 (한 단계 작음)
+bearing_doubler,M1,sheet,SPCC 냉연 강판 2.0,0.668,0.51,0.64,0.0,12681,0.085,1.269,press,
+lint_filter,M4,special,"PP + STS304 #80 망 (2겹, 경첩 프레임)",,0.35,0.88,0.0,0,0.0,1.267,,PP 인서트 사출 + STS304 #80 망 2겹
+tank_housing,M5,inject,PP,0.658,0.719,0.277,0.0,34846,0.232,1.259,inject,"PP {'clamp_t': 205, 'cycle_s': 25.1, 'sliders': 1, 'cav': 1}"
+front_lip_ring,M2,sheet,STS430 스테인리스 0.8,0.488,0.801,0.32,0.0,13267,0.088,1.243,press,
+drive_bracket,M2,sheet,SPCC 냉연 강판 3.0,1.038,0.792,0.32,0.0,12705,0.085,1.23,press,
+idler_pulley,M2,cots,PA66 + 6001ZZ,,1.1,0.0,0.0,0,0.0,1.177,COTS,
+drum_front_ring,M2,sheet,STS430 스테인리스 1.0,0.426,0.699,0.32,0.0,12884,0.086,1.136,press,
+plinth_filter_cassette,M4,inject,PP,0.397,0.434,0.303,0.0,53066,0.354,1.113,inject,"PP {'clamp_t': 221, 'cycle_s': 26.7, 'sliders': 4, 'cav': 1}"
+hinge_reinf_1,M6,sheet,SPCC 냉연 강판 2.5,0.127,0.097,0.88,0.0,12104,0.081,1.087,press,
+hinge_reinf_2,M6,sheet,SPCC 냉연 강판 2.5,0.127,0.097,0.88,0.0,12104,0.081,1.087,press,
+base_doubler_cmp,M1,sheet,SPCC 냉연 강판 2.0,0.438,0.334,0.64,0.0,12446,0.083,1.087,press,
+fan_housing_rear,M4,inject,PP-T20 (탤크 20 %),0.419,0.545,0.165,0.0,35245,0.235,0.966,inject,"PP-T20 {'clamp_t': 210, 'cycle_s': 14.8, 'sliders': 1, 'cav': 1}"
+filter_drier,M3,cots,-,,0.9,0.0,0.0,0,0.0,0.963,COTS,
+pipe_liquid,M3,pipe,Cu Ø4.76x0.75,0.014,0.209,0.72,0.0,0,0.0,0.957,pipe,절단·벤딩·경납
+knob,M6,inject,ABS + 크롬 도금,0.011,0.017,0.042,0.72,19732,0.132,0.935,inject,"ABS {'clamp_t': 50, 'cycle_s': 10.3, 'sliders': 0, 'cav': 2}"
+인쇄물 (설명서·에너지 라벨·정격 라벨·경고 라벨),PKG,print,,,0.9,0,0,0,0.0,0.927,,
+drum_roller_1,M2,cots,PA66 + 608ZZ,,0.85,0.0,0.0,0,0.0,0.909,COTS,
+drum_roller_2,M2,cots,PA66 + 608ZZ,,0.85,0.0,0.0,0,0.0,0.909,COTS,
+module_seal_gasket,M3,special,EPDM,,0.45,0.4,0.0,0,0.0,0.876,,EPDM 속 빈 D 압출 약 1.7 m
+bearing_6204,M1,cots,-,,0.75,0.0,0.0,0,0.0,0.802,COTS,
+rb_corner_doubler,M1,sheet,SPCC 냉연 강판 1.2,0.059,0.045,0.64,0.0,12100,0.081,0.786,press,
+base_doubler_drv,M1,sheet,SPCC 냉연 강판 1.5,0.051,0.039,0.64,0.0,12069,0.08,0.78,press,
+service_port,M3,cots,-,,0.7,0.0,0.0,0,0.0,0.749,COTS,R290 전용 슈레더
+drum_lifters_x3,M2,inject,PP,0.306,0.334,0.114,0.0,40415,0.269,0.731,inject,"PP {'clamp_t': 77, 'cycle_s': 13.0, 'sliders': 4, 'cav': 1}"
+ebox_lid,M7,sheet,SECC 아연도 강판 1.0,0.294,0.265,0.32,0.0,12600,0.084,0.687,press,
+hinge_frame_leaf_1,M6,sheet,SPCC 냉연 강판 2.5 (아연 니켈 도금),0.113,0.087,0.32,0.163,12092,0.081,0.667,press,
+hinge_frame_leaf_2,M6,sheet,SPCC 냉연 강판 2.5 (아연 니켈 도금),0.113,0.087,0.32,0.163,12092,0.081,0.667,press,
+roller_bracket_1,M2,sheet,SPCC 냉연 강판 2.0,0.323,0.246,0.32,0.0,12329,0.082,0.665,press,
+roller_bracket_2,M2,sheet,SPCC 냉연 강판 2.0,0.323,0.246,0.32,0.0,12329,0.082,0.665,press,
+fan_impeller_FC170x80,M4,inject,PP-G20,0.136,0.233,0.09,0.0,40992,0.273,0.607,inject,"PP-G20 {'clamp_t': 84, 'cycle_s': 10.2, 'sliders': 4, 'cav': 1}"
+control_fascia,M6,inject,ABS (UV 안정),0.068,0.109,0.081,0.24,23626,0.158,0.6,inject,"ABS {'clamp_t': 72, 'cycle_s': 9.3, 'sliders': 0, 'cav': 1}"
+hose_fill,M5,cots,실리콘 Ø8/5,,0.55,0.0,0.0,0,0.0,0.589,COTS,
+hinge_door_leaf_1,M6,sheet,SPCC 냉연 강판 2.5 (아연 니켈 도금),0.064,0.049,0.32,0.092,12052,0.08,0.555,press,
+hinge_door_leaf_2,M6,sheet,SPCC 냉연 강판 2.5 (아연 니켈 도금),0.064,0.049,0.32,0.092,12052,0.08,0.555,press,
+rear_bulkhead_leg,M1,sheet,SPCC 냉연 강판 1.5,0.157,0.12,0.32,0.0,12214,0.081,0.535,press,
+fan_housing_front,M4,inject,PP-T20 (탤크 20 %),0.136,0.177,0.124,0.0,28445,0.19,0.5,inject,"PP-T20 {'clamp_t': 196, 'cycle_s': 11.4, 'sliders': 0, 'cav': 1}"
+aux_bracket,M3,sheet,SPCC 냉연 강판 1.5,0.108,0.083,0.32,0.0,12147,0.081,0.496,press,
+drum_motor_cradle,M2,sheet,SPCC 냉연 강판 2.0,0.1,0.077,0.32,0.0,12102,0.081,0.489,press,
+plinth_sponge,M4,cots,PU 스펀지 20 ppi,,0.45,0.0,0.0,0,0.0,0.482,COTS,
+door_switch,M6,cots,-,,0.45,0.0,0.0,0,0.0,0.482,COTS,
+display_lens,M6,inject,PMMA,0.012,0.028,0.109,0.192,19956,0.133,0.472,inject,"PMMA {'clamp_t': 50, 'cycle_s': 26.5, 'sliders': 0, 'cav': 2}"
+moisture_bars,M4,special,STS304,,0.05,0.4,0.0,0,0.0,0.464,,
+idler_arm,M2,sheet,SPCC 냉연 강판 2.5,0.062,0.047,0.32,0.0,12050,0.08,0.459,press,
+cond_top_foam,M3,cots,"EPDM 독립기포 폼 (내열 100 C, 난연 UL94 HF-1)",,0.4,0.0,0.0,0,0.0,0.428,COTS,내열 등급
+capillary_tube,M3,special,Cu Ø2.0/1.2,,0.15,0.24,0.0,0,0.0,0.402,,
+lint_housing,M4,inject,PP,0.092,0.1,0.097,0.0,23839,0.159,0.362,inject,"PP {'clamp_t': 80, 'cycle_s': 11.1, 'sliders': 1, 'cav': 1}"
+ntc_discharge,M3,cots,-,,0.32,0.0,0.0,0,0.0,0.342,COTS,
+ntc_cond_out,M3,cots,-,,0.32,0.0,0.0,0,0.0,0.342,COTS,
+ntc_evap_in,M3,cots,-,,0.32,0.0,0.0,0,0.0,0.342,COTS,
+ntc_suction,M3,cots,-,,0.32,0.0,0.0,0,0.0,0.342,COTS,
+ntc_air_out,M7,cots,-,,0.32,0.0,0.0,0,0.0,0.342,COTS,
+ntc_air_in,M7,cots,-,,0.32,0.0,0.0,0,0.0,0.342,COTS,
+leveling_foot_1,M1,cots,강 + 고무,,0.3,0.0,0.0,0,0.0,0.321,COTS,
+leveling_foot_2,M1,cots,강 + 고무,,0.3,0.0,0.0,0,0.0,0.321,COTS,
+leveling_foot_3,M1,cots,강 + 고무,,0.3,0.0,0.0,0,0.0,0.321,COTS,
+leveling_foot_4,M1,cots,강 + 고무,,0.3,0.0,0.0,0,0.0,0.321,COTS,
+drum_motor_pulley,M2,cots,Al,,0.3,0.0,0.0,0,0.0,0.321,COTS,
+evap_top_foam,M3,cots,EPDM 독립기포 폼 (난연 UL94 HF-1),,0.25,0.0,0.0,0,0.0,0.268,COTS,
+door_catch,M6,inject,PA66,0.027,0.084,0.045,0.0,15584,0.104,0.238,inject,"PA66 {'clamp_t': 50, 'cycle_s': 11.0, 'sliders': 0, 'cav': 2}"
+hinge_pin_1,M6,cots,STS304,,0.22,0.0,0.0,0,0.0,0.235,COTS,STS304 헤딩
+hinge_pin_2,M6,cots,STS304,,0.22,0.0,0.0,0,0.0,0.235,COTS,STS304 헤딩
+aux_fan_shroud,M3,inject,PP,0.026,0.029,0.064,0.0,16366,0.109,0.205,inject,"PP {'clamp_t': 59, 'cycle_s': 7.6, 'sliders': 0, 'cav': 1}"
+button_cap_1,M6,inject,PC,,0.001,0.02,0.0,26518,0.177,0.199,inject,"PC {'clamp_t': 50, 'cycle_s': 9.9, 'sliders': 0, 'cav': 4}"
+pcb_standoffs,M7,cots,황동,,0.16,0.0,0.0,0,0.0,0.171,COTS,4개
+button_cap_2,M6,inject,PC,,0.001,0.135,0.0,0,0.0,0.14,inject,"PC {'clamp_t': 50, 'cycle_s': 16.4, 'sliders': 0, 'cav': 1}"
+button_cap_3,M6,inject,PC,,0.001,0.135,0.0,0,0.0,0.14,inject,"PC {'clamp_t': 50, 'cycle_s': 16.4, 'sliders': 0, 'cav': 1}"
+button_cap_4,M6,inject,PC,,0.001,0.135,0.0,0,0.0,0.14,inject,"PC {'clamp_t': 50, 'cycle_s': 16.4, 'sliders': 0, 'cav': 1}"
+rb_standoff_1,M1,cots,강 (아연도금),,0.12,0.0,0.0,0,0.0,0.128,COTS,
+rb_standoff_2,M1,cots,강 (아연도금),,0.12,0.0,0.0,0,0.0,0.128,COTS,
+rb_standoff_3,M1,cots,강 (아연도금),,0.12,0.0,0.0,0,0.0,0.128,COTS,
+cmp_grommet_1,M3,cots,NBR 50 Shore A,,0.12,0.0,0.0,0,0.0,0.128,COTS,
+cmp_grommet_2,M3,cots,NBR 50 Shore A,,0.12,0.0,0.0,0,0.0,0.128,COTS,
+cmp_grommet_3,M3,cots,NBR 50 Shore A,,0.12,0.0,0.0,0,0.0,0.128,COTS,
+idler_torsion_spring,M2,cots,스프링강 Ø2,,0.12,0.0,0.0,0,0.0,0.128,COTS,
+plinth_cassette_seal,M4,cots,EPDM 스펀지,,0.12,0.0,0.0,0,0.0,0.128,COTS,
+fan_inlet_gasket,M4,special,EPDM 스펀지,,0.05,0.032,0.0,0,0.0,0.084,,
+roller_spacer_f_1,M2,cots,강,,0.06,0.0,0.0,0,0.0,0.064,COTS,
+roller_spacer_r_1,M2,cots,강,,0.06,0.0,0.0,0,0.0,0.064,COTS,
+roller_spacer_f_2,M2,cots,강,,0.06,0.0,0.0,0,0.0,0.064,COTS,
+roller_spacer_r_2,M2,cots,강,,0.06,0.0,0.0,0,0.0,0.064,COTS,
+cmp_sleeve_1,M3,cots,강,,0.05,0.0,0.0,0,0.0,0.054,COTS,
+cmp_sleeve_2,M3,cots,강,,0.05,0.0,0.0,0,0.0,0.054,COTS,
+cmp_sleeve_3,M3,cots,강,,0.05,0.0,0.0,0,0.0,0.054,COTS,
+evap_side_foam_1,M3,cots,EPDM 독립기포 폼 (난연 UL94 HF-1),,0.05,0.0,0.0,0,0.0,0.054,COTS,
+evap_side_foam_2,M3,cots,EPDM 독립기포 폼 (난연 UL94 HF-1),,0.05,0.0,0.0,0,0.0,0.054,COTS,
+hose_overflow,M5,cots,실리콘 Ø8/5,,0.05,0.0,0.0,0,0.0,0.054,COTS,
+pipe_grommet_1,M3,cots,EPDM,,0.04,0.0,0.0,0,0.0,0.043,COTS,
+pipe_grommet_2,M3,cots,EPDM,,0.04,0.0,0.0,0,0.0,0.043,COTS,
+pipe_grommet_3,M3,cots,EPDM,,0.04,0.0,0.0,0,0.0,0.043,COTS,
+pipe_grommet_4,M3,cots,EPDM,,0.04,0.0,0.0,0,0.0,0.043,COTS,
+circlip_DIN471_20,M2,cots,스프링강,,0.04,0.0,0.0,0,0.0,0.043,COTS,
+weldnut_M10_1,M1,cots,강,,0.03,0.0,0.0,0,0.0,0.032,COTS,
+weldnut_M10_2,M1,cots,강,,0.03,0.0,0.0,0,0.0,0.032,COTS,
+weldnut_M10_3,M1,cots,강,,0.03,0.0,0.0,0,0.0,0.032,COTS,
+weldnut_M10_4,M1,cots,강,,0.03,0.0,0.0,0,0.0,0.032,COTS,
+ntc_grommet,M7,cots,EPDM,,0.03,0.0,0.0,0,0.0,0.032,COTS,
+cmp_terminal_cover,M3,cots,PBT V0,,0.0,0.0,0.0,0,0.0,0.0,COTS,압축기에 포함
+pcb_components,M7,cots,-,,0.0,0.0,0.0,0,0.0,0.0,COTS,주 PCB 값에 포함

@@ -1,0 +1,14 @@
+partdown 2
+part "비상 제동 띠의 팔" {
+  material "304 stainless"
+  color "#59626b"
+  made by laser then weld
+  // rough: 띠를 밀어내는 스프링과 붙잡는 고리는 설계 전. 자리와 움직이는 거리만 그림
+  // why: 차로 A 위와 B 아래는 썰매가 오르내리는 길이라 이 구간에서 뺐다. 링의 나머지에서는 위아래 모두 둔다
+  sketch arm_plan on xz(5506) { arm = polygon([[-1045, 3560], [-740, 3560], [-740, 3600], [-1045, 3700]]) }
+  arm = extrude(arm_plan, 12, down: true)
+  arms = repeat(arm, count: 12, by: [0, 1000, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame flipped = place(origin: [0, 0, 2500], z: [0, 0, -1], x: [1, 0, 0])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

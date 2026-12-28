@@ -1,0 +1,561 @@
+{
+ "assump": {
+  "MFG_FULL": 406.3,
+  "MFG_VAR": 349.9,
+  "FIXED_YR": 1692964,
+  "FX": {
+   "USD": 1.0,
+   "EUR": 1.16,
+   "GBP": 1.33,
+   "AUD": 0.66,
+   "KRW": 0.0007462686567164179,
+   "CAD": 0.72
+  }
+ },
+ "parity_net_cost_contrib": {
+  "US": [
+   808.4,
+   542.2,
+   266.2
+  ],
+  "CA": [
+   740.1,
+   435.5,
+   304.7
+  ],
+  "KR": [
+   497.4,
+   360.5,
+   136.9
+  ],
+  "EU": [
+   330.3,
+   402.5,
+   -72.2
+  ],
+  "UK": [
+   308.4,
+   405.5,
+   -97.0
+  ],
+  "AU": [
+   291.4,
+   400.5,
+   -109.1
+  ]
+ },
+ "results": {
+  "e3_fixed": {
+   "markets": {
+    "US": {
+     "price": 1399,
+     "price_usd": 1399,
+     "pct_ref": 100,
+     "units": 7000,
+     "contrib_unit": 266.2,
+     "contrib": 1863327
+    },
+    "CA": {
+     "price": 1655,
+     "price_usd": 1192,
+     "pct_ref": 92,
+     "units": 1926,
+     "contrib_unit": 241.4,
+     "contrib": 465096
+    },
+    "KR": {
+     "price": 880000,
+     "price_usd": 657,
+     "pct_ref": 80,
+     "units": 11719,
+     "contrib_unit": 32.4,
+     "contrib": 380187
+    },
+    "EU": {
+     "price": 549,
+     "price_usd": 637,
+     "pct_ref": 100,
+     "units": 15000,
+     "contrib_unit": -72.2,
+     "contrib": -1083088
+    },
+    "UK": {
+     "price": 449,
+     "price_usd": 597,
+     "pct_ref": 100,
+     "units": 5000,
+     "contrib_unit": -97.0,
+     "contrib": -485122
+    },
+    "AU": {
+     "price": 799,
+     "price_usd": 527,
+     "pct_ref": 100,
+     "units": 3000,
+     "contrib_unit": -109.1,
+     "contrib": -327192
+    }
+   },
+   "sell": [
+    "US",
+    "CA",
+    "KR"
+   ],
+   "units": 20645,
+   "contrib": 2708610,
+   "fixed": 1692964,
+   "profit": 1015646
+  },
+  "e3_inverter": {
+   "markets": {
+    "US": {
+     "price": 1399,
+     "price_usd": 1399,
+     "pct_ref": 100,
+     "units": 7000,
+     "contrib_unit": 253.2,
+     "contrib": 1772327
+    },
+    "CA": {
+     "price": 1709,
+     "price_usd": 1231,
+     "pct_ref": 95,
+     "units": 1750,
+     "contrib_unit": 252.1,
+     "contrib": 441138
+    },
+    "KR": {
+     "price": 880000,
+     "price_usd": 657,
+     "pct_ref": 80,
+     "units": 11719,
+     "contrib_unit": 19.4,
+     "contrib": 227843
+    },
+    "EU": {
+     "price": 549,
+     "price_usd": 637,
+     "pct_ref": 100,
+     "units": 15000,
+     "contrib_unit": -85.2,
+     "contrib": -1278088
+    },
+    "UK": {
+     "price": 449,
+     "price_usd": 597,
+     "pct_ref": 100,
+     "units": 5000,
+     "contrib_unit": -110.0,
+     "contrib": -550122
+    },
+    "AU": {
+     "price": 799,
+     "price_usd": 527,
+     "pct_ref": 100,
+     "units": 3000,
+     "contrib_unit": -122.1,
+     "contrib": -366192
+    }
+   },
+   "sell": [
+    "US",
+    "CA",
+    "KR"
+   ],
+   "units": 20469,
+   "contrib": 2441308,
+   "fixed": 1692964,
+   "profit": 748344
+  },
+  "e4_fixed": {
+   "markets": {
+    "US": {
+     "price": 1287,
+     "price_usd": 1287,
+     "pct_ref": 92,
+     "units": 9771,
+     "contrib_unit": 197.9,
+     "contrib": 1933895
+    },
+    "CA": {
+     "price": 1475,
+     "price_usd": 1062,
+     "pct_ref": 82,
+     "units": 3318,
+     "contrib_unit": 162.4,
+     "contrib": 538896
+    },
+    "KR": {
+     "price": 880000,
+     "price_usd": 657,
+     "pct_ref": 80,
+     "units": 14648,
+     "contrib_unit": 32.4,
+     "contrib": 475233
+    },
+    "EU": {
+     "price": 549,
+     "price_usd": 637,
+     "pct_ref": 100,
+     "units": 15000,
+     "contrib_unit": -72.2,
+     "contrib": -1083088
+    },
+    "UK": {
+     "price": 449,
+     "price_usd": 597,
+     "pct_ref": 100,
+     "units": 5000,
+     "contrib_unit": -97.0,
+     "contrib": -485122
+    },
+    "AU": {
+     "price": 799,
+     "price_usd": 527,
+     "pct_ref": 100,
+     "units": 3000,
+     "contrib_unit": -109.1,
+     "contrib": -327192
+    }
+   },
+   "sell": [
+    "US",
+    "CA",
+    "KR"
+   ],
+   "units": 27737,
+   "contrib": 2948024,
+   "fixed": 1692964,
+   "profit": 1255060
+  },
+  "e4_inverter": {
+   "markets": {
+    "US": {
+     "price": 1315,
+     "price_usd": 1315,
+     "pct_ref": 94,
+     "units": 8966,
+     "contrib_unit": 202.0,
+     "contrib": 1810958
+    },
+    "CA": {
+     "price": 1511,
+     "price_usd": 1088,
+     "pct_ref": 84,
+     "units": 3013,
+     "contrib_unit": 165.2,
+     "contrib": 497820
+    },
+    "KR": {
+     "price": 880000,
+     "price_usd": 657,
+     "pct_ref": 80,
+     "units": 14648,
+     "contrib_unit": 19.4,
+     "contrib": 284804
+    },
+    "EU": {
+     "price": 549,
+     "price_usd": 637,
+     "pct_ref": 100,
+     "units": 15000,
+     "contrib_unit": -85.2,
+     "contrib": -1278088
+    },
+    "UK": {
+     "price": 449,
+     "price_usd": 597,
+     "pct_ref": 100,
+     "units": 5000,
+     "contrib_unit": -110.0,
+     "contrib": -550122
+    },
+    "AU": {
+     "price": 799,
+     "price_usd": 527,
+     "pct_ref": 100,
+     "units": 3000,
+     "contrib_unit": -122.1,
+     "contrib": -366192
+    }
+   },
+   "sell": [
+    "US",
+    "CA",
+    "KR"
+   ],
+   "units": 26627,
+   "contrib": 2593582,
+   "fixed": 1692964,
+   "profit": 900618
+  },
+  "e6_fixed": {
+   "markets": {
+    "US": {
+     "price": 1161,
+     "price_usd": 1161,
+     "pct_ref": 83,
+     "units": 21411,
+     "contrib_unit": 121.1,
+     "contrib": 2593113
+    },
+    "CA": {
+     "price": 1331,
+     "price_usd": 959,
+     "pct_ref": 74,
+     "units": 9135,
+     "contrib_unit": 99.2,
+     "contrib": 906373
+    },
+    "KR": {
+     "price": 880000,
+     "price_usd": 657,
+     "pct_ref": 80,
+     "units": 22888,
+     "contrib_unit": 32.4,
+     "contrib": 742552
+    },
+    "EU": {
+     "price": 549,
+     "price_usd": 637,
+     "pct_ref": 100,
+     "units": 15000,
+     "contrib_unit": -72.2,
+     "contrib": -1083088
+    },
+    "UK": {
+     "price": 449,
+     "price_usd": 597,
+     "pct_ref": 100,
+     "units": 5000,
+     "contrib_unit": -97.0,
+     "contrib": -485122
+    },
+    "AU": {
+     "price": 799,
+     "price_usd": 527,
+     "pct_ref": 100,
+     "units": 3000,
+     "contrib_unit": -109.1,
+     "contrib": -327192
+    }
+   },
+   "sell": [
+    "US",
+    "CA",
+    "KR"
+   ],
+   "units": 53434,
+   "contrib": 4242038,
+   "fixed": 1692964,
+   "profit": 2549074
+  },
+  "e6_inverter": {
+   "markets": {
+    "US": {
+     "price": 1175,
+     "price_usd": 1175,
+     "pct_ref": 84,
+     "units": 19926,
+     "contrib_unit": 116.6,
+     "contrib": 2324325
+    },
+    "CA": {
+     "price": 1367,
+     "price_usd": 984,
+     "pct_ref": 76,
+     "units": 7784,
+     "contrib_unit": 102.0,
+     "contrib": 794167
+    },
+    "KR": {
+     "price": 880000,
+     "price_usd": 657,
+     "pct_ref": 80,
+     "units": 22888,
+     "contrib_unit": 19.4,
+     "contrib": 445006
+    },
+    "EU": {
+     "price": 549,
+     "price_usd": 637,
+     "pct_ref": 100,
+     "units": 15000,
+     "contrib_unit": -85.2,
+     "contrib": -1278088
+    },
+    "UK": {
+     "price": 449,
+     "price_usd": 597,
+     "pct_ref": 100,
+     "units": 5000,
+     "contrib_unit": -110.0,
+     "contrib": -550122
+    },
+    "AU": {
+     "price": 799,
+     "price_usd": 527,
+     "pct_ref": 100,
+     "units": 3000,
+     "contrib_unit": -122.1,
+     "contrib": -366192
+    }
+   },
+   "sell": [
+    "US",
+    "CA",
+    "KR"
+   ],
+   "units": 50598,
+   "contrib": 3563498,
+   "fixed": 1692964,
+   "profit": 1870534
+  }
+ },
+ "inverter_final_2026-12-23": {
+  "NA_safety": 11.5,
+  "results": {
+   "3": {
+    "sell": [
+     "US",
+     "CA",
+     "KR"
+    ],
+    "units": 20362,
+    "profit": 648187,
+    "rows": {
+     "US": [
+      1691827.5,
+      1399.0,
+      7000.0,
+      241.7
+     ],
+     "CA": [
+      421480.6,
+      1745.0,
+      1643.5,
+      256.4
+     ],
+     "KR": [
+      227842.9,
+      880000.0,
+      11718.7,
+      19.4
+     ],
+     "EU": [
+      -1278087.9,
+      549.0,
+      15000.0,
+      -85.2
+     ],
+     "UK": [
+      -550121.8,
+      449.0,
+      5000.0,
+      -110.0
+     ],
+     "AU": [
+      -366191.6,
+      799.0,
+      3000.0,
+      -122.1
+     ]
+    }
+   },
+   "4": {
+    "sell": [
+     "US",
+     "CA",
+     "KR"
+    ],
+    "units": 25632,
+    "profit": 767323,
+    "rows": {
+     "US": [
+      1710583.6,
+      1343.0,
+      8241.6,
+      207.6
+     ],
+     "CA": [
+      464899.9,
+      1547.1,
+      2742.2,
+      169.5
+     ],
+     "KR": [
+      284803.6,
+      880000.0,
+      14648.4,
+      19.4
+     ],
+     "EU": [
+      -1278087.9,
+      549.0,
+      15000.0,
+      -85.2
+     ],
+     "UK": [
+      -550121.8,
+      449.0,
+      5000.0,
+      -110.0
+     ],
+     "AU": [
+      -366191.6,
+      799.0,
+      3000.0,
+      -122.1
+     ]
+    }
+   },
+   "6": {
+    "sell": [
+     "US",
+     "CA",
+     "KR"
+    ],
+    "units": 47388,
+    "profit": 1575018,
+    "rows": {
+     "US": [
+      2114618.4,
+      1203.1,
+      17302.4,
+      122.2
+     ],
+     "CA": [
+      708358.4,
+      1385.2,
+      7196.9,
+      98.4
+     ],
+     "KR": [
+      445005.6,
+      880000.0,
+      22888.2,
+      19.4
+     ],
+     "EU": [
+      -1278087.9,
+      549.0,
+      15000.0,
+      -85.2
+     ],
+     "UK": [
+      -550121.8,
+      449.0,
+      5000.0,
+      -110.0
+     ],
+     "AU": [
+      -366191.6,
+      799.0,
+      3000.0,
+      -122.1
+     ]
+    }
+   }
+  }
+ }
+}

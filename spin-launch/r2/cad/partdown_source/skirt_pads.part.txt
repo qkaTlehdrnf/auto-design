@@ -1,0 +1,11 @@
+partdown 2
+part "스커트 받침 패드" {
+  material "Bronze-PTFE" (density: 0.0032 g/mm3)
+  color "#c9a227"
+  made by machine
+  // why: 접힌 스커트의 원심 하중을 요람 뒤 연장부가 받는다. 발사체와 틈 1 mm
+  sketch plan on xz(4300) { pad = (circle(r: 405) - circle(r: 401)) & rect(400, 700, center: [300, 0]) }
+  pad = extrude(plan, 160)
+  pads = repeat(pad, count: 3, by: [0, -760, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

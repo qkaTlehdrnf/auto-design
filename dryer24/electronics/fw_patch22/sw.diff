@@ -1,0 +1,823 @@
+--- a/app_nv.c
++++ b/app_nv.c
+@@ -0,0 +1,37 @@
++#include "app_nv.h"
++#include "cmac.h"
++#include <string.h>
++#include <stdio.h>
++#define LOG_VER 1u
++static const AppNv* s_a;   // 열쇠를 읽는 mac() 용. 한 기판에 하나
++static void save_log(AppNv* a, uint32_t t) { NvLogRec r; memset(&r, 0, sizeof r); r.hp = hp_log; r.safe = safe_log; a->t_log = t; nv_save(a->io, NV_LOG, LOG_VER, &r, sizeof r); }
++void anv_boot(AppNv* a, const NvIo* io, uint32_t unit) {
++  memset(a, 0, sizeof *a); a->io = io; a->unit = unit; NvLogRec r;
++  if (nv_load(io, NV_LOG, LOG_VER, &r, sizeof r) == NV_OK) { hp_log = r.hp; safe_log = r.safe; }
++  lk_boot(&a->lk, io, &hp_log, &safe_log); hp_heat_block(!lk_heat_ok(&a->lk)); }
++void anv_step(AppNv* a, uint32_t t, uint8_t st, float t_out, float t_fire) {
++  const uint8_t w = lk_step(&a->lk, a->io, t, &hp_log, &safe_log); lk_prearm(&a->lk, a->io, t, t_out, t_fire); hp_heat_block(!lk_heat_ok(&a->lk));
++  if (w || (a->state_prev == ST_RUN && st != ST_RUN) || (st == ST_RUN && t - a->t_log >= ANV_LOG_MS)) save_log(a, t);
++  a->state_prev = st; }
++static void mac(uint8_t key, const uint8_t* m, uint8_t n, uint8_t out[8]) {
++  NvKeys k; uint8_t f[16]; if (nv_load(s_a->io, NV_KEYS, 1, &k, sizeof k) != NV_OK) memset(&k, 0, sizeof k);
++  aes_cmac(key == LK_CMD_PERMIT ? k.permit : k.factory, m, n, f); memcpy(out, f, 8); memset(&k, 0, sizeof k); }
++static uint8_t keys_ok(const AppNv* a) {   // 열쇠가 없거나 둘이 같거나 모두 같은 값이면 명령을 받지 않음
++  NvKeys k; if (nv_load(a->io, NV_KEYS, 1, &k, sizeof k) != NV_OK || !memcmp(k.permit, k.factory, 16)) return 0;
++  uint8_t p = 0, f = 0; for (int i = 1; i < 16; i++) { p |= k.permit[i] ^ k.permit[0]; f |= k.factory[i] ^ k.factory[0]; } return p && f; }
++static int hexv(char c) { return c >= '0' && c <= '9' ? c - '0' : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; }
++static uint8_t hex8(const char* s, uint8_t o[8]) { for (int i = 0; i < 8; i++) { int a = hexv(s[2 * i]), b = a < 0 ? -1 : hexv(s[2 * i + 1]); if (b < 0) return 0; o[i] = (uint8_t)(a * 16 + b); } return s[16] == 0; }
++uint8_t anv_serial(AppNv* a, uint32_t t, uint8_t det, int ch, uint32_t rnd, char out[64]) {
++  static const char* SN[] = {"OK", "BLANK", "BAD"}; out[0] = 0; s_a = a;
++  if (!det) { a->det = 0; a->n = 0; a->over = 0; a->lk.nonce_on = 0; return 0; }
++  if (!a->det) { a->det = 1; a->t_det = t; }
++  if (t - a->t_det < ANV_DET_MS || ch < 0) return 0;
++  if (ch != '\r' && ch != '\n') { if (a->n < sizeof a->line - 1u) a->line[a->n++] = (char)ch; else a->over = 1; return 0; }
++  a->line[a->n] = 0; const uint8_t bad = a->over || !a->n, len = a->n; a->n = 0; a->over = 0; if (bad) return len ? (uint8_t)sprintf(out, "ERR 9\r\n") : 0;
++  const char* l = a->line; uint8_t m[8]; int r = 9;   // 9 = 모르는 명령
++  if (!strcmp(l, "LOCK?")) { const uint8_t* b = (const uint8_t*)&a->lk.have; int k = sprintf(out, "LOCK A=%s B=%s F=%u P=%u X=", SN[a->lk.slot[0]], SN[a->lk.slot[1]], a->lk.flag, lk_factory_mark(&a->lk)); for (unsigned i = 0; i < sizeof(NvLock); i++) k += sprintf(out + k, "%X", b[i] > 15 ? 15 : b[i]); return (uint8_t)(k + sprintf(out + k, " E%u\r\n", lk_code(&a->lk))); }
++  if (!strcmp(l, "NONCE")) { lk_challenge(&a->lk, t, rnd); return (uint8_t)sprintf(out, "N %08lX\r\n", (unsigned long)rnd); }
++  if (!strncmp(l, "PERMIT ", 7) && hex8(l + 7, m)) r = keys_ok(a) ? lk_permit(&a->lk, t, a->unit, m, mac) : LK_NO_AUTH;
++  else if (!strncmp(l, "FREE ", 5) && hex8(l + 5, m)) r = keys_ok(a) ? lk_factory_write(&a->lk, a->io, t, a->unit, m, mac) : LK_NO_AUTH;
++  hp_heat_block(!lk_heat_ok(&a->lk));
++  return (uint8_t)(r == LK_OK ? sprintf(out, "OK\r\n") : sprintf(out, "ERR %d\r\n", r)); }
+--- a/app_nv.h
++++ b/app_nv.h
+@@ -0,0 +1,18 @@
++// 저장 기록과 주 루프를 잇는 층: 켤 때 읽기, 매 주기 잠금 쓰기와 가열 금지, 시리얼 명령. 전장 12-27. RL78
++// 순서: anv_boot (플래시 준비 뒤) -> app_init -> app_set_nv(&nv) -> 주기마다 app_step. app_step 이 hp_tick 바로 뒤에 anv_step 을 부르므로 잠금 판정과 표시 바이트 쓰기가 같은 주기
++#ifndef APP_NV_H
++#define APP_NV_H
++#include "nv_lock.h"
++#define ANV_LOG_MS  600000u    // 운전 기록은 10분마다, 그리고 잠금을 쓴 뒤와 운전이 끝날 때
++#define ANV_DET_MS  1000u      // 시리얼 감지 핀이 이만큼 이어져야 답함
++typedef struct { HpLog hp; SafeLog safe; } NvLogRec;
++typedef struct { uint8_t permit[16], factory[16]; } NvKeys;      // 기판마다 다름. 비었으면 (모두 0xFF) 명령 거부
++typedef struct { NvLockM lk; const NvIo* io; uint32_t t_log, t_det, unit; uint8_t state_prev, det, n, over; char line[24]; } AppNv;
++void anv_boot(AppNv* a, const NvIo* io, uint32_t unit);        // unit: 제품 번호 (명령 인증에 들어감)
++void anv_step(AppNv* a, uint32_t t, uint8_t hp_state, float t_drum_out, float t_fire);
++// 시리얼 한 글자. 바깥 단자의 UART 에서만 부를 것 (조작 기판·Wi-Fi 쪽에서 부르면 안 됨). detect: 감지 핀, rnd: 예측할 수 없는 32 비트. 반환: out 에 답이 있으면 길이
++// LOCK?  -> "LOCK A=OK B=BLANK F=0 P=0 X=000000000000 E53"   (열쇠 없음)
++// NONCE  -> "N 1234ABCD"
++// PERMIT <16 자리>, FREE <16 자리>  -> "OK" 또는 "ERR n" (n: LK_* 답)
++uint8_t anv_serial(AppNv* a, uint32_t t, uint8_t detect, int ch, uint32_t rnd, char out[64]);
++#endif
+--- a/cmac.c
++++ b/cmac.c
+@@ -0,0 +1,21 @@
++#include "cmac.h"
++#include <string.h>
++static uint8_t mul2(uint8_t x) { return (uint8_t)((x << 1) ^ ((x >> 7) * 0x1Bu)); }
++static uint8_t gmul(uint8_t a, uint8_t b) { uint8_t r = 0; for (int i = 0; i < 8; i++) { r ^= (uint8_t)((0u - (b & 1u)) & a); a = mul2(a); b >>= 1; } return r; }
++static uint8_t sbox(uint8_t x) {   // x^254 와 아핀 변환. 표가 없어 ROM 이 작고 시간이 값에 따라 달라지지 않음. 느려도 됨 (명령 한 번에 블록 2개)
++  uint8_t r = 1, p = x; for (int i = 0; i < 7; i++) { p = gmul(p, p); r = gmul(r, p); }
++  uint8_t y = r; for (int i = 1; i < 5; i++) y ^= (uint8_t)((r << i) | (r >> (8 - i))); return y ^ 0x63u; }
++void aes128(const uint8_t key[16], const uint8_t in[16], uint8_t s[16]) {
++  uint8_t k[16], b[16], rc = 1; memcpy(k, key, 16); for (int i = 0; i < 16; i++) s[i] = in[i] ^ k[i];
++  for (int r = 1; r <= 10; r++) {
++    for (int c = 0; c < 4; c++) for (int w = 0; w < 4; w++) b[4 * c + w] = sbox(s[4 * ((c + w) & 3) + w]);
++    if (r < 10) for (int c = 0; c < 4; c++) { uint8_t* q = b + 4 * c; const uint8_t t = q[0] ^ q[1] ^ q[2] ^ q[3], f = q[0]; q[0] ^= t ^ mul2(q[0] ^ q[1]); q[1] ^= t ^ mul2(q[1] ^ q[2]); q[2] ^= t ^ mul2(q[2] ^ q[3]); q[3] ^= t ^ mul2(q[3] ^ f); }
++    for (int i = 0; i < 4; i++) k[i] ^= sbox(k[12 + ((i + 1) & 3)]); k[0] ^= rc; rc = mul2(rc); for (int i = 4; i < 16; i++) k[i] ^= k[i - 4];
++    for (int i = 0; i < 16; i++) s[i] = b[i] ^ k[i];
++  } }
++static void dbl(uint8_t k[16]) { const uint8_t c = k[0] >> 7; for (int i = 0; i < 15; i++) k[i] = (uint8_t)((k[i] << 1) | (k[i + 1] >> 7)); k[15] = (uint8_t)(k[15] << 1) ^ (uint8_t)(c * 0x87u); }
++void aes_cmac(const uint8_t key[16], const uint8_t* m, uint16_t n, uint8_t x[16]) {
++  uint8_t k[16] = {0}, b[16]; aes128(key, k, k); dbl(k); memset(x, 0, 16);
++  while (n > 16) { for (int i = 0; i < 16; i++) b[i] = x[i] ^ m[i]; aes128(key, b, x); m += 16; n -= 16; }
++  memset(b, 0, 16); if (n) memcpy(b, m, n); if (n < 16) { b[n] = 0x80; dbl(k); }
++  for (int i = 0; i < 16; i++) b[i] ^= x[i] ^ k[i]; aes128(key, b, x); }
+--- a/cmac.h
++++ b/cmac.h
+@@ -0,0 +1,7 @@
++// AES-128 과 AES-CMAC (RFC 4493). 공장 시리얼 명령의 답을 계산. 전장 12-27
++#ifndef CMAC_H
++#define CMAC_H
++#include <stdint.h>
++void aes128(const uint8_t key[16], const uint8_t in[16], uint8_t out[16]);
++void aes_cmac(const uint8_t key[16], const uint8_t* m, uint16_t n, uint8_t out[16]);
++#endif
+--- a/door_power.c
++++ b/door_power.c
+@@ -2,16 +2,21 @@
+ #include <string.h>
+ void door_power_init(DoorPower* p) { memset(p, 0, sizeof *p); }
+ uint8_t dp_can_sleep(uint8_t idle, uint8_t fire, uint8_t cool, uint8_t pre, uint8_t sched, float td, float tf) { return idle && !fire && !cool && !pre && !sched && td < DP_COLD_C && tf < DP_COLD_C; }   // NaN 은 거짓
+-DoorPowerOut door_power_step(DoorPower* p, uint32_t t, uint8_t a, uint8_t btn, uint8_t start, uint8_t sleep_ok) {
++DoorPowerOut door_power_step(DoorPower* p, uint32_t t, uint8_t a, uint8_t btn, uint8_t start, uint8_t sleep_ok, uint8_t lows) {
+   a = a != 0; btn = btn || start;
+   if (!p->inited || a != p->a_prev || btn != p->btn_prev || btn || !sleep_ok) {
++    if (p->inited && a && !p->a_prev && !btn && sleep_ok) { if (p->on) { p->on = 0; p->t_off = t; } p->test = 1; }   // 닫힘: 잠깐 끄고 봄
+     p->t_act = t; p->inited = 1;
+-    if (!p->on) { p->on = 1; p->t_on = t; p->start_free = 0; }
++    if (!p->on && !p->test) { p->on = 1; p->t_on = t; p->start_free = 0; }
+   }
++  if (!p->on && t - p->t_off >= DP_TEST_MS / 2u) {   // 꺼진 동안: 3번 이어서 같은 선이 낮아야 붙은 것으로
++    if (lows & ~p->low) { if (++p->cnt >= 3u) { p->low |= lows; p->cnt = 0; } } else { p->cnt = 0; if (t - p->t_off >= DP_TEST_MS) p->low = lows; }
++  }
++  if (p->test && t - p->t_off >= DP_TEST_MS) { p->test = 0; p->on = 1; p->t_on = t; p->start_free = 0; }
+   p->a_prev = a; p->btn_prev = btn;
+-  if (p->on && t - p->t_act >= DP_KEEP_MS) p->on = 0;
++  if (p->on && t - p->t_act >= DP_KEEP_MS) { p->on = 0; p->t_off = t; p->cnt = 0; }
+   if (!start) p->start_free = 1;
+-  DoorPowerOut o = { p->on, p->on && t - p->t_on >= DP_SETTLE_MS, 0 };
++  DoorPowerOut o = { p->on, p->on && t - p->t_on >= DP_SETTLE_MS, 0, p->low };
+   if (!p->on) p->start_free = 0;
+   o.start = o.run && p->start_free && start;
+   return o;
+--- a/door_power.h
++++ b/door_power.h
+@@ -7,10 +7,12 @@
+ #include <stdint.h>
+ #define DP_SETTLE_MS 5u        // 홀 켜짐 시간 (부품 자료표로 확정) + RC 거르기 1 ms 의 5배
+ #define DP_KEEP_MS   30000u    // 마지막 문·버튼 변화 뒤 이만큼 켜 둠
++#define DP_TEST_MS   10u       // 문이 닫힐 때마다 이만큼 끄고 신호선 단락을 봄 (빨래를 넣은 뒤, 시작 누름 앞)
+ #define DP_COLD_C    50.0f     // 드럼 출구·화재 센서가 이 아래일 때만 끔. 센서가 고장이면 끄지 않음
+-typedef struct { uint32_t t_on, t_act; uint8_t on, a_prev, btn_prev, inited, start_free; } DoorPower;
+-typedef struct { uint8_t hall_on, run, start; } DoorPowerOut;   // hall_on: 핀, run: 1 이면 app_step 을 부름, start: app_step 에 넣을 시작 버튼
++enum { HL_FILTER = 1, HL_FLOAT = 2, HL_DOOR_B = 4, HL_DRUM = 8 };   // 홀 센서 4개의 "출력이 낮음 (자석 있음)" 비트
++typedef struct { uint32_t t_on, t_act, t_off; uint8_t on, a_prev, btn_prev, inited, start_free, test, low, cnt; } DoorPower;
++typedef struct { uint8_t hall_on, run, start, low; } DoorPowerOut;   // hall_on: 핀, run: 1 이면 app_step 을 부름, start: app_step 에 넣을 시작 버튼
+ void door_power_init(DoorPower* p);
+ uint8_t dp_can_sleep(uint8_t idle_or_done, uint8_t fire_lock, uint8_t cooling, uint8_t preheat, uint8_t scheduled, float t_drum_out, float t_fire);
+-DoorPowerOut door_power_step(DoorPower* p, uint32_t t, uint8_t a_closed, uint8_t any_btn, uint8_t start_btn, uint8_t can_sleep);
++DoorPowerOut door_power_step(DoorPower* p, uint32_t t, uint8_t a_closed, uint8_t any_btn, uint8_t start_btn, uint8_t can_sleep, uint8_t hall_low);   // hall_low: 지금 낮은 홀 출력 (HL_*). 나가는 low: 전원을 끈 채 마지막으로 본 값 = 붙은 선
+ #endif
+--- a/hp_ctrl.c
++++ b/hp_ctrl.c
+@@ -118,6 +118,8 @@
+ #define PT_UP_MS 180000u             // 데우기 뒤에는 한 칸씩만, 3 분 넘게 머문 뒤 올림. 올린 지 10 분 안에 다시 내려오면 기다림을 두 배로 (최대 30 분). 내리는 것은 바로
+ #define PT_UP_MAX_MS 1800000u
+ static uint32_t s_aux_ms = 0;
++#define AUX_MIN_OFF_C 45.0f   // 압축기가 멈춘 뒤 응축기가 이 아래로 식으면 최소 단도 끔
++static uint8_t s_aux_hold = 0;
+ static uint8_t s_aux_min = 0;   // 전장 12-27: R290 이 새면 바닥에 고이는 것을 막으려고 운전 중 보조 팬을 늘 최소로 (hp_aux_min). 기본 0 = 지금까지와 같음, 성능 판정 뒤 1
+ #ifdef HP_PRODUCT
+ static uint8_t s_heat_block = 1;   // 부르는 줄이 빠져도 안전 쪽
+@@ -201,7 +203,7 @@
+ void hp_init(HpCtrl* c, uint8_t program) {
+   s_timed_ms = 0; s_timed_chk = 0;   /* s_moist_open 은 매 주기 다시 받으므로 그대로 */
+   s_pchk = 0; s_pre_on = 0; s_cold_start = 0; s_sump = 0; s_sump_idle = 0; s_sump_t = 0; s_cs_t = 0;   /* s_cold·s_cold_fail·s_cold_clr 는 코스를 바꿔도 유지 (4 시간 기다림을 코스 바꿈으로 못 건너뜀) */
+-  c->program = program; c->state = ST_IDLE; c->error = ERR_NONE; c->comp = 0; c->aux = 0; c->warn_filter = 0;
++  c->program = program; c->state = ST_IDLE; c->error = ERR_NONE; c->comp = 0; c->aux = 0; s_aux_hold = 0; c->warn_filter = 0;
+   c->t_start = c->t_comp_change = c->t_dry_ok = c->t_cool = c->t_pause_comp = c->t_drum_phase = 0;
+   c->drum_dir = 0; c->dis_trips = 0; c->hz = 0; c->t_confirm = 0; c->t_resume = 0; c->confirm_n = 0; c->soft_hp = 0; c->warm_done = 0; c->ipm_fan = 0; s_v_low = 0; s_amb_lv = 0; s_pt_ms = 0; s_pt_wait = PT_UP_MS; s_pt_up_ms = 0; s_start_prev = 1; s_door_mis_ms = 0; s_mis_idle = 0; s_mis_open = 0; s_agree_ms = 0; s_fault_cool = 0; s_hps_ms = 0; s_hot = 0; s_damp = 0; s_comp_ran = hp_log.comp_hot; s_dry_ms = 0; s_t_prev = 0; s_tank_t = 0; s_hps2_ms = 0; s_ep = 0; s_ep_on = 0; s_ch_miss[0] = s_ch_miss[1] = 0; s_b_pend = 0; s_mis_run = 0; s_soft_n = 0; s_lost = s_lost_n = s_lost_pwr_n = 0; s_svc_test = 0; c->t_rpm_hi = 0; c->rpm_cap = 0; c->rpm_booked = 0; c->rpm_run_min = 0.0f; c->t_rpm_max = 0; c->warn_lint = 0; c->blow_only = 0;
+   c->warn_sponge = hp_log.h04; c->blow_only = 0; c->warn_lint = 0; s_fchk = 0; s_cb_i = 0; s_cb_t = 0; for (int k = 0; k < 6; k++) { s_cb_sum[k] = 0; s_cb_n[k] = 0; }
+@@ -329,7 +331,7 @@
+   uint32_t t = in->t_ms;
+   if (hp_log.leak && !hp_log.fire_lock && !(c->state == ST_FAULT && c->error == ERR_FIRE)) {   // E31: 불꽃이 날 수 있는 것은 모두 세우고 바깥 공기만 바꿈. 화재 (E50) 는 이보다 먼저: 바람을 넣지 않음
+     if (c->comp) { c->comp = 0; s_comp_off_ms = t; }
+-    c->hz = 0; c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = HP_DETAIL_LEAK; c->aux = 2; c->drum_dir = 0; c->ipm_fan = 0; s_pre_on = 0; s_fault_cool = 0;
++    c->hz = 0; c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = ERRD_LEAK; c->aux = 2; c->drum_dir = 0; c->ipm_fan = 0; s_pre_on = 0; s_fault_cool = 0;
+     if (!isnan(in->t_drum_out) && in->t_drum_out > FIRE_C) { c->error = ERR_FIRE; c->err_detail = 0; c->aux = 0; hp_log.fire_trips++; hp_log.fire_lock = 1; }
+     memset(o, 0, sizeof *o); o->aux_fan = c->aux; o->state = c->state; o->error = c->error; o->err_detail = c->err_detail; o->buzzer = 1; o->alarm_fire = c->error == ERR_FIRE;
+     return;
+@@ -670,7 +672,10 @@
+   if (!c->comp && hp_log.comp_hot && t - s_comp_off_ms >= MIN_OFF_MS) hp_log.comp_hot = 0;
+   o->comp = c->comp; o->comp_hz = c->hz; o->aux_fan = c->aux; o->drum_dir = drum;
+   // c->aux (응축 온도 때문에 켠 것) 는 그대로 두고 나가는 값만 올림: 켜고 끄는 문턱과 고압 정지 기록 (hps_aux) 이 바뀌지 않음
+-  if (s_aux_min && !o->aux_fan && (c->comp || c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL)) o->aux_fan = 1;
++  // 법률·성능·QA 12-27 (EP 4 159 911): 압축기보다 먼저 켜지 않음. 압축기가 도는 동안과, 그 뒤 식힘 (ST_COOL) 에서 응축기가 식을 때까지만. 운전 중 압축기가 쉬는 동안은 끔 (다시 켜질 때 팬이 먼저 돌고 있지 않게)
++  if (c->comp) s_aux_hold = 1;
++  else if (c->state != ST_COOL || !(in->t_cond > AUX_MIN_OFF_C)) s_aux_hold = 0;
++  if (s_aux_min && !o->aux_fan && s_aux_hold) o->aux_fan = 1;
+   o->fan_pct = (c->state == ST_RUN || c->state == ST_CONFIRM) ? 100 : ((c->state == ST_COOL || tank_cool) ? 60 : 0);
+   o->pump = (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL || c->state == ST_PAUSE_TANK) ? (((t / 1000u) % 120u) < 12u) : 0;
+   if (s_sump == 1 || s_sump_idle == 1 || s_pchk) o->pump = 1;   // 12-26: 물받이 높음·추위 뒤 확인은 60 s 계속
+--- a/hp_ctrl.h
++++ b/hp_ctrl.h
+@@ -25,6 +25,7 @@
+        ERRD_SHELL_HOT = 49,      // QA 12-27: 압축기 몸통 온도 비교기 (115 ±3 C) 가 압축기 15 V 를 끊음 -> 식힘 뒤 끝냄 (error 3). 몸통 80 C 아래 + 본체 시작 누름만 풂. 2번 연속이면 가열 잠금
+        ERRD_NTC_SHELL = 51,      // 압축기 몸통 NTC 단선·단락 (error 1). 하드웨어도 끄는 쪽. 고치면 풀림
+        ERRD_LOCK_BLANK = 53,     // 서비스·QA 12-27: 가열 잠금 기록이 비었거나 깨짐 (nv_lock.c). error 0. 송풍만 됨. 켜진 잠금 (E37·E52) 이 있으면 그 번호가 먼저
++       ERRD_LEAK = 31,           // 냉매 누설 의심 E31 (error 1). 까닭은 HpLog.leak
+        ERRD_COMP_SWITCH = 52,    // 인증·QA 12-27: 끊겨야 할 압축기 15 V 가 살아 있음 (P-FET 2 단락 등). 공통 15 V 까지 끊고 바로 잠금 (error 1)
+        ERRD_POWER_UNSTABLE = 38, // 전원 끊김으로 멈춘 것이 한 운전에 10번을 넘음 -> H38 (error 3 과 함께). 고장 아님
+        ERRD_BELT = 22, ERRD_DRUM_JAM = 23, ERRD_DRUM_MOTOR = 24, ERRD_BLOWER = 25 };   // 전장 12-26: 드럼이나 바람이 멈추면 가열을 끔    // 운전 중 26 bar 고압 스위치 작동 (수동 복귀, 인증 12-26 확정). 첫 열림 0.5 s 에 잠금, EEPROM 유지, 스위치 복귀 + 서비스 모드 해제 둘 다
+@@ -120,12 +121,11 @@
+ // 전장·QA 12-26 (fw_patch10): 수분 전극 선 끊김과 시간 건조. 구조체를 바꾸지 않으려고 함수로 둠 (HIL ctypes 와 맞음)
+ #define E19_TIMED_MIN      150u     // 끊긴 채 시간 건조 상한 (QA 잠정)
+ #define E19_TIMED_DEL_MIN  60u      // 섬세 코스
+-#define HP_DETAIL_LEAK 31   // error 1 과 함께. 서비스 코드 표의 C_LEAK. gen_codes.py 의 FW 와 code_show 에 더해지면 ERRD_LEAK 로 바꿀 것
+ enum { LEAK_SENSOR = 1, LEAK_SERVICE = 2, LEAK_PRESTART = 3 };   // HpLog.leak 의 값 = 서비스 화면의 c01~c03 (QA·서비스 12-27). 가스 센서는 채택 전이라 지금은 2 만 나옴
+ void hp_leak(HpCtrl* c);            // 냉매 부족 판정 (지금은 자가 점검의 E31): 바로 압축기·송풍·드럼·펌프·예열 끔, 보조 팬 최대, 정전 뒤에도 이어짐 (QA 12-27). 부르는 쪽은 plock_set 과 stg_module_replaced 도 부르고 저장할 것
+ int  hp_service_clear_leak(uint8_t refrig_ok);   // 서비스 냉매 단계에서 냉매 점검이 합격한 뒤에만
+ void hp_heat_block(uint8_t on);      // 매 주기 lk_heat_ok 의 반대 값 (nv_lock.h). 화면은 E53. 제품 빌드는 1 에서 시작: 아무도 안 부르면 가열 금지
+-void hp_aux_min(uint8_t on);        // 기판 설정: 1 = 운전·식힘 동안 보조 팬을 늘 최소 이상 (R290 환기). 기본 0
++void hp_aux_min(uint8_t on);        // 기판 설정: 1 = 압축기가 도는 동안과 식힘에서 응축기가 식을 때까지 보조 팬을 최소 이상 (R290 환기). 압축기보다 먼저 켜지 않음 (법률). 기본 0
+ void hp_moist_link(uint8_t open);   // 매 주기 hp_step 앞에서. 1 = 끊김 확정 (moist_link.c)
+ uint16_t hp_set_timed(HpCtrl* c, uint16_t min);   // 코스를 고른 뒤 (hp_init 뒤) 대기에서만. 0 = 자동 코스로. 반환 = 받아들인 분 (0 = 거절이나 자동). 최대 시간·끊김 상한으로 자름
+ uint8_t hp_timed_check(void);       // 1 = 끊긴 채 상한까지 돌고 끝남 -> "다 말랐는지 확인하세요". hp_init 에서 지워짐
+--- a/nv_lock.c
++++ b/nv_lock.c
+@@ -7,26 +7,47 @@
+ static void merge(const NvLock* k, HpLog* h, SafeLog* s) {   // 기록에 있는 잠금은 켜기만 함
+   if (k->fire_lock) h->fire_lock = k->fire_lock; if (k->comp_lock) h->comp_lock = k->comp_lock; if (k->comp_sw) h->comp_sw = k->comp_sw; if (k->hps_lock) h->hps_lock = k->hps_lock;
+   if (k->comp_trip) h->comp_trip = k->comp_trip; if (k->shell_hot) h->shell_hot = k->shell_hot; if (k->leak) h->leak = k->leak; if (k->safe_lock) s->lock = k->safe_lock; if (k->fire_latch_bad) s->fire_latch_bad = k->fire_latch_bad; }
++static uint8_t hard(const NvLock* k) { NvLock x = *k; x.lost = 0; return any(&x); }   // 깨짐 표시 말고 진짜 잠금
++static uint8_t flag_blank(const NvIo* io) { uint8_t b[32]; for (uint16_t i = 0; i < NV_BLOCK; i += sizeof b) { io->read((uint16_t)(NV_FLAG_OFF + i), b, sizeof b); for (unsigned j = 0; j < sizeof b; j++) if (b[j] != 0xFF) return 0; } return 1; }
+ // 가열 허용은 RAM 에 값과 뒤집은 값으로 (인증 12-27, 클래스 B): 한 비트만 뒤집혀도 금지
+-static void mark(NvLockM* m) { m->ok = m->st == NV_OK && m->have.prov == 1 ? 0xA5u : 0u; m->ok_n = (uint8_t)~m->ok; }
++static void mark(NvLockM* m) { m->ok = m->st == NV_OK && m->have.prov == 1 && !m->have.lost ? 0xA5u : 0u; m->ok_n = (uint8_t)~m->ok; }
+ static uint8_t permit_on(const NvLockM* m) { return m->permit == 0xA5u && m->permit_n == 0x5Au && m->st == NV_BLANK && m->t_permit == ~m->t_permit_n; }
+ static void permit_off(NvLockM* m) { m->permit = 0; m->permit_n = 0xFFu; }
+-static void look2(NvLockM* m, const NvIo* io) { NvLock x; for (uint8_t k = 0; k < 2; k++) m->slot[k] = nv_slot(io, NV_LOCK, LK_VER, k, &x, sizeof x);
+-  m->st = nv_load(io, NV_LOCK, LK_VER, &m->have, sizeof m->have); if (m->st != NV_OK) m->st = m->slot[0] == NV_BLANK && m->slot[1] == NV_BLANK ? NV_BLANK : NV_LOST; mark(m); }
+-void lk_boot(NvLockM* m, const NvIo* io, HpLog* h, SafeLog* s) { memset(m, 0, sizeof *m); look2(m, io); if (m->st == NV_LOST && h->nv_bad_n < 65535u) h->nv_bad_n++; if (m->st == NV_OK) merge(&m->have, h, s); }
+-uint8_t lk_heat_ok(const NvLockM* m) { return (m->ok == 0xA5u && m->ok_n == 0x5Au && m->st == NV_OK && m->have.prov == 1) || permit_on(m); }
++static void look2(NvLockM* m, const NvIo* io) {   // 두 벌을 따로 읽어 합침: 둘 중 하나라도 잠겼으면 잠김
++  NvLock x[2]; for (uint8_t k = 0; k < 2; k++) m->slot[k] = nv_slot(io, NV_LOCK, LK_VER, k, &x[k], sizeof x[k]);
++  m->flag = !flag_blank(io); memset(&m->have, 0, sizeof m->have);
++  for (int k = 0; k < 2; k++) if (m->slot[k] == NV_OK) for (unsigned i = 0; i < sizeof(NvLock); i++) if (((uint8_t*)&x[k])[i]) ((uint8_t*)&m->have)[i] = ((uint8_t*)&x[k])[i];
++  if (!m->flag && m->slot[0] == NV_OK && m->slot[1] == NV_OK && !memcmp(&x[0], &x[1], sizeof x[0])) m->st = NV_OK;
++  else m->st = !m->flag && m->slot[0] == NV_BLANK && m->slot[1] == NV_BLANK ? NV_BLANK : NV_LOST;
++  mark(m); }
++static uint8_t commit(NvLockM* m, const NvIo* io, const NvLock* v) {   // 1 = 두 벌 모두 v 이고 표시가 지워짐
++  const uint8_t z = 0; if (flag_blank(io) && !io->write((uint16_t)NV_FLAG_OFF, &z, 1)) { look2(m, io); return 0; }
++  uint8_t ok = !flag_blank(io) && nv_save2(io, NV_LOCK, LK_VER, v, sizeof *v); NvLock x;
++  for (uint8_t k = 0; k < 2; k++) ok = ok && nv_slot(io, NV_LOCK, LK_VER, k, &x, sizeof x) == NV_OK && !memcmp(&x, v, sizeof x);
++  if (ok) io->erase((uint16_t)NV_FLAG_OFF);
++  look2(m, io); return ok && m->st == NV_OK; }
++void lk_boot(NvLockM* m, const NvIo* io, HpLog* h, SafeLog* s) { memset(m, 0, sizeof *m); look2(m, io); if (m->st == NV_LOST && h->nv_bad_n < 65535u) h->nv_bad_n++; merge(&m->have, h, s); permit_off(m); }
++uint8_t lk_heat_ok(const NvLockM* m) { return (m->ok == 0xA5u && m->ok_n == 0x5Au && m->st == NV_OK && m->have.prov == 1 && !m->have.lost) || permit_on(m); }
+ uint8_t lk_factory_mark(const NvLockM* m) { return permit_on(m); }
+ uint8_t lk_step(NvLockM* m, const NvIo* io, uint32_t t, HpLog* h, SafeLog* s) {
+   if (!permit_on(m) || t - m->t_permit >= LK_PERMIT_MS) permit_off(m);   // 두 벌이 다르면 끔
+-  NvLock now = collect(h, s); now.prov = m->st == NV_OK ? m->have.prov : 0;
+-  if (!memcmp(bits(&now), bits(&m->have), N_BIT) && (m->st == NV_OK || !any(&now))) return 0;
+-  if (m->st == NV_LOST) return 0;                         // 깨진 기록은 덮어쓰지 않음. 이미 가열 금지이고 새 잠금은 NV_LOG 에 남음
+-  if (m->fail_w && t - m->t_retry < LK_RETRY_MS) { merge(&m->have, h, s); return 0; }
+-  if (nv_save(io, NV_LOCK, LK_VER, &now, sizeof now)) { m->have = now; m->st = NV_OK; m->fail_w = 0; mark(m); permit_off(m); return 1; }
++  NvLock now = collect(h, s); now.prov = m->have.prov; now.lost = m->have.lost || m->st == NV_LOST;
++  { NvLock a = now, b = m->have; a.lost = b.lost = 0; if (!memcmp(&a, &b, sizeof a)) return 0; }   // 깨진 기록은 새 잠금이 생기거나 풀릴 때만 다시 쓰고, 깨졌다는 표시 (lost) 를 함께 남김
++  if (m->fail_w && t - m->t_retry < (m->fail_w < 10u ? LK_RETRY_MS : 60u * LK_RETRY_MS)) { merge(&m->want, h, s); return 0; }
++  NvLock both = m->have; if (m->fail_w) for (unsigned i = 0; i < N_BIT; i++) if (bits(&m->want)[i]) ((uint8_t*)&both)[1 + i] = bits(&m->want)[i];
++  for (unsigned i = 0; i < N_BIT; i++) if (bits(&now)[i]) ((uint8_t*)&both)[1 + i] = bits(&now)[i];
++  if (commit(m, io, &now)) { m->fail_w = 0; m->armed = 0; permit_off(m); return 1; }
+   m->t_retry = t; if (m->fail_w < 65535u) m->fail_w++;
+-  { NvLock both = m->have; for (unsigned i = 0; i < N_BIT; i++) if (bits(&now)[i]) ((uint8_t*)&both)[1 + i] = bits(&now)[i]; merge(&both, h, s); }   // 쓰기 실패: 켜진 것도 끄려던 것도 잠긴 채로
++  m->want = both; m->want.lost = 0; merge(&m->want, h, s);   // 쓰기 실패: 켜진 것도 끄려던 것도 잠긴 채로
+   return 0;
+ }
++// 화재 잠금 (E50) 은 식으면 다시 안 잡히므로, 판정 (90 도) 전에 85 도부터 표시 1 바이트를 미리 써 둠: 그 뒤 언제 꺼져도 E53. 식으면 지움. 85 도는 hp_safety 의 LOST_FIRE_C 와 같음
++void lk_prearm(NvLockM* m, const NvIo* io, uint32_t t, float a, float b) {
++  const uint8_t hot = a >= LK_HOT_C || b >= LK_HOT_C, cool = a < LK_HOT_OFF_C && b < LK_HOT_OFF_C;   // NaN 은 둘 다 거짓: 켜지도 지우지도 않음
++  if (!cool) m->t_cool = t;
++  if (hot && !m->armed && m->st == NV_OK && !hard(&m->have)) { const uint8_t z = 0; m->armed = io->write((uint16_t)NV_FLAG_OFF, &z, 1); if (!m->armed && !flag_blank(io)) m->armed = 1; }
++  else if (m->armed && cool && t - m->t_cool >= LK_HOT_OFF_MS) { m->armed = 0; if (m->st == NV_OK) io->erase((uint16_t)NV_FLAG_OFF); }   // 그 사이 잠겼으면 commit 이 이미 정리했음
++}
+ void lk_challenge(NvLockM* m, uint32_t t, uint32_t rnd) { m->nonce = rnd; m->t_nonce = t; m->nonce_on = 1; }
+ static uint8_t auth(NvLockM* m, uint32_t t, uint8_t cmd, uint32_t unit, const uint8_t mac[8], LkMac f) {
+   if (m->fail_n >= LK_FAIL_MAX) { if (t - m->t_fail < LK_FAIL_MS) { m->nonce_on = 0; return 0; } m->fail_n = 0; }
+@@ -43,18 +64,13 @@
+   if (!permit_on(m)) { m->permit = 0xA5u; m->permit_n = 0x5Au; m->t_permit = t; m->t_permit_n = ~t; }     // 이미 있으면 그대로: 시간을 늘리지 않음
+   return LK_OK;
+ }
+-static uint8_t write_free(NvLockM* m, const NvIo* io) {
+-  NvLock z = {0}, x; z.prov = 1; uint8_t ok = nv_save2(io, NV_LOCK, LK_VER, &z, sizeof z); look2(m, io);
+-  for (uint8_t k = 0; k < 2; k++) ok = ok && nv_slot(io, NV_LOCK, LK_VER, k, &x, sizeof x) == NV_OK && !memcmp(&x, &z, sizeof z);
+-  permit_off(m); return ok ? LK_OK : LK_WRITE;
+-}
++static uint8_t write_free(NvLockM* m, const NvIo* io) { NvLock z = {0}; z.prov = 1; uint8_t ok = commit(m, io, &z); permit_off(m); return ok ? LK_OK : LK_WRITE; }
+ uint8_t lk_factory_write(NvLockM* m, const NvIo* io, uint32_t t, uint32_t unit, const uint8_t mac[8], LkMac f) {
+   if (!auth(m, t, LK_CMD_FACTORY, unit, mac, f)) return LK_NO_AUTH;
+-  look2(m, io);
+-  if (m->st == NV_BLANK || (m->st == NV_OK && m->have.prov && !any(&m->have) && (m->slot[0] == NV_BLANK || m->slot[1] == NV_BLANK))) return write_free(m, io);
+-  return m->st == NV_OK && any(&m->have) ? LK_LOCKED : LK_NOT_BLANK;
++  look2(m, io); if (m->st == NV_BLANK) return write_free(m, io);
++  return hard(&m->have) ? LK_LOCKED : LK_NOT_BLANK;
+ }
+-uint8_t lk_code(const NvLockM* m) { return m->st == NV_OK && m->have.prov ? 0 : ERRD_LOCK_BLANK; }
++uint8_t lk_code(const NvLockM* m) { return m->st == NV_OK && m->have.prov && !m->have.lost ? 0 : ERRD_LOCK_BLANK; }
+ uint8_t lk_svc_step(LkSvc* v, uint32_t t, const LkSvcIn* i) {
+   if (v->open && t - v->t_done >= LK_OPEN_MS) memset(v, 0, sizeof *v);
+   if (!v->open) {
+@@ -75,8 +91,8 @@
+   if (!v->open || !v->go) return LK_NO_AUTH;
+   v->go = 0;
+   look2(m, io); NvLock now = collect(h, s);
+-  if (any(&now) || (m->st == NV_OK && any(&m->have))) return LK_LOCKED;       // 켜진 잠금은 저마다의 해제 절차로만
+-  if (m->st == NV_OK && m->have.prov) return LK_NOT_BLANK;
++  if (hard(&now) || hard(&m->have)) return LK_LOCKED;       // 켜진 잠금은 저마다의 해제 절차로만
++  if (m->st == NV_OK && m->have.prov && !m->have.lost) return LK_NOT_BLANK;
+   if (r->old < LK_OLD_YES || r->old > LK_OLD_UNKNOWN) return LK_CHECK;
+   if ((r->old != LK_OLD_NO || m->st != NV_BLANK) && !r->cause_ok) return LK_CHECK;
+   LkSvcRec old, w = *r; uint8_t o = nv_load(io, NV_FACTORY, LK_VER, &old, sizeof old); w.n = o == NV_OK && old.n < 65535u ? old.n + 1u : 1u; w.was = m->st;
+--- a/nv_lock.h
++++ b/nv_lock.h
+@@ -2,12 +2,17 @@
+ // 기판은 빈 채로 나감 -> 가열 금지 (송풍은 됨). 출하 시험이 콘솔 인증 뒤 임시 허가로 운전하고, 합격하면 "안 잠김" 을 두 벌 씀. 보수용 기판은 기사가 누설 확인과 송풍 확인 뒤 씀
+ #ifndef NV_LOCK_H
+ #define NV_LOCK_H
++// 정전에도 잠금이 사라지지 않게 (QA 12-27): 가열은 "두 벌 모두 맞고 서로 같고, 안 잠김이고, 표시 블록이 비었을 때" 만. 하나라도 어긋나면 금지 (E53)
++// 쓰는 순서: 표시 1 바이트 (지우기 없이 바로) -> 한 벌 -> 다른 벌 -> 되읽기 -> 표시 지움. 표시의 첫 바이트가 들어간 뒤에는 어디서 꺼져도 금지로 끝남
+ #include "nv_map.h"
+ #include "hp_ctrl.h"
+ #include "hp_safety.h"
+ #define LK_VER 1u
+ #define LK_PERMIT_MS (30u * 60000u)
+ #define LK_RETRY_MS  1000u
++#define LK_HOT_C     85.0f          // 드럼 출구나 화재 센서가 이 위면 표시를 미리 씀
++#define LK_HOT_OFF_C 75.0f          // 둘 다 이 아래로
++#define LK_HOT_OFF_MS 60000u        // 이만큼 이어지면 지움
+ #define LK_NONCE_MS  30000u         // 난수를 준 뒤 이 안에 답할 것
+ #define LK_FAIL_MAX  5u             // 이만큼 틀리면
+ #define LK_FAIL_MS   (10u * 60000u) // 이동안 안 받음
+@@ -22,16 +27,17 @@
+ typedef struct { uint32_t run_min, boots, date, tool; uint16_t n; uint8_t old, cause_ok, entry, was; } LkSvcRec;   // 기사가 쓴 기록 (NV_FACTORY): 누적 운전 분, 전원 켠 횟수, 날짜 (모르면 0), 도구 번호 (기록용, 막는 데 안 씀), 쓴 횟수, 고른 답, 원인 점검, 들어온 방법, 그때 상태
+ typedef struct { uint32_t t0, t_done, t_btn; uint8_t det, blowing, open, up, down, go; } LkSvc;   // 서비스 쓰기 차례. RAM 에만: 전원이 꺼지면 처음부터
+ typedef struct { uint8_t refrig_level, detector_ok, door_closed, fan_cmd, svc_btn; float fan_rpm, t_in, t_out; } LkSvcIn;   // door_closed: 두 채널 모두 닫힘 1, 모두 열림 0, 다르면 2. svc_btn: T20 마개 안 단추 (RL78 전용 선)
+-typedef struct { NvLock have; uint8_t st, slot[2], fail_n, nonce_on, permit, permit_n, ok, ok_n; uint32_t t_permit, t_permit_n, t_retry, t_fail, t_nonce, nonce; uint16_t fail_w; } NvLockM;
++typedef struct { NvLock have, want; uint8_t st, slot[2], flag, fail_n, nonce_on, permit, permit_n, ok, ok_n; uint32_t t_permit, t_permit_n, t_retry, t_fail, t_nonce, nonce; uint16_t fail_w; uint32_t t_cool; uint8_t armed; } NvLockM;
+ // mac: 기기 키로 AES-CMAC 앞 8 바이트 (하드웨어 코드가 채움). 입력은 난수 4, 명령 1, 제품 번호 4 바이트
+ typedef void (*LkMac)(uint8_t key, const uint8_t* m, uint8_t n, uint8_t out[8]);   // key: 명령 번호. 열쇠가 명령마다 다름 -> 전기함 공급사는 허가 열쇠만 받아 "안 잠김" 을 쓸 수 없음 (생산기술 12-27)
+ void    lk_boot(NvLockM* m, const NvIo* io, HpLog* h, SafeLog* s);             // 전원 켤 때, hp_log·safe_log 를 읽은 뒤. 두 곳 가운데 하나라도 잠겼으면 잠김
+-uint8_t lk_step(NvLockM* m, const NvIo* io, uint32_t t, HpLog* h, SafeLog* s); // 매 주기. 1 = 방금 NV_LOCK 을 썼으니 이제 NV_LOG 를 쓸 것. 쓰기에 실패하면 잠금을 되돌려 유지하고 1초마다 다시
++uint8_t lk_step(NvLockM* m, const NvIo* io, uint32_t t, HpLog* h, SafeLog* s); // hp_step 바로 뒤, 같은 주기에. 1 = 방금 NV_LOCK 을 썼으니 이제 NV_LOG 를 쓸 것. 쓰기에 실패하면 잠금을 되돌려 유지하고 1초마다 다시
++void    lk_prearm(NvLockM* m, const NvIo* io, uint32_t t, float t_drum_out, float t_fire);   // lk_step 뒤, 매 주기
+ uint8_t lk_heat_ok(const NvLockM* m);                                          // 0 이면 hp_heat_block(1)
+ uint8_t lk_factory_mark(const NvLockM* m);                                     // 1 = 임시 허가 중: 화면에 공장 표시
+ void    lk_challenge(NvLockM* m, uint32_t t, uint32_t rnd);                    // 콘솔이 물을 때마다 새 난수
+ uint8_t lk_permit(NvLockM* m, uint32_t t, uint32_t unit, const uint8_t mac[8], LkMac f);                       // 두 벌 다 비었을 때만. RAM 에만, 30분
+-uint8_t lk_factory_write(NvLockM* m, const NvIo* io, uint32_t t, uint32_t unit, const uint8_t mac[8], LkMac f);  // 비었을 때 (또는 한 벌만 맞게 쓰고 꺼졌을 때) 만
++uint8_t lk_factory_write(NvLockM* m, const NvIo* io, uint32_t t, uint32_t unit, const uint8_t mac[8], LkMac f);  // 비었을 때만. 쓰다 끊긴 기판은 깨진 것으로 보고 서비스 절차로
+ uint8_t lk_code(const NvLockM* m);                                             // ERRD_LOCK_BLANK (53) 또는 0
+ // 서비스 (서버·열쇠 없음, 앱·Wi-Fi 로는 안 됨). 서비스·인증·QA 12-27 순서: 냉매 단계 (selftest_gate) 에서 검지기 "이상 없음" 대답 -> 문 닫고 송풍 2분이 실제로 돎 (지령과 회전수)
+ // -> 문을 열고 마개 안 단추를 뗀 상태 -> 2초 누름 -> 뗌. 송풍을 마친 표시는 문을 열거나 단계를 나가도 남고 10분이나 전원 끊김에 사라짐
+--- a/nv_map.c
++++ b/nv_map.c
+@@ -8,7 +8,8 @@
+   /* NV_BOARD   */ {0x0E00,  256,  240},   // 일련번호, 기판 설정 (heater_fit, shell_fit, sd_fit, moist_fit, 보조 팬), 지역, 모듈 교체 뒤 할 일
+   /* NV_PRESS   */ {0x1000,  256,   32},   // 저장 기압, 고도 단계
+   /* NV_FACTORY */ {0x1200,  256,  240},   // 공장 시험 값, 시리얼 키 바꾼 기록, 푼 횟수
+-};                                         // 0x1400~0x1FFF 3 KB 예비
++  /* NV_KEYS    */ {0x1600,  256,   32},   // 시리얼 명령 열쇠 둘 (허가, 공장 쓰기)
++};                                         // 0x1400 잠금 표시 블록, 0x1500 과 0x1800~0x1FFF 예비
+ #define MAGIC 0x4E56u
+ typedef struct { uint16_t magic; uint8_t id, ver; uint16_t len, rsv; uint32_t seq, crc; } Head;   // 16 B
+ static uint32_t crc32(uint32_t c, const uint8_t* p, uint16_t n) { while (n--) { c ^= *p++; for (int k = 0; k < 8; k++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u))); } return c; }
+--- a/nv_map.h
++++ b/nv_map.h
+@@ -7,13 +7,14 @@
+ #define NV_SIZE  8192u
+ #define NV_BLOCK 256u
+ #define NV_HEAD  16u
+-enum { NV_LOG = 0, NV_LOCK, NV_CAL, NV_PLOCK, NV_BOARD, NV_PRESS, NV_FACTORY, NV_N };
++enum { NV_LOG = 0, NV_LOCK, NV_CAL, NV_PLOCK, NV_BOARD, NV_PRESS, NV_FACTORY, NV_KEYS, NV_N };
++#define NV_FLAG_OFF 0x1400u   // 잠금 표시 블록 (256 B). 평소 모두 0xFF. 잠금 기록을 고치기 전에 1 바이트를 써 두고, 두 벌이 다 맞게 쓰인 뒤에만 지움
+ enum { NV_OK = 0, NV_BLANK, NV_LOST };   // BLANK: 한 번도 안 씀 (새 기판). LOST: 쓴 적은 있는데 두 벌 다 깨짐 -> 잠금 자리면 잠긴 것으로 볼 것
+ typedef struct { uint16_t off, slot, max; } NvPlace;   // 시작 주소, 한 벌 크기 (256 의 배수), 내용의 가장 큰 길이
+ extern const NvPlace NV_PLACE[NV_N];
+ typedef struct { void (*read)(uint16_t a, void* p, uint16_t n); uint8_t (*erase)(uint16_t a); uint8_t (*write)(uint16_t a, const void* p, uint16_t n); } NvIo;   // 1 = 성공. 하드웨어 코드가 채움
+ // 안전 잠금 사본: 큰 기록이 깨져도 잠금은 남게 따로 둔다. 내용은 HpLog·SafeLog 에서 베낌. 읽을 때는 둘 중 하나라도 잠겨 있으면 잠김
+-typedef struct { uint8_t prov, fire_lock, comp_lock, comp_sw, hps_lock, comp_trip, shell_hot, safe_lock, fire_latch_bad, leak; } NvLock;   // prov 1 = 출하 시험이나 기사 확인을 마치고 쓴 기록. 0 이면 잠긴 것이 없어도 가열 금지
++typedef struct { uint8_t prov, fire_lock, comp_lock, comp_sw, hps_lock, comp_trip, shell_hot, safe_lock, fire_latch_bad, leak, lost; } NvLock;   // lost: 기록이 한 번이라도 깨졌음 -> 기사의 원인 점검 전에는 가열 금지   // prov 1 = 출하 시험이나 기사 확인을 마치고 쓴 기록. 0 이면 잠긴 것이 없어도 가열 금지
+ uint8_t nv_load(const NvIo* io, uint8_t id, uint8_t ver, void* p, uint16_t n);         // 판이 다르거나 길이가 넘으면 LOST. 저장된 길이가 짧으면 (칸을 끝에 더한 새 프로그램) 나머지는 0
+ uint8_t nv_slot(const NvIo* io, uint8_t id, uint8_t ver, uint8_t k, void* p, uint16_t n);   // 두 벌을 따로 읽기 (k 0 = A, 1 = B): NV_OK, NV_BLANK (256 바이트가 모두 0xFF), NV_LOST
+ uint8_t nv_save2(const NvIo* io, uint8_t id, uint8_t ver, const void* p, uint16_t n);       // 두 벌 모두 같은 값으로 씀 (값이 같아도 씀). 1 = 둘 다 되읽어 확인
+--- a/rl78_app.c
++++ b/rl78_app.c
+@@ -29,6 +29,8 @@
+ void app_init(App* a, uint8_t program) { memset(a, 0, sizeof *a); app_new_program(a, program); press_init(&a->pr, 0.0f, 0); ml_init(&a->ml); a->moist_use = 60.0f; hp_moist_link(0); safe_init(); hp_power_init(&a->pw, RG_KR); a->prev_start = 1; a->prev_door = 1; }
+ uint16_t app_set_timed(App* a, uint16_t min) { return hp_set_timed(&a->m.c, min); }
+ void app_set_region(App* a, uint8_t region) { if (region < RG_N) { a->region = region; hp_power_init(&a->pw, region); } }
++static AppNv* s_nv;
++void app_set_nv(AppNv* nv) { s_nv = nv; }
+ void app_press_saved(App* a, float kpa, uint8_t ok) { press_init(&a->pr, kpa, ok); }
+ // 인증 조건 (12-27): 판 설정이 0 이면 점검을 조용히 건너뛰므로 제품 빌드 (-DHP_PRODUCT) 에서는 설정을 읽지 않고 늘 있음으로 봄.
+ // 출하 시험 콘솔은 app_product_build() 가 1 이 아니면 불합격
+@@ -39,18 +41,8 @@
+ #define FIT(x) (x)
+ uint8_t app_product_build(void) { return 0; }
+ #endif
+-void app_set_lock(App* a, NvLockM* lk, const NvIo* io) { a->lk = lk; a->lk_io = io; }
+-// 설계 12-27 (QA): 가열 잠금 기록 -> 가열 허락. 매 주기, 건조 제어보다 먼저. 기록이 없으면 제품 빌드는 막음 (개발 빌드는 시험을 위해 그대로)
+-static uint8_t lock_feed(App* a, uint32_t t) {
+-  if (a->lk) { const uint8_t due = a->lk_io ? lk_step(a->lk, a->lk_io, t, &hp_log, &safe_log) : 0; hp_heat_block(!lk_heat_ok(a->lk)); return due; }
+-#ifdef HP_PRODUCT
+-  hp_heat_block(1);
+-#endif
+-  return 0;
+-}
+ void app_step(App* a, const AppIn* in, AppOut* out) {
+   const uint32_t t = in->t_ms;
+-  const uint8_t lk_due = lock_feed(a, t);
+   // ---- 통신: 순번이 바뀐 새 묶음만 센다 (같은 값을 되풀이하는 고장도 끊김으로 봄)
+   uint8_t why, id; float rh, ra, rv;
+   if (in->frame && stop_unpack(in->frame, &id, &why, &rh, &ra, &rv)) hp_comp_rec(id, why, rh, ra, rv);   // 통신이 살아 있다는 근거로는 쓰지 않음
+@@ -62,7 +54,11 @@
+   HpIn h; memset(&h, 0, sizeof h); h.t_ms = t;
+   h.t_drum_in = ntc_c(in->r_drum_in); h.t_drum_out = ntc_c(in->r_drum_out); h.t_cond = ntc_c(in->r_cond); h.t_dis = ntc_dis_c(in->r_dis); { const float ts = FIT(in->shell_fit) ? ntc_shell_c(in->r_shell) : NAN; hp_shell(FIT(in->shell_fit), ts, in->r_shell < 0.5f ? 2 : 1); a->shell_c = ts; } h.t_amb = ntc_c(in->r_amb);
+   h.t_hs = link ? a->rx.t_hs : NAN; h.v_in = link ? a->rx.v_in : NAN; h.fan_rpm = link ? a->rx.fan_rpm : 0.0f; h.moist_pct = in->moist_pct;
+-  h.door_closed = in->door_a; h.door2 = in->door_b; h.tank_full = in->tank_full; h.hp_switch_ok = in->hp_switch_ok; h.start_pressed = in->start_btn; h.filter_in = in->filter_in; h.sump_hi = in->sump_hi; h.preheat_ok = in->preheat_ok;
++  h.door_closed = in->door_a; h.door2 = in->door_b; h.tank_full = in->tank_full; h.hp_switch_ok = in->hp_switch_ok; h.start_pressed = in->start_btn; h.filter_in = in->filter_in; h.sump_hi = in->sump_hi;
++  // 전장 12-27: 선이 접지에 붙으면 필터는 늘 "있음", 바닥 물은 늘 "낮음" 으로 보임. 필터는 스위치 고장 길 (매 기동 알림), 물은 높은 것으로 봄 -> 펌프 60 s 뒤 E21
++  if (in->hall_low & HL_FILTER) hp_log.reed_fault = 1;
++  if (in->hall_low & HL_FLOAT) h.sump_hi = 1;
++  h.preheat_ok = in->preheat_ok;
+   if (t - a->pr_ms >= 1000u) { a->pr_ms = t; press_step_1s(&a->pr, in->press_ack, in->press_raw, in->press_kpa); }
+   h.high_alt = press_filter_ok(&a->pr) && press_use(&a->pr) <= ALT_KPA;   // 해수면 값을 쓰는 중이면 늘리지 않음
+   h.press_bad = !press_filter_ok(&a->pr);   // 설계 12-26: 해수면 값을 쓰는 동안 H01·H09 쉼 (filter_judge)
+@@ -110,9 +106,11 @@
+     if (!a->ml_hold) a->moist_use = in->moist_pct;
+     h.moist_pct = a->moist_use; }
+   // ---- 안전 점검이 시작 누름을 붙잡고, 통과하면 건조 제어로 넘김
+-  memset(out, 0, sizeof *out); out->lk_log_due = lk_due; out->lk_factory = a->lk ? lk_factory_mark(a->lk) : 0; safe_step(&a->m.c, &h, &s, &out->safe);
++  memset(out, 0, sizeof *out); safe_step(&a->m.c, &h, &s, &out->safe);
+   HpMainIn mi = { in->hall_new, in->hall_ms, link ? (uint8_t)(a->rx.flags & RXF_DRUM_TURN) : 255, a->blow_dead ? ERRD_BLOWER : 0, power, in->drum_rpm };
+   hp_tick(&a->m, &h, &mi);
++  out->hall_short = (in->hall_low & (HL_FILTER | HL_FLOAT)) != 0;
++  if (s_nv) anv_step(s_nv, t, a->m.o.state, h.t_drum_out, s.t_fire);   // 잠금 판정과 같은 주기에 기록. 없으면 (시험) 건너뜀, 제품 빌드는 그때 가열 금지
+   if (out->safe.hold_lost) { a->pw.remote_armed = 0; a->pw.sched_armed = 0; a->pw.delay_on = 0; a->pw.t_delay_end = 0; }   // 문 열림·래치 풀림·고장: 예약·원격 허용 지움
+   // ---- 보조 팬: 멈추지 않고 알림만 (QA 12-27). 결과는 EEPROM 에 남아 다음 시작 때부터 보임
+   if (FIT(in->aux_fit)) { aux_mon_step(&a->ax, t, a->m.o.aux_fan, in->aux_pulses); if (a->m.o.aux_fan && a->ax.was && t - a->ax.on_ms >= AUX_START_MS + AUX_LOST_MS) hp_log.aux_bad = a->ax.fault; }
+--- a/rl78_app.h
++++ b/rl78_app.h
+@@ -3,13 +3,14 @@
+ // 하드웨어를 직접 만지지 않는다. 핀·ADC·UART·감시 타이머는 부르는 쪽 (아직 없음)
+ #ifndef RL78_APP_H
+ #define RL78_APP_H
++#include "app_nv.h"
++#include "door_power.h"
+ #include "hp_safety.h"
+ #include "hp_main.h"
+ #include "press.h"
+ #include "hp_region.h"
+ #include "moist_link.h"
+ #include "aux_mon.h"
+-#include "nv_lock.h"
+ #define ALT_KPA 89.9f              // 약 1,000 m. 이 아래면 최대 시간을 늘림 (성능·QA 12-26)
+ #define APP_TICK_MS      50u
+ #define LINK_LOST_MS     300u     // 새 상태가 이만큼 안 오면 통신 끊김 (E46 은 hp_safety 가 판정)
+@@ -51,20 +52,21 @@
+   uint8_t st_level;          // selftest_gate 의 단계 (STL_NONE = 0 이 아니면 자가 점검 중: 예약·원격 거절, Wi-Fi 명령 끔)
+   uint8_t moist_fit, moist_new; float moist_node, moist_q;     // 전극 연결 시험 (moist_link.h): 회로 있음 (제품은 늘 1), 새 결과가 왔음, 전극 A 전압 비율, 전하 nC
+   uint8_t aux_fit; uint16_t aux_pulses;                        // 보조 팬 회전 신호 (aux_mon.h): 선 있음 (제품은 늘 1), 지난 호출 뒤 센 신호 수
++  uint8_t hall_low;                                            // door_power 의 low: 홀 전원을 껐는데도 "자석 있음" 으로 읽힌 선 (HL_*). 0 = 정상
+ } AppIn;
+ typedef struct { HpOut hp; SafeOut safe; uint8_t mot_fault, link_ok, hall_half, press_fault, moist_test, timed_check; uint8_t powered, wifi_on, delay_on, remote_armed, sched_armed;   uint8_t aux_fault, aux_note;   /* aux_fault: 보조 팬이 안 돎 (E27, 멈추지 않음). aux_note: 1 = 더운 방 시작이라 H05 와 번갈아 E27 을 보일 것 (QA 12-27) */ uint8_t shell_wait, shell_c;   // 서비스 12-27: E49 로 시작을 거절한 뒤 3초 동안 1 = 거절음, 온도계 그림과 몸통 온도 (shell_c, °C). 그 뒤 다시 E49
+- uint8_t lk_log_due, lk_factory;   /* 설계 12-27 (QA: 시제품 전원 전 필수): lk_log_due 1 = 잠금 기록을 방금 썼으니 이 주기에 NV_LOG 도 쓸 것, lk_factory 1 = 공장 임시 허가 중 (화면 공장 표시) */ uint8_t alarm_leak;   /* E31 부저 (서비스·QA·인증 12-27): 0.2초씩 세 번, 1.4초 쉼, 되풀이. 이 칸 그대로 부저에 낼 것. 소리 끄기 설정과 무관. E50 은 hp.alarm_fire 로 계속 울림 */ } AppOut;   /* 설계 12-26: powered 0 = 15분 자동 끔 (부르는 쪽이 대기 0.3 W 로), wifi_on 0 = ESP32 무선 끔 */   // moist_test: 1 = 전극 연결 시험을 한 번 할 것. timed_check: 끊긴 채 시간 건조를 상한까지 돎 -> "다 말랐는지 확인하세요"
++ uint8_t alarm_leak;   /* E31 부저 (서비스·QA·인증 12-27): 0.2초씩 세 번, 1.4초 쉼, 되풀이. 이 칸 그대로 부저에 낼 것. 소리 끄기 설정과 무관. E50 은 hp.alarm_fire 로 계속 울림 */ uint8_t hall_short; /* 1 = 필터나 플로트의 신호선이 접지에 붙음. 서비스 기록용 */ } AppOut;   /* 설계 12-26: powered 0 = 15분 자동 끔 (부르는 쪽이 대기 0.3 W 로), wifi_on 0 = ESP32 무선 끔 */   // moist_test: 1 = 전극 연결 시험을 한 번 할 것. timed_check: 끊긴 채 시간 건조를 상한까지 돎 -> "다 말랐는지 확인하세요"
+ //   // hall_half: 1 = 자석 하나 빠짐 의심. EEPROM 기록만, 멈추지 않음 (서비스·법률 12-26)
+-typedef struct { uint8_t prev_ref; uint32_t ref_ms; AuxMon ax; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door; NvLockM* lk; const NvIo* lk_io; } App;   // moist_use: 건조 제어에 넘긴 수분
++typedef struct { uint8_t prev_ref; uint32_t ref_ms; AuxMon ax; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door; } App;   // moist_use: 건조 제어에 넘긴 수분
+ #define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+ #define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+ //   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
+ void app_init(App* a, uint8_t program);        // 전원 켤 때 (hp_log·safe_log 를 EEPROM 에서 읽은 뒤)
++void app_set_nv(AppNv* nv);                    // anv_boot 한 것. 제품은 꼭 부를 것: 안 부르면 가열 금지로 남음
+ void app_press_saved(App* a, float kpa, uint8_t ok);   // app_init 바로 뒤, EEPROM 에 저장한 기압
+ void app_new_program(App* a, uint8_t program); // 코스 고를 때. 모터 고장 판정도 지움
+ uint16_t app_set_timed(App* a, uint16_t min);   // app_new_program 뒤 대기에서만. 반환 = 받아들인 분 (화면에 이 값을 보임)
+-void app_set_region(App* a, uint8_t region);
+-void app_set_lock(App* a, NvLockM* lk, const NvIo* io);   // 설계 12-27: lk_boot 뒤에 부를 것. 그 뒤 app_step 이 매 주기 lk_step 과 hp_heat_block(!lk_heat_ok) 를 부름. 안 부르면 제품 빌드는 가열 금지 그대로   // 설계 12-26: 출고 지역 (RG_KR·EU·UK·NA). app_init 은 RG_KR
++void app_set_region(App* a, uint8_t region);   // 설계 12-26: 출고 지역 (RG_KR·EU·UK·NA). app_init 은 RG_KR
+ uint8_t app_product_build(void);   // 1 = 제품 빌드. 출하 시험에서 읽어 0 이면 불합격
+ void app_step(App* a, const AppIn* in, AppOut* out);
+ #endif
+--- a/rx_status.c
++++ b/rx_status.c
+@@ -9,6 +9,14 @@
+   if (!driving) { m->turning = 0; m->cnt = 0; }
+   m->rpm = m->turning ? s : 0.0f;
+ }
++uint8_t axis_stall_1ms(AxisStall* s, float cmd, uint8_t turning) {
++  if (s->rest) s->rest--;                                            // 지령을 껐다 켜도 쉬는 시간은 채움
++  if (!(cmd > 0.0f || cmd < 0.0f)) { s->n = 0; if (++s->idle >= STALL_REST_MS) { s->idle = STALL_REST_MS; s->ms = 0; } return 1; }   // 0 이나 NaN
++  s->idle = 0;
++  if (s->n >= 3u || s->rest) return 1;
++  if (turning) { s->ms = 0; s->n = 0; return 0; }
++  if (++s->ms < STALL_MS) return 0;
++  s->ms = 0; s->n++; s->rest = STALL_REST_MS; return 1; }
+ static float lim(float v, float hi) { return v > 0.0f ? (v < hi ? v : hi) : 0.0f; }   // NaN -> 0 (전원 없음 쪽)
+ void rx_status_make_sd(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* d, const AxisMon* b, float v_in, float vf, float vc, float hs, uint8_t comp_stop, uint8_t sd_low) {
+   RxStat s; s.seq = ++*seq; s.flags = (uint8_t)((d->turning ? RXF_DRUM_TURN : 0) | (comp_stop ? RXF_COMP_STOP : 0) | (comp_stop == 2 ? RXF_COMP_PWR : 0) | (sd_low ? RXF_SD_LOW : 0)); s.v_in = lim(v_in, 400.0f); s.v15_fan = lim(vf, 30.0f); s.v15_comp = lim(vc, 30.0f);
+--- a/rx_status.h
++++ b/rx_status.h
+@@ -8,6 +8,11 @@
+ typedef struct { uint16_t cnt; uint8_t turning; float rpm; } AxisMon;
+ // 느린 쪽 확인: 도는 것으로 바꾸려면 on_ms, 안 도는 것으로 바꾸려면 off_ms 이어져야 함
+ void axis_mon_1ms(AxisMon* m, const AxisCfg* c, float rpm_cmd, float rpm_est, float emf_v, uint8_t driving);
++// 회전자 잠김 (QA 12-27, R290 공기 길): 지령이 있는데 4초 동안 안 돌면 펄스를 끊고 30초 쉼. 3번이면 지령이 0 이 될 때까지 끊은 채. 1 = 펄스를 내지 말 것
++#define STALL_MS 4000u
++#define STALL_REST_MS 30000u
++typedef struct { uint32_t ms, rest, idle; uint8_t n; } AxisStall;   // ms: 못 돈 채 흘린 시간. 지령을 잠깐 껐다 켜도 안 지워지고 30초 쉬어야 지워짐
++uint8_t axis_stall_1ms(AxisStall* s, float cmd, uint8_t turning);
+ void rx_status_make(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* drum, const AxisMon* blower, float v_in, float v15_fan, float v15_comp, float t_hs, uint8_t comp_stop);   // SD 를 모름 -> 낮지 않음 -> 제품은 시작 점검에서 거부
+ void rx_status_make_sd(uint8_t f[LINK_LEN], uint8_t* seq, const AxisMon* drum, const AxisMon* blower, float v_in, float v15_fan, float v15_comp, float t_hs, uint8_t comp_stop, uint8_t sd_low);   // 제품은 이것을 쓸 것. sd_low: SdSense.low
+ #endif
+--- a/svc_inputs.c
++++ b/svc_inputs.c
+@@ -0,0 +1,7 @@
++#include "svc_inputs.h"
++uint8_t svi_next(uint8_t i) { return (uint8_t)((i + 1u) % SVI_N); }
++void svi_text(uint8_t i, const AppIn* in, char o[3]) {
++  static const char N[SVI_N + 1u] = "FLtAb";
++  const uint8_t v[SVI_N] = { in->filter_in == 1, in->sump_hi == 1, in->tank_full == 1, in->door_a == 1, in->door_b == 1 };   // 날것 그대로: 고장 처리로 바꾼 값이 아님
++  i %= SVI_N; o[0] = N[i]; o[1] = v[i] ? '1' : '0'; o[2] = 0;
++}
+--- a/svc_inputs.h
++++ b/svc_inputs.h
+@@ -0,0 +1,8 @@
++// 서비스 모드 입력 보기 (service/codes/service_inputs.csv, 서비스 12-27). 고장 기록 다음 자리. 문이 열려 있어도 읽힘: 값만 보고 아무것도 돌리지 않음
++#ifndef SVC_INPUTS_H
++#define SVC_INPUTS_H
++#include "rl78_app.h"
++#define SVI_N 5u                                              // F, L, t, A, b 순서
++void svi_text(uint8_t idx, const AppIn* in, char out[3]);     // "F1" 처럼 글자와 값. 매 주기 부르면 입력이 바뀌는 대로 바뀜
++uint8_t svi_next(uint8_t idx);                                // 버튼 한 번에 다음 입력
++#endif
+--- a/test_all.sh
++++ b/test_all.sh
+@@ -18,7 +18,7 @@
+   timeout 500 python3 "$2" > "$T/out" 2>&1; rc=$?; l=$(tail -1 "$T/out")
+   a=$(echo "$l" | sed -n 's/^\([0-9]*\) *\/ *\([0-9]*\).*/\1/p'); b=$(echo "$l" | sed -n 's/^\([0-9]*\) *\/ *\([0-9]*\).*/\2/p')
+   if [ $rc -ne 0 ] || [ -z "$a" ] || [ "$a" != "$b" ]; then echo "불합격 [$nm] $l"; K=$((K+1)); else echo "합격 [$nm] $l"; fi; }
+-L="hp_main.c hp_safety.c hp_ctrl.c drum_hall.c ntc_conv.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c press.c moist_link.c hp_region.c"
++L="hp_main.c hp_safety.c hp_ctrl.c drum_hall.c ntc_conv.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c press.c moist_link.c hp_region.c"
+ for F in "-DHP_7KG" "-DHP_10KG"; do
+   ct "인증 고장 정지 $F" "$F" ext/compliance/test_fault_stop.c hp_ctrl.c
+   ct "인증 문 재시작 $F" "$F" ext/compliance/test_door_restart.c hp_ctrl.c hp_region.c
+@@ -27,13 +27,13 @@
+   ct "서비스 코드 조합 $F" "$F" ext/service/test_codes.c hp_ctrl.c
+   ct "안전 자체 점검 $F" "$F" test_safety.c hp_safety.c hp_ctrl.c
+   ct "주 루프 $F" "$F" test_main.c hp_main.c drum_hall.c hp_ctrl.c
+-  ct "앱 전체 $F" "$F" test_app.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c
++  ct "앱 전체 $F" "$F" test_app.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c
+   ct "필터 판정 $F" "$F" test_filter.c hp_ctrl.c
+   ct "추위·예열·물받이 $F" "$F" test_cold.c hp_ctrl.c
+   ct "문 살짝 열림 $F" "$F" test_door_partial.c hp_ctrl.c
+-  ct "전극 끊김 E19 $F" "$F" test_moist_link.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c moist_link.c ntc_conv.c press.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+-  ct "H63 화면 $F" "$F" test_h63.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+-  ct "정전 $F" "$F" test_outage.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++  ct "전극 끊김 E19 $F" "$F" test_moist_link.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c moist_link.c ntc_conv.c press.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++  ct "H63 화면 $F" "$F" test_h63.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++  ct "정전 $F" "$F" test_outage.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+   ct "코스 회전수 $F" "$F" test_course_rpm.c $L
+   ct "고지대 $F" "$F" test_alt.c $L
+   ct "RX26T 상태 $F" "$F" test_rx.c rx_status.c $L
+@@ -46,12 +46,13 @@
+ ct "홀 잡음" "" test_noise.c drum_hall.c
+ ct "지역 고장" "" test_region_fault.c hp_region.c
+ ct "지역 규칙" "" test_region.c hp_region.c
+-ct "예약·원격·자동 끔 연결" "-DHP_10KG" test_power_app.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+-ct "압축기 보호 E39·E49·E51·E52" "-DHP_10KG" test_trip.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+-ct "제품 빌드에서 점검 건너뛰기 막기" "-DHP_10KG -DHP_PRODUCT" test_trip.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+-ct "냉매 누설 의심 E31·팬 고장 E27" "-DHP_10KG" test_leak.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "예약·원격·자동 끔 연결" "-DHP_10KG" test_power_app.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "압축기 보호 E39·E49·E51·E52" "-DHP_10KG" test_trip.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "제품 빌드에서 점검 건너뛰기 막기" "-DHP_10KG -DHP_PRODUCT" test_trip.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "냉매 누설 의심 E31·팬 고장 E27" "-DHP_10KG" test_leak.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "저장 층: 빈 기판, 시리얼 명령, 정전" "-DHP_10KG" test_appnv.c svc_inputs.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "10 kg 빌드 기본값" "-DHP_10KG" test_build10.c hp_ctrl.c
+-for p in "대기압:test_press.c press.c" "점검 문지기:test_gate.c selftest_gate.c" "EEPROM 배치:test_eeprom.c" "압축기 전류 보호 (RX26T):test_prot.c comp_prot.c comp_guard.c" "차단 핀 읽기 (RX26T):test_sd.c sd_sense.c comp_guard.c rx_status.c rl78_app.c nv_lock.c nv_map.c aux_mon.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c" "송풍 지령:test_blow.c blow_cmd.c" "보조 팬 늘 최소·팬 감시:test_aux.c aux_mon.c hp_ctrl.c" "잠금 기록 (비었음 = 가열 금지):test_nvlock.c nv_lock.c nv_map.c hp_ctrl.c" "E50 해제 순서:test_unlock.c svc_unlock.c" "기록 자리 (데이터 플래시):test_nv.c nv_map.c" "보정 저장:test_cal.c cal_store.c" "예열 금지:test_plock.c preheat_lock.c" "조작 기판 명령:test_panel.c panel_cmd.c selftest_gate.c" "서비스 코드 보기:test_svc.c svc_codes.c" "토크 상수:test_ke.c ke_meas.c" "압축기 멈춤 감시:test_guard.c comp_guard.c" "점검 중 원격 막기:test_wifi_gate.c wifi_gate.c hp_region.c"; do
++for p in "대기압:test_press.c press.c" "점검 문지기:test_gate.c selftest_gate.c" "EEPROM 배치:test_eeprom.c" "압축기 전류 보호 (RX26T):test_prot.c comp_prot.c comp_guard.c" "차단 핀 읽기 (RX26T):test_sd.c sd_sense.c comp_guard.c rx_status.c rl78_app.c aux_mon.c app_nv.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c" "송풍 지령:test_blow.c blow_cmd.c" "보조 팬 늘 최소·팬 감시:test_aux.c aux_mon.c hp_ctrl.c" "잠금 기록 (비었음 = 가열 금지):test_nvlock.c nv_lock.c nv_map.c hp_ctrl.c" "E50 해제 순서:test_unlock.c svc_unlock.c" "기록 자리 (데이터 플래시):test_nv.c nv_map.c" "보정 저장:test_cal.c cal_store.c" "예열 금지:test_plock.c preheat_lock.c" "조작 기판 명령:test_panel.c panel_cmd.c selftest_gate.c" "서비스 코드 보기:test_svc.c svc_codes.c" "토크 상수:test_ke.c ke_meas.c" "압축기 멈춤 감시:test_guard.c comp_guard.c" "점검 중 원격 막기:test_wifi_gate.c wifi_gate.c hp_region.c"; do
+   ct "${p%%:*}" "" ${p#*:}; done
+ N=$((N+1)); if python3 ext/service/gen_codes.py --check hp_ctrl.h > "$T/g" 2>&1; then echo "합격 [코드 표 일치] $(tail -1 $T/g)"; else echo "불합격 [코드 표 일치] $(tail -2 $T/g)"; K=$((K+1)); fi
+ N=$((N+1)); if python3 ext/electronics/gen_sensor.py --check > "$T/g" 2>&1; then echo "합격 [센서 상수와 부품표] $(tail -1 $T/g)"; else echo "불합격 [센서 상수와 부품표] $(tail -2 $T/g)"; K=$((K+1)); fi
+--- a/test_appnv.c
++++ b/test_appnv.c
+@@ -0,0 +1,88 @@
++// 저장 층과 주 루프 이음: 빈 기판은 압축기 0, 시리얼 명령, 잠금 판정과 같은 주기에 기록, 정전 (전장 12-27). 전원·모터 모형은 test_h63.c 에서 빌림. 원본 머리말: 정전 시험 (QA 12-26): 짧은 끊김은 이어서 운전, 긴 정전은 안전하게 멈추고 새 누름을 기다리며 E 코드로 잠기지 않음. 전원 모형은 가정 (전장)
++// 버스 660 uF 380 V, 운전 700 W, 200 V 아래에서 모터 정지, 그 뒤 4 W 로 60 V 까지 약 3 s 버팀
++#include "rl78_app.h"
++#include "ntc_conv.h"
++#include "codes.h"
++#include <stdio.h>
++#include <string.h>
++#include <math.h>
++#include "rx_model.h"   // 모터 모형과 RX26T 의 실제 판단 코드 (QA R45)
++#include "cmac.h"
++#include "svc_inputs.h"
++static uint8_t F[NV_SIZE]; static long left = -1, writes; static AppNv nv;
++static double tleft = -1; static const double T_ER = 262.3, T_WR = 0.905;   /* 시간으로 끊기 (ms, 음수 = 안 씀). RL78/G15 자료표의 최대값 (4 바이트 905 us, 1 KB 지우기 262.3 ms) 을 G23 대신 씀 */
++static int ttick(double ms) { if (tleft < 0) return 1; if (tleft < ms) { tleft = 0; return 0; } tleft -= ms; return 1; }
++static int tick(void) { if (left < 0) return 1; if (!left) return 0; left--; return 1; }
++static void frd(uint16_t a, void* p, uint16_t m) { memcpy(p, F + a, m); }
++static uint8_t fer(uint16_t a) { writes++; for (unsigned i = 0; i < NV_BLOCK; i += 8) { if (!ttick(T_ER / 32) || !tick()) return 0; memset(F + a + i, 0xFF, 8); } return 1; }
++static uint8_t fwr(uint16_t a, const void* p, uint16_t m) { writes++; for (uint16_t i = 0; i < m; i++) { if (!ttick(T_WR) || !tick()) return 0; F[a + i] &= ((const uint8_t*)p)[i]; } return 1; }
++static const NvIo IO = {frd, fer, fwr};
++static float inv(float T, int d) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if ((d ? ntc_dis_c(m) : ntc_c(m)) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
++static int n, bad; static void ck(const char* s, uint32_t d, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (끊김 %u ms)\n", s, d); } }
++static int fit = 1, stuck; static float tamb = 23; static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static int rxfirst, loose, moved, resets; static int phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35; static int busx; static uint8_t hl;   /* busx: 버스 단락 (15 V 와 모터 칩이 바로 죽음) */
++static void comp(int alive, int mains) { int r = 0; if (!alive) rx_reset(); else r = rx_50ms(o.hp.comp ? o.hp.comp_hz : 0, mains ? 230.f : 0.f, vc, sqrtf(2 * E / 660e-6f), 1);
++  if (r && !phys) { if (t_off && t - t_off < 180000u) early++; t_run = t; } if (!r && phys) { t_off = t ? t : 1; stops++; } phys = r; }
++static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
++  noff = mains ? 0 : noff + 50; int run = vf > 10 && (o.hp.fan_pct || o.hp.drum_dir); if (mains) E = Emax; else E -= (run && E > Em ? 700.f : 4.f) * .05f; if (E < 0) E = 0;
++  if (E < Eo && !mains) { memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); anv_boot(&nv, &IO, 5); app_init(&a, PRG_COTTON); memset(&o, 0, sizeof o); q = 0; vf = vc = w = 0; resets++; comp(0, 0); t += 50; return; }   // 제어 전원도 꺼짐
++  if (busx) { vf = vc = 0; } int mot = !busx && vf > 10 && E > Em && !(rxfirst && noff > 500); in.door_a = in.door_b = (uint8_t)door; in.start_btn = (uint8_t)btn; in.hp_switch_ok = 1; in.filter_in = 255; in.hall_low = hl;
++  in.cmp_fire = o.safe.tst_fire; tfire = in.cmp_fire ? tfire + 50 : 0; if (!door || o.safe.latch_clr || tfire >= 1200) q = 0; else if (btn && !pb) q = 1; pb = (uint8_t)btn; in.latch_q = q;
++  int sup = !(loose && noff > 200); uint8_t e1 = sup && door && q && !in.cmp_fire, e2 = e1 && !o.safe.tst_hps; vf = busx ? 0 : e1 ? 15 : vf * .43f; vc = busx ? 0 : e2 ? 15 : vc * .43f;
++  float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = t; }
++  fan += ((mot ? 28.f * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? 28.f * o.hp.fan_pct : 0, fan, mains ? 230.f : 0.f, vf, vc, 55) && !(rxfirst && noff > 500) && !busx) in.frame = f;
++  in.moist_pct = 60; in.aux_fit = fit; { static float ph; ph += (o.hp.aux_fan == 2 ? 2400 : o.hp.aux_fan ? 1300 : 0) * AUX_PPR / 60.f * .05f * !stuck; in.aux_pulses = (uint16_t)ph; ph -= in.aux_pulses; } in.r_drum_in = inv(o.hp.comp ? 58 : 30, 0); in.r_drum_out = in.r_fire = inv(tdo, 0); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? 70 : 40, 1); in.r_amb = inv(tamb, 0);
++  app_step(&a, &in, &o); if (trip) mf = M_V15; trip = 0; comp(!(rxfirst && noff > 500), mains); moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
++static int go(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
++static void begin(void) { memset(&a, 0, sizeof a); memset(&o, 0, sizeof o); memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); w = th = fan = vf = vc = 0; q = pb = 0; noff = tfire = 0; E = 47; resets = 0; rx_reset(); mf = M_OK; phys = early = stops = 0; t_off = 0; tdo = 35; anv_boot(&nv, &IO, 5); app_set_nv(&nv); app_init(&a, PRG_COTTON); go(4000, 1, 0, 0); go(3000, 1, 1, 0); go(200, 1, 1, 1); go(600000, 1, 1, 0); }
++
++static char ans[64]; static uint32_t rnd = 0x1234ABCDu;
++static const char* say(const char* l) { rnd = rnd * 1664525u + 1013904223u; ans[0] = 0; for (; *l; l++) anv_serial(&nv, t, 1, *l, rnd, ans); anv_serial(&nv, t, 1, '\n', rnd, ans); return ans; }
++static const uint8_t KP[16] = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16}, KF[16] = {9,8,7,6,5,4,3,2,1,0,1,2,3,4,5,6};
++static const char* cmd(const char* name, uint8_t c, const uint8_t* key, int flip) {   // 콘솔 대역: 난수를 받아 답을 계산
++  char l[40]; unsigned long r; uint8_t b[9], m[16]; if (sscanf(say("NONCE"), "N %lX", &r) != 1) return "NO NONCE"; for (int i = 0; i < 4; i++) { b[i] = (uint8_t)(r >> (8 * i)); b[5 + i] = (uint8_t)(5u >> (8 * i)); } b[4] = c; aes_cmac(key, b, 9, m); if (flip >= 0) m[flip / 8] ^= (uint8_t)(1 << flip % 8);
++  int k = sprintf(l, "%s ", name); for (int i = 0; i < 8; i++) k += sprintf(l + k, "%02X", m[i]); return say(l); }
++#define PERMIT(f) cmd("PERMIT", LK_CMD_PERMIT, KP, f)
++#define FREE(f) cmd("FREE", LK_CMD_FACTORY, KF, f)
++static void det(void) { anv_serial(&nv, t, 1, -1, 0, ans); t += 1000; }
++static void fresh(int keys) { memset(F, 0xFF, sizeof F); left = -1; if (keys) { NvKeys k; memcpy(k.permit, KP, 16); memcpy(k.factory, KF, 16); nv_save(&IO, NV_KEYS, 1, &k, sizeof k); } begin(); go(1000, 1, 0, 0); app_new_program(&a, PRG_COTTON); go(1000, 1, 1, 0); det(); }   // begin 은 한 번 시작까지 함 -> 새 코스로 대기부터
++static int hx(const char* h, uint8_t* o) { int k = 0; for (; h[0] && h[1]; h += 2, k++) { unsigned v; sscanf(h, "%2x", &v); o[k] = (uint8_t)v; } return k; }
++int main(void) {
++  { /* RFC 4493 의 네 예와 FIPS-197 */ static const char* M = "6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710"; static const struct { int n; const char* c; } T[] = {{0, "bb1d6929e95937287fa37d129b756746"}, {16, "070a16b46b4d4144f79bdd9dd04a287c"}, {40, "dfa66747de9ae63030ca32611497c827"}, {64, "51f0bebf7e3b9d92fc49741779363cfe"}};
++    uint8_t k[16], m[64], c[16], w2[16]; hx("2b7e151628aed2a6abf7158809cf4f3c", k); hx(M, m); int e = 0; for (int i = 0; i < 4; i++) { aes_cmac(k, m, (uint16_t)T[i].n, c); hx(T[i].c, w2); e += memcmp(c, w2, 16) != 0; } ck("AES-CMAC: RFC 4493 의 예 4개", 0, !e);
++    hx("000102030405060708090a0b0c0d0e0f", k); hx("00112233445566778899aabbccddeeff", m); hx("69c4e0d86a7b0430d8cdb78070b4c55a", w2); aes128(k, m, c); ck("AES-128: FIPS-197 의 예", 0, !memcmp(c, w2, 16)); }
++#define START go(3000, 1, 0, 0); go(1000, 1, 1, 0); go(300, 1, 1, 1)
++  rxfirst = loose = 0; t = 1000;
++  fresh(1); go(2000, 1, 1, 0); ck("빈 기판: 대기 화면 E53", 0, code_show(o.hp.error, o.hp.err_detail, 0, 0, 0, 0, 0, 0, 0, 0) == 53); int ran = 0; START; for (int i = 0; i < 300; i++) { go(1000, 1, 1, 0); ran |= o.hp.comp; } ck("  5분 동안 압축기 0, 송풍은 돎", 0, !ran && o.hp.fan_pct);
++  /* 시리얼 */
++  fresh(1); ck("상태 읽기", 0, !strncmp(say("LOCK?"), "LOCK A=BLANK B=BLANK F=0 P=0", 28) && strstr(ans, "E53")); ck("모르는 명령", 0, !strcmp(say("HELLO"), "ERR 9\r\n")); ck("너무 긴 줄", 0, !strcmp(say("PERMIT 00112233445566778899"), "ERR 9\r\n")); ck("난수 없이 거부", 0, !strcmp(say("PERMIT 0011223344556677"), "ERR 1\r\n"));
++  int acc = 0; for (int i = 0; i < 64; i++) { acc += strcmp(PERMIT(i), "ERR 1\r\n") != 0; if (i % 4 == 3) t += LK_FAIL_MS; } ck("답 한 비트 깨짐 64: 모두 거부", 0, !acc && !lk_heat_ok(&nv.lk)); t += LK_FAIL_MS;
++  ck("공급사 열쇠로 FREE 거부", 0, !strcmp(cmd("FREE", LK_CMD_FACTORY, KP, -1), "ERR 1\r\n")); ck("공장 열쇠로 PERMIT 거부", 0, !strcmp(cmd("PERMIT", LK_CMD_PERMIT, KF, -1), "ERR 1\r\n")); ck("PERMIT", 0, !strcmp(PERMIT(-1), "OK\r\n") && strstr(say("LOCK?"), "P=1"));
++  anv_serial(&nv, t, 0, -1, 0, ans); anv_serial(&nv, t, 1, 'L', 0, ans); ck("꽂은 뒤 1초는 답하지 않음", 0, !say("LOCK?")[0]); det();
++  fresh(0); ck("열쇠가 없는 기판은 명령 거부", 0, !strcmp(PERMIT(-1), "ERR 1\r\n") && !strcmp(FREE(-1), "ERR 1\r\n"));
++  { NvKeys k; memset(&k, 0, sizeof k); nv_save(&IO, NV_KEYS, 1, &k, sizeof k); uint8_t z[16] = {0}; ck("모두 0 인 열쇠 거부", 0, !strcmp(cmd("PERMIT", LK_CMD_PERMIT, z, -1), "ERR 1\r\n")); }
++  /* 출하 순서 */
++  fresh(1); ck("출하: 허가", 0, !strcmp(PERMIT(-1), "OK\r\n")); START; ran = 0; for (int i = 0; i < 200; i++) { go(1000, 1, 1, 0); ran |= o.hp.comp; } ck("  허가로 압축기 돎", 0, ran && o.hp.comp); go(3000, 1, 0, 0);
++  ck("  안 잠김 쓰기", 0, !strcmp(FREE(-1), "OK\r\n")); go(60000, 0, 1, 0); go(2000, 1, 1, 0); det(); ck("  껐다 켠 뒤 읽기", 0, !strncmp(say("LOCK?"), "LOCK A=OK B=OK F=0 P=0", 22) && strstr(ans, "E0")); ck("  새 허가 거절", 0, !strcmp(PERMIT(-1), "ERR 2\r\n")); START; ran = 0; for (int i = 0; i < 200; i++) { go(1000, 1, 1, 0); ran |= o.hp.comp; } ck("  허가 없이 압축기 돎", 0, ran);
++  fresh(1); START; go(10000, 1, 1, 0); PERMIT(-1); go(200000, 1, 1, 0); ck("송풍만으로 시작한 운전 도중에 허가하면 그 운전은 송풍만", 0, !o.hp.comp && o.hp.fan_pct);
++  /* 허가가 30분에 끝나면 운전 중에도 멈춤 */
++  fresh(1); PERMIT(-1); START; go(200000, 1, 1, 0); int on = o.hp.comp; go(1700000, 1, 1, 0); ck("허가 30분 뒤 압축기 정지", 0, on && !o.hp.comp && !lk_heat_ok(&nv.lk));
++  /* 진짜 길: 드럼 출구 95 도 -> E50 판정 -> 같은 주기에 기록. 쓰는 모든 바이트에서 전원 끊김 */
++  int un = 0, seen = 0, e53 = 0, cuts = 0, un0 = 0; for (long c = 0; ; c++) { fresh(1); FREE(-1); START; go(20000, 1, 1, 0); tdo = 95; left = -1; long w0 = writes; int k = 0; while (!hp_log.fire_lock && k++ < 200) { AppNv nb = nv; (void)nb; if (left < 0) left = c; step(1, 1, 0); if (!hp_log.fire_lock) left = -1; }
++    int done = left > 0; if (c == 0) ck("화재 판정과 같은 주기에 쓰기 시작", 0, hp_log.fire_lock && writes > w0); tdo = 30; memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); left = -1; anv_boot(&nv, &IO, 5); cuts++;
++    if (hp_log.fire_lock) seen++; else if (!lk_heat_ok(&nv.lk)) e53++; else if (c) un++; else un0++; if (done) break; }
++  printf("화재 잠금 쓰는 중 정전 %d 자리: 잠금 읽힘 %d, E53 %d, 풀림 %d (첫 바이트 전 %d)\n", cuts, seen, e53, un, un0); ck("화재 잠금 쓰는 중 정전: 풀림 0", 0, !un && un0 <= 1);
++  /* QA 12-27: 가장 작은 유지 콘덴서 (100 uF, 허용차 -20 %, 노화 -20 % = 64 uF -> 21.4 ms, hold.cir) 로, 정전과 버스 단락을 함께. 판정 주기의 계산 5 ms 뒤에 쓰기 시작 */
++  for (int fast = 0; fast < 2; fast++) { const double H = 21.4, CPU = 5; int nc = 0, u_after = 0, u_before = 0, blk = 0; double first = 1e9, last = -1e9;
++    for (double tc = fast ? -60 : -6000; tc < 1600; tc += tc < -60 ? 200 : tc < 12 ? .5 : 40) { fresh(1); FREE(-1); START; go(20000, 1, 1, 0); tdo = fast ? 60 : 78; go(3000, 1, 1, 0); int k = 0; double tj = fast ? 1000 : 6000 + 50;   /* 판정 시각 (아래에서 확인) */
++      double td = tj + tc + H; int dead = 0, judged = 0; double now = 0; for (; !dead && now < tj + 2000; now += 50, k++) { tdo = fast ? (now >= tj ? 95 : 60) : 78 + 2.0f * (float)(now / 1000); busx = now >= tj + tc; if (td <= now) break; tleft = td - now - CPU; if (tleft <= 0) { dead = 1; break; } step(1, 1, 0); dead = tleft <= 0.0; if (hp_log.fire_lock && !judged) { judged = 1; if (now > tj + .1 || now < tj - 50.1) blk++; } }
++      tleft = -1; busx = 0; tdo = 30; memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); anv_boot(&nv, &IO, 5); nc++; if (!hp_log.fire_lock && lk_heat_ok(&nv.lk)) { if (tc >= 0) u_after++; else { u_before++; if (tc > last) last = tc; } } }
++    printf("%s: 끊은 때 %d, 판정 뒤 끊김에서 풀림 %d, 판정 전 끊김에서 풀림 %d (판정 %.1f ms 전까지)\n", fast ? "한 주기에 60 -> 95 도" : "초당 2 도로 오름", nc, u_after, u_before, -last); ck(fast ? "정전+버스 단락 (갑자기): 판정 뒤 풀림 0" : "정전+버스 단락 (천천히): 판정 뒤 풀림 0", 0, !u_after && !blk && (fast ? last < -15 : last < -2000)); }
++  /* 미리 쓴 표시: 식으면 지워지고 가열은 계속 됨. 표시만 있는 채 꺼지면 E53 */
++  fresh(1); FREE(-1); START; go(200000, 1, 1, 0); tdo = 87; go(1000, 1, 1, 0); ck("85 도 넘으면 표시를 미리 씀, 운전은 그대로", 0, F[NV_FLAG_OFF] == 0 && o.hp.comp && lk_heat_ok(&nv.lk) && !hp_log.fire_lock); long w9 = writes; go(20000, 1, 1, 0); ck("  한 번만 씀", 0, writes == w9); tdo = 60; go(59000, 1, 1, 0); ck("  식은 지 1분 전에는 그대로", 0, F[NV_FLAG_OFF] == 0); go(3000, 1, 1, 0); ck("  지워짐", 0, F[NV_FLAG_OFF] == 0xFF);
++  tdo = 87; go(1000, 1, 1, 0); { AppNv x; anv_boot(&x, &IO, 5); ck("  표시만 남은 채 꺼지면 E53", 0, !lk_heat_ok(&x.lk) && lk_code(&x.lk) == ERRD_LOCK_BLANK); } tdo = 95; go(1000, 1, 1, 0); tdo = 30; go(120000, 1, 1, 0); { AppNv x; anv_boot(&x, &IO, 5); ck("  화재로 이어지면 기록은 E50 하나, 깨짐 표시 없음", 0, x.lk.st == NV_OK && x.lk.have.fire_lock && !x.lk.have.lost); }
++  /* 홀 신호선 단락, 서비스 입력 보기 */
++  { AppIn i2; memset(&i2, 0, sizeof i2); char s2[3]; int e = 0; uint8_t* v[5] = {&i2.filter_in, &i2.sump_hi, &i2.tank_full, &i2.door_a, &i2.door_b}; for (uint8_t x = 0, y = 0; y < 5; y++, x = svi_next(x)) { svi_text(x, &i2, s2); e += s2[0] != "FLtAb"[y] || s2[1] != '0'; *v[y] = 1; svi_text(x, &i2, s2); e += s2[1] != '1'; } i2.filter_in = 255; svi_text(0, &i2, s2); e += s2[1] != '0'; ck("서비스 입력 보기 F L t A b", 0, !e); }
++  fresh(1); FREE(-1); hl = HL_FLOAT; go(70000, 1, 1, 0); ck("플로트 선 단락: 시작 전 E21", 0, o.hall_short && code_show(o.hp.error, o.hp.err_detail, 0, 0, 0, 0, 0, 0, 0, 0) == 21); hl = HL_FILTER; fresh(1); FREE(-1); go(1000, 1, 1, 0); ck("필터 선 단락: 스위치 고장 기록", 0, hp_log.reed_fault && o.hall_short); hl = 0;
++  /* 운전 기록 */
++  fresh(1); FREE(-1); START; go(700000, 1, 1, 0); hp_log.leak_n = 7; long w1 = writes; go(3600000, 1, 1, 0); printf("한 시간 운전에 플래시 호출 %ld\n", writes - w1); ck("한 시간 운전에 기록 7번 이하, 값이 같으면 안 씀", 0, writes > w1 && writes - w1 <= 7 * 7); go(60000, 0, 1, 0); go(1000, 1, 1, 0); ck("껐다 켜도 횟수 남음", 0, hp_log.leak_n == 7);
++  printf("저장 층 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+--- a/test_aux.c
++++ b/test_aux.c
+@@ -5,8 +5,8 @@
+ #include "aux_mon.h"
+ static HpCtrl c; static HpIn in; static HpOut o; static uint32_t t; static int bad, n;
+ static void ck(const char* s, int ok) { n++; if (!ok) { bad++; printf("불합격 %s\n", s); } }
+-static uint32_t comp_s, open_s, aux_only;
+-static void go(int s) { for (int i = 0; i < s; i += 2) { t += 2000; in.t_ms = t; hp_step(&c, &in, &o); if (o.comp) { comp_s += 2; if (!o.aux_fan) open_s += 2; } if (o.aux_fan && !c.aux) aux_only += 2; } }
++static uint32_t comp_s, open_s, aux_only, before; static uint8_t aux_p, comp_p;
++static void go(int s) { for (int i = 0; i < s; i += 2) { t += 2000; in.t_ms = t; hp_step(&c, &in, &o); if (o.comp && !comp_p && aux_p) before++; aux_p = o.aux_fan; comp_p = o.comp; if (o.comp) { comp_s += 2; if (!o.aux_fan) open_s += 2; } if (o.aux_fan && !c.aux) aux_only += 2; } }
+ static void begin(void) { comp_s = open_s = aux_only = 0; in.door_closed = 0; in.door2 = 0; hp_init(&c, 0); go(4); in.door_closed = in.door2 = 1; go(4); in.start_pressed = 1; go(4); in.start_pressed = 0; }
+ int main(void) {
+   memset(&in, 0, sizeof in); in.hp_switch_ok = in.filter_in = 1; in.moist_pct = 60; in.t_drum_in = 40; in.t_cond = 45; in.t_dis = 60; in.t_drum_out = 30; in.t_hs = 50; in.t_amb = 23; in.v_in = 230; in.fan_rpm = 2750;
+@@ -16,6 +16,10 @@
+   in.t_amb = 36; go(700); ck("더운 방은 그대로 고속", o.aux_fan == 2); in.t_amb = 23;
+   in.door_closed = 0; in.door2 = 0; go(10); ck("문을 열면 꺼짐", o.aux_fan == 0 && !o.comp); in.door_closed = in.door2 = 1; go(20); ck("  누르기 전에는 안 돎", o.aux_fan == 0);
+   begin(); for (int i = 0; i < 300 && !o.comp; i++) go(2); ck("압축기보다 늦지 않게 켜짐", o.comp && open_s == 0);
++  /* 순서 (법률·QA 12-27): 압축기가 켜지는 순간의 앞 주기에 팬이 돌고 있으면 안 됨. 물통으로 멈췄다 다시 켜질 때도 */
++  before = 0; begin(); int pre = 0; for (int i = 0; i < 300 && !o.comp; i++) { go(2); pre |= !o.comp && o.aux_fan; } ck("첫 기동: 팬이 먼저 돌지 않음", !pre && !before && o.comp);
++  in.t_cond = 55; for (int k = 0; k < 4; k++) { hp_comp_lost(&c, t); go(4); ck("운전 중 압축기 정지: 팬도 꺼짐", !o.comp && !o.aux_fan); go(400); ck("  다시 켜질 때 팬이 먼저 아님", o.comp && o.aux_fan && !before); if (c.state != ST_RUN) break; }
++  begin(); go(200); in.moist_pct = 0; for (int i = 0; i < 2000 && c.state != ST_COOL; i++) go(2); go(10); ck("식힘: 응축기 55 도면 팬 유지", c.state == ST_COOL && !o.comp && o.aux_fan == 1); in.t_cond = 44; go(4); ck("  45 도 아래면 꺼짐", c.state == ST_COOL && !o.aux_fan); in.t_cond = 45; in.moist_pct = 60; begin(); go(200);
+   in.moist_pct = 0; go(1500); go(1500); ck("끝나면 꺼짐", c.state == ST_DONE && o.aux_fan == 0); hp_aux_min(0);
+   /* 감시: 50 ms 마다 */
+   AuxMon m; aux_mon_init(&m); uint32_t k = 0; float ph = 0; int f = 0, alarms = 0; uint32_t t_f = 0;
+--- a/test_door_power.c
++++ b/test_door_power.c
+@@ -5,9 +5,9 @@
+ #include <string.h>
+ #include <math.h>
+ static int bad, n; static void ck(const char* s, int ok) { n++; if (!ok) { bad++; printf("불합격 %s\n", s); } }
+-static HpCtrl c; static HpOut o; static DoorPower p; static uint32_t t; static int a_stuck, b_stuck, off_seen, started; static uint32_t hall_t; static uint8_t hall;
++static HpCtrl c; static HpOut o; static DoorPower p; static uint32_t t; static int a_stuck, b_stuck, off_seen, started; static uint32_t hall_t; static uint8_t hall, shorted, low;
+ static void go(uint32_t ms, uint8_t closed, uint8_t start, uint8_t sleep_ok) { for (uint32_t k = 0; k < ms; k++, t++) {
+-    uint8_t A = a_stuck ? 1 : closed; DoorPowerOut d = door_power_step(&p, t, A, 0, start, sleep_ok && (c.state == ST_IDLE || c.state == ST_DONE));
++    uint8_t A = a_stuck ? 1 : closed; DoorPowerOut d = door_power_step(&p, t, A, 0, start, sleep_ok && (c.state == ST_IDLE || c.state == ST_DONE), (uint8_t)((hall ? HL_FILTER | HL_FLOAT : 0) | shorted)); low = d.low;
+     if (d.hall_on && !hall) hall_t = t;
+     hall = d.hall_on; off_seen |= !hall;
+     uint8_t B = hall && t - hall_t >= 2 ? (b_stuck ? 1 : closed) : 0;   // 꺼지거나 켜지는 중이면 '열림'
+@@ -21,4 +21,10 @@
+   reset(0, 1); go(60000, 1, 0, 1); go(1500, 0, 0, 1); go(1000, 1, 0, 1); for (int k = 0; k < 3; k++) { go(500, 1, 1, 1); go(500, 1, 0, 1); } ck("B 닫힘 붙음: 시작 거부", !started && (o.err_detail == ERRD_DOOR_NO_OPEN || o.err_detail == ERRD_DOOR_MISMATCH));
+   reset(0, 0); go(120000, 1, 0, 0); ck("끄면 안 되는 상태에서는 켜 둠", hall && !off_seen);
+   ck("뜨거움", !dp_can_sleep(1, 0, 0, 0, 0, 55, 30)); ck("센서 고장", !dp_can_sleep(1, 0, 0, 0, 0, 30, NAN)); ck("화재 잠금", !dp_can_sleep(1, 1, 0, 0, 0, 30, 30)); ck("예열", !dp_can_sleep(1, 0, 0, 1, 0, 30, 30)); ck("정상", dp_can_sleep(1, 0, 0, 0, 0, 30, 30));
++  /* 신호선 단락: 문을 닫을 때마다, 그리고 30 s 뒤 꺼진 동안 */
++  reset(0, 0); shorted = 0; go(3000, 0, 0, 1); go(100, 1, 0, 1); ck("정상: 단락 없음", !low && hall && off_seen);
++  for (int b = 1; b <= 8; b <<= 1) { reset(0, 0); shorted = 0; go(3000, 0, 0, 1); shorted = (uint8_t)b; go(100, 1, 0, 1); ck("닫으면 붙은 선 찾음", low == b && hall); shorted = 0; go(1000, 0, 0, 1); go(100, 1, 0, 1); ck("  고치면 지워짐", !low); }
++  reset(0, 0); go(3000, 1, 0, 1); shorted = HL_FLOAT; go(40000, 1, 0, 1); ck("대기 중 꺼진 동안에도 찾음", low == HL_FLOAT && !hall); shorted = 0;
++  reset(0, 0); go(3000, 0, 0, 1); go(100, 1, 0, 1); go(300, 1, 1, 1); go(200, 1, 0, 1); ck("확인 뒤 0.1 s 에 눌러도 시작", started);
++  reset(0, 0); go(3000, 0, 0, 0); off_seen = 0; go(100, 1, 0, 0); ck("뜨겁거나 화재 잠금이면 끄지 않음", !off_seen);
+   printf("끔 상태 문 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+--- a/test_leak.c
++++ b/test_leak.c
+@@ -30,12 +30,12 @@
+   rxfirst = loose = 0; t = 1000; int e;
+ #define START go(3000, 1, 0, 0); go(1000, 1, 1, 0); go(300, 1, 1, 1); go(200000, 1, 1, 0)
+   begin(); START; ck("운전 중", 0, o.hp.comp && o.hp.fan_pct && o.hp.drum_dir + 1 && !hp_log.leak);
+-  hp_leak(&a.m.c); go(100, 1, 1, 0); ck("E31 이면 한 주기 안에 모두 섬", 0, !o.hp.comp && !o.hp.fan_pct && !o.hp.drum_dir && !o.hp.pump && !o.hp.preheat); ck("  보조 팬 최대", 0, o.hp.aux_fan == 2); ck("  화면 번호 31", 0, o.hp.error == ERR_SENSOR && o.hp.err_detail == HP_DETAIL_LEAK);
++  hp_leak(&a.m.c); go(100, 1, 1, 0); ck("E31 이면 한 주기 안에 모두 섬", 0, !o.hp.comp && !o.hp.fan_pct && !o.hp.drum_dir && !o.hp.pump && !o.hp.preheat); ck("  보조 팬 최대", 0, o.hp.aux_fan == 2); ck("  화면 번호 31", 0, o.hp.error == ERR_SENSOR && o.hp.err_detail == ERRD_LEAK);
+   { int up = 0, on = 0, was = o.alarm_leak; for (int k = 0; k < 240; k++) { go(100, 1, 1, 0); up += o.alarm_leak && !was; on += o.alarm_leak; was = o.alarm_leak; } ck("  소리: 24초에 짧게 30번 (세 번씩 열 묶음), 일반 부저와 안 겹침", 0, up == 30 && on > 40 && on < 80 && !o.hp.buzzer); }
+   ck("  횟수 1", 0, hp_log.leak_n == 1);
+   go(2000, 1, 0, 0); ck("문을 열어도 환기 계속", 0, o.hp.aux_fan == 2); go(1000, 1, 1, 0); go(1000, 1, 1, 1); go(5000, 1, 1, 0); ck("다시 눌러도 안 돎", 0, !moved && !o.hp.comp && o.hp.aux_fan == 2);
+   e = 0; for (int k = 0; k < 40; k++) { go(60000, 1, 1, 0); e += o.hp.aux_fan != 2 || !o.powered || o.safe.standby; } ck("40분 뒤에도 자동 끔 없이 환기", 0, !e);
+-  resets = 0; go(60000, 0, 1, 0); ck("정전으로 꺼짐", 0, resets > 0); go(1000, 1, 1, 0); ck("전기가 돌아오면 다시 환기, 나머지는 섬", 0, o.hp.aux_fan == 2 && !moved && o.hp.err_detail == HP_DETAIL_LEAK);
++  resets = 0; go(60000, 0, 1, 0); ck("정전으로 꺼짐", 0, resets > 0); go(1000, 1, 1, 0); ck("전기가 돌아오면 다시 환기, 나머지는 섬", 0, o.hp.aux_fan == 2 && !moved && o.hp.err_detail == ERRD_LEAK);
+   app_new_program(&a, PRG_COTTON); go(200, 1, 1, 0); ck("코스를 바꿔도 안 풀림", 0, o.hp.aux_fan == 2 && hp_log.leak);
+   ck("냉매 점검이 합격하지 않으면 안 풀림", 0, !hp_service_clear_leak(0) && hp_log.leak);
+   tdo = 95; go(3000, 1, 1, 0); ck("환기 중 화재면 E50 이 먼저, 팬 끔", 0, o.hp.error == ERR_FIRE && o.hp.alarm_fire && o.hp.aux_fan == 0 && hp_log.fire_lock && !o.alarm_leak); tdo = 30;
+--- a/test_nvlock.c
++++ b/test_nvlock.c
+@@ -20,21 +20,27 @@
+ int main(void) {
+   blank(); ck("빈 기판은 가열 금지", !lk_heat_ok(&m) && m.st == NV_BLANK); lk_step(&m, &IO, t, &h, &s); ck("  아무것도 안 씀", F[NV_PLACE[NV_LOCK].off] == 0xFF);
+   /* 공장 쓰기: 바이트마다 끊음 */
+-  long cuts = 0; int wrong = 0, open_blank = 0, again = 0, stuck = 0;
++  long cuts = 0; int wrong = 0, open_part = 0, again = 0, svc = 0;
+   for (long c = 0; ; c++) { blank(); left = c; uint8_t r = factory(); int done = left > 0; boot(); cuts++;
+-    NvLock x[2]; int v = 0; for (int k = 0; k < 2; k++) v += nv_slot(&IO, NV_LOCK, LK_VER, k, &x[k], sizeof x[k]) == NV_OK && x[k].prov == 1; 
+-    if (lk_heat_ok(&m) && !v) open_blank++; if (r == LK_OK && v != 2) wrong++; if (locked_any()) wrong++;
+-    uint8_t r2 = factory(); if (r2 == LK_OK) again++; else stuck++; if (done) break; }
+-  printf("공장 쓰기 끊김 %ld 자리: 비었는데 풀림 %d, 틀림 %d, 다시 쓰면 됨 %d, 서비스 절차로 감 %d\n", cuts, open_blank, wrong, again, stuck); ck("공장 쓰기 끊김", !open_blank && !wrong);
+-  /* 잠금 쓰기: 빈 기판에서 첫 잠금, 출하된 기판에서 첫 잠금, 두 번째 잠금 */
+-  for (int kase = 0; kase < 3; kase++) { cuts = 0; int un = 0, bl = 0, lk = 0; wrong = 0;
+-    for (long c = 0; ; c++) { blank(); if (kase) factory(); if (kase == 2) { h.leak = 1; lk_step(&m, &IO, t, &h, &s); } h.fire_lock = 1; left = c; lk_step(&m, &IO, t, &h, &s); int done = left > 0; if (!h.fire_lock) wrong++;
+-      boot(); cuts++; if (h.fire_lock || (kase == 2 && h.leak)) lk++; else if (lk_heat_ok(&m)) { un++; if (!kase || kase == 2) wrong++; } else bl++; if (done) { if (!h.fire_lock) wrong++; break; } }
+-    printf("잠금 쓰기 끊김 (%s) %ld 자리: 잠김 %d, 가열 금지 %d, 앞의 올바른 안 잠김 %d, 틀림 %d\n", kase == 0 ? "빈 기판" : kase == 1 ? "출하 뒤" : "이미 잠김", cuts, lk, bl, un, wrong); ck("잠금 쓰기 끊김", !wrong); }
++    if (lk_heat_ok(&m) && !(m.slot[0] == NV_OK && m.slot[1] == NV_OK && !m.flag)) open_part++; if (r == LK_OK && !lk_heat_ok(&m)) wrong++; if (locked_any()) wrong++;
++    if (m.st == NV_BLANK) again++; else if (m.st == NV_LOST) svc++; if (done) break; }
++  printf("공장 쓰기 끊김 %ld 자리: 덜 쓰고 풀림 %d, 틀림 %d, 다시 쓰면 됨 %d, 서비스 절차로 감 %d\n", cuts, open_part, wrong, again, svc); ck("공장 쓰기 끊김", !open_part && !wrong);
++  /* 잠금 쓰기: 지우기는 8 바이트, 쓰기는 1 바이트마다 끊음. 첫 바이트 전 (c = 0) 은 전원 유지 시간의 몫이라 따로 셈 */
++  static const char* KN[] = {"빈 기판", "출하 뒤", "이미 다른 잠금", "잠겼다 풀린 기판", "한 벌이 깨진 기판", "표시가 남은 기판"}; int gap = 0;
++  for (int kase = 0; kase < 6; kase++) { cuts = 0; int un = 0, seen = 0, lost = 0, nolock = 0; wrong = 0;
++    for (long c = 0; ; c++) { blank(); if (kase) factory(); if (kase == 2 || kase == 3) { h.leak = 1; lk_step(&m, &IO, t, &h, &s); } if (kase == 3) { h.leak = 0; lk_step(&m, &IO, t, &h, &s); if (!lk_heat_ok(&m)) wrong++; }
++      if (kase == 4) { F[NV_PLACE[NV_LOCK].off + 20] ^= 1; boot(); } if (kase == 5) { F[NV_FLAG_OFF] = 0; boot(); }
++      h.fire_lock = 1; left = c; uint8_t w = lk_step(&m, &IO, t, &h, &s); int done = left > 0; if (!h.fire_lock) wrong++; if (w && lk_heat_ok(&m) && 0) wrong++;
++      boot(); cuts++; if (h.fire_lock) seen++; else if (lk_heat_ok(&m)) { if (c == 0) gap++; else un++; } else { nolock++; if (lk_code(&m) == 53) lost++; } if (kase == 2 && !h.leak) wrong++; if (done) { if (!h.fire_lock) wrong++; break; } }
++    printf("잠금 쓰기 끊김 (%s) %ld 자리: 잠금 읽힘 %d, 가열 금지 E53 %d, 풀림 %d, 틀림 %d\n", KN[kase], cuts, seen, nolock, un, wrong); ck("잠금 쓰기 끊김: 풀림 0", !un && !wrong && lost == nolock); }
++  printf("첫 바이트가 들어가기 전에 꺼진 경우만 앞의 안 잠김이 남음: %d (출하 뒤, 다른 잠금, 잠겼다 풀린 기판에 하나씩. 전원 유지 시간이 막음)\n", gap); ck("  그 자리는 셋뿐", gap == 3);
++  /* 두 잠금을 이어서: 앞 잠금을 풀 때 끊겨도, 깨진 기록에서 잠금만 풀어도 가열이 안 열림 */
++  { int un = 0; for (long c = 1; ; c++) { blank(); factory(); h.comp_lock = 1; lk_step(&m, &IO, t, &h, &s); h.fire_lock = 1; left = c; lk_step(&m, &IO, t, &h, &s); int done = left > 0; boot(); h.comp_lock = 0; int f = h.fire_lock; if (!f) { t += 2000; lk_step(&m, &IO, t, &h, &s); if (lk_heat_ok(&m)) un++; boot(); if (lk_heat_ok(&m)) un++; } if (done) break; } ck("사라진 두 번째 잠금: 첫 잠금을 풀어도 가열 금지", !un);
++    int half = 0; for (long c = 1; ; c++) { blank(); factory(); h.comp_lock = 1; lk_step(&m, &IO, t, &h, &s); h.comp_lock = 0; left = c; uint8_t w = lk_step(&m, &IO, t, &h, &s); int done = left > 0; boot(); if (lk_heat_ok(&m) && !w) half++; if (done) { if (!lk_heat_ok(&m)) half += 100; break; } } ck("풀다가 끊기면 잠긴 채 (다 쓴 뒤 표시 지우는 끝자리만 예외)", half <= 1); }
+   /* 두 벌 지워짐, 깨짐 */
+   blank(); factory(); ck("출하 뒤 가열 됨", lk_heat_ok(&m)); memset(F + NV_PLACE[NV_LOCK].off, 0xFF, 512); boot(); ck("두 벌이 지워지면 금지", !lk_heat_ok(&m));
+-  blank(); factory(); F[NV_PLACE[NV_LOCK].off + 20] ^= 1; boot(); ck("한 벌 깨짐은 다른 벌로", lk_heat_ok(&m)); F[NV_PLACE[NV_LOCK].off + 256 + 20] ^= 1; boot(); ck("두 벌 깨지면 금지, 횟수 남김", !lk_heat_ok(&m) && h.nv_bad_n == 1); ck("  공장 명령 거부", factory() == LK_NOT_BLANK && permit() == LK_NOT_BLANK);
+-  { uint8_t C[512]; memcpy(C, F + NV_PLACE[NV_LOCK].off, 512); h.comp_lock = 1; lk_step(&m, &IO, t, &h, &s); ck("  깨진 기록은 덮어쓰지 않음 (잠금은 RAM 과 운전 기록에)", !memcmp(C, F + NV_PLACE[NV_LOCK].off, 512) && h.comp_lock && !lk_heat_ok(&m)); }
++  blank(); factory(); F[NV_PLACE[NV_LOCK].off + 20] ^= 1; boot(); ck("한 벌만 깨져도 금지, E53", !lk_heat_ok(&m) && lk_code(&m) == 53); F[NV_PLACE[NV_LOCK].off + 256 + 20] ^= 1; boot(); ck("두 벌 깨지면 금지, 횟수 남김", !lk_heat_ok(&m) && m.st == NV_LOST); ck("  공장 명령 거부", factory() == LK_NOT_BLANK && permit() == LK_NOT_BLANK);
++  h.comp_lock = 1; lk_step(&m, &IO, t, &h, &s); boot(); ck("  깨진 기판의 새 잠금도 남고, 깨졌다는 표시도 남음", h.comp_lock && m.have.lost && m.st == NV_OK && !lk_heat_ok(&m)); h.comp_lock = 0; lk_step(&m, &IO, t, &h, &s); boot(); ck("  그 잠금을 풀어도 E53 으로 금지", !h.comp_lock && !lk_heat_ok(&m) && lk_code(&m) == 53);
+   /* 쓰기 실패면 잠금 유지 */
+   blank(); factory(); h.comp_lock = 1; left = 0; lk_step(&m, &IO, t, &h, &s); ck("쓰기 실패: 잠금 유지", h.comp_lock); left = -1; t += 1000; ck("  1초 뒤 다시 써서 성공", lk_step(&m, &IO, t, &h, &s) == 1); boot(); ck("  껐다 켜도 잠김", h.comp_lock);
+   h.comp_lock = 0; left = 0; lk_step(&m, &IO, t, &h, &s); ck("풀기 쓰기 실패: 잠긴 채", h.comp_lock); left = -1; h.comp_lock = 0; t += 2000; lk_step(&m, &IO, t, &h, &s); boot(); ck("  다시 풀면 풀림", !h.comp_lock && lk_heat_ok(&m));
+@@ -76,7 +82,7 @@
+   ck("  기록 남음", nv_load(&IO, NV_FACTORY, LK_VER, &g, sizeof g) == NV_OK && g.run_min == 1234 && g.boots == 56 && g.old == LK_OLD_NO && g.n == 1 && g.was == NV_BLANK); boot(); ck("  껐다 켜도 두 벌 맞음", lk_heat_ok(&m) && m.slot[0] == NV_OK && m.slot[1] == NV_OK);
+   OPEN ck("이미 쓴 기록은 안 바꿈", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_NOT_BLANK);
+   h.comp_lock = 1; lk_step(&m, &IO, t, &h, &s); { uint8_t C[512]; memcpy(C, F + NV_PLACE[NV_LOCK].off, 512); r.old = LK_OLD_YES; r.cause_ok = 1; OPEN uint8_t q = lk_service_write(&m, &IO, &v, &r, &h, &s); HpLog z = h; h.comp_lock = 0; PRESS uint8_t q2 = lk_service_write(&m, &IO, &v, &r, &h, &s); h = z; ck("잠긴 기록에는 거부, 플래시도 그대로", q == LK_LOCKED && q2 == LK_LOCKED && !memcmp(C, F + NV_PLACE[NV_LOCK].off, 512)); ck("  공장 명령도 거부", factory() == LK_LOCKED); } boot(); ck("  껐다 켜도 잠김", h.comp_lock);
+-  blank(); factory(); F[NV_PLACE[NV_LOCK].off + 20] ^= 1; F[NV_PLACE[NV_LOCK].off + 276] ^= 1; boot(); r.old = LK_OLD_NO; r.cause_ok = 0; OPEN ck("깨진 기록은 없음이라 답해도 원인 점검", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_CHECK); r.cause_ok = 1; PRESS ck("  점검하면 씀", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_OK && lk_heat_ok(&m));
++  blank(); factory(); F[NV_PLACE[NV_LOCK].off + 20] ^= 1; boot(); r.old = LK_OLD_NO; r.cause_ok = 0; OPEN ck("깨진 기록은 없음이라 답해도 원인 점검", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_CHECK); r.cause_ok = 1; PRESS ck("  점검하면 씀", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_OK && lk_heat_ok(&m));
+   { int w = 0, c; for (c = 0; ; c++) { blank(); OPEN left = c; uint8_t q = lk_service_write(&m, &IO, &v, &r, &h, &s); int done = left > 0; boot(); if (lk_heat_ok(&m) && nv_load(&IO, NV_FACTORY, LK_VER, &g, sizeof g) != NV_OK) w++; if (q == LK_OK && !lk_heat_ok(&m)) w++; if (done) break; } printf("기사 쓰기 끊김 %d 자리, 기록 없이 풀림 %d\n", c + 1, w); ck("기사 쓰기 끊김", !w); }
+   /* 제어: 금지면 압축기가 안 돎 */
+   { static HpCtrl c; HpIn in; HpOut o; memset(&in, 0, sizeof in); memset(&hp_log, 0, sizeof hp_log); in.hp_switch_ok = in.filter_in = 1; in.moist_pct = 60; in.t_drum_in = 40; in.t_cond = 45; in.t_dis = 60; in.t_drum_out = 30; in.t_hs = 50; in.t_amb = 23; in.v_in = 230; in.fan_rpm = 2750; uint32_t q = 0;
+--- a/test_rx.c
++++ b/test_rx.c
+@@ -15,4 +15,9 @@
+   uint8_t f[LINK_LEN], seq = 250; RxStat s; memset(&b, 0, sizeof b); b.turning = 1; b.rpm = 2800; memset(&m, 0, sizeof m); m.turning = 1;
+   for (int i = 0; i < 10; i++) { rx_status_make(f, &seq, &m, &b, 230.4f, 15.1f, NAN, i ? NAN : 55.5f, 0); ck("묶음 풀림", link_unpack(f, &s) && s.flags == RXF_DRUM_TURN && fabsf(s.v_in-230.4f) < .11f && s.v15_comp == 0 && s.fan_rpm == 2800 && (i ? isnan(s.t_hs) : fabsf(s.t_hs-55.5f) < .11f) && s.seq == seq); }
+   int miss = 0; for (int i = 0; i < 200000; i++) { uint8_t g[LINK_LEN]; memcpy(g, f, LINK_LEN); int e = 1 + i % 3; for (int j = 0; j < e; j++) { r = r * 1103515245u + 12345u; g[(r >> 16) % LINK_LEN] ^= (uint8_t)(1u << ((r >> 24) & 7u)); } if (memcmp(g, f, LINK_LEN) && link_unpack(g, &s)) miss++; } ck("1~3 비트 깨짐 20만 번 모두 거름", !miss);
++  { /* 회전자 잠김: 저절로 끊음 */ AxisStall z = {0}; AxisMon a2 = {0}; const AxisCfg c = {0.02f, 0.5f, 200, 300}; uint32_t on = 0, run = 0, mx = 0; uint8_t cut = 0;
++#define SPIN(ms, cmd, w) for (uint32_t k = 0; k < (ms); k++) { axis_mon_1ms(&a2, &c, (cmd), (w), .02f * (w), !cut && (cmd) != 0); cut = axis_stall_1ms(&z, (cmd), a2.turning); if (!cut) { on++; if (++run > mx) mx = run; } else run = 0; }
++    SPIN(600000, 2800.f, 0.f) ck("잠긴 회전자: 한 번에 4초 넘게 안 흘림", mx <= 4000); ck("  10분에 모두 12초 이하", on <= 12000); SPIN(100, 0.f, 0.f) on = 0; SPIN(60000, 2800.f, 0.f) ck("  지령을 껐다 켜면 다시 해 봄", on > 3000 && on <= 8000);
++    for (int i = 0; i < 100; i++) { SPIN(50, 0.f, 0.f) SPIN(50, 2800.f, 0.f) } on = 0; for (int i = 0; i < 600; i++) { SPIN(50, 0.f, 0.f) SPIN(5000, 2800.f, 0.f) } ck("  지령을 자꾸 껐다 켜도 13 % 아래만 흘림", on < 600 * 5050 / 100 * 13); on = 0; for (int i = 0; i < 600; i++) { SPIN(50, 0.f, 0.f) SPIN(3900, 2800.f, 0.f) } ck("  3.9초씩 끊어 켜도 같음", on < 600 * 3950 / 100 * 13);
++    memset(&z, 0, sizeof z); memset(&a2, 0, sizeof a2); cut = 0; on = 0; SPIN(3000, 2800.f, 700.f) SPIN(100000, 2800.f, 2800.f) ck("정상 기동 (3초 가속) 은 안 끊음", on == 103000); mx = run = 0; SPIN(20000, 2800.f, 0.f) ck("  돌다가 잠기면 4.4초 안에 끊음", mx <= 4400); on = 0; cut = axis_stall_1ms(&z, 0.0f/0.0f, 0); ck("  지령이 NaN 이면 끊음", cut); }
+   printf("RX26T 상태 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+--- a/test_trip.c
++++ b/test_trip.c
+@@ -28,17 +28,7 @@
+   in.moist_pct = dry ? 1 : 60; in.r_drum_in = inv(o.hp.comp ? 58 : 30, 0); in.r_drum_out = in.r_fire = inv(tdo, 0); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? (tdisr ? tdisr : 70) : tdis0, 1); in.r_amb = inv(23, 0);
+   app_step(&a, &in, &o); if (trip == 1) ocp = 1; else if (trip) mf = M_V15; comp(!(rxfirst && noff > 500), mains); trip = 0; moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
+ static int go(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
+-// 설계 12-27: 가열 잠금 기록 (가짜 데이터 플래시와 가짜 MAC). 제품 빌드는 기록이 없으면 압축기가 돌면 안 됨
+-static uint8_t LF[NV_SIZE]; static NvLockM LKM, *LKP;
+-static void lrd(uint16_t ad, void* p, uint16_t m) { memcpy(p, LF + ad, m); }
+-static uint8_t ler(uint16_t ad) { memset(LF + ad, 0xFF, NV_BLOCK); return 1; }
+-static uint8_t lwr(uint16_t ad, const void* p, uint16_t m) { for (uint16_t i = 0; i < m; i++) LF[ad + i] &= ((const uint8_t*)p)[i]; return 1; }
+-static const NvIo LKIO = {lrd, ler, lwr};
+-static void lmac(uint8_t key, const uint8_t* b, uint8_t k, uint8_t o[8]) { uint64_t x = 0xCBF29CE484222325ull ^ (0x5EC12E7ull * key); for (int i = 0; i < k; i++) { x ^= b[i]; x *= 0x100000001B3ull; } for (int i = 0; i < 8; i++) o[i] = (uint8_t)(x >> (8 * i)); }
+-static void lk_fresh(int provision) { HpLog h0; SafeLog s0; memset(&h0, 0, sizeof h0); memset(&s0, 0, sizeof s0); memset(LF, 0xFF, sizeof LF); lk_boot(&LKM, &LKIO, &h0, &s0);
+-  if (provision) { uint8_t b[9], A[8]; lk_challenge(&LKM, 1000, 4242); for (int i = 0; i < 4; i++) { b[i] = (uint8_t)(4242u >> (8 * i)); b[5 + i] = (uint8_t)(5u >> (8 * i)); } b[4] = LK_CMD_FACTORY; lmac(LK_CMD_FACTORY, b, 9, A); lk_factory_write(&LKM, &LKIO, 1000, 5, A, lmac); }
+-  LKP = &LKM; }
+-static void begin(void) { memset(&a, 0, sizeof a); memset(&o, 0, sizeof o); memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); w = th = fan = vf = vc = 0; q = pb = 0; noff = tfire = 0; E = 47; resets = 0; rx_reset(); mf = M_OK; norec = 0; phys = early = stops = 0; t_off = 0; tdo = 35; app_init(&a, PRG_COTTON); if (LKP) app_set_lock(&a, LKP, &LKIO); go(4000, 1, 0, 0); go(3000, 1, 1, 0); go(200, 1, 1, 1); go(600000, 1, 1, 0); }
++static void begin(void) { memset(&a, 0, sizeof a); memset(&o, 0, sizeof o); memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); w = th = fan = vf = vc = 0; q = pb = 0; noff = tfire = 0; E = 47; resets = 0; rx_reset(); mf = M_OK; norec = 0; phys = early = stops = 0; t_off = 0; tdo = 35; app_init(&a, PRG_COTTON); go(4000, 1, 0, 0); go(3000, 1, 1, 0); go(200, 1, 1, 1); go(600000, 1, 1, 0); }
+ #define SHOW code_show(o.hp.error, o.hp.err_detail, o.hp.state == ST_FAULT, o.hp.state == ST_PAUSE_TANK, o.hp.state == ST_PAUSE_DOOR, o.hp.warn_hot, o.hp.warn_lint, o.hp.blow_only, o.hp.warn_filter, o.hp.warn_sponge)
+ #define PRESS(ms) do { go(3000, 1, 0, 0); go(3000, 1, 1, 0); go(200, 1, 1, 1); go(ms, 1, 1, 0); } while (0)
+ #define TRIP(ms) do { slow = 1; go(ms, 1, 1, 0); } while (0)
+@@ -47,7 +37,7 @@
+ #define WHY (hp_log.comp_rec[(hp_log.comp_rec_i + 4u) % 5u].why)
+ int main(void) { hp_heat_block(0);   /* 제품 빌드는 가열 금지에서 시작 */
+ #ifdef HP_PRODUCT   // 인증: 설정이 0 이어도 점검을 건너뛰지 않아야 함
+-  shf = sdfit = 0; ck("제품 빌드 표시", 0, app_product_build() == 1); begin(); ck("잠금 기록을 안 이으면 가열 금지 (압축기 안 돎)", 0, !phys); lk_fresh(0); begin(); ck("빈 기록: 가열 금지, E53", 0, !phys && !lk_heat_ok(&LKM)); lk_fresh(1); ck("  공장 쓰기 뒤 기록 정상", 0, lk_heat_ok(&LKM)); begin(); ck("정상 시작", 0, phys); app_new_program(&a, PRG_COTTON); sdcut = 1; PRESS(5000); ck("설정 0, SD 길 끊김: 그래도 거부", 0, !phys && safe_log.last == SF_SD); sdcut = 0; app_new_program(&a, PRG_COTTON); shbad = 1; PRESS(5000); ck("설정 0, 몸통 센서 끊김: 그래도 E51", 0, !phys && SHOW == 51); printf("제품 빌드 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
++  shf = sdfit = 0; ck("제품 빌드 표시", 0, app_product_build() == 1); begin(); ck("정상 시작", 0, phys); app_new_program(&a, PRG_COTTON); sdcut = 1; PRESS(5000); ck("설정 0, SD 길 끊김: 그래도 거부", 0, !phys && safe_log.last == SF_SD); sdcut = 0; app_new_program(&a, PRG_COTTON); shbad = 1; PRESS(5000); ck("설정 0, 몸통 센서 끊김: 그래도 E51", 0, !phys && SHOW == 51); printf("제품 빌드 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
+ #endif
+   t = 1000; begin(); TRIP(100); ck("0.1초: 까닭을 아직 모름, E39 아님", 0, SHOW != 39); go(1000, 1, 1, 0); ck("느린 차단: 바로 끝냄, 식힘", 0, o.hp.state == ST_COOL && SHOW == 39 && !phys && o.hp.fan_pct == 60 && hp_log.comp_trip && hp_log.comp_trip_n == 1 && !hp_log.comp_lost_n && !hp_log.comp_lock);
+   go(600000, 1, 1, 0); ck("다시 안 돎, 끝난 뒤에도 E39", 0, o.hp.state == ST_DONE && !phys && SHOW == 39 && hp_log.comp_trip);

@@ -1,0 +1,592 @@
+{
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 34.2,
+  "peak_loop": 20.76,
+  "peak_room": 0.93,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1765.8,
+  "t_over_half": 1783.1,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 34.2,
+  "peak_loop": 20.76,
+  "peak_room": 0.23,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1765.8,
+  "t_over_half": 1783.1,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": null,
+  "peak_loop": 1.04,
+  "peak_room": 1.17,
+  "peak_outlet": 1.04,
+  "t_over_LFL": 0.0,
+  "t_over_half": 4.3,
+  "t_trip": 13.600000000000001,
+  "t_purge": 20.6,
+  "t_end_10pct": 30
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": null,
+  "peak_loop": 1.04,
+  "peak_room": 0.29,
+  "peak_outlet": 1.04,
+  "t_over_LFL": 0.0,
+  "t_over_half": 4.3,
+  "t_trip": 13.600000000000001,
+  "t_purge": 20.6,
+  "t_end_10pct": 30
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 36.7,
+  "peak_room": 1.18,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1797.3,
+  "t_over_half": 1798.6,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 36.7,
+  "peak_room": 0.3,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1797.3,
+  "t_over_half": 1798.6,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 6.46,
+  "peak_room": 1.52,
+  "peak_outlet": 6.46,
+  "t_over_LFL": 17.3,
+  "t_over_half": 60.2,
+  "t_trip": 3.2,
+  "t_purge": 10.2,
+  "t_end_10pct": 70
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 1 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 6.46,
+  "peak_room": 0.38,
+  "peak_outlet": 6.46,
+  "t_over_LFL": 17.3,
+  "t_over_half": 60.2,
+  "t_trip": 3.2,
+  "t_purge": 10.2,
+  "t_end_10pct": 70
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 35.9,
+  "peak_loop": 11.24,
+  "peak_room": 1.08,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1017.3,
+  "t_over_half": 1202.2,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 35.9,
+  "peak_loop": 11.24,
+  "peak_room": 0.27,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1017.3,
+  "t_over_half": 1202.2,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": null,
+  "peak_loop": 1.01,
+  "peak_room": 1.17,
+  "peak_outlet": 1.01,
+  "t_over_LFL": 0.0,
+  "t_over_half": 3.9,
+  "t_trip": 13.700000000000001,
+  "t_purge": 20.700000000000003,
+  "t_end_10pct": 30
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": null,
+  "peak_loop": 1.01,
+  "peak_room": 0.29,
+  "peak_outlet": 1.01,
+  "t_over_LFL": 0.0,
+  "t_over_half": 3.9,
+  "t_trip": 13.700000000000001,
+  "t_purge": 20.700000000000003,
+  "t_end_10pct": 30
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 33.85,
+  "peak_room": 1.36,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 775.1,
+  "t_over_half": 942.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 33.85,
+  "peak_room": 0.34,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 775.1,
+  "t_over_half": 942.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 6.37,
+  "peak_room": 1.52,
+  "peak_outlet": 6.37,
+  "t_over_LFL": 16.9,
+  "t_over_half": 60.2,
+  "t_trip": 3.2,
+  "t_purge": 10.2,
+  "t_end_10pct": 70
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 3 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": 2.7,
+  "peak_loop": 6.37,
+  "peak_room": 0.38,
+  "peak_outlet": 6.37,
+  "t_over_LFL": 16.9,
+  "t_over_half": 60.2,
+  "t_trip": 3.2,
+  "t_purge": 10.2,
+  "t_end_10pct": 70
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 44.8,
+  "peak_loop": 3.67,
+  "peak_room": 1.14,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 610.6,
+  "t_over_half": 686.3,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 44.8,
+  "peak_loop": 3.67,
+  "peak_room": 0.29,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 610.6,
+  "t_over_half": 686.3,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.93,
+  "peak_room": 1.17,
+  "peak_outlet": 0.93,
+  "t_over_LFL": 0.0,
+  "t_over_half": 2.4,
+  "t_trip": 14.100000000000001,
+  "t_purge": 21.1,
+  "t_end_10pct": 30
+ },
+ "관 벽 112 g/10분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.93,
+  "peak_room": 0.29,
+  "peak_outlet": 0.93,
+  "t_over_LFL": 0.0,
+  "t_over_half": 2.4,
+  "t_trip": 14.100000000000001,
+  "t_purge": 21.1,
+  "t_end_10pct": 30
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 2.8,
+  "peak_loop": 25.96,
+  "peak_room": 1.46,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 253.4,
+  "t_over_half": 304.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 2.8,
+  "peak_loop": 25.96,
+  "peak_room": 0.37,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 253.4,
+  "t_over_half": 304.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": 2.8,
+  "peak_loop": 6.12,
+  "peak_room": 1.52,
+  "peak_outlet": 6.12,
+  "t_over_LFL": 15.8,
+  "t_over_half": 60.1,
+  "t_trip": 3.3000000000000003,
+  "t_purge": 10.3,
+  "t_end_10pct": 70
+ },
+ "관 파단 140 g/1분 | 루프 0.2 m3 | 샘 10 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": 2.8,
+  "peak_loop": 6.12,
+  "peak_room": 0.38,
+  "peak_outlet": 6.12,
+  "t_over_LFL": 15.8,
+  "t_over_half": 60.1,
+  "t_trip": 3.3000000000000003,
+  "t_purge": 10.3,
+  "t_end_10pct": 70
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 51.2,
+  "peak_loop": 15.65,
+  "peak_room": 0.81,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1748.8,
+  "t_over_half": 1774.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 51.2,
+  "peak_loop": 15.65,
+  "peak_room": 0.2,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1748.8,
+  "t_over_half": 1774.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.83,
+  "peak_room": 1.17,
+  "peak_outlet": 0.83,
+  "t_over_LFL": 0.0,
+  "t_over_half": 0.0,
+  "t_trip": 17.6,
+  "t_purge": 24.6,
+  "t_end_10pct": 40
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.83,
+  "peak_room": 0.29,
+  "peak_outlet": 0.83,
+  "t_over_LFL": 0.0,
+  "t_over_half": 0.0,
+  "t_trip": 17.6,
+  "t_purge": 24.6,
+  "t_end_10pct": 40
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 24.81,
+  "peak_room": 1.06,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1795.9,
+  "t_over_half": 1797.9,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 24.81,
+  "peak_room": 0.26,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1795.9,
+  "t_over_half": 1797.9,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 4.65,
+  "peak_room": 1.52,
+  "peak_outlet": 4.65,
+  "t_over_LFL": 19.9,
+  "t_over_half": 60.3,
+  "t_trip": 4.0,
+  "t_purge": 11.0,
+  "t_end_10pct": 70
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 1 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 4.65,
+  "peak_room": 0.38,
+  "peak_outlet": 4.65,
+  "t_over_LFL": 19.9,
+  "t_over_half": 60.3,
+  "t_trip": 4.0,
+  "t_purge": 11.0,
+  "t_end_10pct": 70
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 53.9,
+  "peak_loop": 9.93,
+  "peak_room": 1.04,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1181.4,
+  "t_over_half": 1458.8,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 53.9,
+  "peak_loop": 9.93,
+  "peak_room": 0.26,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1181.4,
+  "t_over_half": 1458.8,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.81,
+  "peak_room": 1.17,
+  "peak_outlet": 0.81,
+  "t_over_LFL": 0.0,
+  "t_over_half": 0.0,
+  "t_trip": 17.7,
+  "t_purge": 24.7,
+  "t_end_10pct": 40
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.81,
+  "peak_room": 0.29,
+  "peak_outlet": 0.81,
+  "t_over_LFL": 0.0,
+  "t_over_half": 0.0,
+  "t_trip": 17.7,
+  "t_purge": 24.7,
+  "t_end_10pct": 40
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 23.49,
+  "peak_room": 1.31,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1001.2,
+  "t_over_half": 1252.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 23.49,
+  "peak_room": 0.33,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 1001.2,
+  "t_over_half": 1252.7,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 4.61,
+  "peak_room": 1.52,
+  "peak_outlet": 4.61,
+  "t_over_LFL": 19.3,
+  "t_over_half": 60.3,
+  "t_trip": 4.0,
+  "t_purge": 11.0,
+  "t_end_10pct": 70
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 3 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 4.61,
+  "peak_room": 0.38,
+  "peak_outlet": 4.61,
+  "t_over_LFL": 19.3,
+  "t_over_half": 60.3,
+  "t_trip": 4.0,
+  "t_purge": 11.0,
+  "t_end_10pct": 70
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 67.2,
+  "peak_loop": 3.66,
+  "peak_room": 1.13,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 615.6,
+  "t_over_half": 729.1,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 67.2,
+  "peak_loop": 3.66,
+  "peak_room": 0.28,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 615.6,
+  "t_over_half": 729.1,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.77,
+  "peak_room": 1.17,
+  "peak_outlet": 0.77,
+  "t_over_LFL": 0.0,
+  "t_over_half": 0.0,
+  "t_trip": 18.3,
+  "t_purge": 25.3,
+  "t_end_10pct": 40
+ },
+ "관 벽 112 g/10분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": null,
+  "peak_loop": 0.77,
+  "peak_room": 0.29,
+  "peak_outlet": 0.77,
+  "t_over_LFL": 0.0,
+  "t_over_half": 0.0,
+  "t_trip": 18.3,
+  "t_purge": 25.3,
+  "t_end_10pct": 40
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 없음 | 방 5 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 19.57,
+  "peak_room": 1.44,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 319.7,
+  "t_over_half": 396.5,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 없음 | 방 20 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 19.57,
+  "peak_room": 0.36,
+  "peak_outlet": 0.0,
+  "t_over_LFL": 319.7,
+  "t_over_half": 396.5,
+  "t_trip": null,
+  "t_purge": null,
+  "t_end_10pct": null
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 있음 | 방 5 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 4.45,
+  "peak_room": 1.52,
+  "peak_outlet": 4.45,
+  "t_over_LFL": 17.8,
+  "t_over_half": 60.1,
+  "t_trip": 4.0,
+  "t_purge": 11.0,
+  "t_end_10pct": 70
+ },
+ "관 파단 140 g/1분 | 루프 0.3 m3 | 샘 10 m3/h | 센서 있음 | 방 20 m3": {
+  "t_LFL": 4.1,
+  "peak_loop": 4.45,
+  "peak_room": 0.38,
+  "peak_outlet": 4.45,
+  "t_over_LFL": 17.8,
+  "t_over_half": 60.1,
+  "t_trip": 4.0,
+  "t_purge": 11.0,
+  "t_end_10pct": 70
+ },
+ "대기 중 140 g 전량 (8 h) | 루프 0.2 m3 | 꺼진 동안 샘 0.1 m3/h": {
+  "시작 때 루프 평균 %": 9.39,
+  "시작 전 송풍 배출로 하한 10 % 까지 s": 10.1,
+  "문을 열면 앞 바닥 %": [
+   2.82,
+   5.63
+  ]
+ },
+ "대기 중 140 g 전량 (8 h) | 루프 0.2 m3 | 꺼진 동안 샘 0.3 m3/h": {
+  "시작 때 루프 평균 %": 3.19,
+  "시작 전 송풍 배출로 하한 10 % 까지 s": 7.4,
+  "문을 열면 앞 바닥 %": [
+   0.96,
+   1.91
+  ]
+ },
+ "대기 중 140 g 전량 (8 h) | 루프 0.2 m3 | 꺼진 동안 샘 1.0 m3/h": {
+  "시작 때 루프 평균 %": 0.96,
+  "시작 전 송풍 배출로 하한 10 % 까지 s": 4.4,
+  "문을 열면 앞 바닥 %": [
+   0.29,
+   0.58
+  ]
+ },
+ "대기 중 140 g 전량 (8 h) | 루프 0.3 m3 | 꺼진 동안 샘 0.1 m3/h": {
+  "시작 때 루프 평균 %": 8.9,
+  "시작 전 송풍 배출로 하한 10 % 까지 s": 15.0,
+  "문을 열면 앞 바닥 %": [
+   2.67,
+   5.34
+  ]
+ },
+ "대기 중 140 g 전량 (8 h) | 루프 0.3 m3 | 꺼진 동안 샘 0.3 m3/h": {
+  "시작 때 루프 평균 %": 3.19,
+  "시작 전 송풍 배출로 하한 10 % 까지 s": 11.1,
+  "문을 열면 앞 바닥 %": [
+   0.96,
+   1.91
+  ]
+ },
+ "대기 중 140 g 전량 (8 h) | 루프 0.3 m3 | 꺼진 동안 샘 1.0 m3/h": {
+  "시작 때 루프 평균 %": 0.96,
+  "시작 전 송풍 배출로 하한 10 % 까지 s": 6.5,
+  "문을 열면 앞 바닥 %": [
+   0.29,
+   0.58
+  ]
+ },
+ "문 열기: 112 g, 30분 대기 | 루프 0.2 m3": {
+  "루프 평균 %": 14.43,
+  "앞 바닥 % (30~60 %)": [
+   4.33,
+   8.66
+  ]
+ },
+ "문 열기: 112 g, 30분 대기 | 루프 0.3 m3": {
+  "루프 평균 %": 12.37,
+  "앞 바닥 % (30~60 %)": [
+   3.71,
+   7.42
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "분기 블록 구동축 (대체 형상)" {
+  material "4340 steel" (density: 0.00785 g/mm3)
+  color "#c0c4c8"
+  bought
+  // rough: 구동 방식은 설계 전. 이중화가 필요하다
+  sketch plate_plan on yz(-1190) { feet = rect(6600, 1320, corner: 60) }
+  feet = extrude(plate_plan, 40, down: true)
+  sketch rod_plan on yz(-1229) { rods = repeat(circle(d: 120), at: grid(center: [0, 0], count: [4, 2], step: [2000, 900])) }
+  rods = extrude(rod_plan, 1331, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

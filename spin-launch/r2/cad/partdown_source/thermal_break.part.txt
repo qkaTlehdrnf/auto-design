@@ -1,0 +1,11 @@
+partdown 2
+part "단열 블록 (G10, 해석 전 자리 표시)" {
+  material "G10" (density: 0.00185 g/mm3)
+  color "#e8b84a"
+  made by machine
+  // rough: 20 K 코일 상자와 상온 리브 사이의 단열층. 크기, 강도, 열 유입, 체결은 해석하지 않음
+  param gap: length = 25 in 10..60 "두께"
+  sketch plan on yz(-609) { blocks = repeat(rect(40, 180), at: grid(center: [0, 0], count: [45, 6], step: [180, 230])) }
+  blocks = extrude(plan, gap)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

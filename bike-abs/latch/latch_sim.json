@@ -1,0 +1,518 @@
+{
+ "statics": {
+  "cable_N": 800.0,
+  "e2_mm": 0.5,
+  "sear2_open_moment_Nmm": 400.0,
+  "tail_arm_mm": 10.5,
+  "R1_load_N": 38.1,
+  "R2_load_N": 800.0,
+  "P2_pin_load_N": 800.0,
+  "trigger_arm_mm": 9.0,
+  "trigger_force_nominal_N": 2.0,
+  "note": "1단은 사점(힘선이 P1 통과)이라 케이블 하중의 영향은 e1 오차 x F1 만큼만 생김"
+ },
+ "kinematics": {
+  "trip_R1_lift_mm": 0.6,
+  "trip_sear1_angle_deg": 2.46,
+  "trigger_pin_travel_incl_gap_mm": 0.586,
+  "sear2_final_angle_deg": 27.2,
+  "sear1_max_angle_deg": 10.4,
+  "min_top_clearance_mm": 5.47,
+  "roller_clear_of_tooth_at_end_mm": 0.0,
+  "jam_detected": false
+ },
+ "release": {
+  "anchor_mass_g": 16.0,
+  "sear2_mass_g": 16.1,
+  "release_time_ms": 3.5,
+  "note": "트리거 이후 앵커가 4 mm 가는 시간만. 감지-트리거 지연은 sim3d 에서 따로."
+ },
+ "log": [
+  {
+   "s": 0.0,
+   "phi_deg": 0.0,
+   "psi_deg": 2.46,
+   "top_clearance": 7.4
+  },
+  {
+   "s": 0.05,
+   "phi_deg": 15.61,
+   "psi_deg": 10.43,
+   "top_clearance": 5.47
+  },
+  {
+   "s": 0.1,
+   "phi_deg": 16.41,
+   "psi_deg": 10.24,
+   "top_clearance": 5.51
+  },
+  {
+   "s": 0.15,
+   "phi_deg": 17.09,
+   "psi_deg": 10.08,
+   "top_clearance": 5.55
+  },
+  {
+   "s": 0.2,
+   "phi_deg": 17.69,
+   "psi_deg": 9.95,
+   "top_clearance": 5.58
+  },
+  {
+   "s": 0.25,
+   "phi_deg": 18.24,
+   "psi_deg": 9.84,
+   "top_clearance": 5.61
+  },
+  {
+   "s": 0.3,
+   "phi_deg": 18.73,
+   "psi_deg": 9.74,
+   "top_clearance": 5.63
+  },
+  {
+   "s": 0.35,
+   "phi_deg": 19.19,
+   "psi_deg": 9.65,
+   "top_clearance": 5.65
+  },
+  {
+   "s": 0.4,
+   "phi_deg": 19.61,
+   "psi_deg": 9.57,
+   "top_clearance": 5.67
+  },
+  {
+   "s": 0.45,
+   "phi_deg": 20.0,
+   "psi_deg": 9.5,
+   "top_clearance": 5.69
+  },
+  {
+   "s": 0.5,
+   "phi_deg": 20.37,
+   "psi_deg": 9.44,
+   "top_clearance": 5.7
+  },
+  {
+   "s": 0.55,
+   "phi_deg": 20.71,
+   "psi_deg": 9.39,
+   "top_clearance": 5.72
+  },
+  {
+   "s": 0.6,
+   "phi_deg": 21.04,
+   "psi_deg": 9.33,
+   "top_clearance": 5.73
+  },
+  {
+   "s": 0.65,
+   "phi_deg": 21.34,
+   "psi_deg": 9.29,
+   "top_clearance": 5.74
+  },
+  {
+   "s": 0.7,
+   "phi_deg": 21.64,
+   "psi_deg": 9.24,
+   "top_clearance": 5.75
+  },
+  {
+   "s": 0.75,
+   "phi_deg": 21.91,
+   "psi_deg": 9.21,
+   "top_clearance": 5.76
+  },
+  {
+   "s": 0.8,
+   "phi_deg": 22.17,
+   "psi_deg": 9.17,
+   "top_clearance": 5.77
+  },
+  {
+   "s": 0.85,
+   "phi_deg": 22.42,
+   "psi_deg": 9.14,
+   "top_clearance": 5.78
+  },
+  {
+   "s": 0.9,
+   "phi_deg": 22.66,
+   "psi_deg": 9.11,
+   "top_clearance": 5.78
+  },
+  {
+   "s": 0.95,
+   "phi_deg": 22.89,
+   "psi_deg": 9.08,
+   "top_clearance": 5.79
+  },
+  {
+   "s": 1.0,
+   "phi_deg": 23.1,
+   "psi_deg": 9.05,
+   "top_clearance": 5.8
+  },
+  {
+   "s": 1.05,
+   "phi_deg": 23.31,
+   "psi_deg": 9.03,
+   "top_clearance": 5.8
+  },
+  {
+   "s": 1.1,
+   "phi_deg": 23.51,
+   "psi_deg": 9.0,
+   "top_clearance": 5.81
+  },
+  {
+   "s": 1.15,
+   "phi_deg": 23.7,
+   "psi_deg": 8.98,
+   "top_clearance": 5.81
+  },
+  {
+   "s": 1.2,
+   "phi_deg": 23.88,
+   "psi_deg": 8.96,
+   "top_clearance": 5.82
+  },
+  {
+   "s": 1.25,
+   "phi_deg": 24.05,
+   "psi_deg": 8.95,
+   "top_clearance": 5.82
+  },
+  {
+   "s": 1.3,
+   "phi_deg": 24.22,
+   "psi_deg": 8.93,
+   "top_clearance": 5.83
+  },
+  {
+   "s": 1.35,
+   "phi_deg": 24.38,
+   "psi_deg": 8.91,
+   "top_clearance": 5.83
+  },
+  {
+   "s": 1.4,
+   "phi_deg": 24.53,
+   "psi_deg": 8.9,
+   "top_clearance": 5.83
+  },
+  {
+   "s": 1.45,
+   "phi_deg": 24.68,
+   "psi_deg": 8.89,
+   "top_clearance": 5.84
+  },
+  {
+   "s": 1.5,
+   "phi_deg": 24.82,
+   "psi_deg": 8.87,
+   "top_clearance": 5.84
+  },
+  {
+   "s": 1.55,
+   "phi_deg": 24.95,
+   "psi_deg": 8.86,
+   "top_clearance": 5.84
+  },
+  {
+   "s": 1.6,
+   "phi_deg": 25.08,
+   "psi_deg": 8.85,
+   "top_clearance": 5.85
+  },
+  {
+   "s": 1.65,
+   "phi_deg": 25.2,
+   "psi_deg": 8.84,
+   "top_clearance": 5.85
+  },
+  {
+   "s": 1.7,
+   "phi_deg": 25.32,
+   "psi_deg": 8.83,
+   "top_clearance": 5.85
+  },
+  {
+   "s": 1.75,
+   "phi_deg": 25.44,
+   "psi_deg": 8.82,
+   "top_clearance": 5.85
+  },
+  {
+   "s": 1.8,
+   "phi_deg": 25.54,
+   "psi_deg": 8.81,
+   "top_clearance": 5.85
+  },
+  {
+   "s": 1.85,
+   "phi_deg": 25.65,
+   "psi_deg": 8.81,
+   "top_clearance": 5.86
+  },
+  {
+   "s": 1.9,
+   "phi_deg": 25.75,
+   "psi_deg": 8.8,
+   "top_clearance": 5.86
+  },
+  {
+   "s": 1.95,
+   "phi_deg": 25.84,
+   "psi_deg": 8.79,
+   "top_clearance": 5.86
+  },
+  {
+   "s": 2.0,
+   "phi_deg": 25.93,
+   "psi_deg": 8.79,
+   "top_clearance": 5.86
+  },
+  {
+   "s": 2.05,
+   "phi_deg": 26.02,
+   "psi_deg": 8.78,
+   "top_clearance": 5.86
+  },
+  {
+   "s": 2.1,
+   "phi_deg": 26.1,
+   "psi_deg": 8.77,
+   "top_clearance": 5.86
+  },
+  {
+   "s": 2.15,
+   "phi_deg": 26.18,
+   "psi_deg": 8.77,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.2,
+   "phi_deg": 26.26,
+   "psi_deg": 8.76,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.25,
+   "phi_deg": 26.33,
+   "psi_deg": 8.76,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.3,
+   "phi_deg": 26.4,
+   "psi_deg": 8.76,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.35,
+   "phi_deg": 26.46,
+   "psi_deg": 8.75,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.4,
+   "phi_deg": 26.53,
+   "psi_deg": 8.75,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.45,
+   "phi_deg": 26.58,
+   "psi_deg": 8.75,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.5,
+   "phi_deg": 26.64,
+   "psi_deg": 8.74,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.55,
+   "phi_deg": 26.69,
+   "psi_deg": 8.74,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.6,
+   "phi_deg": 26.74,
+   "psi_deg": 8.74,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.65,
+   "phi_deg": 26.79,
+   "psi_deg": 8.73,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.7,
+   "phi_deg": 26.83,
+   "psi_deg": 8.73,
+   "top_clearance": 5.87
+  },
+  {
+   "s": 2.75,
+   "phi_deg": 26.87,
+   "psi_deg": 8.73,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 2.8,
+   "phi_deg": 26.91,
+   "psi_deg": 8.73,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 2.85,
+   "phi_deg": 26.94,
+   "psi_deg": 8.73,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 2.9,
+   "phi_deg": 26.97,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 2.95,
+   "phi_deg": 27.0,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.0,
+   "phi_deg": 27.03,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.05,
+   "phi_deg": 27.06,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.1,
+   "phi_deg": 27.08,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.15,
+   "phi_deg": 27.1,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.2,
+   "phi_deg": 27.12,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.25,
+   "phi_deg": 27.13,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.3,
+   "phi_deg": 27.14,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.35,
+   "phi_deg": 27.16,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.4,
+   "phi_deg": 27.17,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.45,
+   "phi_deg": 27.17,
+   "psi_deg": 8.72,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.5,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.55,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.6,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.65,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.7,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.75,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.8,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.85,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.9,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 3.95,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  },
+  {
+   "s": 4.0,
+   "phi_deg": 27.18,
+   "psi_deg": 8.71,
+   "top_clearance": 5.88
+  }
+ ]
+}

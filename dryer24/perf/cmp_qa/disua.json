@@ -1,0 +1,104 @@
+[
+ {
+  "name": "토출관0.5 140g식 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "ctrl_W": 7.5,
+   "dis_UA": 0.5
+  },
+  "time_min": 249.2,
+  "energy_kWh": 2.108,
+  "final_moist": 0.02,
+  "hz_mean": 48.3,
+  "max_Tc": 61.2,
+  "Tc_first10": 46.7,
+  "Tc_mid": 57.0,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 53.1,
+  "max_Pc": 21.7,
+  "at20": {
+   "Tin": 42.7,
+   "Tout": 29.31,
+   "Tc": 49.99,
+   "W": 334.18,
+   "cond_gh": 1.32
+  },
+  "at10": {
+   "Tin": 39.81,
+   "Tout": 27.02,
+   "Tc": 47.0
+  }
+ },
+ {
+  "name": "토출관0.5 140g식 5kg",
+  "L": 5.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "ctrl_W": 7.5,
+   "dis_UA": 0.5
+  },
+  "time_min": 138.0,
+  "energy_kWh": 1.167,
+  "final_moist": -0.33,
+  "hz_mean": 49.2,
+  "max_Tc": 61.2,
+  "Tc_first10": 48.1,
+  "Tc_mid": 56.8,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 53.1,
+  "max_Pc": 21.71,
+  "at20": {
+   "Tin": 44.69,
+   "Tout": 31.66,
+   "Tc": 52.14,
+   "W": 350.03,
+   "cond_gh": 1.31
+  },
+  "at10": {
+   "Tin": 41.09,
+   "Tout": 28.8,
+   "Tc": 48.41
+  }
+ },
+ {
+  "name": "토출관0.5 114g0.66 10kg",
+  "L": 10.0,
+  "g": 114,
+  "eis_used": 0.66,
+  "kw": {
+   "warm_gate": true,
+   "ctrl_W": 7.5,
+   "dis_UA": 0.5
+  },
+  "time_min": 249.8,
+  "energy_kWh": 2.202,
+  "final_moist": 0.02,
+  "hz_mean": 48.4,
+  "max_Tc": 61.1,
+  "Tc_first10": 46.6,
+  "Tc_mid": 57.0,
+  "trips": [],
+  "oil_n": 0,
+  "max_drum_in": 53.7,
+  "max_Pc": 21.65,
+  "at20": {
+   "Tin": 42.57,
+   "Tout": 29.31,
+   "Tc": 49.53,
+   "W": 350.48,
+   "cond_gh": 1.31
+  },
+  "at10": {
+   "Tin": 39.93,
+   "Tout": 27.19,
+   "Tc": 46.81
+  }
+ }
+]

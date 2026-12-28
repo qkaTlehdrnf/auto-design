@@ -1,0 +1,229 @@
+{
+ "정적": [
+  [
+   "band_control",
+   "harness_ui",
+   189.8
+  ],
+  [
+   "body",
+   "base_pan",
+   172.9
+  ],
+  [
+   "button_power",
+   "harness_ui",
+   66.5
+  ],
+  [
+   "controller_pcb",
+   "harness_ui",
+   125.7
+  ],
+  [
+   "kick_flap",
+   "base_pan",
+   45.5
+  ],
+  [
+   "ui_carrier_fr",
+   "harness_ui",
+   157.1
+  ]
+ ],
+ "문": {
+  "1": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "2": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "3": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "5": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "8": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "10": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "15": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "20": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "25": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "30": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "35": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "40": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "45": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "50": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "55": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "60": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "65": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "70": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "75": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "80": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "85": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "90": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "95": {
+   "닿음": [
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "100": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "105": {
+   "닿음": [
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  },
+  "107": {
+   "닿음": [
+    "hinge_bush_1~hinge_door",
+    "hinge_bush_2~hinge_door"
+   ],
+   "물통": null
+  }
+ },
+ "닫힘_물통": null,
+ "아래판": {
+  "5": false,
+  "15": false,
+  "25": false,
+  "35": false,
+  "45": false,
+  "55": false,
+  "65": false,
+  "75": false,
+  "85": false,
+  "95": false
+ }
+}

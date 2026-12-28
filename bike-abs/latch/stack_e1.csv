@@ -1,0 +1,5 @@
+name,nominal,plus,minus,direction,dist,cpk
+Stop screw setting after adjust (sens 3.11),0.00,0.02,0.02,3.11,normal,1.0
+R1 axle hole height in sear1,0.00,0.02,0.02,1,normal,1.33
+R1 683ZZ radial play,0.00,0.01,0.01,1,uniform,
+Tail face squareness 0.1deg (offset at P1),0.00,0.024,0.024,1,normal,1.0

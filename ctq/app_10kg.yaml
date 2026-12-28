@@ -1,0 +1,403 @@
+# 외관 사양: 10 kg 건조기 + 외형 D2-B (사용자 확정 2026-12-26). 속은 hp10 CAD (12-26 21:33 UTC), 겉은 디자인 step_d2_v16 (23:39 UTC, 경첩 v16 후보: 턱 달린 부시, 밀봉재 받침 턱). 본체 깊이와 서랍 물통은 make_d2_10kg.py 로 10 kg 에 맞춤
+제품: 건조기 10 kg, D2-B 외형
+cad:
+  root: /mnt/project-files/dryer24
+  dirs: [../ctq/cad_10kg_r9/parts, ../ctq/cad_10kg_r9/d2]
+  drop: [front_panel, side_panel_*, top_panel, control_fascia, water_tank, door_outer, door_inner_bowl, button_cap_*, hinge_door_leaf_*, hinge_frame_leaf_*, hinge_pin_*, hinge_reinf_*, spare_side_plugs]   # 옛 경첩 부품은 새 경첩 (hinge_fixed, hinge_tap) 이 대신함
+  산포를 따라갈 부품: {"drum_hall_mag*": drum_shell}   # 큰 회전체에 붙은 작은 부품. 제 산포로 보면 돌린 자리까지의 지렛대가 부풀려짐
+  넣을 나사: ["FAST__scr_lift_*_[24]?5"]   # 도는 드럼 밖으로 머리가 튀어나온 리프터 나사
+  parts: ../ctq/cad_10kg_r9/parts.json
+  fasteners: ../ctq/cad_10kg_r9/fasteners.json
+  snaps: ../ctq/cad_10kg_r9/snaps.json
+  alias: {front_panel: body, side_panel_L: body, side_panel_R: body, top_panel: body, control_fascia: control_skin, door_outer: door_ring, door_inner_bowl: door_bowl}
+  materials:   # D2 CAD 에 재질표가 없어 디자인 메모에서 옮김
+    body: {material: SECC 아연도 강판 0.8, process: 절곡 + 분체도장}
+    control_skin: {material: ABS, process: 사출}
+    drawer: {material: PP 투명 + ABS 앞면, process: 블로우 + 사출}
+    kick_flap: {material: ABS, process: 사출}
+    door_lens: {material: 강화유리, process: 열성형 + 강화}
+    band_control: {material: PMMA 또는 PC, process: 사출}
+    band_drawer: {material: PMMA 또는 PC, process: 사출}
+    finger_guard: {material: PA66, process: 사출}
+    pin_plug_1: {material: PA66, process: 사출}
+    pin_plug_2: {material: PA66, process: 사출}
+    sensor_plug: {material: PA66, process: 사출}
+    latch_plug: {material: PA66, process: 사출}
+    blank_cover: {material: ABS, process: 사출}
+    hinge_tap_1: {material: SPCC 냉연 강판, process: 프레스}
+    hinge_tap_2: {material: SPCC 냉연 강판, process: 프레스}
+    "hinge_bush_*": {material: 소결 청동, process: 표준품}
+    hinge_pin: {material: 강, process: 표준품 핀}
+    flap_magnet_*: {material: 네오디뮴 자석, process: 표준품}
+    flap_magnet_1: {material: 네오디뮴 자석, process: 표준품}
+    flap_magnet_2: {material: 네오디뮴 자석, process: 표준품}
+    door_trim: {material: ABS + 금속 증착, process: 사출}
+    door_ring: {material: ABS, process: 사출}
+    door_bowl: {material: PC 투명, process: 사출}
+    hinge_barrel_1: {material: ABS, process: 사출}
+    hinge_barrel_2: {material: ABS, process: 사출}
+    door_seal_soft: {material: TPE 연질, process: 압출}
+    hinge_door: {material: SPCC 냉연 강판, process: 프레스}
+    hinge_fixed: {material: SPCC 냉연 강판, process: 프레스}
+    ui_carrier_fr: {material: PC/ABS V-0, process: 사출}
+    latch_hook: {material: PA66, process: 사출}
+    knob_seat: {material: ABS + 금속 증착, process: 사출}
+    button_*: {material: PC, process: 사출}
+    button_opt_1: {material: PC, process: 사출}
+    button_opt_2: {material: PC, process: 사출}
+    button_opt_3: {material: PC, process: 사출}
+    button_power: {material: PC, process: 사출}
+    button_start: {material: PC, process: 사출}
+  joints:   # 경첩 나사 자리는 concept_d2.py 에서 옮김. 나머지는 체결 설계가 없어 가정
+    - {a: drawer, b: tank_housing, kind: slide, at: [[25, 60, 665], [140, 60, 665], [25, 526, 665], [140, 526, 665]], axis: [0, 0, 1], 자유: [0, 1, 0]}
+    # 서랍을 끝까지 밀면 덧판 뒷면이 본체 앞면(y 0)에 닿아 멈춤. 닿는 곳은 STEP 교차로 확인 (왼쪽 x 0~20, 위쪽 띠 z 830~847). 오른쪽 아래 받침은 아직 없음
+    - {a: drawer, b: body, kind: contact, at: [[5, 0, 660], [19, 0, 660], [5, 0, 772], [19, 0, 772]]}
+    - {a: band_drawer, b: body, kind: contact, at: [[5, 0, 780], [5, 0, 844], [140, 0, 834], [140, 0, 844]]}
+    - {a: hinge_door, b: hinge_fixed, kind: pin, at: [[525, -22, 466], [525, -22, 594]], axis: [0, 0, 1]}
+    - {a: hinge_bush_1, b: hinge_fixed, kind: pin, at: [[525, -22, 501], [525, -22, 512]], axis: [0, 0, 1]}   # 억지 끼움
+    - {a: hinge_bush_2, b: hinge_fixed, kind: pin, at: [[525, -22, 548], [525, -22, 559]], axis: [0, 0, 1]}
+    - {a: hinge_fixed, b: body, kind: screw, at: [[523, 5, 454], [528, 5, 485], [528, 5, 575], [523, 5, 606]], axis: [0, 1, 0]}
+    - {a: door_ring, b: hinge_door, kind: screw, at: [[439.1, -26, 370], [456.5, -26, 387], [456.5, -26, 673], [439.1, -26, 690]], axis: [0, 1, 0]}
+    # 둥근 덮개는 경첩 판에 끼움, 연질 밀봉재는 문 뒤에 붙임 (concept_d2.py)
+    - {a: hinge_barrel_1, b: hinge_door, kind: snap, at: [[518, -26, 435], [518, -26, 497]], axis: [0, 1, 0]}
+    - {a: hinge_barrel_2, b: hinge_door, kind: snap, at: [[518, -26, 563], [518, -26, 625]], axis: [0, 1, 0]}
+    - {a: door_trim, b: door_ring, kind: snap, at: [[300, -25, 760], [300, -25, 300], [70, -25, 530], [455, -25, 354], [455, -25, 706]], axis: [0, 1, 0]}
+    - {a: door_lens, b: door_ring, kind: snap, at: [[300, -28, 740], [300, -28, 320], [90, -28, 530], [455, -28, 360], [455, -28, 700]], axis: [0, 1, 0]}
+    - {a: control_skin, b: body, kind: snap, at: [[170, 0, 830], [580, 0, 830], [560, 0, 670]], axis: [0, 1, 0]}
+    - {a: band_control, b: control_skin, kind: snap, at: [[170, 0, 790], [580, 0, 790], [170, 0, 840], [580, 0, 840]], axis: [0, 1, 0]}
+    - {a: band_drawer, b: drawer, kind: snap, at: [[15, 0, 790], [135, 0, 790], [15, 0, 840], [135, 0, 840]], axis: [0, 1, 0]}
+    # 아래 판은 경첩 없이 홈에 걸고 좌우 위치 핀 2개 (디자인이 설계에 넘긴 안). 핀 자리와 여유는 CAD 에 없어 가정
+    - {a: kick_flap, b: body, kind: pin, at: [[40, 0, 45], [560, 0, 45]], axis: [0, 1, 0]}
+    # 닫힌 문은 경첩만으로는 돌 수 있으므로 걸쇠가 앞뒤 자리를 잡는다고 봄 (물림 깊이 여유 ±0.4 가정)
+    - {a: latch_hook, b: door_ring, kind: screw, at: [[89, -14, 526], [89, -14, 534]], axis: [0, 1, 0]}
+    - {a: latch_hook, b: door_catch, kind: slide, at: [[89, 8, 526], [89, 8, 534]], axis: [0, 0, 1]}
+    - {a: door_catch, b: body, kind: screw, at: [[60, 1, 505], [60, 1, 555]], axis: [0, 1, 0]}
+    # 아래 판은 뒤에 묻은 자석 2개가 강판 본체에 붙어 앞뒤 자리를 잡음 (디자인 12-26)
+    - {a: flap_magnet_1, b: kick_flap, kind: weld, at: [[54, -1.8, 228], [66, -1.8, 228], [60, -1.8, 222], [60, -1.8, 234]], axis: [0, 1, 0]}
+    - {a: flap_magnet_2, b: kick_flap, kind: weld, at: [[534, -1.8, 228], [546, -1.8, 228], [540, -1.8, 222], [540, -1.8, 234]], axis: [0, 1, 0]}
+    - {a: flap_magnet_1, b: body, kind: contact, at: [[54, 0, 228], [66, 0, 228], [60, 0, 222], [60, 0, 234]]}
+    - {a: flap_magnet_2, b: body, kind: contact, at: [[534, 0, 228], [546, 0, 228], [540, 0, 222], [540, 0, 234]]}
+    - {a: blank_cover, b: body, kind: screw, at: [[77, 5, 454], [72, 5, 485], [72, 5, 575], [77, 5, 606]], axis: [0, 1, 0]}
+    - {a: hinge_tap_1, b: body, kind: weld, at: [[510, 5.8, 440], [537, 5.8, 440], [510, 5.8, 620], [537, 5.8, 620]], axis: [0, 1, 0]}
+    - {a: hinge_tap_2, b: body, kind: weld, at: [[63, 5.8, 440], [90, 5.8, 440], [63, 5.8, 620], [90, 5.8, 620]], axis: [0, 1, 0]}
+    # 손끼임 막이는 경첩 받침 나사 4개가 함께 뚫고 지나가며 잡음 (concept_d2.py)
+    - {a: finger_guard, b: body, kind: screw, at: [[523, 5, 454], [528, 5, 485], [528, 5, 575], [523, 5, 606]], axis: [0, 1, 0]}
+    # 드럼 자석 안장: 양면 고정 + 리벳 1 (hp10 부품표). 리벳과 안장 앞뒤 끝으로 자리를 잡는다고 봄
+    - {a: drum_hall_mag_holder_1, b: drum_shell, kind: screw, at: [[495.5, 549, 733.5], [495.5, 561, 733.5]], axis: [0.707, 0, 0.707]}
+    - {a: drum_hall_mag_holder_2, b: drum_shell, kind: screw, at: [[104.5, 549, 342.5], [104.5, 561, 342.5]], axis: [0.707, 0, 0.707]}
+    - {a: plinth_filter_cassette, b: hp_module_lower, kind: slide, at: [[165, 40, 50], [440, 40, 50], [165, 40, 235], [440, 40, 235]], axis: [0, 1, 0]}
+값:
+  DOORSHIFT: [[0, 0.8, -0.9], [-1.1, 0, -0.9], [1.1, 0, -0.9]]   # QA 판정 한도 (산포의 1.5배, 처짐 0.9). 문 기준 (x, y, z), y + 가 앞판 쪽. 전체 9자리는 pinch_grid.py
+  FRONTBACK: 5.6   # 경첩 자리 앞판이 5 mm 들어감
+  DOORAX: [0, 0, 1]
+  DOOR: [525, -22, 0]
+  DOORBODIES: [hinge_pin, "pin_plug_*", door_ring, door_trim, door_lens, door_bowl, door_gasket, hinge_door, latch_hook, door_magnet, "hinge_barrel_*", door_seal_soft]
+  DOORSEAL: [door_bowl, body]
+  KNOB: [300, 0, 810]
+  DRUMC: [300, 0, 538]   # 드럼 축만 8 mm 올라감, 문 중심은 530 그대로
+  TANKOUT: 546
+  DOORSWEEP: [5, 106, 5]   # 문 멈춤 105도 (추출기 권고, 디자인이 설계에 요청 12-27 KST)
+보는 방향: [앞, 왼쪽, 위]
+이음새 제외: [leveling_foot_*, harness_*, base_pan]
+리브 검사 제외: [water_tank, drawer]     # CAD 가 물통과 앞면을 한 덩어리로 그림
+비침 허용: [blank_cover, hinge_*, rear_panel_stiffener, rear_panel, control_skin, drawer, knob_seat, door_ring]
+이음새 기준:   # 위에서부터 먼저 맞는 줄. ± mm. '고름' = 한 이음새 안 틈의 최대-최소
+  - {부품: [button_*, knob*, display_lens], 틈: 0.2, 단차: 0.2, 고름: 0.2, 근거: "작은 조작부는 눈 가까이에서 봄", 출처: 가정}
+  - {부품: ["band_*"], 틈: 0.3, 단차: 0.5, 고름: 0.3, 근거: "띠 단차 0.5 이하, 마주 보는 모서리 R0.3 (디자인이 12-26 0.2 에서 고침, QA 확인 전)", 출처: 프로젝트}
+  - {부품: [door_*], 틈: 1.0, 단차: 1.0, 고름: 0.6, 근거: "원 둘레 틈 4 ±1 mm (디자인 P2·생산기술 발의, QA 확인 전)", 출처: 프로젝트}
+  - {부품: [water_tank, drawer, plinth_filter_cassette, kick_flap], 틈: 0.7, 단차: 0.5, 고름: 0.6, 근거: "빼고 여는 앞면, 단차 ±0.5 는 QA 기준", 출처: 프로젝트}
+  - {부품: ["*"], 틈: 0.5, 단차: 0.5, 고름: 0.5, 근거: "면 맞춤 ±0.5 (QA R21)", 출처: 프로젝트}
+색:
+  ΔE00: 1.0
+  광택: 5
+  Δb*: 0.8
+  근거: "QA 색 기준 (2026-12-26): ΔE00 1.0, 광택 5 GU, Δb* 차 0.8"
+  출처: 프로젝트
+  묶음:
+    "흰색 #ECEAE4": {부품: [body, control_skin, drawer, kick_flap, finger_guard, blank_cover]}
+    "검은 유리 띠": {부품: ["band_*", door_lens]}
+    "금속풍 테": {부품: [door_trim, knob_seat]}
+이름:
+  FAST__scr_lift_*: 리프터 나사 머리
+  door_outer: 문 바깥판
+  door_inner_bowl: 문 안쪽 볼
+  door_gasket: 문 가스켓
+  door_catch: 문 걸쇠
+  front_panel: 앞판
+  side_panel_*: 옆판
+  top_panel: 윗판
+  rear_panel: 뒤판
+  rear_panel_stiffener: 뒤판 보강 채널
+  control_fascia: 조작 패널
+  controller_pcb: 조작 기판
+  ui_carrier_fr: 조작 기판 받침
+  door_magnet: 문 자석
+  door_hall: 문 센서
+  drum_hall_magnet_*: 드럼 회전 자석
+  drum_hall_mag_holder_*: 드럼 자석 안장
+  drum_hall_sensor: 드럼 회전 센서
+  drum_hall_carrier: 드럼 센서 받침
+  service_cap: 서비스 마개
+  e50_button: 해제 버튼
+  serial_port: 시험 단자
+  display_lens: 표시창
+  knob: 노브
+  button_cap_*: 버튼
+  water_tank: 물통 서랍
+  tank_housing: 물통 집
+  plinth_filter_cassette: 필터 카세트
+  hp_module_lower: 히트펌프 하우징 아래
+  hp_module_upper: 히트펌프 하우징 위
+  module_seal_gasket: 모듈 가스켓
+  hinge_door_leaf_*: 문쪽 경첩
+  hinge_frame_leaf_*: 몸체쪽 경첩
+  hinge_pin_*: 경첩 핀
+  hinge_reinf_*: 경첩 보강판
+  base_pan: 바닥판
+  front_bulkhead: 앞 칸막이
+  rear_bulkhead: 뒤 칸막이
+  front_felt_seal: 앞 펠트 실
+  rear_felt_seal: 뒤 펠트 실
+  drum_shell: 드럼 통
+  drum_front_ring: 드럼 앞 테
+  drum_rear_head: 드럼 뒤판
+  drum_hub: 드럼 축
+  drum_spider: 드럼 스파이더
+  drum_lifters_x3: 드럼 리프터
+  bearing_6204: 베어링
+  bearing_housing: 베어링 하우징
+  lint_filter: 린트 필터
+  lint_housing: 린트 하우징
+  lint_felt_bridge: 린트 다리 띠
+  lint_bridge_spring: 린트 다리 스프링
+  front_lip_ring: 앞 입 테
+  fan_impeller_FC170x80: 송풍 날개
+  fan_housing_front: 송풍기 앞 하우징
+  fan_housing_rear: 송풍기 뒤 하우징
+  fan_inlet_gasket: 송풍기 입구 가스켓
+  roller_bracket_*: 롤러 브래킷
+  drum_roller_*: 드럼 롤러
+  body: 본체
+  drawer: 물통 서랍
+  control_skin: 조작부 덧판
+  kick_flap: 아래 여닫이 판
+  door_lens: 문 유리창
+  door_trim: 문 금속 테
+  door_ring: 문 뒤 고리
+  door_bowl: 문 안쪽 볼
+  hinge_door: 문쪽 경첩
+  hinge_barrel_*: 경첩 둥근 덮개
+  door_seal_soft: 문 뒤 연질 밀봉재
+  hinge_fixed: 몸체쪽 경첩
+  latch_hook: 걸쇠 고리
+  button_opt_*: 선택 버튼
+  button_power: 전원 버튼
+  button_start: 시작 버튼
+  knob_seat: 노브 받침
+  harness_ui: 조작부 배선
+  band_control: 조작부 유리 띠
+  band_drawer: 서랍 유리 띠
+  finger_guard: 손가락 막이
+  hinge_bush_*: 경첩 부시
+  hinge_tap_*: 경첩 탭 판
+  blank_cover: 반대쪽 덮개
+  pin_plug_*: 경첩 핀 마개
+  sensor_plug: 문 센서 구멍 마개
+  latch_plug: 걸쇠 구멍 마개
+  ntc_amb: 실내 온도 센서
+  hinge_pin: 경첩 핀
+  flap_magnet_*: 아래 판 자석
+바깥 치수:     # CAD 전체에서 잰 값과 비교. 조절 다리 포함
+  - {이름: 폭, 축: 0, 최대: 600, 심각도: 9, 근거: "24인치 자리에 들어가야 함 (마케팅 필수)", 출처: 프로젝트}
+  - {이름: 높이, 축: 2, 최대: 850, 심각도: 9, 근거: "작업대 밑 850 자리 (마케팅 필수)", 출처: 프로젝트}
+  - {이름: 문과 뒤 채널까지 전체 깊이, 축: 1, 최대: 700, 심각도: 8, 근거: "마케팅 필수 700 이하 (12-26). 깊이 카드는 사용자 답 대기", 출처: 프로젝트}
+정한 틈:     # QA 판정 (2026-12-27) 에서 온 경첩 한도
+  # 곧은 틈 27 mm 와 앞뒤 ±0.3 기준은 QA 가 거둠 (2026-12-27). 한도는 예측 산포의 1.5배
+  - 이름: 경첩 옆 문 앞뒤 위치
+    사이: [[door_ring], [body]]
+    위치만: true
+    방향: [0, 1, 0]
+    자리: [[494, -8, 404], [494, -8, 530], [494, -8, 656]]
+    최소: -0.8
+    최대: 0.8
+    심각도: 10
+    근거: "이 범위까지 틀어져도 손끼임 0점이어야 함 (QA). 0점인지는 pinch_grid.py 로 따로 봄"
+    출처: 프로젝트
+    확인: "경첩을 단 뒤 문 고리와 앞판 사이를 세 높이에서 재기"
+  - 이름: 경첩 옆 문 테 좌우 위치
+    사이: [[door_trim], [finger_guard]]
+    위치만: true
+    방향: [1, 0, 0]
+    자리: [[532, -18, 485], [532, -18, 575]]
+    최소: -1.1
+    최대: 1.1
+    심각도: 10
+    근거: "이 범위까지 틀어져도 손끼임 0점이어야 함 (QA). 0점인지는 pinch_grid.py 로 따로 봄"
+    출처: 프로젝트
+    확인: "문을 100도로 열고 문 테와 막이 사이를 필러 게이지로 재기"
+  - 이름: 경첩 축 앞뒤 위치
+    사이: [[hinge_pin], [body]]
+    위치만: true
+    방향: [0, 1, 0]
+    자리: [[525, -22, 475], [525, -22, 585]]
+    최소: -0.8
+    최대: 0.8
+    심각도: 10
+    근거: "축이 이만큼 어긋난 문까지 손끼임 0점 (QA 합격, 경첩 v11)"
+    출처: 프로젝트
+    확인: "경첩 받침을 조인 뒤 축과 앞판 사이를 위아래 두 곳에서 재기"
+  - 이름: 경첩 축 좌우 위치
+    사이: [[hinge_pin], [body]]
+    위치만: true
+    방향: [1, 0, 0]
+    자리: [[525, -22, 475], [525, -22, 585]]
+    최소: -1.1
+    최대: 1.1
+    심각도: 10
+    근거: "축이 이만큼 어긋난 문까지 손끼임 0점 (QA 합격, 경첩 v11)"
+    출처: 프로젝트
+    확인: "경첩 받침을 조인 뒤 축과 본체 옆면 사이를 재기"
+  - 이름: 손가락 막이가 둥근 덮개 끝보다 긴 길이
+    사이: [[hinge_barrel_1], [finger_guard]]
+    위치만: true
+    설계값: 2.0
+    방향: [0, 0, 1]
+    자리: [[525, -8, 429]]
+    최소: 1.1
+    최대: 2.9
+    심각도: 10
+    근거: "문이 0.9 mm 처져 한쪽이 1.1 mm 로 줄어도 0점. 막이가 더 짧으면 8 mm 손가락이 걸림 (디자인 계산)"
+    출처: 프로젝트
+    확인: "문을 단 뒤 막이 끝과 둥근 덮개 끝의 높이 차를 위아래에서 재기"
+  - 이름: 경첩 옆 무른 밀봉재가 앉는 틈
+    사이: [[door_ring, hinge_door], [body]]
+    방향: [0, 1, 0]
+    자리: [[497.7, -10, 480], [497.7, -10, 580], [482.7, -10, 444], [482.7, -10, 616]]
+    최소: 27.5
+    최대: 29.9
+    심각도: 7
+    근거: "밀봉재 자유 높이 30.7 에서 눌림 0.8~3.2 mm (설계값 2.0, QA). 모자라면 공기가 새고 넘치면 문이 안 닫힘"
+    출처: 프로젝트
+    확인: "문을 닫고 점토나 압흔지로 눌린 높이 재기"
+기능 요구:     # 10 kg 제품 사양에서 온 한도 (부서 합의, 사용자 승인 전)
+  - 이름: 문 테·고리 경첩 쪽 뒷면을 깎은 깊이 (반지름 237 mm 에서)
+    부품: [door_trim, door_ring]
+    최소: 3.2
+    지금 값: 4.0
+    단위: mm
+    심각도: 10
+    근거: "깎기 전에는 25 mm 손가락이 눌림. 판정 한도에서 앞판에 0.8 mm 더 다가가도 0점이라 0.8 mm 덜 깎인 것까지 허용 (추출기 계산). 지금 값은 CAD 에서 잰 값"
+    출처: 프로젝트
+    확인: "사출품 단면을 3차원 측정기나 전용 게이지로 재기"
+    좌우하는 것:
+      - {특성: "문 테·고리 경첩 쪽 뒷면 깎은 깊이", 부품: [door_trim, door_ring], 기준: "4.0 mm, 3.2 mm 이상 (금형 치수)", 확인: "금형 검수와 첫 사출품 단면 측정"}
+  - 이름: 경첩 핀과 부시의 지름 틈
+    부품: [hinge_pin, "hinge_bush_*"]
+    최소: 0.02
+    최대: 0.05
+    단위: mm
+    심각도: 8
+    근거: "QA 새 값. 크면 문이 처지고 흔들리고, 작으면 뻑뻑함. CAD 는 핀과 구멍을 같은 지름으로 그려 지금 값이 없음"
+    출처: 프로젝트
+    확인: "핀 게이지와 마이크로미터"
+    좌우하는 것:
+      - {특성: "경첩 핀 바깥지름과 부시 안지름의 짝", 부품: [hinge_pin, "hinge_bush_*"], 기준: "지름 틈 0.02~0.05 mm", 확인: "핀 게이지, 시작품 전수"}
+  - 이름: 경첩 핀과 문 쪽 구멍의 지름 틈
+    부품: [hinge_pin, hinge_door]
+    최소: 0.02
+    최대: 0.05
+    단위: mm
+    심각도: 8
+    근거: "QA 새 값. CAD 는 핀과 구멍을 같은 지름으로 그려 지금 값이 없음"
+    출처: 프로젝트
+    확인: "핀 게이지와 마이크로미터"
+    좌우하는 것:
+      - {특성: "경첩 핀 바깥지름과 문 쪽 구멍 안지름의 짝", 부품: [hinge_pin, hinge_door], 기준: "지름 틈 0.02~0.05 mm", 확인: "핀 게이지, 시작품 전수"}
+  - 이름: 경첩 판과 부시 턱 사이의 위아래 틈
+    부품: ["hinge_bush_*", hinge_door]
+    지금 값: 0.1
+    최소: 0.05
+    최대: 0.2
+    단위: mm
+    심각도: 7
+    근거: "설계값 위아래 각 0.1 (경첩 v16). 없어지면 안 끼워지거나 뻑뻑하고, 크면 문이 위아래로 흔들림. 한도 0.05~0.2 는 디자인 확정 (2026-12-27)"
+    출처: 프로젝트
+    확인: "시작품에서 문을 들었다 놓으며 다이얼 게이지로 재기"
+  - 이름: 핀 틈 때문에 문 끝이 처지는 양
+    부품: [hinge_pin, "hinge_bush_*", hinge_fixed, hinge_door]
+    최대: 0.6
+    단위: mm
+    심각도: 8
+    근거: "QA 새 값"
+    출처: 프로젝트
+    확인: "문 끝 높이를 다이얼 게이지로, 문을 들었다 놓으며 재기"
+  - 이름: 문 끝 처짐 합 (핀 틈 + 영구 처짐)
+    부품: [hinge_pin, "hinge_bush_*", hinge_fixed, hinge_door]
+    최대: 1.5
+    단위: mm
+    심각도: 10
+    근거: "QA 새 값 (0.6 + 0.9). 손끼임 계산도 이 처짐까지 봄"
+    출처: 프로젝트
+    확인: "15 kg 시험 뒤 문 끝 높이 재기"
+  - 이름: 2만 번 여닫은 뒤 핀 지름 틈
+    부품: [hinge_pin, "hinge_bush_*", hinge_fixed, hinge_door]
+    최대: 0.1
+    단위: mm
+    심각도: 8
+    근거: "QA 새 값"
+    출처: 프로젝트
+    확인: "2만 회 여닫기 시험 뒤 핀 게이지"
+  - 이름: 10 kg 표준 건조 시간
+    부품: [hp_module_*, evaporator*, condenser*, fan_impeller_*, drum_shell]
+    최대: 250
+    지금 값: 263
+    단위: 분
+    심각도: 8
+    근거: "마케팅·성능 합의 250분. 설계 모델 263분, QA 모델 242분으로 갈려 느린 쪽을 씀"
+    출처: 프로젝트
+    확인: "시제품 IEC 61121 시험"
+    좌우하는 것:
+      - {특성: "순환 풍량", 부품: [fan_impeller_*, fan_housing_*], 기준: "설계 계산 350 m³/h (마케팅은 소음 때문에 300 유지 의견)", 확인: "풍량 시험대"}
+      - {특성: "냉매 봉입량", 부품: [hp_module_*], 기준: "R290 140 g, 북미 125 g (허용차는 공급사와 정함)", 확인: "봉입기 전수 기록"}
+  - 이름: 5 kg 표준 건조 시간
+    부품: [hp_module_*, fan_impeller_*, drum_shell]
+    최대: 135
+    지금 값: 149
+    단위: 분
+    심각도: 7
+    근거: "마케팅·성능 합의 135분. 설계 모델 149분, QA 모델 125분"
+    출처: 프로젝트
+    확인: "시제품 IEC 61121 시험"
+    좌우하는 것:
+      - {특성: "순환 풍량", 부품: [fan_impeller_*, fan_housing_*], 기준: "설계 계산 350 m³/h (마케팅은 소음 때문에 300 유지 의견)", 확인: "풍량 시험대"}
+  - 이름: 문 영구 처짐 (문 끝에 15 kg)
+    부품: [hinge_fixed, hinge_door, hinge_pin, body]
+    최대: 0.9
+    단위: mm
+    심각도: 9
+    근거: "0.9 mm 이하 (QA). 디자인 해석은 탄성 처짐 2.0 mm, 299 MPa 이고 앞판 휨은 빠져 영구 처짐은 아직 모름"
+    출처: 프로젝트
+    확인: "문을 90도로 열고 끝에 15 kg 를 매단 뒤 떼고 남은 처짐 재기"
+    좌우하는 것:
+      - {특성: "경첩 강판 항복 강도", 부품: [hinge_fixed, hinge_door], 기준: "375 MPa 이상 (디자인)", 확인: "강재 성적서"}
+  - 이름: 본체 무게 (포장 빼고)
+    부품: [body, drum_shell, base_pan, rear_bulkhead, front_bulkhead]
+    최대: 70
+    지금 값: 75.8
+    단위: kg
+    심각도: 7
+    근거: "마케팅 필수 70 kg. 지금 값은 hp10/out/weight10.json (옛 외형 기준, D2 외형 몫은 더 늘 수 있음)"
+    출처: 프로젝트
+    확인: "부품 무게 합, 완성품 저울"
+    좌우하는 것:
+      - {특성: "판금 두께 (뒤판, 칸막이, 바닥판, 드럼 뒤판)", 부품: [rear_panel, front_bulkhead, rear_bulkhead, base_pan, drum_rear_head], 기준: "설계 감량 후보 합 약 4.2 kg, QA 판정 대기", 확인: "두께 게이지"}
+  - 이름: 물통 만수 용량
+    부품: [drawer, tank_housing]
+    최소: 4.5
+    단위: L
+    심각도: 8
+    근거: "마케팅: 약 8 kg 까지 비우지 않음. 10 kg 응축수 5.6 L 를 8 kg 으로 환산하면 4.5 L. CAD 5.3 L 가 만수인지 확인 안 됨"
+    출처: 프로젝트
+    확인: "만수 감지까지 물 부어 재기"
+    좌우하는 것:
+      - {특성: "만수 감지 높이", 부품: [drawer, tank_housing], 기준: "4.5 L 이상에서 감지", 확인: "물 부어 재기, 표본"}

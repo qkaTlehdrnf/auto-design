@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>자동 CTF·CTQ 추출</title>
+<meta name="claude:search" content="건조기 외관 사양과 경계조건에서 관리해야 할 기능 특성(CTF)과 부품 품질 특성(CTQ)을 자동으로 뽑은 결과 보고서. 앞면 그림의 번호, 특성 표, 부품 특성 표, 부서별 규칙 장부, 이미 아는 문제와의 대조가 있다.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eceef2);--mut:light-dark(#525a66,#a7afbb);--line:light-dark(#d5dae1,#313843);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7db9ee);--slab:light-dark(#eef3f8,#182130)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}.slab{background:var(--slab)}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.15;margin:0 0 14px;font-weight:800;text-wrap:balance}h2{font-size:clamp(22px,2.6vw,30px);line-height:1.25;margin:0 0 10px;font-weight:800;text-wrap:balance}p{max-width:68ch;margin:0 0 14px}.mut{color:var(--mut)}small{font-size:14px;color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;max-width:520px;margin:auto}.fig img{display:block;width:100%;image-rendering:auto}.fig button{position:absolute;transform:translate(-50%,-50%);min-width:30px;height:24px;padding:0 6px;border-radius:12px;border:1.5px solid #fff;background:#c1121f;color:#fff;font:700 13px/1 inherit;font-family:inherit;cursor:pointer}.fig button:focus-visible,.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.fig button.on{background:#0b4f8a;z-index:3}
+.cap{min-height:52px;margin:12px auto 0;max-width:520px;font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:22px 0}.nums b{display:block;font-size:clamp(34px,5vw,54px);line-height:1;font-weight:800}.nums div:nth-child(2) b{color:var(--red)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.seg button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:500 16px inherit;font-family:inherit;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:700;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}.n{font-variant-numeric:tabular-nums;white-space:nowrap}.A{color:var(--red);font-weight:700}.B{color:var(--blue);font-weight:700}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 36px;margin-top:18px}.act h3{margin:0 0 4px;font-size:18px}.act b{color:var(--red)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px 36px;margin-top:16px}.how h3{margin:0 0 4px;font-size:18px}
+@media(max-width:700px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mut)}.stack td:empty{display:none}}
+</style></head><body>
+<section class="band"><div class="in top"><div>
+<h1>외관 사양과 경계조건에서 관리할 특성을 자동으로 뽑았습니다</h1>
+<p>CAD, 외관 사양, 경계조건을 읽어 완성품이 지켜야 할 특성(CTF)을 찾고, 그것을 좌우하는 부품 치수와 공정 조건(CTQ)까지 내려보냅니다. 건조기 두 설계에 돌렸고 한 번에 약 1분 걸립니다.</p>
+<div class="seg" id="pick"></div><div class="nums" id="nums"></div>
+<p class="mut" id="sum"></p></div>
+<div><div class="fig" id="fig"></div><p class="cap" id="cap" aria-live="polite"></p></div></div></section>
+<section class="band slab"><div class="in"><h2>10 kg 설계에서 먼저 풀어야 할 큰 항목입니다</h2><p>속은 10 kg CAD(12월 27일 6시 33분), 겉은 디자인 부서의 새 경첩 후보를 단 D2-B(v16, 12월 27일 8시 39분)입니다. 숫자는 모두 계산값이며 시제품 측정은 아직 없습니다.</p>
+<div class="act">
+<div><h3>경첩 옆 손가락 끼임은 계산으로 합격했습니다</h3><p>디자인이 문 뒤쪽 가장자리를 비스듬히 깎은 뒤, 문을 앞뒤 ±0.8 mm, 좌우 ±1.1 mm 틀고 0.9 mm 처뜨린 9자리에서 <b>끼는 자리가 하나도 없습니다</b>. QA는 바로 앞 모양(v12)을 따로 계산해 합격으로 판정했습니다. 이 v16 후보는 왼쪽과 오른쪽 모두 0점이고 계산을 더 촘촘히 해도 같지만, QA 판정은 아직입니다. 남은 일은 시제품에서 손가락 모양 막대로 확인하고, 문 끝에 15 kg을 매단 뒤 남는 처짐을 재는 것입니다.</p></div>
+<div><h3>문의 영구 처짐</h3><p>문 끝에 15 kg을 실은 뒤 남는 처짐은 0.9 mm 이하여야 하는데 <b>아직 값이 없습니다</b>. QA가 실물 시험으로 판정합니다. 디자인 부서의 해석은 하중을 건 동안의 처짐(2.0 mm)이고 앞판이 휘는 양은 빠져 있습니다.</p></div>
+<div><h3>드럼과 히트펌프 덮개</h3><p>드럼을 돌리면 리프터 나사 머리와 덮개 사이가 <b>약 3.8 mm</b>까지 좁아집니다. 설계가 나사 머리를 낮춰 2.5 mm에서 늘었습니다. 예측 산포가 ±2.3 mm라 닿을 가능성은 낮아졌지만, 돌 때 남겨야 할 1.5 mm까지는 여유가 아직 모자랍니다.</p></div>
+<div><h3>건조 시간과 무게</h3><p>느린 쪽 계산으로 10 kg에 <b>263분</b>이 걸려 목표 250분을 넘고, 5 kg도 149분으로 135분을 넘습니다. 무게는 <b>75.8 kg</b>으로 이번 세대 한도 70 kg보다 무겁습니다. 세 값은 다른 부서의 계산을 받아 비교한 것입니다.</p></div>
+<div><h3>깊이</h3><p>문과 뒤 보강 채널까지 재면 <b>697 mm</b>입니다. 마케팅 한도 700 mm 안이지만 여유가 3 mm뿐이고, 깊이는 아직 결정을 기다리고 있습니다.</p></div>
+</div></div></div></section>
+<section class="band"><div class="in"><h2>완성품이 지켜야 할 특성 (CTF)</h2><p class="mut">A는 반드시 관리, B는 관리. 설계값이 기준 안이어도 일반 공차로 만들면 벗어날 것은 A로 올립니다.</p><div class="seg" id="flt"></div><table class="stack"><thead><tr><th>번호</th><th>특성</th><th>설계값</th><th>기준</th><th>예측 산포</th><th>판정</th><th>할 일</th><th>근거</th></tr></thead><tbody id="ctf"></tbody></table></div></section>
+<section class="band slab"><div class="in"><h2>부품과 공정에서 관리할 특성 (CTQ)</h2><p class="mut">완성품 특성에 미치는 영향이 큰 순서로 20개입니다. 필요 공차는 Cpk 1.33에 맞춘 값이고, 설계를 먼저 바꿔야 하는 항목은 일반 공차를 그대로 두었습니다. 전체 목록은 엑셀에 있습니다.</p><table class="stack"><thead><tr><th>번호</th><th>특성</th><th>일반 공차</th><th>필요 공차·기준</th><th>딸린 CTF</th></tr></thead><tbody id="ctq"></tbody></table></div></section>
+<section class="band"><div class="in"><h2>이미 아는 문제로 시험했습니다</h2><p id="ksum"></p><p class="mut">규칙을 만든 쪽이 이 문제들을 미리 알고 있었으므로, 처음 보는 제품에서도 이만큼 찾는다는 뜻은 아닙니다. 따로 결함 네 가지(문 방향 되돌리기, 히트펌프 덮개 3.5 mm 올리기, 송풍 날개 2.2 mm 밀기, 윗판 1 mm 띄우기)를 일부러 넣은 시험은 모두 잡았습니다.</p><table class="stack"><thead><tr><th>문제</th><th>부서</th><th>결과</th><th>설명</th></tr></thead><tbody id="known"></tbody></table></div></section>
+<section class="band slab"><div class="in"><h2>규칙은 부서가 발의하고, 안 맞으면 폐기합니다</h2><p>추출기는 규칙 장부에서 상태가 "사용"인 규칙만 씁니다. 돌릴 때마다 규칙별로 잡은 건수가 쌓이고, 계속 0건인 규칙은 폐기 후보가 됩니다. 폐기한 규칙은 이유와 함께 남겨 같은 규칙을 다시 만들지 않습니다.</p><table class="stack"><thead><tr><th>번호</th><th>부서</th><th>규칙</th><th>잡은 건수 (10 kg / 이전 7 kg)</th></tr></thead><tbody id="rules"></tbody></table></div></section>
+<section class="band"><div class="in"><h2>계산 방법과 믿을 수 있는 범위</h2><div class="how">
+<div><h3>이음새 재기</h3><p>앞·왼쪽·위에서 광선으로 훑어 보이는 부품을 찾고, 이음새를 가로질러 0.02 mm 간격으로 틈과 단차를 잽니다. 뒤쪽과 오른쪽은 보지 않았습니다.</p></div>
+<div><h3>산포 예측</h3><p>나사·걸쇠·맞닿음을 모두 연결망으로 풀어 부품 위치 오차를 더합니다. 부품 치수의 기준점은 가장 단단히 잡히는 자리로 둡니다. 판금은 ISO 2768-m, 사출은 길이의 ±0.3 %로 놓았고 체결 여유(나사 ±0.3, 걸쇠 ±0.2 mm)는 가정입니다.</p></div>
+<div><h3>기준의 출처</h3><p>단차 ±0.5와 색 기준은 QA 값입니다. 문 틈 ±1.0, 손끝 16 mm처럼 "가정"이라고 적힌 것은 정해진 사양이 없어 임시로 넣은 값입니다.</p></div>
+<div><h3>10 kg 산포 숫자</h3><p>10 kg CAD에는 새 외형이 아직 합쳐지지 않아 두 CAD를 추출기에서 합쳤습니다. 본체 깊이와 서랍 물통만 10 kg에 맞췄습니다. 덧판, 유리 띠, 문 테, 아래 판의 체결 위치는 가정이므로 산포는 참고용입니다.</p></div>
+</div></div></section>
+<script>{
+/*DATA*/
+
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),L=(a,l)=>'<tr>'+a.map((x,i)=>`<td data-l="${l[i]}"${/번호|산포|일반 공차/.test(l[i])?' class="n"':''}>${x}</td>`).join('')+'</tr>';
+let cur=0,g='A';
+const spec=r=>{const u=r.unit==='mm'?'':' '+E(r.unit);return r.lsl!=null&&r.usl!=null?`${r.lsl} ~ ${r.usl}${u}`:r.usl!=null?`${r.usl}${u} 이하`:r.lsl!=null?`${r.lsl}${u} 이상`:''};
+function draw(){const d=D[cur],f=F[cur];
+$('pick').innerHTML=D.map((x,i)=>`<button aria-pressed="${i===cur}" data-i="${i}">${E(x.name.replace('건조기 ',''))}</button>`).join('');
+$('nums').innerHTML=`<div><b>${d.c['후보']}</b>찾은 후보</div><div><b>${d.c.A}</b>반드시 관리 (A)</div><div><b>${d.c.CTQ}</b>부품·공정 특성</div>`;
+const n=k=>d.ctf.filter(r=>r.action.startsWith(k)).length;
+$('sum').textContent=`A와 B ${d.ctf.length}개 가운데 설계값부터 고칠 것 ${n('설계값')}개, 위치 잡는 자리를 새로 만들 것 ${n('위치를')}개, 공차를 조일 것 ${n('공차를')}개, 해석이나 시험이 필요한 것 ${n('해석')}개입니다.`;
+const W=f.x1-f.x0,H=f.z1-f.z0,P=[];for(const p of f.pts){let x=(p.x-f.x0)/W*100,y=(f.z1-p.z)/H*100,k=0;while(k++<40&&P.some(q=>Math.abs(q[0]-x)<9&&Math.abs(q[1]-y)<4.2))y=y<88?y+4.3:y-30;P.push([x=Math.min(95,Math.max(5,x)),y,p])}
+$('fig').innerHTML=`<img alt="${E(f.name)} 앞면과 A등급 특성 위치" src="${f.img}">`+P.map(([x,y,p])=>`<button style="left:${x}%;top:${y}%" data-c="${E(p.id)}" aria-label="${E(p.id+' '+p.t)}">${+p.id.slice(1)}</button>`).join('');
+$('cap').textContent='번호를 누르면 그 자리의 특성이 나옵니다. 아래 표의 번호와 같고, 겹치는 번호는 조금 옮겨 그렸습니다.';
+$('flt').innerHTML=[['A','A 반드시 관리'],['B','B 관리'],['','모두']].map(([k,t])=>`<button aria-pressed="${k===g}" data-g="${k}">${t}</button>`).join('');
+$('ctf').innerHTML=d.ctf.filter(r=>!g||r.grade===g).map(r=>L([`<span class="${r.grade}">${E(r.id)}</span>`,E(r.title),r.nom==null?'':r.nom+(r.unit==='mm'?'':' '+E(r.unit)),spec(r),r.rss==null?'':'±'+r.rss,E(r.verdict),E(r.action),`${E(r.basis)} <small>(${E(r.src)}, ${E(r.dept)})</small>`],['번호','특성','설계값','기준','예측 산포','판정','할 일','근거'])).join('');
+$('ctq').innerHTML=d.ctq.slice(0,20).map(q=>L([E(q.id),E(q.name),q.tol==null?'':'±'+q.tol,q.need!=null?(q.need<q.tol-.005?`<b class="A">±${q.need}</b>`:'±'+q.need):E(q.spec||'조건 기록'),E(q.parents.join(', '))],['번호','특성','일반 공차','필요·기준','딸린 CTF'])).join('')}
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;draw()}};$('flt').onclick=e=>{const b=e.target.closest('button');if(b){g=b.dataset.g;draw()}};
+$('fig').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('fig').querySelectorAll('.on'))x.classList.remove('on');b.classList.add('on');const r=D[cur].ctf.find(r=>r.id===b.dataset.c);$('cap').textContent=`${r.id} ${r.title}. 설계값 ${r.nom??'없음'}, 기준 ${spec(r)}. ${r.action}.`};
+draw();
+const c=k=>K.filter(x=>x['결과']===k).length;
+$('ksum').textContent=`부서들이 앞서 찾은 문제 ${K.length}건 가운데 ${c('찾음')}건을 찾았고, ${c('입력값')}건은 입력값으로 알려 준 것이며, ${c('못 찾음')}건은 못 찾았습니다. 못 찾은 것은 휘는 부품, 공구 접근, 끼워맞춤, 진동, 유동, 규격 지식처럼 겉모양과 움직임만으로는 알 수 없는 것들입니다.`;
+$('known').innerHTML=K.map(x=>L([E(x['문제']),E(x['부서']),x['결과']==='못 찾음'?`<span class="A">못 찾음</span>`:E(x['결과']),E(x['설명'])],['문제','부서','결과','설명'])).join('');
+$('rules').innerHTML=R.map(x=>L([E(x.no),E(x.dept),E(x.rule)+(x.why?` <small>폐기: ${E(x.why)}</small>`:''),x.why?'폐기':x.h.join(' / ')],['번호','부서','규칙','잡은 건수'])).join('')}
+</script></body></html>

@@ -1,0 +1,253 @@
+[
+ {
+  "name": "문 있음 140g 0.66 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": 0.66,
+  "kw": {
+   "warm_gate": true
+  },
+  "time_min": 236.2,
+  "energy_kWh": 2.284,
+  "final_moist": -0.02,
+  "hz_mean": 55.6,
+  "max_Tc": 66.6,
+  "Tc_first10": 66.6,
+  "Tc_mid": 57.5,
+  "trips": []
+ },
+ {
+  "name": "문 있음 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true
+  },
+  "time_min": 243.6,
+  "energy_kWh": 2.226,
+  "final_moist": 0.02,
+  "hz_mean": 55.7,
+  "max_Tc": 56.3,
+  "Tc_first10": 46.6,
+  "Tc_mid": 55.8,
+  "trips": []
+ },
+ {
+  "name": "방25 문없음 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "T_amb": 25.0
+  },
+  "time_min": 231.0,
+  "energy_kWh": 2.193,
+  "final_moist": 0.02,
+  "hz_mean": 55.7,
+  "max_Tc": 59.3,
+  "Tc_first10": 48.5,
+  "Tc_mid": 58.5,
+  "trips": []
+ },
+ {
+  "name": "방25 문있음 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "T_amb": 25.0,
+   "warm_gate": true
+  },
+  "time_min": 231.0,
+  "energy_kWh": 2.193,
+  "final_moist": 0.02,
+  "hz_mean": 55.7,
+  "max_Tc": 59.3,
+  "Tc_first10": 48.5,
+  "Tc_mid": 58.5,
+  "trips": []
+ },
+ {
+  "name": "방28 문없음 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "T_amb": 28.0
+  },
+  "time_min": 248.2,
+  "energy_kWh": 2.101,
+  "final_moist": 0.05,
+  "hz_mean": 48.3,
+  "max_Tc": 61.0,
+  "Tc_first10": 52.8,
+  "Tc_mid": 55.2,
+  "trips": []
+ },
+ {
+  "name": "방28 문있음 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "T_amb": 28.0,
+   "warm_gate": true
+  },
+  "time_min": 247.9,
+  "energy_kWh": 2.101,
+  "final_moist": 0.05,
+  "hz_mean": 48.3,
+  "max_Tc": 61.0,
+  "Tc_first10": 52.8,
+  "Tc_mid": 55.3,
+  "trips": []
+ },
+ {
+  "name": "함수율20%에 49Hz 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "drop_at": 0.2,
+   "drop_hz": 49.0
+  },
+  "time_min": 254.9,
+  "energy_kWh": 2.212,
+  "final_moist": 0.04,
+  "hz_mean": 53.2,
+  "max_Tc": 56.2,
+  "Tc_first10": 46.6,
+  "Tc_mid": 55.9,
+  "trips": []
+ },
+ {
+  "name": "함수율15%에 49Hz 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "drop_at": 0.15,
+   "drop_hz": 49.0
+  },
+  "time_min": 252.2,
+  "energy_kWh": 2.215,
+  "final_moist": 0.07,
+  "hz_mean": 53.8,
+  "max_Tc": 56.3,
+  "Tc_first10": 46.6,
+  "Tc_mid": 55.9,
+  "trips": []
+ },
+ {
+  "name": "함수율10%에 49Hz 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "warm_gate": true,
+   "drop_at": 0.1,
+   "drop_hz": 49.0
+  },
+  "time_min": 249.1,
+  "energy_kWh": 2.218,
+  "final_moist": 0.06,
+  "hz_mean": 54.4,
+  "max_Tc": 56.3,
+  "Tc_first10": 46.6,
+  "Tc_mid": 55.9,
+  "trips": []
+ },
+ {
+  "name": "조용히 49Hz 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "hz_warm": 49.0,
+   "warm_gate": true
+  },
+  "time_min": 282.2,
+  "energy_kWh": 2.2,
+  "final_moist": 0.04,
+  "hz_mean": 49.0,
+  "max_Tc": 50.5,
+  "Tc_first10": 42.5,
+  "Tc_mid": 50.3,
+  "trips": []
+ },
+ {
+  "name": "조용히 45Hz 140g 10kg",
+  "L": 10.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "hz_warm": 45.0,
+   "warm_gate": true
+  },
+  "time_min": 309.9,
+  "energy_kWh": 2.203,
+  "final_moist": 0.12,
+  "hz_mean": 45.0,
+  "max_Tc": 47.4,
+  "Tc_first10": 43.3,
+  "Tc_mid": 47.3,
+  "trips": []
+ },
+ {
+  "name": "모듈벽PE 140g 5kg",
+  "L": 5.0,
+  "g": 140,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "UA_duct": 2.3,
+   "warm_gate": true
+  },
+  "time_min": 136.4,
+  "energy_kWh": 1.228,
+  "final_moist": -0.29,
+  "hz_mean": 55.7,
+  "max_Tc": 56.4,
+  "Tc_first10": 45.9,
+  "Tc_mid": 55.6,
+  "trips": []
+ },
+ {
+  "name": "모듈벽PE 114g 5kg",
+  "L": 5.0,
+  "g": 114,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "UA_duct": 2.3,
+   "warm_gate": true
+  },
+  "time_min": 140.4,
+  "energy_kWh": 1.245,
+  "final_moist": -0.33,
+  "hz_mean": 55.7,
+  "max_Tc": 54.7,
+  "Tc_first10": 44.7,
+  "Tc_mid": 53.5,
+  "trips": []
+ },
+ {
+  "name": "모듈벽PE 114g 10kg",
+  "L": 10.0,
+  "g": 114,
+  "eis_used": "식(약 0.70)",
+  "kw": {
+   "UA_duct": 2.3,
+   "warm_gate": true
+  },
+  "time_min": 250.2,
+  "energy_kWh": 2.264,
+  "final_moist": -0.03,
+  "hz_mean": 55.7,
+  "max_Tc": 55.6,
+  "Tc_first10": 44.3,
+  "Tc_mid": 54.7,
+  "trips": []
+ }
+]

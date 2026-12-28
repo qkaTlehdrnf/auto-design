@@ -1,0 +1,77 @@
+// RL78 주 프로그램의 제어 부분 (전장 2026-12-26, 뼈대). 50 ms 마다 app_step 한 번
+// 순서: RX26T 상태 받기 -> 온도 변환 -> 송풍기 감시 -> 시작 전·운전 중 안전 점검 -> hp_tick (설계 hp_main.c: 드럼 홀, 고장 우선순위, 건조 제어) -> RX26T 지령
+// 하드웨어를 직접 만지지 않는다. 핀·ADC·UART·감시 타이머는 부르는 쪽 (아직 없음)
+#ifndef RL78_APP_H
+#define RL78_APP_H
+#include "app_nv.h"
+#include "door_power.h"
+#include "hp_safety.h"
+#include "hp_main.h"
+#include "ntc_mix.h"
+#include "press.h"
+#include "hp_region.h"
+#include "moist_link.h"
+#include "aux_mon.h"
+#define ALT_KPA 89.9f              // 약 1,000 m. 이 아래면 최대 시간을 늘림 (성능·QA 12-26)
+#define APP_TICK_MS      50u
+#define LINK_LOST_MS     300u     // 새 상태가 이만큼 안 오면 통신 끊김 (E46 은 hp_safety 가 판정)
+#define BLOWER_START_MS  10000u   // 켠 뒤 이 동안은 안 봄
+#define BLOWER_LOST_MS   3000u    // 그 뒤 최저 회전수 아래가 이만큼 이어지면 E25
+#define BLOWER_MIN_RPM   500.0f
+#define LINK_LEN         16u
+// RX26T -> RL78, 100 ms 마다. 0xA5, 순번, 상태비트, v_in(0.1V) , v15_fan, v15_comp(0.1V), 케이스(0.1C, 0x7FFF=모름), 송풍 rpm, CRC16 (작은 자리 먼저)
+enum { RXF_DRUM_TURN = 1, RXF_COMP_STOP = 2, RXF_COMP_PWR = 4, RXF_SD_LOW = 8 };   // COMP_PWR: 그 멈춤이 전원 끊김 때문 (QA: 고장으로 세지 않음)
+#define IN_LOW_V 85.0f            // comp_guard.h 의 CG_IN_LOW_V 와 같은 값
+#define IN_LOW_LOOK_MS 1000u
+   // COMP_STOP: 지령이 있는데 압축기가 멈춤 (comp_guard). 지령이 0 이 될 때까지 켜져 있음
+//        // 드럼 모터가 지령의 절반 넘게 도는 것을 RX26T 가 확인
+typedef struct { uint8_t seq, flags; float v_in, v15_fan, v15_comp, t_hs, fan_rpm; } RxStat;
+void link_pack(uint8_t f[LINK_LEN], const RxStat* s);
+int  link_unpack(const uint8_t f[LINK_LEN], RxStat* s);   // 1 = 합격
+// 압축기가 멈춘 순간의 기록 묶음 (멈춘 뒤 10번 보냄, 상태 묶음 사이에): 0xA6, 까닭, 회전수(0.1Hz), 상전류 꼭지(0.01A), 버스(0.1V), 기록 번호, CRC16
+void stop_pack(uint8_t f[LINK_LEN], uint8_t id, uint8_t why, float hz, float amp, float vbus);
+int  stop_unpack(const uint8_t f[LINK_LEN], uint8_t* id, uint8_t* why, float* hz, float* amp, float* vbus);
+typedef struct {
+  uint32_t t_ms;
+  float r_drum_in, r_drum_out, r_cond, r_dis, r_amb, r_fire, r_shell; uint8_t shell_fit;   // r_shell: 압축기 몸통, shell_fit: 기판 설정 (1 = 몸통 NTC 와 비교기 있음). 당김 1 kohm
+    // NTC 전압 비율 0~1
+  float moist_pct;
+  uint8_t door_a, door_b, tank_full, hp_switch_ok, start_btn, filter_in, cmp_fire, latch_q, hold, go;
+  uint8_t sump_hi, preheat_ok;                                 // 물받이 플로트 (hp_ctrl.h), plock_allow() 의 결과 (서비스·공장 모드면 0)
+  uint8_t hall_new; uint32_t hall_ms;                          // 홀 인터럽트: 지난번 뒤 새 신호, 그 시각
+  const uint8_t* frame;                                        // 새로 받은 묶음, 없으면 NULL
+  float drum_rpm;                                              // RX26T 에 보낸 드럼 지령 rpm 과 같은 값 (0 = 46). 다르면 정상 제품이 E22 로 멈춤
+  uint8_t sd_fit;            // 기판 설정: 1 = 끊는 신호가 압축기 IPM 의 SD 핀에도 감. RX26T 가 SD 를 읽어 RXF_SD_LOW 로 알림
+  uint8_t press_ack; int32_t press_raw; float press_kpa;       // 대기압 센서: 마지막 읽기 (1 s 마다 새로 읽을 것)
+  // 설계 12-26 (인증·QA 필수): 예약·원격·15분 자동 끔을 hp_power 로 잇는 입력. 조작 기판 명령 (panel_cmd 가 받아들인 것만) 을 그대로 넣음
+  uint8_t remote_req;        // PC_REMOTE_START 받음
+  uint8_t arm_remote_btn;    // 기계 앞 "원격 허용" 버튼 누름 (문 닫힘일 때만 허용됨)
+  uint8_t arm_sched_btn;     // 인증 12-27: 기계 앞 "앱 예약 허용" 버튼 (원격 허용과 따로)
+  uint8_t delay_local;       // 1 = 예약을 본체 조작부에서 맞춤 (사람이 앞에 있음, 허용 필요 없음). 0 = 앱 (sched_armed 필요)
+  uint16_t delay_min;        // PC_SCHEDULE 받음 (분, 0 = 없음)
+  uint8_t wifi_set;          // 0 그대로, 1 사용자가 Wi-Fi 켬, 2 끔
+  uint8_t st_level;          // selftest_gate 의 단계 (STL_NONE = 0 이 아니면 자가 점검 중: 예약·원격 거절, Wi-Fi 명령 끔)
+  uint8_t moist_fit, moist_new; float moist_node, moist_q;     // 전극 연결 시험 (moist_link.h): 회로 있음 (제품은 늘 1), 새 결과가 왔음, 전극 A 전압 비율, 전하 nC
+  uint8_t aux_fit; uint16_t aux_pulses;                        // 보조 팬 회전 신호 (aux_mon.h): 선 있음 (제품은 늘 1), 지난 호출 뒤 센 신호 수
+  uint8_t tco_fit, tco_a, tco_b;                               // 온도 퓨즈: 판에 있음, 앞쪽 24 V 있음, 뒤쪽 24 V 있음
+  uint8_t wind_fit; float r_wind;                              // 송풍기 권선 NTC (100 kohm, 당김 10 kohm), 전압 비율
+  uint8_t ntc3_fit;                                            // 1 = 드럼 입구·출구·권선 센서의 저항이 서로 다른 판 (E54 점검). 제품은 늘 1
+  uint8_t hall_low;                                            // door_power 의 low: 홀 전원을 껐는데도 "자석 있음" 으로 읽힌 선 (HL_*). 0 = 정상
+  uint8_t ntc_recheck;                                         // 콘솔 "센서 자리 다시 확인": 1 이면 옛 확인을 지움 (생산기술·QA 12-27). 서비스 모드를 끝낼 때도 저절로 지워짐
+} AppIn;
+typedef struct { HpOut hp; SafeOut safe; uint8_t mot_fault, link_ok, hall_half, press_fault, moist_test, timed_check; uint8_t powered, wifi_on, delay_on, remote_armed, sched_armed;   uint8_t aux_fault, aux_note;   /* aux_fault: 보조 팬이 안 돎 (E27, 멈추지 않음). aux_note: 1 = 더운 방 시작이라 H05 와 번갈아 E27 을 보일 것 (QA 12-27) */ uint8_t shell_wait, shell_c;   // 서비스 12-27: E49 로 시작을 거절한 뒤 3초 동안 1 = 거절음, 온도계 그림과 몸통 온도 (shell_c, °C). 그 뒤 다시 E49
+ uint8_t ntc_mix; float ntc_t[3]; uint8_t ntc_odd;   /* 다른 센서들과 3 K 넘게 달라 기준에서 뺀 센서 비트: 1 응축, 2 실내, 4 화재, 8 토출, 16 몸통 */   /* 서비스 화면: E54 까닭 (NM_*), 드럼 입구·출구·권선이 읽은 온도 */ uint8_t alarm_leak;   /* E31 부저 (서비스·QA·인증 12-27): 0.2초씩 세 번, 1.4초 쉼, 되풀이. 이 칸 그대로 부저에 낼 것. 소리 끄기 설정과 무관. E50 은 hp.alarm_fire 로 계속 울림 */ uint8_t hall_short; /* 1 = 필터나 플로트의 신호선이 접지에 붙음. 서비스 기록용 */ } AppOut;   /* 설계 12-26: powered 0 = 15분 자동 끔 (부르는 쪽이 대기 0.3 W 로), wifi_on 0 = ESP32 무선 끔 */   // moist_test: 1 = 전극 연결 시험을 한 번 할 것. timed_check: 끊긴 채 시간 건조를 상한까지 돎 -> "다 말랐는지 확인하세요"
+//   // hall_half: 1 = 자석 하나 빠짐 의심. EEPROM 기록만, 멈추지 않음 (서비스·법률 12-26)
+typedef struct { NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms; AuxMon ax; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door; } App;   // moist_use: 건조 제어에 넘긴 수분
+#define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+#define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+//   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
+void app_init(App* a, uint8_t program);        // 전원 켤 때 (hp_log·safe_log 를 EEPROM 에서 읽은 뒤)
+void app_set_nv(AppNv* nv);                    // anv_boot 한 것. 제품은 꼭 부를 것: 안 부르면 가열 금지로 남음
+void app_press_saved(App* a, float kpa, uint8_t ok);   // app_init 바로 뒤, EEPROM 에 저장한 기압
+void app_new_program(App* a, uint8_t program); // 코스 고를 때. 모터 고장 판정도 지움
+uint16_t app_set_timed(App* a, uint16_t min);   // app_new_program 뒤 대기에서만. 반환 = 받아들인 분 (화면에 이 값을 보임)
+void app_set_region(App* a, uint8_t region);   // 설계 12-26: 출고 지역 (RG_KR·EU·UK·NA). app_init 은 RG_KR
+uint8_t app_product_build(void);   // 1 = 제품 빌드. 출하 시험에서 읽어 0 이면 불합격
+void app_step(App* a, const AppIn* in, AppOut* out);
+#endif

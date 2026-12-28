@@ -1,0 +1,76 @@
+"""링 주행 중 간격 제어기 고장. 간격 x와 요 psi 2자유도 강체, 표준 레일. SI.
+앞뒤 두 자리에 각각 독립 채널 N개, 전체 제어력 합 UT. 한 채널 고장을 TI초 뒤 떼어 낸다(9는 못 알아챔).
+고장: 0 꺼짐, 1 바깥으로 최대, 2 안쪽으로 최대, 3 반대 지령, 4 앞자리 간격 센서 멈춤(다수결 없음), 5 제어 전원 전체 상실
+nl: 고장과 같은 순간에 잃는 코일 회로 수(12개 중), tau: 전류가 줄어드는 시정수"""
+import numpy as np, json, sys
+from numba import njit, prange, set_num_threads
+set_num_threads(3)
+M=11130.;R=1200.;LAM=.166;PE=1.2;LS=2.7   # PE: 자기력이 전류의 몇 제곱에 비례하는지(가정)
+@njit
+def sim(seed,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS):
+    # SR 전체 힘 변화율 한계 N/s, LG 구동 시정수 s, RG 요철 rms m, KS 이득 배율
+    np.random.seed(seed);dt=2e-5;FC=M*V*V/R;J=71e3*(1+.2*(2*np.random.rand()-1));ys=(np.arange(8)+.5)-4
+    ub=UT/2/N;x=5e-4*np.random.randn();vx=0.;p=0.;w=0.;act=np.zeros((2,N));sr=SR/2/N*dt;Pp=0.;U2=0.;Up=0.;cnt=0;uo=np.zeros(2);ie=np.zeros(2);nd=25
+    B=np.zeros((nd+1,4));t0=.15+.05*np.random.rand();n=int((t0+T)/dt);nh=int(8./(V*dt))+3;H=np.zeros(nh)
+    ar=np.exp(-V*dt/5.);ea=np.sqrt(1-ar*ar);cor=1+.03*np.random.randn();fr=0.;fv=0.;mx=0.;sat=0;r=np.zeros(4)
+    b0=FC*(cor-1)/2 # 힘 오차는 이미 적분 제어로 상쇄된 상태에서 시작
+    for h in range(2):
+        ie[h]=-b0/3e9;uo[h]=b0
+        for q in range(N): act[h,q]=b0/N
+    for k in range(n):
+        t=k*dt;flt=t>=t0 and t<t0+TI;iso=t>=t0+TI
+        H[k%nh]=H[(k-1)%nh]*ar+RG*ea*np.random.randn()
+        a=1.
+        if nl>0 and t>=t0: a=1-nl/12.*(1-np.exp(-(t-t0)/tau))
+        F=0.;Mz=0.
+        for j in range(8):
+            lag=int((4-ys[j])/(V*dt));g=x-p*ys[j]-(H[(k-lag)%nh] if lag<=k else 0.)
+            f=-FC/8*cor*a**PE*np.exp(-g/LAM);F+=f;Mz-=ys[j]*f
+        B[k%(nd+1),0]=x-p*LS+1e-4*np.random.randn();B[k%(nd+1),1]=x+p*LS+1e-4*np.random.randn()
+        B[k%(nd+1),2]=vx-w*LS+.02*np.random.randn();B[k%(nd+1),3]=vx+w*LS+.02*np.random.randn()
+        for q in range(4): r[q]=B[(k+1)%(nd+1),q] if k>nd else 0.
+        if fk==4:
+            if flt: r[0]=fr;r[2]=fv
+            else: fr=r[0];fv=r[2]
+        S=0.;D=0.
+        for h in range(2):
+            ie[h]+=r[h]*dt;lim=3e9*abs(ie[h])
+            if lim>UT/2: ie[h]=np.sign(ie[h])*UT/2/3e9
+            c=-KS*265e6*r[h]-np.sqrt(KS)*1.35e6*r[2+h]-3e9*ie[h];na=N-1 if (iso and h==0 and fk<4) else N;tot=0.
+            for m in range(N):
+                u=min(max(c/na,-ub),ub) if na>0 else 0.
+                if h==0 and m==0 and fk<4:
+                    if flt: u=0. if fk==0 else (ub if fk==1 else (-ub if fk==2 else -u))
+                    if iso: u=0.
+                if fk==5 and t>=t0: u=0.
+                act[h,m]+=min(max(dt/LG*(u-act[h,m]),-sr),sr);tot+=act[h,m]
+            if t>.05:
+                Pp=max(Pp,2*2.83e-8*abs(tot*(tot-uo[h])/dt));U2+=tot*tot;Up=max(Up,abs(tot));cnt+=1
+            uo[h]=tot
+            S+=tot;D+=(-LS*tot if h==0 else LS*tot)
+        vx+=(FC+F+S)/M*dt;w+=(Mz+D)/J*dt;x+=vx*dt;p+=w*dt
+        e=max(abs(x-4*p),abs(x+4*p));mx=max(mx,e)
+        if e>.060: return 1.,t-t0,e,Pp,np.sqrt(U2/max(cnt,1)),Up
+    return 0.,T,mx,Pp,np.sqrt(U2/max(cnt,1)),Up
+@njit(parallel=True)
+def many(n,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS):
+    o=np.zeros((n,6))
+    for i in prange(n): o[i]=np.array(sim(1000+i,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS))
+    return o
+def go(name,n=100,V=2100.,N=4,UT=16e6,fk=9,TI=0.,nl=0,tau=.3,T=.6,SR=1e12,LG=1e-3,RG=5e-4,KS=1.):
+    o=many(n,V,N,UT,fk,TI,nl,tau,T,SR,LG,RG,KS);b=o[:,0]>0
+    d=dict(name=name,UT=UT/1e6,SR_MN_ms=SR/1e9,lag_ms=LG*1e3,rough_mm=RG*1e3,KS=KS,fault=fk,TI=TI,lost=nl,n=n,fail=int(b.sum()),move=float(o[~b,2].max()*1e3) if (~b).any() else None,P_peak_MW_p50=float(np.median(o[:,3])/1e6),P_peak_MW_max=float(o[:,3].max()/1e6),u_rms_half_MN=float(np.median(o[:,4])/1e6),u_peak_half_MN=float(o[:,5].max()/1e6),rating_MVA=2.83e-8*UT*min(SR,UT/LG)/1e6)
+    out.append(d);return d
+out=[]
+if __name__=='__main__':
+    n=300
+    for rg in(5e-4,2e-4):
+        for lg in(3e-4,1e-3,2e-3): go('정상',RG=rg,LG=lg)
+    for UT in(12e6,16e6,20e6):
+      for sr in(2e9,1e9,5e8,2.5e8,1.2e8):
+        q=dict(SR=sr,UT=UT,RG=2e-4,n=n);go('정상',**q)
+        for f in(1,2,3): go('못 알아챔%d'%f,fk=f,TI=9.,**q)
+        go('20ms 차단2',fk=2,TI=.02,**q)
+        for l in(2,3,4): go('회로 %d개'%l,nl=l,T=1.2,**q)
+        go('회로 2개+채널 20ms',nl=2,fk=2,TI=.02,T=1.2,**q)
+    json.dump(out,open('power.json','w'),indent=0,ensure_ascii=False)

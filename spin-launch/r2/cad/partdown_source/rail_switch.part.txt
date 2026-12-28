@@ -1,0 +1,18 @@
+partdown 2
+part "안쪽 벽 레일 (물러나는 분기 블록)" {
+  material "Laminated electrical steel" (density: 0.00765 g/mm3)
+  color "#8a6f5a"
+  made by stamp then "stack and bond"
+  param len: length = 7980 in 4000..8000 "길이"
+  param thick: length = 400 in 200..500 "두께"
+  sketch plan on xz { bar = rect(thick, 2000, center: [-790 - thick / 2, 0]) }
+  bar = extrude(plan, len, both: true)
+  sketch joint_plan on yz(-790) { lines = repeat(rect(6, 2100), at: row(from: [-3500, 0], to: [3500, 0], count: 15)) }
+  pack_lines = cut(joint_plan, depth: 5)
+  // 위아래 잠금 핀 구멍
+  sketch pin_plan on xy(1000) { bores = repeat(circle(d: 166), at: row(from: [-990, -3500], to: [-990, 3500], count: 8)) }
+  pin_bores_top = cut(pin_plan, depth: 130)
+  pin_bores_low = mirror(pin_bores_top, across: xy)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame slide = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+}

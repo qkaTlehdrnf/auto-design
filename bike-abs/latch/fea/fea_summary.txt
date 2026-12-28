@@ -1,0 +1,8 @@
+sear2_h0.8 15255 el | disp 0.0028 | vmmax 77.0 | p99 58.2 | eq% 0.0
+sear2_h0.55 42181 el | disp 0.0029 | vmmax 88.5 | p99 55.7 | eq% 0.0
+anchor_h0.8 16429 el | disp 0.0254 | vmmax 797.6 | p99 190.3 | eq% 0.0
+run_fea.sh: line 5:  1422 Killed                  timeout 900 python3 -I $FEA "$@" --out $out > $out.json 2> /dev/null
+anchor_h0.55 failed
+sear1_h0.5 21238 el | disp 0.0003 | vmmax 9.9 | p99 6.7 | eq% 0.0
+run_fea.sh: line 5:  1717 Killed                  timeout 900 python3 -I $FEA "$@" --out $out > $out.json 2> /dev/null
+sear1_h0.35 failed

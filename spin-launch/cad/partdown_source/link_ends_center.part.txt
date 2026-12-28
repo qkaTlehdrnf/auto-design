@@ -1,0 +1,17 @@
+partdown 2
+part "가운데 줄 링크 핀과 귀" {
+  material "Inconel 718 pins, Ti-6Al-4V ears" (density: 0.0060 g/mm3)
+  color "#5f7f86"
+  made by machine then weld
+  // rough: 핀과 귀를 한 덩어리로 그림. 구면 부시와 용접 모양은 생략
+  let ear = formula(r, is: circle(r: r, center: [-774, 0]) & rect(200, 200, center: [-707.6, 0]) + rect(33.6, 2 * r, center: [-790.8, 0]))
+  let warm_ear = formula(r, is: circle(r: r, center: [-654, 0]) & rect(200, 200, center: [-714.2, 0]) + rect(39.8, 2 * r, center: [-634.1, 0]))
+  let pins = formula(d, is: circle(d: d, center: [-774, 0]) + circle(d: d, center: [-654, 0]))
+  sketch big_ear_plan on xz(3510 + 42) { ears = ear(45) + warm_ear(45) }
+  big_ear = extrude(big_ear_plan, 16, down: true)
+  big_ear_2 = repeat(big_ear, count: 2, by: [0, 68, 0])
+  sketch big_pin_plan on xz(3510 + 42) { pins = pins(43.9) }
+  big_pin = extrude(big_pin_plan, 84, down: true)
+  bigs = repeat(big_ear + big_ear_2 + big_pin, count: 40, by: [0, 180, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

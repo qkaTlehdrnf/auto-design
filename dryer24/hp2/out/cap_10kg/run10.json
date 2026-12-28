@@ -1,0 +1,132 @@
+[
+ {
+  "name": "7kg ref 55/45 300",
+  "load_kg": 7.0,
+  "time_min": 199.3,
+  "energy_kWh": 1.895,
+  "kWh_per_kg": 0.271,
+  "condensate_kg": 3.83,
+  "max_Tdis_C": 63.2,
+  "max_Pc_bar": 15.84,
+  "airflow_m3h": 300.0,
+  "fan_W": 115.0,
+  "hz_mean": 55.0,
+  "kw": {
+   "load": 7.0
+  },
+  "rpm": null
+ },
+ {
+  "name": "10kg 55/45 300",
+  "load_kg": 10.0,
+  "time_min": 289.2,
+  "energy_kWh": 2.766,
+  "kWh_per_kg": 0.277,
+  "condensate_kg": 5.68,
+  "max_Tdis_C": 64.7,
+  "max_Pc_bar": 16.05,
+  "airflow_m3h": 300.0,
+  "fan_W": 115.0,
+  "hz_mean": 55.0,
+  "kw": {
+   "load": 10.0
+  },
+  "rpm": null
+ },
+ {
+  "name": "10kg 65/55 300",
+  "load_kg": 10.0,
+  "time_min": 252.0,
+  "energy_kWh": 2.804,
+  "kWh_per_kg": 0.28,
+  "condensate_kg": 5.74,
+  "max_Tdis_C": 71.4,
+  "max_Pc_bar": 17.74,
+  "airflow_m3h": 300.0,
+  "fan_W": 115.0,
+  "hz_mean": 65.0,
+  "kw": {
+   "load": 10.0,
+   "hz_warm": 65,
+   "hz_run": 55
+  },
+  "rpm": null
+ },
+ {
+  "name": "10kg 72/56 350",
+  "load_kg": 10.0,
+  "time_min": 199.2,
+  "energy_kWh": 2.69,
+  "kWh_per_kg": 0.269,
+  "condensate_kg": 5.43,
+  "max_Tdis_C": 71.7,
+  "max_Pc_bar": 18.97,
+  "airflow_m3h": 350.0,
+  "fan_W": 174.7,
+  "hz_mean": 72.0,
+  "kw": {
+   "load": 10.0,
+   "hz_warm": 72,
+   "hz_run": 56,
+   "drum_motor_W": 150.0
+  },
+  "rpm": 3023.9861960315684
+ },
+ {
+  "name": "10kg 72/72 350",
+  "load_kg": 10.0,
+  "time_min": 199.2,
+  "energy_kWh": 2.69,
+  "kWh_per_kg": 0.269,
+  "condensate_kg": 5.43,
+  "max_Tdis_C": 71.7,
+  "max_Pc_bar": 18.97,
+  "airflow_m3h": 350.0,
+  "fan_W": 174.7,
+  "hz_mean": 72.0,
+  "kw": {
+   "load": 10.0,
+   "hz_warm": 72,
+   "hz_run": 72,
+   "drum_motor_W": 150.0
+  },
+  "rpm": 3023.9861960315684
+ },
+ {
+  "name": "5kg 55/45 300",
+  "load_kg": 5.0,
+  "time_min": 164.2,
+  "energy_kWh": 1.551,
+  "kWh_per_kg": 0.31,
+  "condensate_kg": 2.86,
+  "max_Tdis_C": 63.7,
+  "max_Pc_bar": 15.83,
+  "airflow_m3h": 300.0,
+  "fan_W": 115.0,
+  "hz_mean": 55.0,
+  "kw": {
+   "load": 5.0
+  },
+  "rpm": null
+ },
+ {
+  "name": "5kg 72/56 350",
+  "load_kg": 5.0,
+  "time_min": 122.1,
+  "energy_kWh": 1.628,
+  "kWh_per_kg": 0.326,
+  "condensate_kg": 2.83,
+  "max_Tdis_C": 71.5,
+  "max_Pc_bar": 18.9,
+  "airflow_m3h": 350.0,
+  "fan_W": 174.7,
+  "hz_mean": 72.0,
+  "kw": {
+   "load": 5.0,
+   "hz_warm": 72,
+   "hz_run": 56,
+   "drum_motor_W": 150.0
+  },
+  "rpm": 3023.9861960315684
+ }
+]

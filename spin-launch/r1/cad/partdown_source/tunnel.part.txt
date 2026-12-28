@@ -1,0 +1,35 @@
+partdown 2
+part "진공 터널과 레일 받침 (잘라낸 모습)" {
+  material "Concrete" (density: 0.0024 g/mm3)
+  color "#b9b4a8"
+  made by cast
+  or made by "precast segments"
+  param t: length = 250 in 150..500 "벽 두께"
+  sketch plan on xz {
+    ring = circle(r: 1550 + t, center: [-360, 0]) - circle(r: 1550, center: [-360, 0])
+    opening = rect(4000, 5000, center: [1635, 1900])
+    core = circle(r: 1560, center: [-360, 0])
+    back_fill = core & rect(2000, 4000, center: [-2190, 0])
+    roof = core & rect(830, 1000, center: [-785, 1550])
+    sill = core & rect(4000, 1000, center: [0, -1550])
+    ledge = core & rect(330, 1000, center: [-1035, 1312])
+    ledge_low = core & rect(330, 1000, center: [-1035, -1312])
+    lining = ring - opening + back_fill + roof + sill + ledge + ledge_low
+  }
+  wall = extrude(plan, 12020, both: true)
+  // 물러나는 블록이 들어갈 자리
+  sketch box_plan on xz { box = rect(850, 2400, center: [-2025, 0]) }
+  niche_box = extrude(box_plan, 8800, both: true)
+  sketch niche_plan on xz { room = rect(871, 1640, center: [-1624.5, 0]) }
+  niche = cut(niche_plan, depth: 8020, both: true)
+  sketch pin_plan on xy(1420) { bores = repeat(circle(d: 168), at: row(from: [-990, -3500], to: [-990, 3500], count: 8)) }
+  pin_ways = cut(pin_plan, depth: 620)
+  sketch bar_plan on xy(1380) { room = rect(130, 7320, center: [-990, 0]) }
+  bar_way = cut(bar_plan, depth: 300)
+  low_ways = mirror(pin_ways + bar_way, across: xy)
+  sketch rod_plan on yz(-2050) { bores = repeat(circle(d: 134), at: grid(center: [0, 0], count: [4, 2], step: [2000, 900])) }
+  rod_ways = cut(rod_plan, depth: 600)
+  sketch anchor_plan on yz(-1180) { bores = repeat(repeat(circle(d: 44), at: grid(center: [0, 0], count: [5, 5], step: [400, 320])), at: [[-5010, 0], [5010, 0]]) }
+  anchor_ways = cut(anchor_plan, depth: 1300)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

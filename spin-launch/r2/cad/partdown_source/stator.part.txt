@@ -1,0 +1,15 @@
+partdown 2
+part "추진 코일 (선형 전동기)" {
+  material "Copper coil block" (density: 0.006 g/mm3)
+  color "#b5532f"
+  bought
+  // rough: 고정자 상세 미설계, 위치와 틈만 맞춤
+  sketch beam_plan on xy(865) { beam = rect(260, 12000, center: [-500, 0], corner: 10) }
+  beam = extrude(beam_plan, 60)
+  sketch coil_plan on xy(805) { coils = repeat(rect(240, 210, corner: 40) - rect(90, 80, corner: 20), at: row(from: [-500, -5820], to: [-500, 5820], count: 45)) }
+  coils = extrude(coil_plan, 61)
+  sketch post_plan on xy(924) { posts = repeat(rect(120, 120), at: row(from: [-500, -5500], to: [-500, 5500], count: 12)) }
+  posts = extrude(post_plan, 126)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

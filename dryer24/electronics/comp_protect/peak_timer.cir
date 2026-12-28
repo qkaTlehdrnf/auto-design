@@ -1,0 +1,22 @@
+* slow overload: 6 comparators (LM2901 open collector) on 3 leg shunts, +/- threshold, wired-OR -> 20 ms stretch -> slow timer -> latch cuts comp 15 V
+.param F=70 IPK=6.4 VTH=0.309 RS=0.063 TON=1
+V5 v5 0 5
+* phase current as seen across leg shunts while low side is on (50% duty, 6 kHz modelled by gate)
+Bg g 0 V = (time*6000-floor(time*6000)) < 0.5 ? 1 : 0
+Bm m 0 V = max(abs(cos(6.2832*{F}*time)), max(abs(cos(6.2832*{F}*time-2.0944)), abs(cos(6.2832*{F}*time+2.0944))))*{IPK}*{RS}*V(g)
+Bov ov 0 V = V(m) > {VTH} ? 1 : 0
+* stretch: comparator pulls st low fast, recovers 20 ms
+Bp st 0 I = V(ov)>0.5 ? V(st)/470 : 0
+Rst v5 st 200k
+Cst st 0 100n
+* slow timer 1Meg*10u : charges while st low, discharges otherwise
+Bq q 0 V = V(st) < 2.5 ? 5 : 0
+Rt q ti 2.2Meg
+Ct ti 0 10u
+.tran 20u 100m uic
+.control
+run
+meas tran stmax MAX v(st) FROM=20m TO=100m
+meas tran slope FIND v(ti) AT=100m
+.endc
+.end

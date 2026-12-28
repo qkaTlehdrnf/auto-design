@@ -1,0 +1,11 @@
+partdown 2
+part "홈 바닥 얇은 판" {
+  material "304 stainless"
+  color "#dfe6ea"
+  made by shear
+  // why: 위아래로 흔들리는 썰매를 맴돌이 전류로 가라앉히려는 판. 두께와 높이는 r3 검증 값
+  param t: length = 0.5 in 0.3..2 "판 두께"
+  sketch plan on xz { strip = rect(t, 900, center: [-1029 + t / 2, 1250]) }
+  sheet = extrude(plan, 12000, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 2
+part "추진 반응판" {
+  material "6061-T6"
+  color "#4a6fa5"
+  made by machine
+  // rough: 선형 전동기는 상세 설계 전, 자리만 잡음. 이 구간에는 고정자가 없어 썰매가 관성으로 지나간다
+  param t: length = 15 "두께"
+  sketch plan on xy(739) { plate = rect(180, 7800, center: [-700, 0], corner: 20) }
+  plate = extrude(plan, t)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

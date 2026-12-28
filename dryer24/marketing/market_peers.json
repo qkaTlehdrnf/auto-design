@@ -1,0 +1,599 @@
+{
+ "read": "2026-12-26",
+ "sources": {
+  "EU": [
+   "https://www.otto.de/haushalt/trockner/waermepumpentrockner/?ladevolumen-in-kg=10-0",
+   "https://www.mediamarkt.de/de/content/heim-garten/waschen-reinigen/beste-waermepumpentrockner-500-euro"
+  ],
+  "AU": [
+   "https://www.appliancesonline.com.au/filter/washers-and-dryers/dryers/heat-pump/"
+  ],
+  "UK": [
+   "https://www.currys.co.uk",
+   "https://www.appliancesdirect.co.uk (2026-10-26 저장본)"
+  ],
+  "KR": [
+   "https://www.lge.co.kr/dryers/rh10wtw-akor",
+   "https://wisegetter.com/dryer-recommendations/"
+  ],
+  "US": [
+   "https://www.designerappliances.com/lg-dlhc4002b.html",
+   "12-25 판매 페이지"
+  ],
+  "CA": [
+   "12-25 판매 페이지"
+  ]
+ },
+ "note": "CA·일부 KR 은 12-25 읽음. 폭 686/700 은 27인치급 어림, 자리 판정에만 씀",
+ "peers": {
+  "US": [
+   {
+    "name": "Samsung DV25B6900",
+    "kg": null,
+    "price": 1169,
+    "w": 600,
+    "volt": 240
+   },
+   {
+    "name": "LG DLHC1455W",
+    "kg": null,
+    "price": 1399,
+    "w": 600,
+    "volt": 240
+   },
+   {
+    "name": "Bosch WQB245B0UC",
+    "kg": null,
+    "price": 1699,
+    "w": 600,
+    "volt": 240
+   },
+   {
+    "name": "Miele TXD160WP",
+    "kg": null,
+    "price": 1699,
+    "w": 600,
+    "volt": 120
+   },
+   {
+    "name": "LG DLHC4002B 27in 7.8 cu ft",
+    "kg": null,
+    "price": 1295,
+    "w": 686,
+    "volt": 240
+   }
+  ],
+  "CA": [
+   {
+    "name": "Midea",
+    "kg": null,
+    "price": 780,
+    "w": 600
+   },
+   {
+    "name": "Hisense",
+    "kg": null,
+    "price": 853,
+    "w": 600
+   },
+   {
+    "name": "LG",
+    "kg": null,
+    "price": 1195,
+    "w": 600
+   }
+  ],
+  "KR": [
+   {
+    "name": "삼성 9 kg",
+    "kg": 9,
+    "price": 649660,
+    "w": 600
+   },
+   {
+    "name": "위닉스 8 kg",
+    "kg": 8,
+    "price": 650000,
+    "w": 600
+   },
+   {
+    "name": "미디어 10 kg",
+    "kg": 10,
+    "price": 580000,
+    "w": 600
+   },
+   {
+    "name": "LG RH10WTW",
+    "kg": 10,
+    "price": 1060200,
+    "w": 600
+   },
+   {
+    "name": "LG RG18WN",
+    "kg": 18,
+    "price": 1092240,
+    "w": 686
+   },
+   {
+    "name": "LG RD20GNG",
+    "kg": 20,
+    "price": 1307850,
+    "w": 700
+   }
+  ],
+  "EU": [
+   {
+    "name": "Beko 7 kg E",
+    "kg": 7,
+    "price": 320,
+    "w": 600
+   },
+   {
+    "name": "Beko 9 kg D",
+    "kg": 9,
+    "price": 350,
+    "w": 600
+   },
+   {
+    "name": "Beko 8 kg C",
+    "kg": 8,
+    "price": 374,
+    "w": 600
+   },
+   {
+    "name": "ok. OTD 7342",
+    "kg": 7,
+    "price": 299,
+    "w": 600
+   },
+   {
+    "name": "Haier HD80-E929E",
+    "kg": 8,
+    "price": 349,
+    "w": 600
+   },
+   {
+    "name": "Haier HD80-D637",
+    "kg": 8,
+    "price": 470,
+    "w": 600
+   },
+   {
+    "name": "Haier HD90-C657U1",
+    "kg": 9,
+    "price": 470,
+    "w": 600
+   },
+   {
+    "name": "Gorenje D5G2P9CP",
+    "kg": 9,
+    "price": 500,
+    "w": 600
+   },
+   {
+    "name": "LG RT10X7P",
+    "kg": 10,
+    "price": 799,
+    "w": 600
+   },
+   {
+    "name": "Midea MD210",
+    "kg": 10,
+    "price": 682,
+    "w": 600
+   },
+   {
+    "name": "Sharp KD-PRO0S7GSD",
+    "kg": 10,
+    "price": 439,
+    "w": 600
+   },
+   {
+    "name": "Hoover HBR 10N3BX",
+    "kg": 10,
+    "price": 470,
+    "w": 600
+   },
+   {
+    "name": "Sharp KD-WNHB0S9GWC",
+    "kg": 10,
+    "price": 524,
+    "w": 600
+   },
+   {
+    "name": "Hoover HGD 10N1B",
+    "kg": 10,
+    "price": 385,
+    "w": 600
+   },
+   {
+    "name": "Haier HD100-A2979N",
+    "kg": 10,
+    "price": 626,
+    "w": 600
+   },
+   {
+    "name": "Hoover HLE H10A2DE",
+    "kg": 10,
+    "price": 380,
+    "w": 600
+   },
+   {
+    "name": "Sharp KD-NHA0S6GW1C",
+    "kg": 10,
+    "price": 518,
+    "w": 600
+   },
+   {
+    "name": "Midea MD205",
+    "kg": 10,
+    "price": 587,
+    "w": 600
+   },
+   {
+    "name": "LG RT10X72W",
+    "kg": 10,
+    "price": 850,
+    "w": 600
+   },
+   {
+    "name": "exquisit TWP1001",
+    "kg": 10,
+    "price": 526,
+    "w": 600
+   },
+   {
+    "name": "PKM WPT10-14E",
+    "kg": 10,
+    "price": 500,
+    "w": 600
+   }
+  ],
+  "UK": [
+   {
+    "name": "electriQ 7 kg",
+    "kg": 7,
+    "price": 250,
+    "w": 600
+   },
+   {
+    "name": "Beko 8 kg",
+    "kg": 8,
+    "price": 329,
+    "w": 600
+   },
+   {
+    "name": "LG 8 kg",
+    "kg": 8,
+    "price": 434,
+    "w": 600
+   },
+   {
+    "name": "Bosch S4 8 kg",
+    "kg": 8,
+    "price": 529,
+    "w": 600
+   },
+   {
+    "name": "Bosch S6 9 kg",
+    "kg": 9,
+    "price": 649,
+    "w": 600
+   },
+   {
+    "name": "Haier HD100-D357AU1",
+    "kg": 10,
+    "price": 499,
+    "w": 600
+   },
+   {
+    "name": "Hisense DH5I104BBAB",
+    "kg": 10,
+    "price": 749,
+    "w": 600
+   },
+   {
+    "name": "LG RHX5010THB",
+    "kg": 10,
+    "price": 799,
+    "w": 600
+   }
+  ],
+  "AU": [
+   {
+    "name": "AO 7 kg",
+    "kg": 7,
+    "price": 908,
+    "w": 600
+   },
+   {
+    "name": "AO 7 kg",
+    "kg": 7,
+    "price": 1424,
+    "w": 600
+   },
+   {
+    "name": "AO 7 kg",
+    "kg": 7,
+    "price": 695,
+    "w": 600
+   },
+   {
+    "name": "AO 7 kg",
+    "kg": 7,
+    "price": 760,
+    "w": 600
+   },
+   {
+    "name": "AO 7 kg",
+    "kg": 7,
+    "price": 767,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 2124,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1423,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1517,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 594,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 748,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1151,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 798,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 675,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 878,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 989,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1199,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1722,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1899,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1580,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1151,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 952,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 828,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 704,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 807,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 707,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 578,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 602,
+    "w": 600
+   },
+   {
+    "name": "AO 8 kg",
+    "kg": 8,
+    "price": 1985,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1424,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1050,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1324,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1030,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1090,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 3999,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 2699,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 3599,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 3399,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 915,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 917,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1010,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1531,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1579,
+    "w": 600
+   },
+   {
+    "name": "AO 9 kg",
+    "kg": 9,
+    "price": 1451,
+    "w": 600
+   },
+   {
+    "name": "LG DXH9-10W",
+    "kg": 10,
+    "price": 1791,
+    "w": 600
+   },
+   {
+    "name": "Mykin MHPD1000W",
+    "kg": 10,
+    "price": 556,
+    "w": 600
+   },
+   {
+    "name": "Haier HDHP10PXB1",
+    "kg": 10,
+    "price": 1417,
+    "w": 600
+   },
+   {
+    "name": "Hisense HDF8I10HB",
+    "kg": 10,
+    "price": 1352,
+    "w": 600
+   },
+   {
+    "name": "Telefunken TF1000AU10HP",
+    "kg": 10,
+    "price": 671,
+    "w": 600
+   },
+   {
+    "name": "Seiki SC-1000AU10HP",
+    "kg": 10,
+    "price": 679,
+    "w": 600
+   }
+  ]
+ }
+}

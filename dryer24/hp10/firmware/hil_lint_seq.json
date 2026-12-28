@@ -1,0 +1,91 @@
+[
+ {
+  "run": 1,
+  "removed": true,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": 2,
+  "removed": false,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": 3,
+  "removed": false,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": 4,
+  "removed": false,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": 5,
+  "removed": false,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": 6,
+  "removed": false,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": 7,
+  "removed": true,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": 8,
+  "removed": false,
+  "warn_at_start": 0,
+  "blow_only": 0,
+  "comp_ran": 0,
+  "end": "IDLE",
+  "runs_since": 0
+ },
+ {
+  "run": "no filter",
+  "end": "IDLE",
+  "comp_ran": 0,
+  "warn": 0
+ },
+ {
+  "run": "reed fault",
+  "end": "IDLE",
+  "reed_fault": 0
+ },
+ {
+  "run": "after fault",
+  "end": "IDLE",
+  "warn_at_start": 0,
+  "blow_only": 0
+ }
+]

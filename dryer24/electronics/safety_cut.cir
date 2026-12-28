@@ -1,0 +1,25 @@
+* safety cut of IPM 15 V : SELV 24 V -> contact -> opto LED -> PNP pull -> P-FET
+V24 s24 0 24
+Bk ct 0 V = (time < 20m) ? 24 : 0
+Rled ct la 4.7k
+Dled la 0 DLED
+.model DLED D(Is=1e-16 N=1.8)
+V15 in 0 15
+Bopto pg0 0 I = 0.5*I(Vs)*(1-exp(-max(V(pg0),0)/0.3))
+Vs ls 0 0
+Bcp 0 ls I = V(ct)>2 ? (V(ct)-1.2)/4.7k : 0
+Ropt pg pg0 1k
+Rgs in pg 47k
+Cg in pg 1n
+M1 out pg in in PM W=1 L=1u
+.model PM PMOS(Vto=-2 Kp=2 )
+Cb out 0 47u IC=15
+Iload out 0 6m
+Rb out 0 4.7k
+.tran 20u 200m uic
+.control
+run
+meas tran t_uv WHEN v(out)=10.4 FALL=1
+meas tran v_on FIND v(out) AT=15m
+.endc
+.end

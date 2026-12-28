@@ -1,0 +1,17 @@
+partdown 2
+part "안쪽 미끄럼 띠의 받침 (요람에 붙음)" {
+  material "Ti-6Al-4V"
+  color "#8fa3b0"
+  made by machine then weld
+  // why: 얇은 진공 덮개가 아니라 요람이 안쪽 멈춤 띠의 힘을 받게, 덮개와 추진 반응판 위를 건너간다
+  // why: 팔 두께 20은 리브 8 + 덧살 6 x 2와 같다. 요람 리브 끝에 맞대어 용접한다(응력 해석 r4.6)
+  // rough: 용접부 피로는 해석 전
+  sketch web_plan on xz(3880) { web = polygon([[-614, 755], [-614, 800], [-928, 800], [-928, 755]]) }
+  web = extrude(web_plan, 20, down: true)
+  webs = repeat(web, count: 44, by: [0, 180, 0])
+  // why: 판을 칸마다 50 mm씩 끊는다. 이어져 있으면 썰매가 길이 방향으로 휠 때 눌려 주름진다
+  sketch plate_plan on xy(755) { plates = repeat(rect(314, 130), at: row(from: [-771, -3870], to: [-771, 3870], count: 44)) }
+  plates = extrude(plate_plan, 8)
+  low = mirror(webs + web + plates, across: xy)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

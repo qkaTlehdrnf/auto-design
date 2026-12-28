@@ -1,0 +1,54 @@
+* 압축기 IPM 의 SD 핀도 함께 누르는 길 (전장 12-27, QA: P-FET 2 단락 때 50 ms 안에 구동 정지)
+* two-branch cut: common P-FET (door, latch, fire) -> fan/drum 15 V ; second P-FET (HP switch) -> compressor 15 V
+.param td=1000m th=20m SH=0 LAT=0
+V24 s24 0 24
+* common branch opens at td, HP branch opens at th
+Bk1 c1 0 V = (time < {td}) ? 24 : 0
+Bk2 c2 0 V = (time < {th} || {LAT} > 0.5) ? 24 : 0
+V15 in 0 15
+Bi1 k1 0 I = (V(c1)>2 ? 0.5*(V(c1)-1.2)/4.7k : 0)*(1-exp(-max(V(k1),0)/0.3))
+R1 k1 g1 1k
+Rgs1 in g1 47k
+Cg1 in g1 1n
+M1 com g1 in in PM W=1 L=1u
+Bi2 k2 0 I = (V(c2)>2 ? 0.5*(V(c2)-1.2)/4.7k : 0)*(1-exp(-max(V(k2),0)/0.3))
+R2 k2 g2 1k
+Rgs2 com g2 47k
+Cg2 com g2 1n
+M2 cmp g2 com com PM W=1 L=1u
+* 단락 주입 SH=1: P-FET 2 드레인-소스 0.1 ohm, SH=2: 드레인-게이트 1 ohm
+Rsh1 com cmp {SH==1 ? 0.1 : 1e9}
+Rsh2 g2 cmp {SH==2 ? 1 : 1e9}
+* 느린 차단 래치 (LAT=1): 게이트를 com 으로, Q3 밑동을 따로 밀어 줌
+Blat lt 0 V = ({LAT} > 0.5 && time > 20m) ? V(com) : 0
+Slat com g2 lt 0 SW
+.model SW SW(Ron=100 Roff=1e9 Vt=5 Vh=1)
+Dl lt lx DD
+Rl lx b3 100k
+.model DD D(Is=1n)
+* Q3: 옵토 2 가 꺼지면 k2 가 올라 SD 를 누름. P-FET 2 를 거치지 않음
+* 처음에 NPN + 100k/47k 로 했더니 그 부하가 P-FET 2 의 게이트를 11 V 로 붙들어 못 끊었음 -> 소형 N-MOSFET + 1M/1M
+Rb k2 b3 1Meg
+Rbe b3 0 1Meg
+Cb3 b3 0 1n
+M3 sd b3 0 0 NM W=1 L=1u
+.model NM NMOS(Vto=1.8 Kp=0.2)
+Rsd v5 sd 10k
+V5 v5 0 5
+Csd sd 0 3.3n
+.model PM PMOS(Vto=-2 Kp=2)
+Cc com 0 47u IC=15
+Bicom com 0 I = V(com)>1 ? 4m : 0
+Rc com 0 4.7k
+Cp cmp 0 22u IC=15
+Bicmp cmp 0 I = V(cmp)>1 ? 2m : 0
+Rp cmp 0 4.7k
+.tran 20u 200m uic
+.control
+run
+meas tran sd_before FIND v(sd) AT=19m
+meas tran sd_low WHEN v(sd)=0.8 FALL=LAST
+meas tran sd_after FIND v(sd) AT=150m
+meas tran cmp_end FIND v(cmp) AT=190m
+.endc
+.end

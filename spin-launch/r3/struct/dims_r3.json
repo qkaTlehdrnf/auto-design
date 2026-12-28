@@ -1,0 +1,267 @@
+{
+ "status": "r3 struct, 2026-12-24 16:10 UTC. rev 3: 앞판 모서리 반지름, 옆 링크 핀 30, 뒤판 7 mm, 링크 자리를 리브에 맞춤, 끝 리브 추가",
+ "rev": 3,
+ "unit": "mm",
+ "coords": "발사체 좌표 X 바깥(원심), Y 진행, Z 위. z=0 대칭이라 z>=0만 적음",
+ "sled": {
+  "length": 8000,
+  "Y_range": [
+   -5600,
+   2400
+  ],
+  "why": "꼬리 치마 170 kg까지 넣은 무게중심에 자석 힘 중심을 맞춤(r2는 -5440..2560)"
+ },
+ "concept": "20 K 코일 상자(+전도체)와 상온 요람을 나누고, 사이 200 mm를 S-유리섬유 고리 링크로 당겨 잇는다. 진공 용기 안",
+ "cold_box": {
+  "X_shift_vs_r2": -200,
+  "front_plate": {
+   "X": [
+    -913,
+    -905
+   ],
+   "Z": [
+    0,
+    698
+   ]
+  },
+  "back_plate": {
+   "X": [
+    -814,
+    -807
+   ],
+   "Z": [
+    0,
+    698
+   ]
+  },
+  "corner_radius": {
+   "front_plate_to_web2_and_web3_coil_side": 24,
+   "mid_cell_side": 6,
+   "top_web": 12,
+   "note": "앞판 안쪽 모서리. 직각이면 824 MPa, 반지름을 주면 242 MPa"
+  },
+  "webs": {
+   "X": [
+    -905,
+    -814
+   ],
+   "centre_block_Z": [
+    0,
+    30
+   ],
+   "web2_Z": [
+    121,
+    128
+   ],
+   "web3_Z": [
+    592,
+    599
+   ],
+   "top_web_Z": [
+    690,
+    698
+   ]
+  },
+  "coils": {
+   "X": [
+    -903,
+    -816
+   ],
+   "Z_inner": [
+    30,
+    119
+   ],
+   "Z_outer": [
+    601,
+    688
+   ],
+   "insulation": 2
+  },
+  "diaphragm": {
+   "t": 8,
+   "pitch": 180,
+   "X": [
+    -905,
+    -814
+   ],
+   "Z": [
+    128,
+    592
+   ],
+   "note": "링크 위치마다"
+  },
+  "end_turn": {
+   "shape": "완전한 반원 경주트랙: 중심선 반지름 285, 안 240, 밖 330, 중심 Z 360",
+   "centre_Y_from_sled_end": -352,
+   "outer_band": {
+    "t": 22,
+    "inner_R": 330,
+    "outer_R": 352
+   },
+   "inner_band": {
+    "t": 7,
+    "outer_R": 240
+   }
+  },
+  "case_outline_end": "상자 앞뒤판도 R352 둥근 끝. 앞끝과 뒤끝 같음",
+  "material": "Ti-6Al-4V STA"
+ },
+ "warm_cradle": {
+  "back_plate": {
+   "X": [
+    -614,
+    -609.5
+   ],
+   "Z": [
+    0,
+    698
+   ]
+  },
+  "strap": {
+   "inner_R": 405,
+   "t": 3.3,
+   "doubler": {
+    "t": 4,
+    "sled_Y": [
+     -4700,
+     -1800
+    ],
+    "outside": true
+   }
+  },
+  "ribs": {
+   "t": 10,
+   "pitch": 180,
+   "first_from_end": 130,
+   "n": 44,
+   "end_ribs": "양 끝 11 mm 자리에 t10 리브 하나씩 더(반원 꼭대기 링크 받침)",
+   "neck_raise": 15,
+   "inner_flange": {
+    "X": [
+     -430,
+     -424
+    ],
+    "Z": [
+     0,
+     330
+    ],
+    "width_Y": 40
+   },
+   "ring_rib_radial": 31
+  },
+  "rear_extension": {
+   "sled_Y": [
+    -5900,
+    -4000
+   ],
+   "rib_pitch": 360,
+   "back_plate_Z": [
+    0,
+    408
+   ],
+   "full_back_plate_until_sled_Y": -4400,
+   "purpose": "꼬리 치마(발사체 Y -7500..-5000) 받침"
+  },
+  "link_lugs": {
+   "Z_rows": [
+    [
+     0,
+     16
+    ],
+    [
+     117,
+     133
+    ],
+    [
+     587,
+     603
+    ],
+    [
+     686,
+     698
+    ]
+   ],
+   "width_Y": 40,
+   "height": 20,
+   "note": "z=0 줄은 z 대칭이라 실제 폭 32"
+  },
+  "mass_kg": 1582,
+  "material": "Ti-6Al-4V STA"
+ },
+ "links": {
+  "type": "S2-유리/에폭시 한방향 고리(핀 2개)",
+  "zone_X": [
+   -814,
+   -614
+  ],
+  "pin_centres_X": [
+   -774,
+   -654
+  ],
+  "pin_to_pin": 120,
+  "pitch_Y": 180,
+  "stations": 40,
+  "first_station_from_end": 490,
+  "align": "상온 리브와 같은 Y",
+  "centre": {
+   "Z": 0,
+   "n": 40,
+   "strand": "2 x 10 x 50(Y)",
+   "pin_d": 44,
+   "pin_len": 84,
+   "pin_bore": 20,
+   "clevis_ear": 16,
+   "clevis_R": 45
+  },
+  "side": {
+   "Z": [
+    124,
+    597,
+    694
+   ],
+   "n": 240,
+   "strand": "2 x 5 x 30(Y)",
+   "pin_d": 30,
+   "pin_len": 48,
+   "clevis_ear": 8,
+   "clevis_R": 25
+  },
+  "end_turn": {
+   "per_end": "큰 고리 6(각 끝 반원 0, ±50도 바깥 띠) + 작은 고리 6(안쪽 띠)",
+   "n": 24
+  },
+  "total": 304,
+  "pin": "가운데 줄과 끝 큰 고리는 Inconel 718, 나머지 Ti-6Al-4V. 구면 부시(±4도)"
+ },
+ "bumpers": {
+  "type": "G10 압축 받침 30x30x199, 한쪽에 1 mm 틈",
+  "n": 176,
+  "where": "링크 사이, 웹 z=±124, ±694 줄, 피치 180 가운데"
+ },
+ "y_struts": {
+  "type": "유리섬유 대각 띠 ±45도(X-Y 면)",
+  "n": 32,
+  "section": "2 x 14 x 75(Z)",
+  "length": 226,
+  "sled_Y": [
+   -450,
+   -150,
+   150,
+   450
+  ],
+  "Z": [
+   185,
+   275,
+   365,
+   455
+  ],
+  "arrangement": "Y 4곳 x Z ±4줄, 앞뒤 방향 각 16",
+  "purpose": "제동 500 g. 이 묶음이 고정점, 양 끝은 ±6.8 mm 수축 허용"
+ },
+ "vessel": {
+  "cold_face_to_vessel": 25,
+  "vessel_inner_face_X": -938,
+  "note": "상온 요람까지 200 mm 바깥으로 넓어짐. 레일-썰매 자석면은 그대로 두고 발사체를 200 mm 바깥으로 옮김"
+ },
+ "rail_anchor": "r2와 같음"
+}

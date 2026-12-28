@@ -1,0 +1,41 @@
+--- /mnt/project-files/dryer24/hp10/firmware/hp_ctrl.c	2026-12-26 23:00:05.599326000 +0000
++++ hp_ctrl.c	2026-12-26 23:10:54.015336912 +0000
+@@ -117,6 +117,8 @@
+ #define PT_UP_MS 180000u             // 데우기 뒤에는 한 칸씩만, 3 분 넘게 머문 뒤 올림. 올린 지 10 분 안에 다시 내려오면 기다림을 두 배로 (최대 30 분). 내리는 것은 바로
+ #define PT_UP_MAX_MS 1800000u
+ static uint32_t s_aux_ms = 0;
++static uint8_t s_aux_min = 0;   // 전장 12-27: R290 이 새면 바닥에 고이는 것을 막으려고 운전 중 보조 팬을 늘 최소로 (hp_aux_min). 기본 0 = 지금까지와 같음, 성능 판정 뒤 1
++void hp_aux_min(uint8_t on) { s_aux_min = on ? 1 : 0; }
+ static uint32_t s_pt_wait = PT_UP_MS, s_pt_up_ms = 0;
+ static uint32_t s_pt_ms = 0;         // 마지막으로 점을 바꾼 시각
+ static uint8_t s_amb_lv = 0;         // 실내 온도 단계 0/1/2, 1 K 되돌림 폭
+@@ -648,6 +650,8 @@
+   if (comp_was && !c->comp) s_comp_off_ms = t;
+   if (!c->comp && hp_log.comp_hot && t - s_comp_off_ms >= MIN_OFF_MS) hp_log.comp_hot = 0;
+   o->comp = c->comp; o->comp_hz = c->hz; o->aux_fan = c->aux; o->drum_dir = drum;
++  // c->aux (응축 온도 때문에 켠 것) 는 그대로 두고 나가는 값만 올림: 켜고 끄는 문턱과 고압 정지 기록 (hps_aux) 이 바뀌지 않음
++  if (s_aux_min && !o->aux_fan && (c->comp || c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL)) o->aux_fan = 1;
+   o->fan_pct = (c->state == ST_RUN || c->state == ST_CONFIRM) ? 100 : ((c->state == ST_COOL || tank_cool) ? 60 : 0);
+   o->pump = (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL || c->state == ST_PAUSE_TANK) ? (((t / 1000u) % 120u) < 12u) : 0;
+   if (s_sump == 1 || s_sump_idle == 1 || s_pchk) o->pump = 1;   // 12-26: 물받이 높음·추위 뒤 확인은 60 s 계속
+--- /mnt/project-files/dryer24/hp10/firmware/hp_ctrl.h	2026-12-26 23:00:05.735266000 +0000
++++ hp_ctrl.h	2026-12-26 23:08:58.662562371 +0000
+@@ -118,6 +118,7 @@
+ // 전장·QA 12-26 (fw_patch10): 수분 전극 선 끊김과 시간 건조. 구조체를 바꾸지 않으려고 함수로 둠 (HIL ctypes 와 맞음)
+ #define E19_TIMED_MIN      150u     // 끊긴 채 시간 건조 상한 (QA 잠정)
+ #define E19_TIMED_DEL_MIN  60u      // 섬세 코스
++void hp_aux_min(uint8_t on);        // 기판 설정: 1 = 운전·식힘 동안 보조 팬을 늘 최소 이상 (R290 환기). 기본 0
+ void hp_moist_link(uint8_t open);   // 매 주기 hp_step 앞에서. 1 = 끊김 확정 (moist_link.c)
+ uint16_t hp_set_timed(HpCtrl* c, uint16_t min);   // 코스를 고른 뒤 (hp_init 뒤) 대기에서만. 0 = 자동 코스로. 반환 = 받아들인 분 (0 = 거절이나 자동). 최대 시간·끊김 상한으로 자름
+ uint8_t hp_timed_check(void);       // 1 = 끊긴 채 상한까지 돌고 끝남 -> "다 말랐는지 확인하세요". hp_init 에서 지워짐
+--- /mnt/project-files/dryer24/hp10/firmware/test_all.sh	2026-12-26 23:00:07.145712000 +0000
++++ test_all.sh	2026-12-26 23:08:58.662660095 +0000
+@@ -50,7 +50,7 @@
+ ct "압축기 보호 E39·E49·E51·E52" "-DHP_10KG" test_trip.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "제품 빌드에서 점검 건너뛰기 막기" "-DHP_10KG -DHP_PRODUCT" test_trip.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "10 kg 빌드 기본값" "-DHP_10KG" test_build10.c hp_ctrl.c
+-for p in "대기압:test_press.c press.c" "점검 문지기:test_gate.c selftest_gate.c" "EEPROM 배치:test_eeprom.c" "압축기 전류 보호 (RX26T):test_prot.c comp_prot.c comp_guard.c" "차단 핀 읽기 (RX26T):test_sd.c sd_sense.c comp_guard.c rx_status.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c" "송풍 지령:test_blow.c blow_cmd.c" "보정 저장:test_cal.c cal_store.c" "예열 금지:test_plock.c preheat_lock.c" "조작 기판 명령:test_panel.c panel_cmd.c selftest_gate.c" "서비스 코드 보기:test_svc.c svc_codes.c" "토크 상수:test_ke.c ke_meas.c" "압축기 멈춤 감시:test_guard.c comp_guard.c" "점검 중 원격 막기:test_wifi_gate.c wifi_gate.c hp_region.c"; do
++for p in "대기압:test_press.c press.c" "점검 문지기:test_gate.c selftest_gate.c" "EEPROM 배치:test_eeprom.c" "압축기 전류 보호 (RX26T):test_prot.c comp_prot.c comp_guard.c" "차단 핀 읽기 (RX26T):test_sd.c sd_sense.c comp_guard.c rx_status.c rl78_app.c wifi_gate.c ntc_conv.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c hp_region.c" "송풍 지령:test_blow.c blow_cmd.c" "보조 팬 늘 최소·팬 감시:test_aux.c aux_mon.c hp_ctrl.c" "기록 자리 (데이터 플래시):test_nv.c nv_map.c" "보정 저장:test_cal.c cal_store.c" "예열 금지:test_plock.c preheat_lock.c" "조작 기판 명령:test_panel.c panel_cmd.c selftest_gate.c" "서비스 코드 보기:test_svc.c svc_codes.c" "토크 상수:test_ke.c ke_meas.c" "압축기 멈춤 감시:test_guard.c comp_guard.c" "점검 중 원격 막기:test_wifi_gate.c wifi_gate.c hp_region.c"; do
+   ct "${p%%:*}" "" ${p#*:}; done
+ N=$((N+1)); if python3 ext/service/gen_codes.py --check hp_ctrl.h > "$T/g" 2>&1; then echo "합격 [코드 표 일치] $(tail -1 $T/g)"; else echo "불합격 [코드 표 일치] $(tail -2 $T/g)"; K=$((K+1)); fi
+ N=$((N+1)); if python3 ext/electronics/gen_sensor.py --check > "$T/g" 2>&1; then echo "합격 [센서 상수와 부품표] $(tail -1 $T/g)"; else echo "불합격 [센서 상수와 부품표] $(tail -2 $T/g)"; K=$((K+1)); fi

@@ -1,0 +1,146 @@
+#include "rl78_app.h"
+#include "wifi_gate.h"
+#include "ntc_conv.h"
+#include "codes.h"
+#include <math.h>
+#include <string.h>
+static uint16_t crc16(const uint8_t* p, unsigned n) { uint16_t c = 0xFFFFu; while (n--) { c ^= (uint16_t)((uint16_t)*p++ << 8); for (int i = 0; i < 8; i++) c = (uint16_t)((c & 0x8000u) ? ((unsigned)c << 1) ^ 0x1021u : (unsigned)c << 1); } return c; }
+static void put(uint8_t* p, int32_t v) { p[0] = (uint8_t)(v & 0xFF); p[1] = (uint8_t)((v >> 8) & 0xFF); }
+static uint16_t get(const uint8_t* p) { return (uint16_t)(p[0] | (uint16_t)(p[1] << 8)); }
+void link_pack(uint8_t f[LINK_LEN], const RxStat* s) {
+  memset(f, 0, LINK_LEN); f[0] = 0xA5; f[1] = s->seq; f[2] = s->flags;
+  put(f + 3, (int32_t)(s->v_in * 10.0f)); put(f + 5, (int32_t)(s->v15_fan * 10.0f)); put(f + 7, (int32_t)(s->v15_comp * 10.0f));
+  put(f + 9, isnan(s->t_hs) ? 0x7FFF : (int32_t)(s->t_hs * 10.0f)); put(f + 11, (int32_t)s->fan_rpm); put(f + 14, crc16(f, 14));
+}
+int link_unpack(const uint8_t f[LINK_LEN], RxStat* s) {
+  if (f[0] != 0xA5 || get(f + 14) != crc16(f, 14)) return 0;
+  s->seq = f[1]; s->flags = f[2]; s->v_in = (float)get(f + 3) * 0.1f; s->v15_fan = (float)get(f + 5) * 0.1f; s->v15_comp = (float)get(f + 7) * 0.1f;
+  uint16_t h = get(f + 9); s->t_hs = h == 0x7FFFu ? NAN : (float)(int16_t)h * 0.1f; s->fan_rpm = (float)get(f + 11); return 1;
+}
+static int32_t u16(float v, float k) { v *= k; return v > 0.0f ? (v < 65535.0f ? (int32_t)v : 65535) : 0; }
+void stop_pack(uint8_t f[LINK_LEN], uint8_t id, uint8_t why, float hz, float amp, float vbus) {
+  memset(f, 0, LINK_LEN); f[0] = 0xA6; f[1] = why; put(f + 2, u16(hz, 10.0f)); put(f + 4, u16(amp, 100.0f)); put(f + 6, u16(vbus, 10.0f)); f[8] = id; put(f + 14, crc16(f, 14));
+}
+int stop_unpack(const uint8_t f[LINK_LEN], uint8_t* id, uint8_t* why, float* hz, float* amp, float* vbus) {
+  if (f[0] != 0xA6 || get(f + 14) != crc16(f, 14)) return 0;
+  *id = f[8]; *why = f[1]; *hz = (float)get(f + 2) * 0.1f; *amp = (float)get(f + 4) * 0.01f; *vbus = (float)get(f + 6) * 0.1f; return 1;
+}
+void app_new_program(App* a, uint8_t program) { hp_main_init(&a->m, program); a->blow_on = a->blow_low = a->blow_dead = 0; }
+void app_init(App* a, uint8_t program) { memset(a, 0, sizeof *a); app_new_program(a, program); press_init(&a->pr, 0.0f, 0); ml_init(&a->ml); a->moist_use = 60.0f; hp_moist_link(0); safe_init(); hp_power_init(&a->pw, RG_KR); a->prev_start = 1; a->prev_door = 1; }
+uint16_t app_set_timed(App* a, uint16_t min) { return hp_set_timed(&a->m.c, min); }
+void app_set_region(App* a, uint8_t region) { if (region < RG_N) { a->region = region; hp_power_init(&a->pw, region); } }
+static AppNv* s_nv;
+void app_set_nv(AppNv* nv) { s_nv = nv; }
+void app_press_saved(App* a, float kpa, uint8_t ok) { press_init(&a->pr, kpa, ok); }
+// 인증 조건 (12-27): 판 설정이 0 이면 점검을 조용히 건너뛰므로 제품 빌드 (-DHP_PRODUCT) 에서는 설정을 읽지 않고 늘 있음으로 봄.
+// 출하 시험 콘솔은 app_product_build() 가 1 이 아니면 불합격
+#ifdef HP_PRODUCT
+#define FIT(x) ((void)(x), 1)
+uint8_t app_product_build(void) { return 1; }
+#else
+#define FIT(x) (x)
+uint8_t app_product_build(void) { return 0; }
+#endif
+void app_step(App* a, const AppIn* in, AppOut* out) {
+  const uint32_t t = in->t_ms;
+  // ---- 통신: 순번이 바뀐 새 묶음만 센다 (같은 값을 되풀이하는 고장도 끊김으로 봄)
+  uint8_t why, id; float rh, ra, rv;
+  if (in->frame && stop_unpack(in->frame, &id, &why, &rh, &ra, &rv)) hp_comp_rec(id, why, rh, ra, rv);   // 통신이 살아 있다는 근거로는 쓰지 않음
+  else if (in->frame) { RxStat r; if (link_unpack(in->frame, &r)) { if (!a->rx_any || r.seq != a->rx.seq) { a->rx = r; a->rx_ms = t; a->rx_any = 1; } } else if (a->bad_frames < 65535u) a->bad_frames++; }
+  const uint8_t link = a->rx_any && t - a->rx_ms <= LINK_LOST_MS;
+  // 모터 칩이 다시 켜지면 끊김 기록을 잃으므로, 받은 입력 전압으로도 봄 (100 ms 평균이라 짧은 끊김은 모터 칩 표시가 맡음)
+  if (link && a->rx.v_in < IN_LOW_V) { a->in_low = 1; a->in_low_ms = t; } else if (a->in_low && t - a->in_low_ms > IN_LOW_LOOK_MS) a->in_low = 0;
+  if (link && (a->rx.flags & RXF_COMP_STOP)) { if ((a->rx.flags & RXF_COMP_PWR) || a->in_low) hp_comp_lost_power(&a->m.c, t); else hp_comp_lost(&a->m.c, t); }   // QA 12-26: 밖에서 멈춘 압축기도 3 분 기다림
+  HpIn h; memset(&h, 0, sizeof h); h.t_ms = t;
+  h.t_drum_in = ntc_c(in->r_drum_in); h.t_drum_out = ntc_out_c(in->r_drum_out); h.t_cond = ntc_c(in->r_cond); h.t_dis = ntc_dis_c(in->r_dis); { const float ts = FIT(in->shell_fit) ? ntc_shell_c(in->r_shell) : NAN; hp_shell(FIT(in->shell_fit), ts, in->r_shell < 0.5f ? 2 : 1); a->shell_c = ts; } h.t_amb = ntc_c(in->r_amb);
+  h.t_hs = link ? a->rx.t_hs : NAN; h.v_in = link ? a->rx.v_in : NAN; h.fan_rpm = link ? a->rx.fan_rpm : 0.0f; h.moist_pct = in->moist_pct;
+  h.door_closed = in->door_a; h.door2 = in->door_b; h.tank_full = in->tank_full; h.hp_switch_ok = in->hp_switch_ok; h.start_pressed = in->start_btn; h.filter_in = in->filter_in; h.sump_hi = in->sump_hi;
+  // 전장 12-27: 선이 접지에 붙으면 필터는 늘 "있음", 바닥 물은 늘 "낮음" 으로 보임. 필터는 스위치 고장 길 (매 기동 알림), 물은 높은 것으로 봄 -> 펌프 60 s 뒤 E21
+  if (in->hall_low & HL_FILTER) hp_log.reed_fault = 1;
+  if (in->hall_low & HL_FLOAT) h.sump_hi = 1;
+  h.preheat_ok = in->preheat_ok;
+  if (t - a->pr_ms >= 1000u) { a->pr_ms = t; press_step_1s(&a->pr, in->press_ack, in->press_raw, in->press_kpa); }
+  h.high_alt = press_filter_ok(&a->pr) && press_use(&a->pr) <= ALT_KPA;   // 해수면 값을 쓰는 중이면 늘리지 않음
+  h.press_bad = !press_filter_ok(&a->pr);   // 설계 12-26: 해수면 값을 쓰는 동안 H01·H09 쉼 (filter_judge)
+  SafeIn s; memset(&s, 0, sizeof s); s.v15_fan = link ? a->rx.v15_fan : NAN; s.v15_comp = link ? a->rx.v15_comp : NAN; s.t_fire = ntc_c(in->r_fire);
+  s.sd = !FIT(in->sd_fit) ? 0 : link && (a->rx.flags & RXF_SD_LOW) ? 2 : 1;
+  s.tco = !FIT(in->tco_fit) || !in->tco_a ? 0 : in->tco_b ? 1 : 2; s.wind_fit = FIT(in->wind_fit) ? 1 : 0; s.t_wind = s.wind_fit ? ntc_wind_c(in->r_wind) : NAN; s.wind_open = !(in->r_wind < 0.5f);
+  s.cmp_fire = in->cmp_fire; s.latch_q = in->latch_q; s.hold = in->hold; s.go = in->go;
+  // ---- 설계 12-26: 예약·원격·자동 끔 (hp_region). 인증: hp_power_fault 를 매 주기 hp_power_step 앞에서
+  { const uint8_t dc = in->door_a && door2_closed(in->door_a, in->door_b), st = in->st_level != 0;
+    if ((in->start_btn && !a->prev_start) || dc != a->prev_door || in->arm_remote_btn || in->arm_sched_btn || in->delay_min || in->wifi_set) hp_power_input(&a->pw, t);
+    a->prev_start = in->start_btn ? 1 : 0; a->prev_door = dc;
+    hp_power_door(&a->pw, dc);
+    const uint8_t lock = a->m.c.state == ST_FAULT || hp_log.fire_lock || hp_log.hps_lock || safe_log.lock || hp_body_only();   /* E39·E49: 예약·원격 허용을 지우고 새로 못 받음 */
+    hp_power_fault(&a->pw, lock, a->m.c.error == ERR_FIRE || hp_log.fire_lock, h.t_drum_out);
+    wg_rl78_step(&a->pw, in->st_level);   /* 전장 fw_patch10: 점검 중 매 주기 예약·원격 허용 지움 */
+    if (in->wifi_set == 1 && !st) a->pw.wifi_on = 1; else if (in->wifi_set == 2) a->pw.wifi_on = 0;
+    if (!st && !lock && in->arm_remote_btn) hp_power_arm_remote(&a->pw, t, dc);
+    if (!st && !lock && in->arm_sched_btn) hp_power_arm_sched(&a->pw, t, dc);
+    if (!st && !lock && dc && in->delay_min && (in->delay_local || a->pw.sched_armed) && hp_power_set_delay(&a->pw, a->region, t, (uint32_t)in->delay_min * 60000u) && !in->delay_local) a->pw.sched_armed = 0;   /* 인증 12-27: 앱 예약 허용은 한 번만 */
+    if (in->remote_req && hp_power_remote_start(&a->pw, t, dc, lock || st) == 1) s.go = 1;
+    const uint8_t cs = a->m.c.state, running = cs != ST_IDLE && cs != ST_DONE && cs != ST_FAULT;
+    if (hp_power_step(&a->pw, a->region, t, running) == 1) s.go = 1;
+    if (running && !a->pw.was_started) { hp_power_started(&a->pw); }   /* 인증 12-27: 어떤 길로든 운전이 시작되면 예약·두 허용을 지움 (본체 버튼 포함) */
+    a->pw.was_started = running;
+    s.hold = s.hold || a->pw.delay_on || a->pw.remote_armed;
+    if (hp_body_only()) s.go = s.hold = 0; }   /* 인증·QA 12-27 (60335-1 22.10): 본체 누름만 E39·E49 를 풂 */
+  // E39 가 남은 채 예약·원격을 누르고 시작을 누르면, 예약이 거절됐으므로 바로 돌지 않게 그 누름 한 번을 버림 (다음 누름은 운전)
+  if (!hp_body_only()) a->trip_deny = 0;
+  else if (in->arm_remote_btn || in->arm_sched_btn || in->delay_min) a->trip_deny = 1;
+  if (a->trip_deny) { h.start_pressed = 0; if (in->start_btn) a->trip_deny = 2; else if (a->trip_deny == 2) a->trip_deny = 0; }
+  if (h.start_pressed && hp_start_refuse(&a->m.c)) { if (!a->prev_ref && a->m.c.err_detail == ERRD_SHELL_HOT) a->ref_ms = t ? t : 1; a->prev_ref = 1; h.start_pressed = 0; } else if (!in->start_btn) a->prev_ref = 0;   // E51·E49: 자체 점검에 넘기지 않음
+  // ---- E54: 온도 센서 바꿔 꽂힘. 화재 쪽 증거나 누설이 있으면 판정도 거절도 하지 않음 (E50·E31 이 먼저, QA·서비스 12-27)
+  uint8_t mix = NM_OK;
+  if (FIT(in->ntc3_fit)) {
+    if (a->prev_lv && !in->st_level) hp_log.ntc_ok = 0;   // 서비스 모드가 끝남: 다시 확인할 때까지 가열 금지
+    a->prev_lv = in->st_level;
+    const uint8_t fire = hp_log.fire_lock || a->m.c.error == ERR_FIRE || s.tco == 2 || (in->cmp_fire && !a->tst_fire_prev) || s.t_fire >= 85.0f || h.t_drum_out >= 85.0f || hp_log.leak, cs = a->m.c.state;
+    const float r3[NS_N] = {in->r_drum_in, in->r_drum_out, in->r_wind}, ref[5] = {h.t_cond, h.t_amb, s.t_fire, h.t_dis, a->shell_c};   // 출구 센서는 값이 가장 작아 바뀌어도 늘 차갑게 읽힘 -> 헛 E50 없음
+    if (ntc_mix_step(&a->mix, t, !fire && (cs == ST_IDLE || cs == ST_DONE || (cs == ST_RUN && a->m.c.blow_only && !a->m.c.comp)), r3, ref, 5)) hp_log.ntc_ok = 1;
+    else if (a->mix.code) hp_log.ntc_ok = 0;
+    if (!fire) mix = a->mix.code ? a->mix.code : hp_log.ntc_ok ? NM_OK : NM_WAIT;
+    if (mix && mix != NM_WAIT) { h.start_pressed = 0; s.go = 0; }   // E25·E11 보다 먼저: 시작을 자체 점검에 넘기지 않음
+    hp_ntc_hold(mix != NM_OK); }
+  else hp_ntc_hold(0);
+  hp_comp_supply(link && a->rx.v15_fan > 12.0f && a->rx.v15_comp < 5.0f && !a->in_low);
+  // ---- 송풍기: 모터 전원 (15 V) 이 실제로 있고 문이 닫힌 동안만. 처음부터 안 도는 것과 아주 느린 것까지 봄 (hp_tick 은 한 번 돈 뒤의 0 만 봄)
+  const uint8_t power = link && a->rx.v15_fan > 12.0f && in->door_a && in->door_b;
+  if (power && a->m.o.fan_pct) {
+    if (!a->blow_on) { a->blow_on = 1; a->blow_on_ms = t; a->blow_low = 0; }
+    if (t - a->blow_on_ms >= BLOWER_START_MS && a->rx.fan_rpm < BLOWER_MIN_RPM) { if (!a->blow_low) { a->blow_low = 1; a->blow_low_ms = t; } else if (t - a->blow_low_ms >= BLOWER_LOST_MS) a->blow_dead = 1; }
+    else a->blow_low = 0;
+  } else a->blow_on = a->blow_low = 0;
+  // ---- 전극 연결 (E19). 결과가 3 s 넘게 안 오는 것은 시험 회로 쪽 일이라 여기서 판단하지 않음
+  uint8_t mt = 0;
+  if (FIT(in->moist_fit)) { mt = ml_step(&a->ml, t, a->m.c.state, in->start_btn, a->m.o.drum_dir != 0, a->m.c.t_dry_ok != 0, in->moist_new, ml_classify(in->moist_node, in->moist_q)); hp_moist_link(a->ml.open);
+    // 시험 펄스 동안과 직후에 읽은 수분은 버리고 앞의 값을 씀. 펄스 응답은 이어짐·끊김에만 쓰고 수분 계산·보정에는 쓰지 않음 (법률 12-26)
+    if (mt) { a->ml_hold = 1; a->ml_ms = t; } else if (a->ml_hold == 1 && in->moist_new) { a->ml_hold = 2; a->ml_ms = t; }
+    else if (a->ml_hold && t - a->ml_ms >= (a->ml_hold == 2 ? MOIST_SETTLE_MS : MOIST_HOLD_MAX)) a->ml_hold = 0;
+    if (!a->ml_hold) a->moist_use = in->moist_pct;
+    h.moist_pct = a->moist_use; }
+  // ---- 안전 점검이 시작 누름을 붙잡고, 통과하면 건조 제어로 넘김
+  const uint8_t why_n = safe_log.fire_why_n; memset(out, 0, sizeof *out); safe_step(&a->m.c, &h, &s, &out->safe);
+  HpMainIn mi = { in->hall_new, in->hall_ms, link ? (uint8_t)(a->rx.flags & RXF_DRUM_TURN) : 255, a->blow_dead ? ERRD_BLOWER : 0, power, in->drum_rpm };
+  { const uint8_t f0 = hp_log.fire_lock, n0 = why_n, b0 = a->m.c.err_detail == ERRD_BLOWER && a->m.c.state == ST_FAULT; hp_tick(&a->m, &h, &mi);
+    if (!b0 && a->m.c.err_detail == ERRD_BLOWER && a->m.c.state == ST_FAULT) safe_log.wind_why = 0;   // 회전 문제로 멈춤: 전에 남은 권선 까닭을 보이지 않음 (서비스 12-27)
+    if (!f0 && hp_log.fire_lock && safe_log.fire_why_n == n0) { safe_log.fire_why = FW_HOT; if (safe_log.fire_why_n < 255u) safe_log.fire_why_n++; } }   // 펌웨어의 90 도 판정 (c01)
+  out->hall_short = (in->hall_low & (HL_FILTER | HL_FLOAT)) != 0;
+  if (s_nv) anv_step(s_nv, t, a->m.o.state, h.t_drum_out, s.t_fire);   // 잠금 판정과 같은 주기에 기록. 없으면 (시험) 건너뜀, 제품 빌드는 그때 가열 금지
+  if (out->safe.hold_lost) { a->pw.remote_armed = 0; a->pw.sched_armed = 0; a->pw.delay_on = 0; a->pw.t_delay_end = 0; }   // 문 열림·래치 풀림·고장: 예약·원격 허용 지움
+  // ---- 보조 팬: 멈추지 않고 알림만 (QA 12-27). 결과는 EEPROM 에 남아 다음 시작 때부터 보임
+  if (FIT(in->aux_fit)) { aux_mon_step(&a->ax, t, a->m.o.aux_fan, in->aux_pulses); if (a->m.o.aux_fan && a->ax.was && t - a->ax.on_ms >= AUX_START_MS + AUX_LOST_MS) hp_log.aux_bad = a->ax.fault; }
+  else hp_log.aux_bad = 0;
+  if (a->m.o.error == ERR_FIRE) out->safe.hot_load = 0;   // 인증 12-26: E50 이 H63 보다 먼저, 문 깜박임도 끔
+  if (a->ref_ms && t - a->ref_ms >= 3000u) a->ref_ms = 0;
+  out->shell_wait = a->ref_ms != 0; out->shell_c = isnan(a->shell_c) ? 0 : (uint8_t)(a->shell_c > 0 ? a->shell_c < 199 ? a->shell_c + 0.5f : 199 : 0);
+  out->powered = a->pw.powered; out->wifi_on = a->pw.wifi_on && a->pw.powered && in->st_level == 0; out->delay_on = a->pw.delay_on; out->remote_armed = a->pw.remote_armed; out->sched_armed = a->pw.sched_armed;
+  out->aux_fault = hp_log.aux_bad; out->aux_note = hp_log.aux_bad && a->m.o.warn_hot != 0;
+  if (hp_log.leak && !hp_log.fire_lock) { out->powered = 1; out->safe.standby = 0; }   // E31: 15 분 자동 끔이 환기를 멈추지 않게
+  out->alarm_leak = 0;
+  out->hp = a->m.o; out->mot_fault = h.mot_fault; out->link_ok = link; out->hall_half = a->m.d.half; out->press_fault = a->pr.fault; out->moist_test = mt; out->timed_check = hp_timed_check();
+  if (hp_log.leak && !hp_log.fire_lock && out->hp.error != ERR_FIRE) { const uint32_t p = t % 2400u; out->alarm_leak = p < 1000u && (p / 200u) % 2u == 0; out->hp.buzzer = 0; }   // 일반 부저 소리와 겹치지 않게
+  a->tst_fire_prev = out->safe.tst_fire; out->ntc_mix = mix; for (int i = 0; i < 3; i++) out->ntc_t[i] = a->mix.t[i];
+  if (mix && !hp_log.leak && !hp_log.fire_lock && out->hp.error != ERR_FIRE && out->hp.err_detail != ERRD_LOCK_BLANK && (out->hp.state == ST_IDLE || out->hp.state == ST_DONE || (mix == NM_WAIT && out->hp.state == ST_RUN && out->hp.error == ERR_NONE && out->hp.err_detail == ERRD_NONE))) { out->hp.error = ERR_NONE; out->hp.err_detail = ERRD_NTC_MIXUP; }   // 화면만. 안에 남은 코드 (E39 등) 는 그대로
+  if (out->safe.hot_load && out->hp.error == ERR_NONE && (out->hp.err_detail == ERRD_NONE || out->hp.err_detail == C_COLD_ROOM || out->hp.err_detail == C_MOIST || out->hp.err_detail == C_DOOR_SENSOR || out->hp.err_detail == C_DOOR_CHECK)) out->hp.err_detail = C_POWER_HOT;   /* 서비스 17:40: H61·문 안내보다도 먼저 */   /* 설계 12-26 (서비스·인증): H63. 고장 (E50 포함) 이 있으면 그 코드가 먼저. 문을 열면 hp_safety 가 지움 */
+}

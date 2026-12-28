@@ -1,0 +1,81 @@
+--- /mnt/project-files/dryer24/hp10/firmware/svc_codes.c	2026-12-26 22:44:37.369685000 +0000
++++ svc_codes.c	2026-12-26 22:49:21.565494635 +0000
+@@ -1,20 +1,35 @@
+ #include "svc_codes.h"
+ #include <string.h>
+-static uint8_t build(uint8_t out[SVC_MAX], const SvcIn* i) {   // QA 12-26: E74 (방전) 맨 앞, 잠금 E50 E31 E35 E37 E39 E49 E44 E45, 그다음 E70~E73, E75
+-  const uint8_t on[SVC_MAX] = { i->discharge_warn, i->e50, i->e31, i->e35, i->e37, i->e39, i->e49, i->e44, i->e45, i->preheat_ban, i->cal_differ, i->cal_none, i->blower_check, i->coil_check };
+-  static const uint8_t code[SVC_MAX] = { 74, 50, 31, 35, 37, 39, 49, 44, 45, 70, 71, 72, 73, 75 };
+-  uint8_t n = 0; for (unsigned k = 0; k < SVC_MAX; k++) if (on[k]) out[n++] = code[k];
++enum { P_WHY = 100, P_OC = 200, P_LOW = 201 };   // 코드가 아닌 화면
++static uint8_t build(uint8_t out[SVC_LIST], const SvcIn* i, uint8_t* codes) {   // QA 12-26: E74 (방전) 맨 앞, 잠금 E50 E31 E35 E52 E37 E39 E49 E44 E45, 그다음 E70~E73, E75
++  const uint8_t on[SVC_MAX] = { i->discharge_warn, i->e50, i->e31, i->e35, i->e52, i->e37, i->e39, i->e49, i->e44, i->e45, i->preheat_ban, i->cal_differ, i->cal_none, i->blower_check, i->coil_check };
++  static const uint8_t code[SVC_MAX] = { 74, 50, 31, 35, 52, 37, 39, 49, 44, 45, 70, 71, 72, 73, 75 };
++  uint8_t n = 0, c = 0, done = !i->stop_ok;
++  for (unsigned k = 0; k < SVC_MAX; k++) if (on[k]) {
++    out[n++] = code[k]; c++;
++    if (!done && (code[k] == 52 || code[k] == 37 || code[k] == 39 || code[k] == 49)) {
++      const uint8_t w = i->stop_why & 0x3Fu; out[n++] = (uint8_t)(P_WHY + (w < 99u ? w : 99u)); if (i->stop_why & 0x80u) out[n++] = P_OC; if (i->stop_why & 0x40u) out[n++] = P_LOW; done = 1;
++    }
++  }
++  *codes = c;
+   return n;
+ }
+ void svc_view_step(SvcView* v, const SvcIn* in, uint8_t mode, uint8_t btn) {
+   if (!mode) { memset(v, 0, sizeof *v); v->btn_prev = 1; return; }                       // 들어올 때 눌려 있던 버튼은 세지 않음
+-  uint8_t l[SVC_MAX] = {0}; const uint8_t n = build(l, in);
+-  if (!v->open || n != v->n || memcmp(l, v->list, SVC_MAX)) { memcpy(v->list, l, SVC_MAX); v->n = n; v->pos = 0; v->open = 1; }   // 보는 중에 바뀌면 개수부터 다시
+-  else if (btn && !v->btn_prev) v->pos = v->pos >= v->n ? 0u : (uint8_t)(v->pos + 1u);
++  uint8_t l[SVC_LIST] = {0}, codes; const uint8_t n = build(l, in, &codes);
++  if (!v->open || n != v->all || memcmp(l, v->list, SVC_LIST)) { memcpy(v->list, l, SVC_LIST); v->all = n; v->n = codes; v->pos = 0; v->open = 1; }   // 보는 중에 바뀌면 개수부터 다시
++  else if (btn && !v->btn_prev) v->pos = v->pos >= v->all ? 0u : (uint8_t)(v->pos + 1u);
+   v->btn_prev = btn != 0;
+ }
+ void svc_view_text(const SvcView* v, char o[4]) {
+   if (!v->open) { o[0] = 0; return; }
+-  const uint8_t x = v->pos ? v->list[v->pos - 1u] : v->n; o[0] = v->pos ? 'E' : 'n'; o[1] = (char)('0' + x / 10u); o[2] = (char)('0' + x % 10u); o[3] = 0;
++  uint8_t x = v->pos ? v->list[v->pos - 1u] : v->n;
++  if (v->pos && x >= P_OC) { o[0] = x == P_OC ? 'o' : 'u'; o[1] = '1'; o[2] = 0; return; }
++  o[0] = !v->pos ? 'n' : x >= P_WHY ? 'c' : 'E'; if (v->pos && x >= P_WHY) x = (uint8_t)(x - P_WHY);
++  o[1] = (char)('0' + x / 10u); o[2] = (char)('0' + x % 10u); o[3] = 0;
+ }
+ uint8_t code_customer_ok(uint8_t c) { return c < 70u || c > 79u; }
++void svc_stop_in(SvcIn* in, const HpLog* g) {
++  const CompRec* r = &g->comp_rec[(g->comp_rec_i + 4u) % 5u];
++  in->stop_ok = r->why || r->hz || r->vbus; in->stop_why = r->why;   // 기록을 못 받은 멈춤도 회전수는 남음 -> c00
++}
+--- /mnt/project-files/dryer24/hp10/firmware/svc_codes.h	2026-12-26 22:44:37.433246000 +0000
++++ svc_codes.h	2026-12-26 22:49:21.564774557 +0000
+@@ -3,10 +3,13 @@
+ #ifndef SVC_CODES_H
+ #define SVC_CODES_H
+ #include <stdint.h>
+-#define SVC_MAX 14u
+-typedef struct { uint8_t e31, e35, e37, e39, e49, e44, e45, e50, preheat_ban, cal_differ, cal_none, blower_check, discharge_warn, coil_check; } SvcIn;   // 지금 켜진 것만. 지난 기록은 넣지 않음
+-typedef struct { uint8_t list[SVC_MAX], n, pos, btn_prev, open; } SvcView;
++#include "hp_ctrl.h"
++#define SVC_MAX 15u
++#define SVC_LIST (SVC_MAX + 3u)
++typedef struct { uint8_t e31, e35, e37, e39, e49, e44, e45, e50, preheat_ban, cal_differ, cal_none, blower_check, discharge_warn, coil_check, e52; uint8_t stop_ok, stop_why; } SvcIn;   // 지금 켜진 것만. 지난 기록은 넣지 않음
++typedef struct { uint8_t list[SVC_LIST], n, all, pos, btn_prev, open; } SvcView;
+ void    svc_view_step(SvcView* v, const SvcIn* in, uint8_t service_mode, uint8_t next_btn);   // 50 ms 마다. service_mode 0 이면 닫힘
+-void    svc_view_text(const SvcView* v, char out[4]);     // "n03", "E70", 닫혀 있으면 ""
++void    svc_view_text(const SvcView* v, char out[4]);     // "n03", "E70", 닫혀 있으면 "". E52·E37·E39·E49 바로 뒤에 마지막 멈춤의 까닭 "c07" (service/codes/stop_reasons.csv, c00 = 기록을 못 받음), 있을 때만 "o1" 그때 과전류, "u1" 그때 입력 낮음
++void    svc_stop_in(SvcIn* in, const HpLog* log);         // 마지막 멈춤 기록을 stop_ok, stop_why 에. 합친 번호 (0x80, 0x40) 는 시리얼과 서버에만 쓰고 화면에는 나눠 보임 (서비스 12-27)
+ uint8_t code_customer_ok(uint8_t code);                   // 0 = 70~79 (서비스 전용). 고객 화면·앱·code_show 앞에서 거칠 것
+ #endif
+--- /mnt/project-files/dryer24/hp10/firmware/test_svc.c	2026-12-26 22:44:38.893048000 +0000
++++ test_svc.c	2026-12-26 22:49:21.565942534 +0000
+@@ -7,6 +7,11 @@
+   svc_view_step(&v, &i, 1, 1); svc_view_text(&v, t); ck("없으면 n00", !strcmp(t, "n00")); svc_view_step(&v, &i, 1, 0); ck("없을 때 눌러도 n00", !strcmp(press(&i), "n00"));
+   i.preheat_ban = i.discharge_warn = i.e50 = 1; svc_view_step(&v, &i, 1, 0); svc_view_text(&v, t); ck("개수 n03", !strcmp(t, "n03")); for (int k = 0; k < 10000; k++) svc_view_step(&v, &i, 1, 0); svc_view_text(&v, t); ck("저절로 안 넘어감", !strcmp(t, "n03"));
+   ck("순서", !strcmp(press(&i), "E74") && !strcmp(press(&i), "E50") && !strcmp(press(&i), "E70") && !strcmp(press(&i), "n03")); press(&i); i.e50 = 0; svc_view_step(&v, &i, 1, 0); svc_view_text(&v, t); ck("보는 중 바뀌면 개수부터", !strcmp(t, "n02"));
+-  memset(&i, 1, sizeof i); svc_view_step(&v, &i, 1, 0); svc_view_text(&v, t); ck("모두 켜짐 n14", !strcmp(t, "n14")); const char* w[] = {"E74","E50","E31","E35","E37","E39","E49","E44","E45","E70","E71","E72","E73","E75","n14"}; int e = 0; for (int k = 0; k < 15; k++) e += strcmp(press(&i), w[k]) != 0; ck("전체 순서", !e);
++  memset(&i, 1, sizeof i); i.stop_ok = 0; svc_view_step(&v, &i, 1, 0); svc_view_text(&v, t); ck("모두 켜짐 n15", !strcmp(t, "n15")); const char* w[] = {"E74","E50","E31","E35","E52","E37","E39","E49","E44","E45","E70","E71","E72","E73","E75","n15"}; int e = 0; for (int k = 0; k < 16; k++) e += strcmp(press(&i), w[k]) != 0; ck("전체 순서", !e);
++  memset(&i, 0, sizeof i); HpLog g; memset(&g, 0, sizeof g); svc_stop_in(&i, &g); ck("기록 없음", !i.stop_ok); i.e37 = i.preheat_ban = 1; svc_view_step(&v, &i, 1, 0); ck("기록 없으면 까닭 화면 없음", !strcmp(press(&i), "E37") && !strcmp(press(&i), "E70") && !strcmp(press(&i), "n02"));
++  static const struct { uint8_t why; const char* w[6]; } S[] = {{7, {"E37","c07","E70","n02"}}, {71, {"E37","c07","u1","E70","n02"}}, {129, {"E37","c01","o1","E70","n02"}}, {199, {"E37","c07","o1","u1","E70","n02"}}, {11, {"E37","c11","E70","n02"}}, {0, {"E37","c00","E70","n02"}}};
++  for (int k = 0; k < 6; k++) { g.comp_rec_i = (uint8_t)(k % 5); g.comp_rec[(k + 4) % 5] = (CompRec){S[k].why, 45, 60, 380}; svc_stop_in(&i, &g); svc_view_step(&v, &i, 1, 0); svc_view_text(&v, t); int b = strcmp(t, "n02") != 0; for (int j = 0; j < 6 && S[k].w[j]; j++) b += strcmp(press(&i), S[k].w[j]) != 0; ck("까닭과 표시를 나눠 보임", !b); }
++  i.e37 = 0; svc_view_step(&v, &i, 1, 0); svc_view_text(&v, t); ck("압축기 코드가 꺼지면 지난 까닭은 안 보임", !strcmp(t, "n01") && !strcmp(press(&i), "E70") && !strcmp(press(&i), "n01")); i.e52 = i.e39 = 1; svc_view_step(&v, &i, 1, 0); ck("둘이면 까닭은 한 번", !strcmp(press(&i), "E52") && !strcmp(press(&i), "c00") && !strcmp(press(&i), "E39") && !strcmp(press(&i), "E70"));
++  memset(&i, 255, sizeof i); svc_view_step(&v, &i, 1, 0); for (int k = 0; k < 40; k++) press(&i); ck("가득 차도 넘치지 않음", v.all == SVC_LIST);
+   e = 0; for (int c = 0; c < 256; c++) e += code_customer_ok((uint8_t)c) != !(c >= 70 && c <= 79); ck("70~79 는 고객에게 안 나감", !e);
+   printf("서비스 코드 보기 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }

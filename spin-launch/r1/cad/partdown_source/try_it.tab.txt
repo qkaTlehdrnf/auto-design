@@ -1,0 +1,484 @@
+{
+ "title": "Try it",
+ "about": "링을 돌며 가속한 뒤 레일을 물리고 발사",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "force",
+ "dark": true,
+ "design": {
+  "at": [
+   0,
+   0,
+   1800
+  ],
+  "fixed": true
+ },
+ "joints": {
+  "run": {
+   "friction": "5000 kN"
+  },
+  "release": {
+   "friction": "20 kN"
+  },
+  "retract": {
+   "friction": "20000 kN"
+  },
+  "unlock_top": {
+   "friction": "200 kN"
+  },
+  "unlock_low": {
+   "friction": "200 kN"
+  }
+ },
+ "sliders": [
+  {
+   "name": "목표 속도",
+   "id": "target",
+   "range": [
+    "500 m/s",
+    "2500 m/s"
+   ],
+   "value": "2100 m/s",
+   "step": "100 m/s",
+   "shownAs": "speed (m/s)"
+  },
+  {
+   "name": "링 반지름",
+   "id": "radius",
+   "range": [
+    "500 m",
+    "1500 m"
+   ],
+   "value": "1000 m",
+   "step": "100 m",
+   "shownAs": "distance (m)"
+  }
+ ],
+ "let": {
+  "moving": "sled.grams + vessel.grams + coil_top.grams + coil_low.grams + filler_top.grams + filler_low.grams + plate_top.grams + plate_low.grams + 4 * wheel_1.grams + stage1.grams + tail_panels.grams + stage2.grams + satellite.grams + fairing.grams",
+  "force": "moving * for_dynamics * target^2 / radius",
+  "side_g": "target^2 / radius / (9.80665 m/s2)",
+  "map_r": "5000 * radius / (1000 m)"
+ },
+ "readouts": [
+  {
+   "name": "속도 (m/s)",
+   "signal": "speed_ms"
+  },
+  {
+   "name": "옆 가속 (g)",
+   "signal": "load_g"
+  },
+  {
+   "name": "한 바퀴 (초)",
+   "signal": "lap_s"
+  },
+  {
+   "name": "코일 전류 (MA·턴)",
+   "signal": "coil_ma"
+  }
+ ],
+ "props": {
+  "ring": {
+   "at": [
+    -9500,
+    0,
+    1300
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "tube": [
+      [
+       "map_r * 1.0000",
+       "map_r * 0.0000",
+       0
+      ],
+      [
+       "map_r * 0.9848",
+       "map_r * 0.1736",
+       0
+      ],
+      [
+       "map_r * 0.9397",
+       "map_r * 0.3420",
+       0
+      ],
+      [
+       "map_r * 0.8660",
+       "map_r * 0.5000",
+       0
+      ],
+      [
+       "map_r * 0.7660",
+       "map_r * 0.6428",
+       0
+      ],
+      [
+       "map_r * 0.6428",
+       "map_r * 0.7660",
+       0
+      ],
+      [
+       "map_r * 0.5000",
+       "map_r * 0.8660",
+       0
+      ],
+      [
+       "map_r * 0.3420",
+       "map_r * 0.9397",
+       0
+      ],
+      [
+       "map_r * 0.1736",
+       "map_r * 0.9848",
+       0
+      ],
+      [
+       "map_r * 0.0000",
+       "map_r * 1.0000",
+       0
+      ],
+      [
+       "map_r * -0.1736",
+       "map_r * 0.9848",
+       0
+      ],
+      [
+       "map_r * -0.3420",
+       "map_r * 0.9397",
+       0
+      ],
+      [
+       "map_r * -0.5000",
+       "map_r * 0.8660",
+       0
+      ],
+      [
+       "map_r * -0.6428",
+       "map_r * 0.7660",
+       0
+      ],
+      [
+       "map_r * -0.7660",
+       "map_r * 0.6428",
+       0
+      ],
+      [
+       "map_r * -0.8660",
+       "map_r * 0.5000",
+       0
+      ],
+      [
+       "map_r * -0.9397",
+       "map_r * 0.3420",
+       0
+      ],
+      [
+       "map_r * -0.9848",
+       "map_r * 0.1736",
+       0
+      ],
+      [
+       "map_r * -1.0000",
+       "map_r * 0.0000",
+       0
+      ],
+      [
+       "map_r * -0.9848",
+       "map_r * -0.1736",
+       0
+      ],
+      [
+       "map_r * -0.9397",
+       "map_r * -0.3420",
+       0
+      ],
+      [
+       "map_r * -0.8660",
+       "map_r * -0.5000",
+       0
+      ],
+      [
+       "map_r * -0.7660",
+       "map_r * -0.6428",
+       0
+      ],
+      [
+       "map_r * -0.6428",
+       "map_r * -0.7660",
+       0
+      ],
+      [
+       "map_r * -0.5000",
+       "map_r * -0.8660",
+       0
+      ],
+      [
+       "map_r * -0.3420",
+       "map_r * -0.9397",
+       0
+      ],
+      [
+       "map_r * -0.1736",
+       "map_r * -0.9848",
+       0
+      ],
+      [
+       "map_r * -0.0000",
+       "map_r * -1.0000",
+       0
+      ],
+      [
+       "map_r * 0.1736",
+       "map_r * -0.9848",
+       0
+      ],
+      [
+       "map_r * 0.3420",
+       "map_r * -0.9397",
+       0
+      ],
+      [
+       "map_r * 0.5000",
+       "map_r * -0.8660",
+       0
+      ],
+      [
+       "map_r * 0.6428",
+       "map_r * -0.7660",
+       0
+      ],
+      [
+       "map_r * 0.7660",
+       "map_r * -0.6428",
+       0
+      ],
+      [
+       "map_r * 0.8660",
+       "map_r * -0.5000",
+       0
+      ],
+      [
+       "map_r * 0.9397",
+       "map_r * -0.3420",
+       0
+      ],
+      [
+       "map_r * 0.9848",
+       "map_r * -0.1736",
+       0
+      ],
+      [
+       "map_r * 1.0000",
+       "map_r * -0.0000",
+       0
+      ]
+     ],
+     "d": 160,
+     "color": "#7fb3c8",
+     "finish": "matte"
+    },
+    {
+     "tube": [
+      [
+       "map_r + 0",
+       0,
+       0
+      ],
+      [
+       "map_r + 0",
+       523,
+       27
+      ],
+      [
+       "map_r + 0",
+       1040,
+       109
+      ],
+      [
+       "map_r + 0",
+       1545,
+       245
+      ],
+      [
+       "map_r + 0",
+       2034,
+       432
+      ],
+      [
+       "map_r + 0",
+       2500,
+       670
+      ],
+      [
+       "map_r",
+       5200,
+       2230
+      ]
+     ],
+     "d": 160,
+     "color": "#d97757",
+     "finish": "matte"
+    }
+   ]
+  },
+  "dot": {
+   "at": [
+    -9500,
+    0,
+    1300
+   ],
+   "ghost": true,
+   "shapes": [
+    {
+     "ball": 460,
+     "color": "#ffd34d",
+     "finish": "glow"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   38,
+   24
+  ],
+  "at": [
+   -3200,
+   0,
+   1900
+  ],
+  "span": 18500
+ },
+ "electronics": {
+  "loop": {
+   "frac": "if(go > 0, min(1, sqrt(held(go) / 7)), 0)",
+   "now": "target * frac",
+   "speed_ms": "round(now / (1 m/s))",
+   "load_g": "if(fired > 0, 0, round(now^2 / radius / (9.80665 m/s2)))",
+   "lap_s": "if(now > 50 m/s, round(20 * pi * radius / now / (1 s)) / 10, 0)",
+   "turned": "mod(turned + 200 * frac * dt, 360)",
+   "per_m": "moving * for_dynamics * now^2 / radius / (8.085 m) / (1000 kN/m)",
+   "coil_ma": "if(fired > 0, 0, round(100 * if(per_m < 0.64, sqrt(per_m / 4.306), (per_m + 0.64) / 3.32)) / 100)"
+  },
+  "outputs": [
+   {
+    "change": "dot",
+    "when": "not(fired)",
+    "shift": [
+     "map_r * cos(turned)",
+     "map_r * sin(turned)",
+     0
+    ]
+   },
+   {
+    "change": "dot",
+    "when": "fired",
+    "shift": [
+     "map_r",
+     5200,
+     2230
+    ]
+   },
+   {
+    "mark": "원심력",
+    "at": [
+     "stage1",
+     400,
+     -1400,
+     0
+    ],
+    "force": "force * frac * frac * not(fired)",
+    "toward": [
+     1,
+     0,
+     0
+    ],
+    "most": "force",
+    "color": "#ff6b4a"
+   },
+   {
+    "mark": "자석이 당기는 힘",
+    "at": [
+     "vessel",
+     -740,
+     0,
+     360
+    ],
+    "force": "force / 2 * frac * frac * not(fired)",
+    "toward": [
+     -1,
+     0,
+     0
+    ],
+    "most": "force",
+    "color": "#6bc5ff"
+   },
+   {
+    "noise": "whine",
+    "spinSpeed": "9000 rpm * frac * not(fired)",
+    "count": 8,
+    "level": "0.5 * frac * not(fired)"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "가속하고 발사",
+   "seconds": 13,
+   "expect": [
+    "joint of release over 8000 mm",
+    "joint of retract over 780 mm"
+   ],
+   "inputs": [
+    "750 mm <= stage1.dia <= 810 mm"
+   ],
+   "steps": [
+    {
+     "t": 0.5,
+     "for": 0.2,
+     "set": "go",
+     "to": 1,
+     "button": "가속 시작"
+    },
+    {
+     "t": 7.7,
+     "for": 0.2,
+     "set": "fired",
+     "to": 1,
+     "button": "분기와 발사"
+    },
+    {
+     "t": 7.8,
+     "for": 0.4,
+     "drive": "unlock_top",
+     "to": 150,
+     "most": "500 kN"
+    },
+    {
+     "t": 7.8,
+     "for": 0.4,
+     "drive": "unlock_low",
+     "to": 150,
+     "most": "500 kN"
+    },
+    {
+     "t": 8.3,
+     "for": 0.9,
+     "drive": "retract",
+     "to": 800,
+     "most": "30000 kN"
+    },
+    {
+     "t": 9.4,
+     "for": 1.6,
+     "drive": "release",
+     "to": 9000,
+     "most": "2000 kN"
+    }
+   ]
+  }
+ ]
+}

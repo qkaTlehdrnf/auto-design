@@ -1,0 +1,148 @@
+[
+ {
+  "surface": "dry",
+  "dist": 5.25,
+  "time": 1.56,
+  "trips": 0,
+  "max_lock": 0,
+  "max_lift_mm": 0.0,
+  "delays_ms": [],
+  "name": "A 마른 노면 강한 정상 제동 150",
+  "wall_s": 1.7
+ },
+ {
+  "surface": "dry",
+  "dist": 4.46,
+  "time": 1.352,
+  "trips": 0,
+  "max_lock": 0,
+  "max_lift_mm": 0.0,
+  "delays_ms": [],
+  "name": "A2 마른 노면 정상 제동 180 (전복 한계 직전)",
+  "wall_s": 1.5
+ },
+ {
+  "surface": "wet",
+  "dist": 7.15,
+  "time": 2.076,
+  "trips": 6,
+  "max_lock": 0,
+  "max_lift_mm": 0.565,
+  "delays_ms": [
+   1.3,
+   5.1,
+   8.3,
+   13.9
+  ],
+  "name": "B 젖은 노면 급제동 250",
+  "wall_s": 2.3
+ },
+ {
+  "surface": "wet",
+  "dist": 7.19,
+  "time": 2.065,
+  "trips": 11,
+  "max_lock": 0,
+  "max_lift_mm": 0.588,
+  "delays_ms": [
+   0.1,
+   1.8,
+   3.4,
+   5.0,
+   6.6,
+   9.4
+  ],
+  "name": "B2 젖은 노면 패닉 400",
+  "wall_s": 2.2
+ },
+ {
+  "surface": "gravel",
+  "dist": 14.32,
+  "time": 4.004,
+  "trips": 30,
+  "max_lock": 0,
+  "max_lift_mm": 0.594,
+  "delays_ms": [
+   0.7,
+   1.5,
+   2.4,
+   3.2,
+   4.1,
+   4.9,
+   5.7,
+   6.6,
+   7.4,
+   8.3
+  ],
+  "name": "C 자갈 250",
+  "wall_s": 3.9
+ },
+ {
+  "surface": "ice",
+  "dist": 38.63,
+  "time": 10.983,
+  "trips": 186,
+  "max_lock": 0.911,
+  "max_lift_mm": 0.727,
+  "delays_ms": [
+   0.0,
+   0.1,
+   0.3,
+   0.4,
+   0.5,
+   0.7,
+   0.9,
+   0.9,
+   1.2,
+   1.2
+  ],
+  "name": "D 빙판 250",
+  "wall_s": 9.9
+ },
+ {
+  "surface": "dry",
+  "dist": 0.0,
+  "time": 2.0,
+  "trips": 0,
+  "max_lock": 0,
+  "max_lift_mm": 0.0,
+  "delays_ms": [],
+  "name": "E 정지 상태에서 브레이크 250 유지 2초",
+  "wall_s": 2.1
+ },
+ {
+  "surface": "dry",
+  "dist": 9.72,
+  "time": 1.0,
+  "trips": 0,
+  "max_lock": 0,
+  "max_lift_mm": 0.0,
+  "delays_ms": [],
+  "name": "F 35 km/h 순항 1초 (제동 없음)",
+  "wall_s": 1.2
+ },
+ {
+  "surface": "dry",
+  "dist": 7.65,
+  "time": 2.138,
+  "trips": 1,
+  "max_lock": 0,
+  "max_lift_mm": 2.179,
+  "delays_ms": [
+   0.3
+  ],
+  "name": "G 마른 노면 120 제동 중 0.05초 점프(바퀴 공중)",
+  "wall_s": 1.9
+ },
+ {
+  "surface": "wet",
+  "dist": 5.5,
+  "time": 1.648,
+  "trips": 0,
+  "max_lock": 0.968,
+  "max_lift_mm": 2.441,
+  "delays_ms": [],
+  "name": "N 장치 없음, 젖은 노면 250",
+  "wall_s": 1.2
+ }
+]

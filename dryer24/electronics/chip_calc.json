@@ -1,0 +1,436 @@
+{
+ "compressor_ipm_W": {
+  "STGIB10CH60TS-L (IGBT)": {
+   "1.8 Arms, 10 kHz": 8.8,
+   "1.8 Arms, 6 kHz, 2상 변조": 6.4,
+   "2.4 Arms, 10 kHz": 12.0,
+   "2.4 Arms, 6 kHz, 2상 변조": 8.7,
+   "4.0 Arms, 10 kHz": 21.1,
+   "4.0 Arms, 6 kHz, 2상 변조": 15.5
+  },
+  "STIB1060DM2T-L (SJ MOSFET)": {
+   "1.8 Arms, 10 kHz": 7.6,
+   "1.8 Arms, 6 kHz, 2상 변조": 4.7,
+   "2.4 Arms, 10 kHz": 11.7,
+   "2.4 Arms, 6 kHz, 2상 변조": 7.8,
+   "4.0 Arms, 10 kHz": 26.0,
+   "4.0 Arms, 6 kHz, 2상 변조": 19.6
+  },
+  "IM564-X6D (IGBT, PFC 내장)": {
+   "1.8 Arms, 10 kHz": 9.0,
+   "1.8 Arms, 6 kHz, 2상 변조": 6.5,
+   "2.4 Arms, 10 kHz": 12.2,
+   "2.4 Arms, 6 kHz, 2상 변조": 8.8,
+   "4.0 Arms, 10 kHz": 21.2,
+   "4.0 Arms, 6 kHz, 2상 변조": 15.5
+  }
+ },
+ "fan_or_drum_ipm_W_at_0.35A_16kHz": {
+  "STGIPQ3H60T (IGBT)": 2.39,
+  "STIPQ3M60T (SJ MOSFET)": 1.73,
+  "DRV7308 (GaN)": 0.3
+ },
+ "fan_120W_0.6A_16kHz": {
+  "STGIPQ3H60T (IGBT)": 4.38,
+  "STIPQ3M60T (SJ MOSFET)": 4.13,
+  "DRV7308 (GaN)": 0.65
+ },
+ "pfc": {
+  "IPA60R120P7 98 V 750 W": {
+   "I_rms": 8.25,
+   "I_pk": 11.7,
+   "eta": 0.9373,
+   "loss": {
+    "bridge": 11.99,
+    "mosfet_cond": 11.06,
+    "mosfet_sw": 7.19,
+    "diode": 3.45,
+    "inductor": 7.32,
+    "shunt": 1.02,
+    "emi": 8.16
+   },
+   "total": 50.2,
+   "sink": 33.7
+  },
+  "IPA60R120P7 115 V 620 W": {
+   "I_rms": 5.7,
+   "I_pk": 8.1,
+   "eta": 0.9549,
+   "loss": {
+    "bridge": 8.29,
+    "mosfet_cond": 4.88,
+    "mosfet_sw": 5.18,
+    "diode": 2.44,
+    "inductor": 4.13,
+    "shunt": 0.49,
+    "emi": 3.9
+   },
+   "total": 29.3,
+   "sink": 20.8
+  },
+  "IPA60R120P7 230 V 520 W": {
+   "I_rms": 2.33,
+   "I_pk": 3.3,
+   "eta": 0.9806,
+   "loss": {
+    "bridge": 3.39,
+    "mosfet_cond": 0.36,
+    "mosfet_sw": 2.52,
+    "diode": 1.59,
+    "inductor": 1.69,
+    "shunt": 0.08,
+    "emi": 0.65
+   },
+   "total": 10.3,
+   "sink": 7.9
+  },
+  "IPW60R099P7 98 V 750 W": {
+   "I_rms": 8.22,
+   "I_pk": 11.6,
+   "eta": 0.9405,
+   "loss": {
+    "bridge": 11.95,
+    "mosfet_cond": 8.45,
+    "mosfet_sw": 7.23,
+    "diode": 3.43,
+    "inductor": 7.28,
+    "shunt": 1.01,
+    "emi": 8.11
+   },
+   "total": 47.5,
+   "sink": 31.1
+  },
+  "IPW60R099P7 115 V 620 W": {
+   "I_rms": 5.69,
+   "I_pk": 8.1,
+   "eta": 0.9565,
+   "loss": {
+    "bridge": 8.28,
+    "mosfet_cond": 3.74,
+    "mosfet_sw": 5.24,
+    "diode": 2.43,
+    "inductor": 4.12,
+    "shunt": 0.49,
+    "emi": 3.89
+   },
+   "total": 28.2,
+   "sink": 19.7
+  },
+  "IPW60R099P7 230 V 520 W": {
+   "I_rms": 2.33,
+   "I_pk": 3.3,
+   "eta": 0.9806,
+   "loss": {
+    "bridge": 3.39,
+    "mosfet_cond": 0.28,
+    "mosfet_sw": 2.59,
+    "diode": 1.59,
+    "inductor": 1.69,
+    "shunt": 0.08,
+    "emi": 0.65
+   },
+   "total": 10.3,
+   "sink": 7.8
+  }
+ },
+ "thermal": [
+  {
+   "case": "에코 정상 230 V",
+   "sink": "현재 60x60, 2 CFM",
+   "heat_W": 14.2,
+   "ipm_W": 6.4,
+   "sink_C": 65.3,
+   "ipm_case_C": 67.2,
+   "ipm_Tj_C": 69.1,
+   "mos_Tj_C": 71.2,
+   "mos_Tj_fullpak_120P7": 79.6,
+   "ok": true
+  },
+  {
+   "case": "에코 정상 230 V",
+   "sink": "현재 60x60, 6 CFM",
+   "heat_W": 14.2,
+   "ipm_W": 6.4,
+   "sink_C": 58.7,
+   "ipm_case_C": 60.6,
+   "ipm_Tj_C": 62.6,
+   "mos_Tj_C": 64.7,
+   "mos_Tj_fullpak_120P7": 73.1,
+   "ok": true
+  },
+  {
+   "case": "에코 정상 230 V",
+   "sink": "제안 60x100, 3 CFM",
+   "heat_W": 14.2,
+   "ipm_W": 6.4,
+   "sink_C": 55.5,
+   "ipm_case_C": 57.4,
+   "ipm_Tj_C": 59.3,
+   "mos_Tj_C": 61.4,
+   "mos_Tj_fullpak_120P7": 69.8,
+   "ok": true
+  },
+  {
+   "case": "북미 정상 115 V",
+   "sink": "현재 60x60, 2 CFM",
+   "heat_W": 22.4,
+   "ipm_W": 6.4,
+   "sink_C": 77.0,
+   "ipm_case_C": 78.9,
+   "ipm_Tj_C": 80.8,
+   "mos_Tj_C": 91.7,
+   "mos_Tj_fullpak_120P7": 116.2,
+   "ok": true
+  },
+  {
+   "case": "북미 정상 115 V",
+   "sink": "현재 60x60, 6 CFM",
+   "heat_W": 22.4,
+   "ipm_W": 6.4,
+   "sink_C": 66.7,
+   "ipm_case_C": 68.6,
+   "ipm_Tj_C": 70.5,
+   "mos_Tj_C": 81.4,
+   "mos_Tj_fullpak_120P7": 106.0,
+   "ok": true
+  },
+  {
+   "case": "북미 정상 115 V",
+   "sink": "제안 60x100, 3 CFM",
+   "heat_W": 22.4,
+   "ipm_W": 6.4,
+   "sink_C": 61.5,
+   "ipm_case_C": 63.4,
+   "ipm_Tj_C": 65.4,
+   "mos_Tj_C": 76.3,
+   "mos_Tj_fullpak_120P7": 100.8,
+   "ok": true
+  },
+  {
+   "case": "북미 데우기 115 V",
+   "sink": "현재 60x60, 2 CFM",
+   "heat_W": 28.4,
+   "ipm_W": 8.7,
+   "sink_C": 85.6,
+   "ipm_case_C": 88.2,
+   "ipm_Tj_C": 90.9,
+   "mos_Tj_C": 104.2,
+   "mos_Tj_fullpak_120P7": 135.8,
+   "ok": true
+  },
+  {
+   "case": "북미 데우기 115 V",
+   "sink": "현재 60x60, 6 CFM",
+   "heat_W": 28.4,
+   "ipm_W": 8.7,
+   "sink_C": 72.6,
+   "ipm_case_C": 75.2,
+   "ipm_Tj_C": 77.8,
+   "mos_Tj_C": 91.1,
+   "mos_Tj_fullpak_120P7": 122.8,
+   "ok": true
+  },
+  {
+   "case": "북미 데우기 115 V",
+   "sink": "제안 60x100, 3 CFM",
+   "heat_W": 28.4,
+   "ipm_W": 8.7,
+   "sink_C": 66.0,
+   "ipm_case_C": 68.6,
+   "ipm_Tj_C": 71.2,
+   "mos_Tj_C": 84.6,
+   "mos_Tj_fullpak_120P7": 116.2,
+   "ok": true
+  },
+  {
+   "case": "북미 최저 98 V",
+   "sink": "현재 60x60, 2 CFM",
+   "heat_W": 40.6,
+   "ipm_W": 9.5,
+   "sink_C": 103.1,
+   "ipm_case_C": 105.9,
+   "ipm_Tj_C": 108.9,
+   "mos_Tj_C": 135.5,
+   "mos_Tj_fullpak_120P7": 194.2,
+   "ok": false
+  },
+  {
+   "case": "북미 최저 98 V",
+   "sink": "현재 60x60, 6 CFM",
+   "heat_W": 40.6,
+   "ipm_W": 9.5,
+   "sink_C": 84.4,
+   "ipm_case_C": 87.3,
+   "ipm_Tj_C": 90.2,
+   "mos_Tj_C": 116.9,
+   "mos_Tj_fullpak_120P7": 175.5,
+   "ok": true
+  },
+  {
+   "case": "북미 최저 98 V",
+   "sink": "제안 60x100, 3 CFM",
+   "heat_W": 40.6,
+   "ipm_W": 9.5,
+   "sink_C": 75.0,
+   "ipm_case_C": 77.8,
+   "ipm_Tj_C": 80.7,
+   "mos_Tj_C": 107.4,
+   "mos_Tj_fullpak_120P7": 166.0,
+   "ok": true
+  }
+ ],
+ "label": {
+  "weighted_hours": 1.801,
+  "W_allowed_for_C": 14.0,
+  "pfc_W_230": 10.3,
+  "inverter_W": 6.4,
+  "EEI_now": 58.4,
+  "EEI_with_inverter_only": 59.1,
+  "EEI_with_inverter_and_pfc": 60.3,
+  "EEI_if_inverter_10kHz_3phase": 60.6,
+  "EEI_plus_GaN_fan_drum": 59.8,
+  "EEI_with_SJ_ipm": 60.1
+ },
+ "harmonics_no_pfc": {
+  "3": {
+   "A": 2.61,
+   "limit": 2.3,
+   "ok": false
+  },
+  "5": {
+   "A": 2.3,
+   "limit": 1.14,
+   "ok": false
+  },
+  "7": {
+   "A": 1.9,
+   "limit": 0.77,
+   "ok": false
+  },
+  "9": {
+   "A": 1.44,
+   "limit": 0.4,
+   "ok": false
+  },
+  "11": {
+   "A": 0.99,
+   "limit": 0.33,
+   "ok": false
+  },
+  "13": {
+   "A": 0.59,
+   "limit": 0.21,
+   "ok": false
+  }
+ },
+ "bus": {
+  "C_uF": 330,
+  "ripple_Vpp_98V60Hz": 9.8,
+  "holdup_ms": 8.9,
+  "ripple_current_100Hz_Arms": 1.38,
+  "L_uH": 500,
+  "dI_max": 2.96
+ },
+ "ucc28180_sense": {
+  "Rs_mohm": 15,
+  "need_pk_A": 13.1,
+  "soft_limit_min_A": 17.3,
+  "peak_limit_A": [
+   23.0,
+   29.2
+  ]
+ },
+ "ycap": {
+  "max_total_nF": 10.0,
+  "chosen": "2 x 2.2 nF",
+  "leak_mA": 0.26
+ },
+ "aux": {
+  "peak_W": 24.4,
+  "peak_in_W": 28.7,
+  "loads": {
+   "펌프": 12,
+   "보조팬_고속": 6,
+   "IPM팬": 1.5,
+   "표시부_WiFi": 2.5,
+   "센서_제어": 0.4,
+   "릴레이": 0.4,
+   "구동전원_모터MCU": 1.6
+  },
+  "limit_W": {
+   "ICE5QR4780BG": [
+    15,
+    28
+   ],
+   "ICE5QR2280BG": [
+    23,
+    42
+   ],
+   "ICE5QR1680BG": [
+    27,
+    50
+   ],
+   "ICE5QR0680BG": [
+    42,
+    77
+   ]
+  }
+ },
+ "fire_hw": {
+  "setpoint_C": 97,
+  "trip_min": 94.8,
+  "trip_max": 99.3,
+  "firmware_C": 90
+ },
+ "ntc_err_C": {
+  "25": 0.51,
+  "45": 0.67,
+  "64": 0.91,
+  "67": 0.96,
+  "90": 1.31,
+  "105": 1.6
+ },
+ "moist_err_pct": {
+  "LMV358 (최대 250 nA)": {
+   "1 MΩ": 5.0,
+   "5 MΩ": 25.0,
+   "20 MΩ": 100.0,
+   "50 MΩ": 250.0
+  },
+  "LMV358 (대표 15 nA)": {
+   "1 MΩ": 0.3,
+   "5 MΩ": 1.5,
+   "20 MΩ": 6.0,
+   "50 MΩ": 15.0
+  },
+  "TLV9002 (대표 5 pA)": {
+   "1 MΩ": 0.0,
+   "5 MΩ": 0.0,
+   "20 MΩ": 0.0,
+   "50 MΩ": 0.0
+  }
+ },
+ "electrode_touch_uA": 5.0,
+ "mcu": {
+  "load_pct": 45.0,
+  "pwm": 18,
+  "three_phase_units_needed": 3,
+  "rx26t_units": "MTU3 2 + GPTW 3",
+  "adc_needed": 11,
+  "adc_64pin": 15,
+  "adc_100pin": 22,
+  "gpio": 44
+ },
+ "standby_W": {
+  "sum": 0.75,
+  "items": {
+   "flyback_무부하": 0.1,
+   "버스_감지저항": 0.06,
+   "X콘덴서_방전": 0.05,
+   "WiFi_평균": 0.51,
+   "제어MCU": 0.03
+  },
+  "limit_networked": 2.0,
+  "limit_off_2027": 0.3
+ }
+}

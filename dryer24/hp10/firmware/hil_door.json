@@ -1,0 +1,129 @@
+[
+ {
+  "name": "빨래 넣고 시작 -> 운전",
+  "pass_": true,
+  "state": "RUN"
+ },
+ {
+  "name": "문 다시 닫은 뒤 10분, 누르지 않음 -> 움직임 0",
+  "pass_": true,
+  "state": "PAUSE_DOOR",
+  "moved": 0
+ },
+ {
+  "name": "닫은 뒤 새 누름 -> 재개",
+  "pass_": true,
+  "state": "RUN"
+ },
+ {
+  "name": "버튼 붙은 채 문 닫음 -> 움직임 0",
+  "pass_": true,
+  "state": "PAUSE_DOOR",
+  "moved": 0
+ },
+ {
+  "name": "버튼 풀린 뒤 새 누름 -> 재개",
+  "pass_": true,
+  "state": "RUN"
+ },
+ {
+  "name": "누른 채 문 닫음 -> 시작 아님",
+  "pass_": true,
+  "moved": 0
+ },
+ {
+  "name": "물통 비움 (문 닫힘), 누르지 않음 -> 10분 움직임 0",
+  "pass_": true,
+  "state": "PAUSE_TANK",
+  "moved": 0
+ },
+ {
+  "name": "물통 비운 뒤 새 누름 -> 재개",
+  "pass_": true,
+  "state": "RUN"
+ },
+ {
+  "name": "만수 -> 문 열고 비움 -> 닫음, 누르지 않음 -> 움직임 0",
+  "pass_": true,
+  "state": "PAUSE_DOOR",
+  "moved": 0
+ },
+ {
+  "name": "운전 중 정전 뒤 복귀 -> 대기, 움직임 0",
+  "pass_": true,
+  "state": "IDLE",
+  "moved": 0
+ },
+ {
+  "name": "전원 켤 때 버튼이 눌려 있음 -> 시작 아님",
+  "pass_": true,
+  "moved": 0
+ },
+ {
+  "name": "전원 켠 뒤 문 열림 없이 시작 -> 거부",
+  "pass_": true,
+  "state": "IDLE",
+  "err_detail": 0
+ },
+ {
+  "name": "문 열었다 닫은 뒤 시작 -> 운전",
+  "pass_": true,
+  "state": "RUN"
+ },
+ {
+  "name": "둘째 채널만 열림 -> 즉시 정지 (OR) 후 2 s 넘으면 고장",
+  "pass_": true,
+  "state": "FAULT",
+  "err_detail": 29
+ },
+ {
+  "name": "고장 뒤 누름 -> 움직임 0",
+  "pass_": true,
+  "state": "FAULT",
+  "moved": 0
+ },
+ {
+  "name": "둘째 채널 열림 붙음 -> 시작 불가",
+  "pass_": true,
+  "state": "IDLE",
+  "err_detail": 29
+ },
+ {
+  "name": "첫째 채널만 열림 -> 그 걸음에 드럼·압축기 0",
+  "pass_": true,
+  "state": "PAUSE_DOOR"
+ },
+ {
+  "name": "대기 중 한 채널만 닫힘 10 s -> 고장 아님, 문 안내 (H60·29)",
+  "pass_": true,
+  "state": "IDLE",
+  "err_detail": 29
+ },
+ {
+  "name": "그 상태 누름 -> 시작 거부",
+  "pass_": true,
+  "state": "IDLE"
+ },
+ {
+  "name": "열었다 닫지 않고 채널만 맞음 -> 아직 거부",
+  "pass_": true,
+  "state": "IDLE"
+ },
+ {
+  "name": "문 열었다 닫고 2 s 뒤 누름 -> 운전",
+  "pass_": true,
+  "state": "RUN"
+ },
+ {
+  "name": "대기 중 불일치 3 회 -> 기록만, 잠금 없음 (QA 12-26)",
+  "pass_": true,
+  "state": "IDLE",
+  "n": 3
+ },
+ {
+  "name": "같은 채널이 여닫음 3 번 열림 못 봄 -> E29",
+  "pass_": true,
+  "state": "FAULT",
+  "err_detail": 29
+ }
+]

@@ -1,0 +1,17 @@
+partdown 2
+part "비상 미끄럼 받침" {
+  material "Bronze-PTFE" (density: 0.0032 g/mm3)
+  color "#c9a227"
+  made by machine
+  // why: 요람 앞코 자리는 해석에서 버티지 못해 리브 어깨(|Z| 548~698)로 옮김
+  // rough: 재료와 두께는 자리 표시. 썰매 무게 5,622 kg에 들어 있지 않음
+  param t: length = 5 in 3..20 "두께"
+  let nx = 0.6488
+  let nz = 0.7610
+  sketch plan on xz {
+    top = polygon([[-354, 548.1], [-530, 698.1], [-530 + t * nx, 698.1 + t * nz], [-354 + t * nx, 548.1 + t * nz]])
+    both = top + mirror(top, across: x)
+  }
+  strips = extrude(plan, 8000, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

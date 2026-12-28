@@ -1,0 +1,15 @@
+partdown 2
+part "1단 (개념 외형)" {
+  material "Stage stand-in" (density: 0.0016 g/mm3)
+  mass 4209000 g
+  color "#e9ecef"
+  made by layup
+  or made by "filament winding"
+  param dia: length = 800 "발사체 지름"
+
+  // 몸통: 단순 대체 형상, 내부는 설계하지 않음. 꼬리는 접힌 안정판 두께만큼 가늘다
+  sketch half on xy { body = polygon([[0, -5000], [366, -5000], [366, -3700], [dia / 2, -3700], [dia / 2, 300], [0, 300]]) }
+  hull = revolve(half, axis: y)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame travel = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

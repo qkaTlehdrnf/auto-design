@@ -1,0 +1,26 @@
+{
+ "10kg 43C c55": {
+  "name": "10kg 43C c55",
+  "load_kg": 10.0,
+  "time_min": 367.1,
+  "energy_kWh": 2.137,
+  "kWh_per_kg_load": 0.214,
+  "water_removed_kg": 5.97,
+  "condensate_kg": 5.13,
+  "condensation_eff_pct": 86.1,
+  "SMER_kg_per_kWh": 2.79,
+  "max_drum_inlet_C": 55.2,
+  "max_cloth_C": 44.0,
+  "max_Tcond_C": 72.0,
+  "max_Tdis_C": 94.4,
+  "min_below_30pct_moisture": 153.0,
+  "end_moist_cond_pct": 0.3,
+  "comp_trips": 23,
+  "aux_fan_duty_pct": 99.6,
+  "speed_share_pct": {
+   "35": 99.7,
+   "45": 0.3,
+   "55": 0.0
+  }
+ }
+}

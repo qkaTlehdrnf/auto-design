@@ -1,0 +1,11 @@
+partdown 2
+part "저속 지지 바퀴 (대체 형상)" {
+  material "1018 steel"
+  color "#3d4449"
+  bought
+  sketch tread on yz(-35) { disc = circle(d: 190) }
+  tire = extrude(tread, 70)
+  sketch stub_plan on yz(34) { stub = circle(d: 50) }
+  axle = extrude(stub_plan, 6)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

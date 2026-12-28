@@ -1,0 +1,14 @@
+partdown 2
+part "분기 블록 잠금 핀" {
+  material "4340 steel" (density: 0.00785 g/mm3)
+  color "#d9a441"
+  made by turn then grind
+  param dia: length = 160 in 100..200 "핀 지름"
+  sketch plan on xy(880) { pins = repeat(circle(d: dia), at: row(from: [-990, -3500], to: [-990, 3500], count: 8)) }
+  pins = extrude(plan, 420)
+  // 핀 8개를 함께 빼는 이음 막대
+  sketch bar_plan on xy(1290) { bar = rect(120, 7300, center: [-990, 0], corner: 20) }
+  bar = extrude(bar_plan, 60)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame flipped = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

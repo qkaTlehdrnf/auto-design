@@ -1,0 +1,26 @@
+* 24V: SMPS stops at 1ms with bus short; at 1ms wiring short on 24V rail (50 mOhm). hold cap behind schottky feeds 5V buck (const power 0.6W down to 7V)
+.param CH=64u
+V1 a 0 PWL(0 21.6 1m 21.6 1.001m 0)
+R1 a s 0.2
+S1 s r ctl 0 SW
+.model SW SW(Ron=0.05 Roff=1e9 Vt=2.5)
+Vc ctl 0 PWL(0 5 1m 5 1.001m 0)
+C24 r 0 300u IC=21.6
+S2 r 0 ctl2 0 SW
+Vc2 ctl2 0 PWL(0 0 1m 0 1.001m 5)
+D1 r h DS
+.model DS D(Is=1e-6 N=1.05 Rs=0.1)
+CH h x {CH} IC=20.9
+RE x 0 1.5
+B1 h 0 I = 0.6/max(v(h),6.5)
+.tran 10u 200m uic
+.control
+foreach c 64u 141u
+alterparam CH=$c
+reset
+run
+meas tran t7 when v(h)=7 fall=1
+meas tran v0 find v(h) at=0.9m
+end
+.endc
+.end

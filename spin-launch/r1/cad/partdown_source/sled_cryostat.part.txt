@@ -1,0 +1,19 @@
+partdown 2
+part "썰매 자석 단열 덮개" {
+  material "6061-T6"
+  color "#c8d0d6"
+  made by bend then weld
+  // rough: 레일 쪽 진공 단열 덮개만 그림. 요람과 차가운 코일 상자 사이의 단열 지지는 설계 전
+  param wall: length = 4 in 2..12 "벽 두께"
+  // why: 레일 쪽 면 X -740은 레일면(-790)과 50 mm 간격
+  sketch plan on xz {
+    outer = rect(200, 1478, center: [-640, 0], corner: [0, 0, 0, 0])
+    inner = rect(220, 1478 - 2 * wall, center: [-630 + wall, 0])
+    shape = outer - inner
+  }
+  cover = extrude(plan, 8024, both: true)
+  sketch cap_plan on xz(4012) { cap = rect(129, 1478, center: [-675.5, 0]) }
+  tail_cap = extrude(cap_plan, wall, down: true)
+  nose_cap = mirror(tail_cap, across: xz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

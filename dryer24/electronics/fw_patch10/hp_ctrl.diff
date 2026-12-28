@@ -1,0 +1,153 @@
+--- /tmp/fw0/hp_ctrl.c	2026-12-26 20:39:25.660974119 +0000
++++ hp_ctrl.c	2026-12-26 20:43:44.869797471 +0000
+@@ -82,6 +82,7 @@
+ static uint8_t s_hot = 0;
+ static uint8_t s_damp = 0;   // 최대 시간에 끝났는데 젖음
+ static uint8_t s_comp_ran = 0;   // 이번 전원에서 압축기가 돈 적 있음
++static uint8_t s_moist_open = 0, s_timed_chk = 0; static uint32_t s_timed_ms = 0;   // 전장 12-26: 전극 선 끊김, 시간 건조 (0 = 자동)
+ static uint32_t s_dry_ms = 0, s_t_prev = 0;   // QA 12-26: 최대 시간은 실제 건조 시간 (RUN·CONFIRM) 만 셈
+ static uint32_t s_tank_t = 0, s_hps2_ms = 0;    // QA 12-26: 물통 가득 정지 시각 (압축기만 끄고 3 분 식힘 송풍·드럼)
+ static uint8_t s_b_pend = 0;          // 인증·전장 12-26: 걸쇠 (A) 는 열렸는데 홀 (B) 은 못 본 여닫음이 있었음. 그 뒤 시작을 눌러야 1 회로 셈
+@@ -171,6 +172,7 @@
+   return in->t_dis < a - 5.0f || (s_cold_clr && t - s_cold_clr < NOPRE_WAIT_MS);
+ }
+ void hp_init(HpCtrl* c, uint8_t program) {
++  s_timed_ms = 0; s_timed_chk = 0;   /* s_moist_open 은 매 주기 다시 받으므로 그대로 */
+   s_pchk = 0; s_pre_on = 0; s_cold_start = 0; s_sump = 0; s_sump_idle = 0; s_sump_t = 0; s_cs_t = 0;   /* s_cold·s_cold_fail·s_cold_clr 는 코스를 바꿔도 유지 (4 시간 기다림을 코스 바꿈으로 못 건너뜀) */
+   c->program = program; c->state = ST_IDLE; c->error = ERR_NONE; c->comp = 0; c->aux = 0; c->warn_filter = 0;
+   c->t_start = c->t_comp_change = c->t_dry_ok = c->t_cool = c->t_pause_comp = c->t_drum_phase = 0;
+@@ -191,6 +193,21 @@
+   c->comp = on; c->t_comp_change = t;
+ }
+ 
++static uint32_t max_run_ms(uint8_t prog) {
++  // 성능 12-26: 코스별 최대 시간 (예상 최악 x 1.25). 10 kg 점 표일 때만, 7 kg 은 240 분 그대로. 나머지 코스 (빠른 300, 셔츠 150, 수건 240, 이불 270, 울 120, 시간 240) 는 hp_region 코스가 생기면 같은 표로
++  const uint32_t m0 = hp_param.hz_pts[0] <= 0.0f ? MAX_RUN_MS : (prog == PRG_DELICATE ? 120u * 60000u : prog == PRG_IRON ? 300u * 60000u : MAX_RUN_PT_MS);
++  // QA·성능·마케팅 12-26: 고지대 (시작 때 89.9 kPa 이하) 면 표준 (10 kg 점 표) 360 분, 나머지 x 1.1. 덜 마른 채 끝나면 H07 (warn_damp) 그대로
++  return !s_alt ? m0 : (hp_param.hz_pts[0] > 0.0f && m0 == MAX_RUN_PT_MS ? 360u * 60000u : m0 + m0 / 10u);
++}
++static uint32_t e19_cap_ms(uint8_t prog) { return (prog == PRG_DELICATE ? E19_TIMED_DEL_MIN : E19_TIMED_MIN) * 60000u; }
++void hp_moist_link(uint8_t open) { s_moist_open = open == 1u; }
++uint8_t hp_timed_check(void) { return s_timed_chk; }
++uint16_t hp_set_timed(HpCtrl* c, uint16_t min) {
++  if (c->state != ST_IDLE) return 0;
++  uint32_t v = (uint32_t)min * 60000u, m = max_run_ms(c->program);
++  if (s_moist_open && e19_cap_ms(c->program) < m) m = e19_cap_ms(c->program);
++  s_timed_ms = v < m ? v : m; return (uint16_t)(s_timed_ms / 60000u);
++}
+ void hp_service_clear_comp(void) { hp_log.comp_end_run = 0; hp_log.comp_lock = 0; }
+ int hp_service_comp_test(HpCtrl* c, uint8_t ok) { if (!ok || c->state != ST_IDLE) return 0; s_svc_test = 1; c->error = ERR_NONE; c->err_detail = ERRD_NONE; return 1; }
+ static uint8_t u8(float v) { return v > 0.0f ? (v < 255.0f ? (uint8_t)(v + 0.5f) : 255) : 0; }
+@@ -230,11 +247,7 @@
+   int active = (c->state == ST_RUN || c->state == ST_CONFIRM);
+   uint8_t fin = hp_log.reed_fault ? 255 : in->filter_in;   // 스위치 고장이면 센서 없음으로 물러남 (매 기동 알림)
+   if (fin == 0 && in->door_closed && (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL)) hp_log.reed_fault = 1;   // 문 닫힌 운전 중 "빠짐" = 스위치 고장
+-  // 성능 12-26: 코스별 최대 시간 (예상 최악 x 1.25). 10 kg 점 표일 때만, 7 kg 은 240 분 그대로. 나머지 코스 (빠른 300, 셔츠 150, 수건 240, 이불 270, 울 120, 시간 240) 는 hp_region 코스가 생기면 같은 표로
+-  const uint32_t max_run0 = hp_param.hz_pts[0] <= 0.0f ? MAX_RUN_MS
+-                         : (c->program == PRG_DELICATE ? 120u * 60000u : c->program == PRG_IRON ? 300u * 60000u : MAX_RUN_PT_MS);
+-  // QA·성능·마케팅 12-26: 고지대 (시작 때 89.9 kPa 이하) 면 표준 (10 kg 점 표) 360 분, 나머지 x 1.1. 덜 마른 채 끝나면 H07 (warn_damp) 그대로
+-  const uint32_t max_run = !s_alt ? max_run0 : (hp_param.hz_pts[0] > 0.0f && max_run0 == MAX_RUN_PT_MS ? 360u * 60000u : max_run0 + max_run0 / 10u);
++  const uint32_t max_run = max_run_ms(c->program);
+   if (s_t_prev && (c->state == ST_RUN || c->state == ST_CONFIRM)) s_dry_ms += t - s_t_prev;
+   s_t_prev = t ? t : 1;
+   const uint32_t slow_chk = hp_param.hz_pts[0] > 0.0f ? SLOW_CHECK_MS / 7u * 10u : SLOW_CHECK_MS;   // 10 kg 은 약 129 분에 판단
+@@ -283,7 +296,8 @@
+       else c->err_detail = ERRD_HPS_WIRING; }   // 처음부터 열림 = 스위치·배선 (E36)
+     if (start_edge && (s_cold || cold_any(in))) { s_cold = 1; c->err_detail = ERRD_COLD_ROOM; start_edge = 0; }   // H61 시작 거부 (펌프 확인을 마칠 때까지)
+     if (start_edge && isnan(in->t_hs)) { c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = C_NTC_IPM; start_edge = 0; }   // E18
+-    if (start_edge) { s_alt = in->high_alt == 1; /* 255 = 모름 -> 평지 */ s_door_seen_open = 0; c->err_detail = ERRD_NONE; s_damp = 0; s_dry_ms = 0; s_lost = s_lost_n = s_lost_pwr_n = 0;
++    if (start_edge && s_moist_open && !s_timed_ms && !s_svc_test) { c->err_detail = ERRD_MOIST; start_edge = 0; }   // E19: 자동 코스 거부, 시간 건조만 (QA 12-26). H61·E18 이 먼저
++    if (start_edge) { s_timed_chk = 0; s_alt = in->high_alt == 1; /* 255 = 모름 -> 평지 */ s_door_seen_open = 0; c->err_detail = ERRD_NONE; s_damp = 0; s_dry_ms = 0; s_lost = s_lost_n = s_lost_pwr_n = 0;
+       hp_log.amb_start = in->t_amb; hp_log.amb_max = in->t_amb;
+       s_hot = (!isnan(in->t_amb) && in->t_amb > 35.0f) ? 5 : 0; if (s_hot) hp_log.hot5_n++;
+       if (fin == 255) c->warn_lint = hp_log.reed_fault ? 1 : 0;
+@@ -302,6 +316,7 @@
+     else if (sensor_bad) { c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = isnan(in->t_drum_out) ? ERRD_NTC_DRUM_OUT : isnan(in->t_drum_in) ? ERRD_NTC_DRUM_IN : isnan(in->t_cond) ? ERRD_NTC_COND : ERRD_NTC_DIS; s_pre_on = 0; }
+     else if (isnan(in->t_hs)) { c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = C_NTC_IPM; s_pre_on = 0; }
+     else if (cold_any(in)) { c->state = ST_IDLE; s_cold = 1; c->err_detail = ERRD_COLD_ROOM; s_pre_on = 0; }
++    else if (s_moist_open && !s_timed_ms && !s_svc_test) { c->state = ST_IDLE; c->err_detail = ERRD_MOIST; s_pre_on = 0; }   // 기다리는 동안 끊김: 압축기가 아직 안 돌았으므로 바로 대기로
+     else {
+       if (s_pre_on && (t - s_pre_t >= PRE_MAX_MS || !in->preheat_ok)) s_pre_on = 0;   // 상한이나 예열 금지 -> 예열 없는 길로 계속 기다림
+       if (!pre_need(in, t, s_pre_on)) { c->state = ST_RUN; c->t_start = t; c->t_resume = t; c->t_drum_phase = t; c->drum_dir = 1; c->t_comp_change = 0; s_pre_on = 0; s_cold_start = 1; s_cs_t = 0; }
+@@ -353,7 +368,7 @@
+       else fault_soft(c, ERR_SENSOR, isnan(in->t_drum_in) ? ERRD_NTC_DRUM_IN : isnan(in->t_cond) ? ERRD_NTC_COND : ERRD_NTC_DIS, t); }
+     else if (c->state != ST_PAUSE_DOOR && door_ok && in->mot_fault == ERRD_BLOWER) { c->state = ST_FAULT; c->error = ERR_SENSOR; c->err_detail = ERRD_BLOWER; }   // 전장 12-26: 바람이 없으면 식힘도 못 함 -> 압축기부터 전부 끔
+     else if (c->state != ST_PAUSE_DOOR && door_ok && in->mot_fault >= ERRD_BELT && in->mot_fault <= ERRD_DRUM_MOTOR) fault_soft(c, ERR_SENSOR, in->mot_fault, t);   // 드럼이 안 돌면 가열을 끄고 송풍만으로 식힘
+-    else if (!door_ok && c->state == ST_COOL && c->error == ERR_TIMEOUT && (c->err_detail == ERRD_COMP_STOPS || c->err_detail == ERRD_POWER_UNSTABLE)) c->state = ST_DONE;   // E37·H38 로 끝난 운전: 식힘 중 문을 열면 거기서 끝 (이어서 가열하지 않음)
++    else if (!door_ok && c->state == ST_COOL && c->error == ERR_TIMEOUT && (c->err_detail == ERRD_COMP_STOPS || c->err_detail == ERRD_POWER_UNSTABLE || c->err_detail == ERRD_MOIST)) c->state = ST_DONE;   // E37·H38 로 끝난 운전: 식힘 중 문을 열면 거기서 끝 (이어서 가열하지 않음)
+     else if (!door_ok && c->state != ST_PAUSE_DOOR) { c->state = ST_PAUSE_DOOR; }
+     else if (door_ok && c->state == ST_PAUSE_DOOR && in->tank_full) { c->state = ST_PAUSE_TANK; s_tank_t = 0; }
+     else if (door_ok && c->state == ST_PAUSE_DOOR && start_edge && s_door_seen_open != 3) { c->err_detail = ERRD_DOOR_NO_OPEN; }   // 한 채널이 열림을 못 봄 -> 문을 다시 열었다 닫아야 함
+@@ -362,6 +377,7 @@
+     if (c->state == ST_PAUSE_TANK && !in->tank_full && door_ok && start_edge) { c->state = ST_RUN; c->t_resume = t; }   // 물통 비운 뒤에도 새 누름만
+   }
+   lost_judge(c, in, door_ok, t);
++  if (s_moist_open && !s_timed_ms && !s_svc_test && (c->state == ST_RUN || c->state == ST_CONFIRM)) { comp_end(c, in, ERRD_MOIST, t); s_damp = 1; }   // E19 운전 중: 식힘 뒤 끝냄. 읽은 수분은 못 믿으므로 덜 마름으로 기록
+   if (s_svc_test && (!door_ok || c->state == ST_DONE || c->state == ST_FAULT)) s_svc_test = 0;
+   if (s_svc_test && (c->state == ST_RUN || c->state == ST_CONFIRM) && t - c->t_start >= SVC_TEST_MS) { c->state = ST_COOL; c->t_cool = t; }
+   // ---- 압축기
+@@ -423,7 +439,7 @@
+     if (s_hot == 0 && in->t_amb > 35.0f) { s_hot = 6; hp_log.hot6_n++; }
+   }
+   // ---- 진행이 너무 느리면 필터 청소 경고 (90 분에 수분 40 % 넘게 남음)
+-  if (c->state == ST_RUN && s_dry_ms >= slow_chk && in->moist_pct > SLOW_MOIST_PCT && !s_slow_log) { s_slow_log = 1; if (hp_log.svc_slow_n < 65535u) hp_log.svc_slow_n++; }   // QA 12-26: 느린 진행은 서비스 기록만
++  if (c->state == ST_RUN && s_dry_ms >= slow_chk && in->moist_pct > SLOW_MOIST_PCT && !s_slow_log && !s_moist_open) { s_slow_log = 1; if (hp_log.svc_slow_n < 65535u) hp_log.svc_slow_n++; }   // QA 12-26: 느린 진행은 서비스 기록만
+   // ---- 송풍기 회전수: 운전 중 안전망만 (막힘 판정은 식힘 끝 filter_judge, 12-26 줄 270~284 옛 학습 지움)
+   if (c->state == ST_RUN && in->fan_rpm > 500.0f && !s_fchk) {
+     c->rpm_cap = (in->fan_rpm > RPM_CAP) ? 1 : (in->fan_rpm < RPM_CAP - 100.0f ? 0 : c->rpm_cap);
+@@ -509,7 +525,12 @@
+   if (c->aux && !aux_was) s_aux_ms = t;   // 점 표에서는 한 번 켜면 3 분 이상
+   if (c->aux == 1 && in->t_amb > hp_param.amb_hi) c->aux = 2;   // 성능 12-23: 실내 35 C 넘으면 보조 팬 고속 (43 C 에서 SW 정지 0 회 목표)
+   // ---- 건조 종료 판단
+-  if (c->state == ST_RUN) {
++  if (s_svc_test && (c->state == ST_RUN || c->state == ST_CONFIRM)) { }   // 서비스 압축기 시험은 빈 드럼 (늘 마름) 이라 수분으로 끝내지 않음. 30 분 상한은 위에서
++  else if (s_timed_ms && (c->state == ST_RUN || c->state == ST_CONFIRM)) {   // 시간 건조: 수분을 보지 않음. 최대 시간, 온도 한도, 끝 식힘은 자동 코스와 같음
++    uint32_t lim = s_timed_ms < max_run ? s_timed_ms : max_run; const uint32_t cap = e19_cap_ms(c->program);
++    if (s_moist_open && lim >= cap) lim = cap;
++    if (s_dry_ms >= lim) { c->state = ST_COOL; c->t_cool = t; if (s_moist_open && lim == cap) s_timed_chk = 1; }
++  } else if (c->state == ST_RUN) {
+     if (in->moist_pct <= target_pct(c->program) + 0.5f) {
+       if (c->t_dry_ok == 0) c->t_dry_ok = t;
+       if (t - c->t_dry_ok >= DRY_CONFIRM_MS) {
+@@ -525,7 +546,7 @@
+     if (s_dry_ms >= max_run) { c->state = ST_COOL; c->t_cool = t; c->error = ERR_TIMEOUT; if (hp_log.timeout_n < 65535u) hp_log.timeout_n++; if (in->moist_pct > target_pct(c->program) + 2.0f) s_damp = 1; }
+   } else if (c->state == ST_COOL && t - c->t_cool >= COOL_MS && ((!isnan(in->t_drum_out) && in->t_drum_out <= COOL_END_C) || t - c->t_cool >= COOL_MAX_MS)) {
+     if (s_fault_cool && c->error == ERR_NONE) { c->state = ST_IDLE; s_fault_cool = 0; }   /* H61: 식힌 뒤 대기 (펌프 확인 뒤 다시 시작) */
+-    else if (s_fault_cool) c->state = ST_FAULT; else { c->state = ST_DONE; hp_log.door_mis_n = 0; if (c->err_detail != ERRD_POWER_UNSTABLE && c->err_detail != ERRD_COMP_STOPS && !c->blow_only && !s_svc_test) hp_log.comp_end_run = 0; if (c->error == ERR_NONE && !c->blow_only) filter_judge(c, cool_rpm_1min()); }   // 운전 끝 필터 비우기 알림은 그대로 매 운전 (o->warn_lint, DONE)
++    else if (s_fault_cool) c->state = ST_FAULT; else { c->state = ST_DONE; hp_log.door_mis_n = 0; if (c->err_detail != ERRD_POWER_UNSTABLE && c->err_detail != ERRD_COMP_STOPS && c->err_detail != ERRD_MOIST && !c->blow_only && !s_svc_test) hp_log.comp_end_run = 0; if (c->error == ERR_NONE && !c->blow_only) filter_judge(c, cool_rpm_1min()); }   // 운전 끝 필터 비우기 알림은 그대로 매 운전 (o->warn_lint, DONE)
+   }
+   // ---- 드럼 정역
+   uint8_t drum = 0;
+@@ -547,6 +568,9 @@
+   o->ipm_fan = c->ipm_fan;
+   o->ipm_fan_pct = !c->ipm_fan ? 0 : ((isnan(in->t_hs) || in->t_hs >= 75.0f || isnan(in->v_in) || in->v_in < 198.0f) ? 100 : FAN_SLOW_PCT);
+   if (hp_log.comp_lock && !s_svc_test && c->state != ST_FAULT && (c->error == ERR_NONE || c->error == ERR_TIMEOUT) && c->err_detail == ERRD_NONE) { c->error = ERR_TIMEOUT; c->err_detail = ERRD_COMP_STOPS; }   // 송풍만 도는 동안에도 E37
++  // E19 표시: 다른 고장·안내가 없을 때만. 이어지면 지움 (운전을 끝낸 error 3 은 다음 코스 선택까지 남김)
++  if (s_moist_open && c->state != ST_FAULT && c->error == ERR_NONE && c->err_detail == ERRD_NONE) c->err_detail = ERRD_MOIST;
++  else if (!s_moist_open && c->error == ERR_NONE && c->err_detail == ERRD_MOIST) c->err_detail = ERRD_NONE;
+   if (comp_was && !c->comp) s_comp_off_ms = t;
+   if (!c->comp && hp_log.comp_hot && t - s_comp_off_ms >= MIN_OFF_MS) hp_log.comp_hot = 0;
+   o->comp = c->comp; o->comp_hz = c->hz; o->aux_fan = c->aux; o->drum_dir = drum;
+--- /tmp/fw0/hp_ctrl.h	2026-12-26 20:39:25.661113308 +0000
++++ hp_ctrl.h	2026-12-26 20:43:44.867891529 +0000
+@@ -20,6 +20,7 @@
+        ERRD_HPS_WIRING = 36,     // 압축기가 돈 기록 없이 처음부터 (또는 정지 중) 고압 스위치 열림: 스위치·배선
+        ERRD_HPS_STUCK = 35,
+        ERRD_COMP_STOPS = 37,     // QA·서비스 12-26: 까닭 모르게 압축기가 멈춘 것이 한 운전에 5번 -> E37 (error 3 과 함께, 식힘 뒤 DONE). 3번 운전 연속이면 가열 잠금
++       ERRD_MOIST = 19,          // QA·서비스 12-26: 수분 전극 선 끊김 (오염은 아님). 대기 중 error 0, 운전 중 끝나면 error 3 과 함께
+        ERRD_POWER_UNSTABLE = 38, // 전원 끊김으로 멈춘 것이 한 운전에 10번을 넘음 -> H38 (error 3 과 함께). 고장 아님
+        ERRD_BELT = 22, ERRD_DRUM_JAM = 23, ERRD_DRUM_MOTOR = 24, ERRD_BLOWER = 25 };   // 전장 12-26: 드럼이나 바람이 멈추면 가열을 끔    // 운전 중 26 bar 고압 스위치 작동 (수동 복귀, 인증 12-26 확정). 첫 열림 0.5 s 에 잠금, EEPROM 유지, 스위치 복귀 + 서비스 모드 해제 둘 다
+ 
+@@ -107,6 +108,12 @@
+ void hp_service_clear_comp(void);   // 서비스 모드에서만: E37 가열 잠금을 풂. 기록 (comp_rec, comp_oc_n) 은 남김. 화면은 다음 hp_init 에서 지워짐
+ void hp_service_comp_replaced(void);   // 압축기 모듈 교체: 기록까지 지움
+ int hp_service_comp_test(HpCtrl* c, uint8_t ok);   // 서비스 모드 압축기 시험: hp_init 뒤, 시작 누름을 넘기기 바로 앞에 부름. ok = selftest_gate 가 SI_TEST_COMP·SI_REFRIG_TEST 를 허락함 (문 닫힘, E70 꺼짐). E37 잠금만 비켜 가고 다른 보호는 그대로. 문을 열거나 끝나면 저절로 꺼짐, 최대 30분
++// 전장·QA 12-26 (fw_patch10): 수분 전극 선 끊김과 시간 건조. 구조체를 바꾸지 않으려고 함수로 둠 (HIL ctypes 와 맞음)
++#define E19_TIMED_MIN      150u     // 끊긴 채 시간 건조 상한 (QA 잠정)
++#define E19_TIMED_DEL_MIN  60u      // 섬세 코스
++void hp_moist_link(uint8_t open);   // 매 주기 hp_step 앞에서. 1 = 끊김 확정 (moist_link.c)
++uint16_t hp_set_timed(HpCtrl* c, uint16_t min);   // 코스를 고른 뒤 (hp_init 뒤) 대기에서만. 0 = 자동 코스로. 반환 = 받아들인 분 (0 = 거절이나 자동). 최대 시간·끊김 상한으로 자름
++uint8_t hp_timed_check(void);       // 1 = 끊긴 채 상한까지 돌고 끝남 -> "다 말랐는지 확인하세요". hp_init 에서 지워짐
+ void hp_comp_rec(uint8_t id, uint8_t why, float hz, float amp, float vbus);   // 모터 칩이 보낸 멈춘 순간의 값
+ void hp_comp_lost_power(HpCtrl* c, uint32_t t);   // 전원 끊김으로 설명되는 멈춤 (H38 쪽으로 셈)
+ void hp_comp_lost(HpCtrl* c, uint32_t t);   // 까닭 모르는 멈춤 (E37 쪽으로 셈).   // 전장·QA 12-26: 압축기가 지령과 달리 멈춤 (모터 칩 알림, 정전). 지금부터 3 분을 셈. 꺼져 있으면 아무 일 없음

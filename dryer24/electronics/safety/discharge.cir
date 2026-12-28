@@ -1,0 +1,30 @@
+* active bus discharge: gate pulled up from the bus, held off by rectified mains
+.param VAC=264 VB0=400 RD=36k CB=396u TOFF=0.5 KQ=1
+Bac ac 0 V = time<{TOFF} ? {VAC}*1.414*abs(sin(6.2832*50*time)) : 0
+Dac ac d1 DH
+Rs d1 d2 4.7Meg
+Cs d2 0 470n
+Rb d2 b 100k
+Rbe b 0 1Meg
+Q2 g b 0 QN
+.model QN NPN(BF=100 IS=1e-14)
+Cbus bus 0 {CB} IC={VB0}
+Rpas bus led 2.2Meg
+Rl led 0 1
+Rg1 bus g 10Meg
+Dz 0 g DZ15
+.model DZ15 D(BV=15 IBV=50u)
+Cg g 0 1n
+Rd bus dd {RD}
+M1 dd g 0 0 NM L=1u W=1
+.model NM NMOS(VTO=3.5 KP=0.5)
+.model DH D(BV=1000)
+.tran 2m 90 uic
+.control
+run
+meas tran t60 WHEN v(bus)=60 FALL=1
+meas tran v60 FIND v(bus) AT=60.5
+meas tran vgon MAX v(g) FROM=0.2 TO=0.48
+meas tran pk MAX v(bus) FROM=0 TO=0.4
+.endc
+.end

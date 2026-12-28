@@ -1,0 +1,14 @@
+partdown 2
+part "위성 (150 kg 대체 형상)" {
+  mass 150000 g
+  color "#c9a227"
+  bought
+  param side: length = 440 "한 변"
+  param len: length = 700 "길이"
+  sketch box_plan on xz(-1850 - len) { box = rect(side, side, corner: 20) }
+  body = extrude(box_plan, len)
+  // 2단에 얹는 어댑터 링
+  sketch ring_plan on xz(-1850) { ring = circle(d: 420) - circle(d: 340) }
+  adapter = extrude(ring_plan, 150)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

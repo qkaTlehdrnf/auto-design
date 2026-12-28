@@ -1,0 +1,68 @@
+{
+ "5kg c45": {
+  "name": "5kg c45",
+  "load_kg": 5.0,
+  "time_min": 137.7,
+  "energy_kWh": 1.081,
+  "kWh_per_kg_load": 0.216,
+  "water_removed_kg": 3.09,
+  "condensate_kg": 2.74,
+  "condensation_eff_pct": 88.7,
+  "SMER_kg_per_kWh": 2.86,
+  "max_drum_inlet_C": 49.5,
+  "max_cloth_C": 37.3,
+  "max_Tcond_C": 58.6,
+  "max_Tdis_C": 80.4,
+  "min_below_30pct_moisture": 47.3,
+  "end_moist_cond_pct": -1.8,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "45": 100.0
+  }
+ },
+ "5kg c35": {
+  "name": "5kg c35",
+  "load_kg": 5.0,
+  "time_min": 179.5,
+  "energy_kWh": 1.059,
+  "kWh_per_kg_load": 0.212,
+  "water_removed_kg": 3.06,
+  "condensate_kg": 2.74,
+  "condensation_eff_pct": 89.5,
+  "SMER_kg_per_kWh": 2.88,
+  "max_drum_inlet_C": 39.9,
+  "max_cloth_C": 31.4,
+  "max_Tcond_C": 47.3,
+  "max_Tdis_C": 68.1,
+  "min_below_30pct_moisture": 64.1,
+  "end_moist_cond_pct": -1.1,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "35": 100.0
+  }
+ },
+ "10kg c35": {
+  "name": "10kg c35",
+  "load_kg": 10.0,
+  "time_min": 303.0,
+  "energy_kWh": 1.804,
+  "kWh_per_kg_load": 0.18,
+  "water_removed_kg": 5.35,
+  "condensate_kg": 4.78,
+  "condensation_eff_pct": 89.3,
+  "SMER_kg_per_kWh": 2.96,
+  "max_drum_inlet_C": 40.0,
+  "max_cloth_C": 30.4,
+  "max_Tcond_C": 47.4,
+  "max_Tdis_C": 68.2,
+  "min_below_30pct_moisture": 80.0,
+  "end_moist_cond_pct": 6.5,
+  "comp_trips": 0,
+  "aux_fan_duty_pct": 0.0,
+  "speed_share_pct": {
+   "35": 100.0
+  }
+ }
+}

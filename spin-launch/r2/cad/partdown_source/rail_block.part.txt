@@ -1,0 +1,19 @@
+partdown 2
+part "안쪽 벽 레일 (고정 블록)" {
+  material "Laminated electrical steel" (density: 0.00765 g/mm3)
+  color "#6f7f8c"
+  made by stamp then "stack and bond"
+  // rough: 8 m 블록 가운데 2 m만 그림
+  param len: length = 2000 in 1000..8000 "그린 길이"
+  param thick: length = 400 in 200..500 "두께"
+  // why: 높이 2.0 m는 1.6 m보다 같은 전류에서 약 8% 더 세게 당긴다 (r2)
+  sketch plan on xz { bar = rect(thick, 2000, center: [-790 - thick / 2, 0]) }
+  bar = extrude(plan, len, both: true)
+  // 500 mm 묶음 사이의 얕은 경계
+  sketch joint_plan on yz(-790) { lines = repeat(rect(6, 2100), at: row(from: [-len / 2 + 500, 0], to: [len / 2 - 500, 0], count: round(len / 500) - 1)) }
+  pack_lines = cut(joint_plan, depth: 5)
+  // 바깥쪽으로 당겨지는 힘을 받는 앵커 자리
+  sketch slot_plan on xz(len / 2) { slots = repeat(rect(62, 50, center: [-760 - thick, 0]) + rect(45, 100, center: [-707.5 - thick, 0]), at: [[0, -800], [0, -400], [0, 0], [0, 400], [0, 800]]) }
+  tee_slots = cut(slot_plan, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
