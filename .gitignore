@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 *.nbc
 *.nbi
+# 공개하지 않는 작업 자료
+dryer24/purchasing/rfq/internal_v1.md
+dryer24/purchasing/rfq/drafts/supplier_candidates_v1.md
+dryer24/qa/backlog_for_qa_*.md
