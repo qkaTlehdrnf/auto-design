@@ -115,12 +115,17 @@ def _pipe(pts, d, di=None, bend_r=None):
             cs.append(cyl_axis(dd, a2, b2))
         q = cs[0]
         if len(cs) > 1:
-            q = q.fuse(*cs[1:])
+            q = q.fuse(*cs[1:], tol=0.01)   # 12-28: 가는 관 (모세관 Ø2) 은 퍼지 없이 합치면 토막 3개가 사라짐 (976 -> 352 mm³)
         return q.clean()
     s = _solid(d, 0.0)
     if di:
         s = s.cut(_solid(di, 0.5))
-    return s.clean()
+    s = s.clean()
+    # 12-28: 퍼지 합치기가 꺾이는 곳에 부피 0 인 조각 솔리드를 남김 (모양이 invalid, 검사기 교차가 엉뚱한 큰 값) -> 버림
+    sols = [q for q in s.Solids() if abs(q.Volume()) > 1e-3]
+    if len(sols) != len(s.Solids()):
+        s = sols[0] if len(sols) == 1 else cq.Compound.makeCompound(sols)
+    return s
 
 def _perp(v):
     v = v.normalized()

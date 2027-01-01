@@ -1,0 +1,34 @@
+diff -uN -r -x '*.so' -x __pycache__ n41_d14/rl78_app.c n41/rl78_app.c
+--- n41_d14/rl78_app.c	2027-01-01 11:59:30.920885167 +0000
++++ n41/rl78_app.c	2027-01-01 12:01:56.638826988 +0000
+@@ -292,7 +292,7 @@
+   // H57 두 번 이어 안 마름 (법률·인증 98절, 디자인): 막지 않음. 순서는 E31, 지금 멈춘 고장, E34 막기, H57, E27. 더운 방·물통 안내가 있으면 안 보임. 까닭 (필터가 아니다, 누설이다) 을 적지 말 것
+   if (in->svc_h57_clr && !a->clr_p && in->st_level == 2u /* STL_REFRIG */ && hp_log.h07_all) { hp_log.h07_run = hp_log.h07_all = 0; if (hp_log.h57_clr_n < 65535u) hp_log.h57_clr_n++; } a->clr_p = in->svc_h57_clr;
+   if (in->svc_hall_clr && !a->hclr_p && in->st_level) hp_log.hall_bad = hp_log.hall_todo = 0;
+-  a->hclr_p = in->svc_hall_clr; { const float v = drum_hall_rpm(&a->m.d) * 10.0f; out->r51_x10 = v > 0.0f && v < 999.0f ? (int16_t)(v + 0.5f) : R04_NONE; } out->hall_bad = hp_log.hall_bad; out->hall_todo = hp_log.hall_todo;
++  a->hclr_p = in->svc_hall_clr; { const float v = drum_hall_rpm(&a->m.d) * 10.0f; out->r51_x10 = v > 0.0f && v < 999.0f ? (int16_t)(v + 0.5f) : R04_NONE; } out->hall_bad = hp_log.hall_bad; out->hall_todo = hp_log.hall_todo; out->r52 = (uint8_t)((hp_log.hall_todo ? 100 : 0) + (hp_log.hall_n > 99 ? 99 : hp_log.hall_n));
+   { const uint8_t st = out->hp.state, act = st == ST_RUN || st == ST_CONFIRM || st == ST_COOL || st == ST_PREHEAT || st == ST_PAUSE_DOOR || st == ST_PAUSE_TANK, h07 = st == ST_DONE && a->m.o.error == ERR_TIMEOUT && a->m.o.err_detail == ERRD_NONE;
+     if (act || !hp_h57()) a->d2_seen = 0; else if (!out->powered || in->start_btn || !(h.door_closed && h.door2)) a->d2_seen = 1;
+     const uint8_t no = act || st == ST_FAULT || hp_refc_on() || out->hp.warn_hot || out->tank || out->tank_chk || out->hot_end || (out->hp.error && !h07) || (out->hp.err_detail && !h07) || out->prot_on || in->st_level;
+diff -uN -r -x '*.so' -x __pycache__ n41_d14/rl78_app.h n41/rl78_app.h
+--- n41_d14/rl78_app.h	2027-01-01 11:59:30.920840263 +0000
++++ n41/rl78_app.h	2027-01-01 12:01:56.639350040 +0000
+@@ -99,6 +99,7 @@
+   uint8_t hall_beep; /* 1 = 이번 주기에 거절음 한 번: E47 이 남아 있는데 예약·원격을 켜거나 앱이 시작을 보냄. E47 은 hall_on 으로 5초 */
+   uint8_t hall_todo; /* 1 = E47 뒤 기사가 아직 안 봄. hall_bad 가 저절로 지워져도 남음. 앱의 점검 안내는 이것으로 켜고, "해결됨"·"정상" 이라고 쓰지 않음 (법률 63절) */
+   uint8_t hall_bad;  /* 1 = E47 이 남아 있음: 예약·원격 시작은 거절, 본체 시작은 됨. 앱의 그 버튼은 흐리게 */
++  uint8_t r52;      /* r52 드럼 점검 (E47) 기록, 세 자리로 보임 (000~199): 첫 자리 1 = 점검 안내가 남음, 뒤 두 자리 = 지금까지 횟수 (99 에서 멈춤). 103 = 남음, 3번. 고객 읽기 메뉴와 기사 메뉴가 같은 번호 (초안 15) */
+   int16_t r51_x10;   /* 서비스 r51 드럼 회전, 0.1 rpm (46.0 = 460). 자석 신호로 잼, 모르면 R04_NONE = "---". 46 rpm ±3 % = 44.6~47.4 (인증 227-3). 23 안팎이면 자석 하나가 빠졌거나 벨트가 미끄러짐. 서비스의 드럼 항목처럼 hp_tick 밖에서 드럼을 돌릴 때는 부르는 쪽이 drum_hall_step 을 직접 부르고 drum_hall_rpm 을 읽을 것 */
+   uint8_t aux_alt;   /* 다 마르고 끝난 뒤 E27 을 한 번 알리는 동안 (LCD_REQ): 1 = 지금 0:00 을, 2 = 지금 E27 을 보일 차례 (3초씩, app_code 도 맞춰 줌). 소리·깜박임·온도계 없음 */
+   int16_t r04_x10;   /* 서비스 r04 방 온도, 0.1 °C 단위 정수 (25.3 °C = 253, r25 처럼 0.1 단위로 세 자리에). 제어가 쓰는 값 그대로, 화면 범위 -9.9~99.9 로 자름, 못 읽으면 R04_NONE = "---" (인증 87절) */
+diff -uN -r -x '*.so' -x __pycache__ n41_d14/test_leak.c n41/test_leak.c
+--- n41_d14/test_leak.c	2027-01-01 11:59:30.921600862 +0000
++++ n41/test_leak.c	2027-01-01 12:01:56.640103480 +0000
+@@ -123,6 +123,7 @@
+       ck(v ? "  E27 끝: 화면은 번갈아도 앱 값은 그대로 27" : "  E47 끝: 화면은 번갈아도 앱 값은 그대로 47", (uint32_t)ch, ch == 0 && lcd > 200 && q.code == (v ? C_AUX_FAN : C_DRUM_HALL) && q.state == AV_DONE && q.todo == !v);
+       AppViewB b; app_view_b(&a, &o, &b); ck("    누를 때 묶음: E47 안내·횟수·지금 번호", (uint32_t)b.e47_n, b.e47 == !v && b.e47_n == !v && b.code == q.code); if (!v) { hp_log.hall_bad = 0; app_view_b(&a, &o, &b); ck("    저절로 지워져도 안내는 남음", 0, b.e47); } hp_log.aux_bad = 0; hp_aux_min(0); }
+     onemag = 0; }
++  { const HpLog L = hp_log; const uint8_t td[5] = {0, 1, 0, 1, 1}; const uint16_t nn[5] = {0, 3, 3, 99, 300}, want[5] = {0, 103, 3, 199, 199}; int ok = 1; begin(); for (int i = 0; i < 5; i++) { hp_log.hall_todo = td[i]; hp_log.hall_n = nn[i]; go(100, 1, 1, 0); ok &= o.r52 == want[i]; } ck("  r52: 안내와 횟수, 99 에서 멈춤", o.r52, ok); stl = 1; shc = 1; go(100, 1, 1, 0); shc = stl = 0; ck("    기사가 지우면 첫 자리만 0", o.r52, o.r52 == 99); hp_log = L; }
+   begin(); fit = 0; stuck = 1; START; ck("신호 선 없는 판은 판정 안 함", 0, !o.aux_fault); fit = 1; stuck = 0;
+ #endif
+   hp_aux_min(0); printf("E31·E27 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }

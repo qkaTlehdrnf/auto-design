@@ -1,0 +1,251 @@
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/app_view.c n41/app_view.c
+--- n41_d13/app_view.c	2027-01-01 11:48:43.531610267 +0000
++++ n41/app_view.c	2027-01-01 11:55:54.722365197 +0000
+@@ -2,18 +2,20 @@
+ #include <math.h>
+ #include <string.h>
+ static uint16_t u16(uint32_t x) { return x > 65535u ? 65535u : (uint16_t)x; }
++// 끝난 뒤 E47·E27 은 화면에서만 끝 화면과 3초씩 번갈음. 앱 값은 그동안 그 번호 그대로 (법률 64-3: 번갈면 15분에 약 300번 보냄)
++static int vcode(const AppOut* o) { AppOut z = *o; if (z.hall_alt) z.hall_alt = 2; if (z.aux_alt) z.aux_alt = 2; return app_code(&z); }
+ void app_view_a(const App* a, const AppOut* o, uint8_t door, uint32_t t, AppViewA* v) {
+   memset(v, 0, sizeof *v); const uint8_t s = o->hp.state;
+   v->state = s == ST_IDLE ? AV_IDLE : s == ST_DONE || s == ST_CREASE ? AV_DONE : s == ST_RUN || s == ST_COOL || s == ST_PREHEAT || s == ST_CONFIRM ? AV_RUN : AV_STOP;
+-  v->course = a->m.c.program; v->code = app_code(o); v->door = door ? 1 : 0; v->remote = o->remote_armed; v->sched = o->sched_armed; v->delay_on = o->delay_on;
++  v->course = a->m.c.program; v->code = vcode(o); v->door = door ? 1 : 0; v->remote = o->remote_armed; v->sched = o->sched_armed; v->delay_on = o->delay_on; v->todo = hp_log.hall_todo != 0;
+   v->delay_min = o->delay_on && (int32_t)(a->pw.t_delay_end - t) > 0 ? (uint16_t)((a->pw.t_delay_end - t + 59999u) / 60000u) : 0; v->left_min = o->left.show ? (uint16_t)o->left.min : 0xFFFFu;
+ }
+ void app_view_b(const App* a, const AppOut* o, AppViewB* v) {
+   (void)a; memset(v, 0, sizeof *v); const HpLog* g = &hp_log;
+   v->e31 = g->refc != 0; v->e31_n = g->refc_n; v->e32 = g->hps_lock || g->hp_switch_trips; v->e32_n = u16(g->hp_switch_trips);
+-  v->e34 = g->prot_lock || g->prot_run; v->e49 = g->shell_hot || g->shell_hot_n; v->e49_n = g->shell_hot_n;
++  v->e34 = g->prot_lock || g->prot_run; v->e49 = g->shell_hot || g->shell_hot_n; v->e49_n = g->shell_hot_n; v->e47 = g->hall_todo != 0; v->e47_n = g->hall_n;
+   const uint8_t none = !g->last_end; v->r31 = g->last_end; v->r30 = g->last_min; v->r32 = g->last_starts; v->r29 = none || isnan(g->amb_max) ? R04_NONE : (int16_t)lrintf(g->amb_max);
+   v->r42n = g->ipm_stop_n; v->r42a = g->ipm_ago; v->r44n = g->aux_stop_n; v->r44a = g->aux_ago; v->r45 = g->prot_clr_n; v->r46 = g->h57_clr_n;
+-  v->r34 = tk_view().hose; v->r43 = FW_VER; v->code = app_code(o); v->h07 = g->h07_all; v->h57 = o->dry2 != 0;
++  v->r34 = tk_view().hose; v->r43 = FW_VER; v->code = vcode(o); v->h07 = g->h07_all; v->h57 = o->dry2 != 0;
+   v->note = (uint8_t)((o->hp.warn_filter ? AVN_H01 : 0) | (o->hp.warn_sponge ? AVN_H04 : 0) | (o->hp.blow_only ? AVN_H09 : 0));
+ }
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/app_view.h n41/app_view.h
+--- n41_d13/app_view.h	2027-01-01 11:48:43.531111062 +0000
++++ n41/app_view.h	2027-01-01 11:56:11.214528605 +0000
+@@ -4,9 +4,9 @@
+ #define APP_VIEW_H
+ #include "rl78_app.h"
+ enum { AV_IDLE = 0, AV_RUN, AV_DONE, AV_STOP };
+-typedef struct { uint8_t state, course, code, door, remote, sched, delay_on; uint16_t left_min, delay_min; } AppViewA;   // 가: 원격 시작과 끝 알림. left_min 0xFFFF = 안 보임. code 0 = 없음
++typedef struct { uint8_t state, course, code, door, remote, sched, delay_on, todo; uint16_t left_min, delay_min; } AppViewA;   // 가: 원격 시작과 끝 알림. left_min 0xFFFF = 안 보임. code 0 = 없음. code 는 화면처럼 3초씩 번갈지 않음. todo 1 = 드럼 점검 안내가 남아 있음 (E47 뒤 기사가 아직 안 봄): 광고·보증 거절·점수에 쓰거나 방문을 저절로 잡지 말 것. 0 이라고 "정상" 이라 쓰지 말 것 (법률 64-3)
+ enum { AVN_H01 = 1, AVN_H04 = 2, AVN_H09 = 4 };
+-typedef struct { uint8_t e31, e32, e34, e49; uint16_t e31_n, e32_n, e49_n;   // 기록 있음/없음 (e31 은 앱에서 "기사 점검 필요"), 횟수. E34 는 이어진 횟수만 있음
++typedef struct { uint8_t e31, e32, e34, e47, e49; uint16_t e31_n, e32_n, e47_n, e49_n;   // 기록 있음/없음 (e31 은 앱에서 "기사 점검 필요"), 횟수. E34 는 이어진 횟수만 있음. e47 = 점검 안내가 남아 있음 ("E47 드럼 점검 필요"), e47_n = 지금까지 횟수
+   int16_t r29; uint16_t r30; uint8_t r31, r32;   // r29: °C (R04_NONE = 없음), r30: 분, r31: 코스 x 10 + 까닭. 지웠거나 아직 없으면 r31 0 -> 넷 다 내 제품 메뉴에서 "-" 하나 (LCD_REQ)
+   uint16_t r42n, r42a, r44n, r44a, r45, r46; uint8_t r34, r43, code, h07, h57, note; } AppViewB;   // 나: 고객이 단추를 누를 때만. 제품 번호는 anv_sn, 보낸 시각은 휴대폰이 붙임
+ void app_view_a(const App* a, const AppOut* o, uint8_t door_closed, uint32_t t, AppViewA* v);
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/drum_drive.c n41/drum_drive.c
+--- n41_d13/drum_drive.c	2027-01-01 11:48:43.531144339 +0000
++++ n41/drum_drive.c	2027-01-01 11:57:12.182949858 +0000
+@@ -21,3 +21,8 @@
+   if (!d->pwm || !isfinite(iq)) return 0.0f;
+   return iq > d->i_max ? d->i_max : iq < -d->i_max ? -d->i_max : iq;
+ }
++float drum_drive_pi(const DrumDrive* d, float p, float* integ) {
++  if (!d->pwm || !isfinite(p) || !isfinite(*integ)) { *integ = 0.0f; return 0.0f; }
++  *integ = drum_drive_iq(d, *integ);
++  return drum_drive_iq(d, p + *integ);
++}
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/drum_drive.h n41/drum_drive.h
+--- n41_d13/drum_drive.h	2027-01-01 11:48:43.518100164 +0000
++++ n41/drum_drive.h	2027-01-01 11:57:12.182143375 +0000
+@@ -1,5 +1,5 @@
+ // RX26T: 드럼 모터 지령을 한 줄로 잇는 자리 (41판 초안 10, 전장 2027-01-01, 인증 227-4). 구동 코드가 1 ms 마다 부름
+-// 순서: drum_drive_1ms -> 속도 제어 (speed_ref) 가 낸 q축 전류를 drum_drive_iq 로 자름 -> 전류 제어. **drum_drive_iq 를 거치지 않은 전류 지령을 쓰지 말 것** (1.7 A 와 축 시험 힘 900 N 의 근거)
++// 순서: drum_drive_1ms -> 속도 제어 (speed_ref) 가 낸 q축 전류를 drum_drive_pi 로 더하고 자름 -> 전류 제어. **drum_drive_pi 나 drum_drive_iq 를 거치지 않은 전류 지령을 쓰지 말 것** (1.7 A 와 축 시험 힘 900 N 의 근거)
+ // 다루는 것은 드럼뿐. 짐, 온도, 함수율, 미끄럼, 지난 기동은 입력이 아님 (법률 52절)
+ #ifndef DRUM_DRIVE_H
+ #define DRUM_DRIVE_H
+@@ -16,4 +16,8 @@
+ typedef struct { AxisMon mon; uint32_t on, flow, rest; float ref, i_max; int8_t dir; uint8_t pwm, cut; } DrumDrive;   // 칩이 켜질 때 0
+ uint8_t drum_drive_1ms(DrumDrive* d, float drum_rpm_dir, float rpm_est, float emf_v, float v_in, uint8_t ok);   // 1 = PWM 을 내도 됨. drum_rpm_dir: 본체 칩의 지령 (음수 = 거꾸로). ok: 15 V·버스·과전류 이상 없음
+ float drum_drive_iq(const DrumDrive* d, float iq);   // 꼭지 A. 멈춤이거나 모르는 값이면 0
++// 속도 제어의 비례 몫 p 와 적분 *integ (둘 다 꼭지 A) 를 더해 상한으로 자름. 적분을 상한 안에 묶고, 전류를 안 줄 때는 0 으로 지움
++// (초안 14, 법률 64-1: 안 묶으면 마찰이 풀리는 순간 모형에서 지령보다 278 rpm 튐, 묶으면 12). 속도 제어는 drum_drive_iq 대신 이것을 부를 것
++float drum_drive_pi(const DrumDrive* d, float p, float* integ);
++// 지령이 축을 기다린 시간이나 횟수를 재거나 저장하지 말 것. 그것으로 빨래 양이나 미끄럼을 어림하지 말 것 (법률 64-1: 밀레 EP3960922B1, 월풀 US8914930)
+ #endif
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/panel_cmd.h n41/panel_cmd.h
+--- n41_d13/panel_cmd.h	2027-01-01 11:48:43.531581866 +0000
++++ n41/panel_cmd.h	2027-01-01 11:48:43.566005075 +0000
+@@ -6,7 +6,7 @@
+ // 인증 12-26: 점검 중에는 예약·원격·코스를 받지 않는다. 점검을 열 때 stg_step 이 opened 를 내면 remote_armed 와 걸린 예약을 지우고 ESP32 에 Wi-Fi 끄기를 시킨다 (RL78 은 끄지 않아도 안전해야 함)
+ // 움직이거나 뜨거워지는 시험 (팬·펌프·드럼·히터·기준 회전수·냉매) 은 이 목록으로 고르지도 시작하지도 못한다: stg_motion_step (본체 시작 버튼)
+ enum { PC_STATUS = 1, PC_COURSE, PC_REMOTE_START, PC_STOP, PC_SCHEDULE, PC_LOG_READ, PC_CAL_COPY, PC_SERVICE_ITEM, PC_TIMED, PC_CREASE, PC_MORE_DRY, PC_HOSE, PC_WIPE, PC_END };   /* PC_CREASE (12-27): 구김 방지 0/1. 켜기는 대기에서만, 끄기는 언제나 */   // PC_TIMED: 시간 건조 분 (2 바이트). 대기에서만, 돌리지는 않음 (시작은 본체 버튼이나 허용된 원격)
+-enum { SI_TEST_FAN = 1, SI_TEST_PUMP, SI_TEST_DRUM, SI_TEST_HEATER, SI_TEST_SENSOR, SI_CAL_SHOW, SI_LAST_FREE = SI_CAL_SHOW, SI_BLOWER_CHANGED, SI_CAL_PICK_MAIN, SI_CAL_PICK_PANEL, SI_REF_MEASURE, SI_REFRIG_TEST, SI_MODULE_CHANGED, SI_TEST_COMP, SI_TANK_ZERO, SI_TANK_EMPTY, SI_AUX_FAN, SI_NOT_DRY_CLEAR, SI_MODULE_OUT, SI_END };   // SI_MODULE_OUT 18 (41판): "모듈 뗌". E31 이고 모듈 선이 모두 끊긴 때만, 환기 팬과 소리만 끔 (AppOut.mod_out_ok). 하나라도 이으면 저절로 풀림   // SI_NOT_DRY_CLEAR 17: H57 횟수 지우기 (T20 서비스 버튼까지), 지운 횟수는 r46   // SI_AUX_FAN 16: 보조 팬 40초 (40판, E27 지우기)   // SI_TANK_*: 물통 센서나 주 기판을 바꾼 뒤 (물통 뺀 채, 빈 물통 끼운 채). 서비스 버튼까지 눌러야 됨
++enum { SI_TEST_FAN = 1, SI_TEST_PUMP, SI_TEST_DRUM, SI_TEST_HEATER, SI_TEST_SENSOR, SI_CAL_SHOW, SI_LAST_FREE = SI_CAL_SHOW, SI_BLOWER_CHANGED, SI_CAL_PICK_MAIN, SI_CAL_PICK_PANEL, SI_REF_MEASURE, SI_REFRIG_TEST, SI_MODULE_CHANGED, SI_TEST_COMP, SI_TANK_ZERO, SI_TANK_EMPTY, SI_AUX_FAN, SI_NOT_DRY_CLEAR, SI_MODULE_OUT, SI_HALL_CLEAR, SI_END };   // SI_HALL_CLEAR 19 (41판): 드럼 벨트·자석·홀을 점검한 뒤 E47 지우기   // SI_MODULE_OUT 18 (41판): "모듈 뗌". E31 이고 모듈 선이 모두 끊긴 때만, 환기 팬과 소리만 끔 (AppOut.mod_out_ok). 하나라도 이으면 저절로 풀림   // SI_NOT_DRY_CLEAR 17: H57 횟수 지우기 (T20 서비스 버튼까지), 지운 횟수는 r46   // SI_AUX_FAN 16: 보조 팬 40초 (40판, E27 지우기)   // SI_TANK_*: 물통 센서나 주 기판을 바꾼 뒤 (물통 뺀 채, 빈 물통 끼운 채). 서비스 버튼까지 눌러야 됨
+ typedef struct { uint8_t idle, remote_armed, cal_waiting, st_level, courses, sched_armed, held, hose_ok; } PanelCtx;   /* hose_ok: AppOut.hose_ok */   /* held: AppOut.safe.standby */   /* sched_armed (인증 12-27): 기계 앞 앱 예약 허용 */   // remote_armed: 사람이 기계 앞에서 원격을 켜고 문을 안 연 상태. st_level: selftest_gate. cal_waiting: 켤 때 RL78 이 사본을 달라고 한 동안만
+ uint8_t panel_cmd_ok(const PanelCtx* x, uint8_t cmd, const uint8_t* data, uint8_t len);   // 1 = 받음
+ #endif
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/rl78_app.c n41/rl78_app.c
+--- n41_d13/rl78_app.c	2027-01-01 11:48:43.528330802 +0000
++++ n41/rl78_app.c	2027-01-01 11:48:43.564682045 +0000
+@@ -252,7 +252,7 @@
+     out->room_wait = !hp_timed_min() && hp_del_wait(&a->m.c); out->hot_slow = DEL_HOT_ICON && (q.hot_min || (!hp_timed_min() && hp_del_slow(&a->m.c))); out->left_blink = (q.hot_min || q.held_min) && a->tl.hot && t - a->tl.hot_t < 3000u;
+     out->dry_lv = hp_timed_min() ? 0 : pg == PRG_IRON ? 1 : pg == PRG_COTTON ? (hp_is_more_dry() ? 3 : 2) : 0;
+     if (!out->powered) { a->ae_on = 0; if (a->ae_wet) a->ae_wet = 3; }
+-    else if (!a->pw_prev) { if (hp_log.aux_bad) hp_hot_ack(); if (!in->st_level) a->ae_on = t ? t : 1; }   // 덜 마른 끝의 "한 번 더" (H05·H06) 와 겹치면 E27 5초 한 번만
++    else if (!a->pw_prev) { if (hp_log.aux_bad || hp_log.hall_bad) hp_hot_ack(); if (!in->st_level) a->ae_on = t ? t : 1; }   // 덜 마른 끝의 "한 번 더" (H05·H06) 와 겹치면 E27 5초 한 번만
+     if (a->ae_on && (t - a->ae_on >= 5000u || in->start_btn || in->st_level)) a->ae_on = 0;
+     // 켤 때 5초 번호는 한 번에 하나만: E31, 지금 멈춘 고장, E34 막기, E27, H07 두 번 (LCD_REQ)
+     { const uint8_t pon = a->ae_on != 0, rest = a->m.o.state == ST_IDLE || a->m.o.state == ST_DONE; out->prot_lock = hp_log.prot_lock; out->prot_on = hp_log.prot_lock && rest && !in->st_level && (pon || a->prot_ms); out->prot_beep = a->prot_bp; a->prot_bp = 0;
+@@ -266,18 +266,18 @@
+       const uint8_t a27 = hp_log.aux_bad && (hp_aux_used() || out->hot_end || a->ae_wet);   /* 초안 7: 이번 운전에 팬이 필요하지 않았으면 덜 마른 까닭은 팬이 아님 → H05·H06·H07 을 그대로 보임. E27 은 다음에 켤 때 5초 */
+       out->aux_end = a27 && wet && (!act || cs == ST_COOL); out->aux_beep = out->aux_alt = 0;
+       if (done && a->ae_run && hp_log.aux_bad) { if (wet) { if (a27) { a->ae_wet = 1; out->aux_beep = 1; } } else if (out->hp.error == ERR_NONE) a->ae_t = t ? t : 1; }
+-      // 초안 10·13 (인증 227-2, 229절): 드럼 신호가 절반인 운전 (자석 하나 빠짐 또는 벨트 미끄럼). 멈추지 않고 E47 을 기억함. 끝난 뒤 다 말랐으면 끝 화면과 번갈아, H07 이면 E47 만. E27 보다 먼저
++      // 초안 10·13 (인증 227-2, 229절): 드럼 신호가 절반인 운전 (자석 하나 빠짐 또는 벨트 미끄럼). 멈추지 않고 E47 을 기억함. 끝난 뒤 다 말랐으면 끝 화면과 번갈아, 덜 말랐으면 E47 만. E27 보다 먼저
+       if (act && !a->ae_run) { drum_hall_new_run(&a->m.d); a->hn_end = 0; }
+       if (a->m.d.note && !a->hn_end) { a->hn_end = 1; hp_log.hall_bad = hp_log.hall_todo = 1; if (hp_log.hall_n < 65535u) hp_log.hall_n++; }   // hn_end 1: 이번 운전에서 기록함
+       if (done && a->ae_run && !in->st_level) { if (a->m.d.note) a->hn_t = t ? t : 1; else if (!a->m.d.odd && a->m.d.good >= DH_GOOD_MIN) hp_log.hall_bad = 0; }
+-      const uint8_t h07n = a->m.d.note && (cs == ST_COOL || cs == ST_DONE) && a->m.o.error == ERR_TIMEOUT && a->m.o.err_detail == ERRD_NONE;
++      const uint8_t h07n = a->m.d.note && (cs == ST_COOL || cs == ST_DONE) && (out->hot_end || (a->m.o.error == ERR_TIMEOUT && (a->m.o.err_detail == ERRD_NONE || a->m.o.err_detail == C_SHORT_CYCLE || a->m.o.err_detail == ERRD_SOFT_HP_END)));   // 덜 마른 끝 모두 (H07, 더운 방 H05·H06, H67): 까닭을 둘 말하지 않고 E47 만 (인증 230절). 기록과 H57·E55 세는 법은 그대로
+       if (a->hn_t && (!done || !(h.door_closed && h.door2) || in->start_btn || !out->powered || (!h07n && t - a->hn_t >= 900000u))) a->hn_t = 0;
+       a->ae_run = act; if (!done) a->ae_t = 0; if (!done) a->ae_wet = 0;   /* ae_wet 1: 덜 마른 끝을 보이는 중, 2: 사람이 문을 열거나 시작을 눌러 봄, 3: 화면이 꺼짐 (다시 켜면 aux_on 5초) */
+       if (a->ae_t && (!(h.door_closed && h.door2) || in->start_btn || !out->powered || !hp_log.aux_bad || t - a->ae_t >= 900000u)) a->ae_t = 0;
+       if (a->ae_t) { const uint32_t e = t - a->ae_t; out->aux_alt = e < 5000u || ((e - 5000u) / 3000u) & 1u ? 1 : 2; }
+       if (a->ae_wet >= 2) { out->aux_end = 0; if (a->ae_wet == 2) out->left.show = 0; if (out->hp.error == ERR_TIMEOUT) { out->hp.error = ERR_NONE; out->hp.err_detail = ERRD_NONE; } }
+-      if (h07n) { out->aux_end = out->aux_beep = out->aux_alt = 0; out->left.show = 0; out->hot_slow = 0; out->hp.warn_hot = out->hp.warn_filter = out->hp.warn_lint = 0;
+-        if (cs == ST_COOL || a->hn_t) out->hall_alt = 2; else { out->hp.error = ERR_NONE; out->hp.err_detail = ERRD_NONE; } }   // 문을 열거나 시작을 누르면 사라짐 (다시 켜면 5초)
++      if (h07n) { out->hot_end = out->aux_end = out->aux_beep = out->aux_alt = 0; out->left.show = 0; out->hot_slow = 0; out->hp.warn_hot = out->hp.warn_filter = out->hp.warn_lint = 0;
++        if (cs == ST_COOL || a->hn_t) { out->hall_alt = 2; out->hall_end = 1; } else { out->hp.error = ERR_NONE; out->hp.err_detail = ERRD_NONE; } }   // 문을 열거나 시작을 누르면 사라짐 (다시 켜면 5초)
+       else if (a->hn_t) { const uint32_t e = t - a->hn_t; out->aux_alt = 0; out->hall_alt = e < 5000u || ((e - 5000u) / 3000u) & 1u ? 1 : 2; }
+       if (out->aux_end) { out->hot_end = 0; out->left.show = 0; out->hot_slow = 0; out->hp.warn_hot = 0; out->hp.warn_filter = 0; out->hp.warn_lint = 0; } }
+     out->tank_soon = !out->hose && out->dry_lv == 3 && a->tl.cls == 3 && out->left.show && out->left.min > 0;
+@@ -297,7 +297,7 @@
+     if (act || !hp_h57()) a->d2_seen = 0; else if (!out->powered || in->start_btn || !(h.door_closed && h.door2)) a->d2_seen = 1;
+     const uint8_t no = act || st == ST_FAULT || hp_refc_on() || out->hp.warn_hot || out->tank || out->tank_chk || out->hot_end || (out->hp.error && !h07) || (out->hp.err_detail && !h07) || out->prot_on || in->st_level;
+     out->dry2 = !hp_h57() ? 0 : no ? 3 : h07 && !a->d2_seen ? 1 : a->ae_on ? 2 : 3;
+-    if (out->dry2 == 1 || out->dry2 == 2) { out->hp.error = ERR_TIMEOUT; out->hp.err_detail = ERRD_NOT_DRY; out->aux_end = out->aux_on = out->hall_on = out->hall_alt = out->hot_slow = 0; out->hp.warn_filter = out->hp.warn_lint = out->hp.blow_only = 0; /* H57 만 (법률 12절) */ if (out->dry2 == 1) out->left.show = 0; }
++    if (out->dry2 == 1 || out->dry2 == 2) { out->hp.error = ERR_TIMEOUT; out->hp.err_detail = ERRD_NOT_DRY; out->aux_end = out->aux_on = out->hall_on = out->hall_alt = out->hall_end = out->hot_slow = 0; out->hp.warn_filter = out->hp.warn_lint = out->hp.blow_only = 0; /* H57 만 (법률 12절) */ if (out->dry2 == 1) out->left.show = 0; }
+     else if (h07 && a->d2_seen && !no) { out->hp.error = ERR_NONE; out->left.show = 0; } }
+   // 정상 끝의 필터 그림: 늘 같게. 온도계는 먼저 끔
+   out->end_filter = (out->hp.state == ST_DONE || out->hp.state == ST_CREASE) && a->m.o.error == ERR_NONE && a->m.o.err_detail == ERRD_NONE && !out->hot_end && !out->aux_end && !in->st_level;
+@@ -309,7 +309,7 @@
+   out->mod_out = quiet; out->mod_out_ok = in->st_level == 2u && hp_refc_on() && lps_gone;
+   out->wiped = wiped; out->region = s_nv ? anv_region_boot(s_nv) : 255;
+   { const uint8_t top = out->hp.error == ERR_FIRE || hp_log.fire_lock || hp_refc_on();
+-    if (lp_wire(&a->lp) && !top && in->st_level != 2u && (out->hp.state == ST_IDLE || out->hp.state == ST_DONE || out->hp.state == ST_FAULT)) { out->hp.error = ERR_SENSOR; out->hp.err_detail = ERRD_LPS_WIRING; out->aux_end = out->aux_on = out->hall_on = out->hall_alt = out->prot_on = out->hot_end = out->dry2 = 0; out->left.show = 0; } }
++    if (lp_wire(&a->lp) && !top && in->st_level != 2u && (out->hp.state == ST_IDLE || out->hp.state == ST_DONE || out->hp.state == ST_FAULT)) { out->hp.error = ERR_SENSOR; out->hp.err_detail = ERRD_LPS_WIRING; out->aux_end = out->aux_on = out->hall_on = out->hall_alt = out->hall_end = out->prot_on = out->hot_end = out->dry2 = 0; out->left.show = 0; } }
+   // 소리: E50·E31 은 스피커와 부저 둘 다 같은 박자 (인증 165절). 공장·기사 확인 소리는 경보가 없을 때만, 잠금·기록 없음
+   { const uint8_t al = out->alarm_lv ? out->alarm_lv : out->alarm_refc ? 2 : 0, alarm = al || hp_log.fire_lock || out->hp.alarm_fire || (hp_refc_on() && !quiet), mot = a->m.o.comp || a->m.o.fan_pct || a->m.o.drum_dir;
+     out->spk = al; out->buz = al != 0; out->spk_hz = s_nv ? s_nv->snd_hz : SND_HZ_DEF;
+@@ -321,6 +321,7 @@
+     out->ver[0] = FW_VER; out->ver[1] = a->rx_ver ? a->rx_ver : 255; out->ver[2] = in->ver_panel; out->ver[3] = in->ver_comm; }
+   out->code_alt = out->ipm_fault && app_code(out) == C_IPM_FAN && out->hp.state != ST_IDLE && out->hp.state != ST_DONE && out->hp.state != ST_FAULT; }
+ uint8_t app_code(const AppOut* o) {
++  if (o->hall_end && o->hp.state != ST_FAULT && (o->hp.error == ERR_NONE || o->hp.error == ERR_TIMEOUT)) return C_DRUM_HALL;   // 식는 중이나 끝난 뒤에 난 고장 (E31, E50) 이 먼저
+   if (o->aux_end) return C_AUX_FAN;   // 방이 더운 탓으로 말하지 않음: 팬은 회전 신호로 확인된 고장
+   // H68 은 멈춘 까닭이거나 (TANK_CHK_STOP), 다른 안내가 없을 때의 안내. 고장과 물통 뺌·가득이 먼저
+   if (o->tank_chk && !o->tank && o->hp.state != ST_FAULT) { const uint8_t k = code_show(o->hp.error, o->hp.err_detail, 0, 0, o->hp.state == ST_PAUSE_DOOR, o->hp.warn_hot, o->hp.warn_lint, o->hp.blow_only, o->hp.warn_filter, o->hp.warn_sponge);
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/rl78_app.h n41/rl78_app.h
+--- n41_d13/rl78_app.h	2027-01-01 11:48:43.528279406 +0000
++++ n41/rl78_app.h	2027-01-01 11:48:43.565290372 +0000
+@@ -71,7 +71,7 @@
+   uint8_t ntc_recheck;                                         // 콘솔 "센서 자리 다시 확인": 1 이면 옛 확인을 지움 (생산기술·QA 12-27). 서비스 모드를 끝낼 때도 저절로 지워짐
+   uint8_t tank_fit; float tank_v1, tank_v2;                    // 물통 아날로그 홀 둘 (위 z825.2, 아래 z817.2): 판에 있음 (제품은 늘 1), 5 V 에 대한 비율. 1 이면 tank_full 은 안 봄
+   char tank_cal;                                               // 서비스 SI_TANK_ZERO 면 'Z', SI_TANK_EMPTY 면 'E', 없으면 0
+-  uint8_t svc_hall_clr;                                        // 기사가 드럼을 점검한 뒤 E47 을 지움 (서비스 단계에서만, 인증 229-2). 횟수 hall_n 은 남음
++  uint8_t svc_hall_clr;                                        // 서비스 항목 SI_HALL_CLEAR (19) 를 받음: 기사가 드럼을 점검한 뒤 E47 을 지움 (서비스 단계에서만, 인증 229-2). 횟수 hall_n 은 남음
+   uint8_t svc_h57_clr;                                         // 서비스 항목 SI_NOT_DRY_CLEAR (17) 를 받음 (T20 서비스 버튼 단계에서만): H57 횟수를 지움
+   uint8_t svc_aux;                                             // 서비스 항목 SI_AUX_FAN (16) 의 차례가 도는 동안 1 (svc_menu 가 넣음). 0 -> 1 에서 한 번 시작, 0 이 되면 중단
+   uint8_t hose_cmd;                                            // PC_HOSE 받음: 0 없음, 1 물통으로, 2 배수 호스로 (panel_cmd 가 받아들인 것만)
+@@ -93,7 +93,8 @@
+   uint8_t ver[4];    /* VERS?, r43·r47·r48·r49: 주 기판, 모터 칩, 조작 기판, 통신 모듈. 0 = "--", 255 = "Er" */
+   uint8_t ipm_fault;   /* E26 방열판 팬 멈춤: 다른 번호가 없을 때만 보임. 건조는 이어 돎 (95 °C 감속, 105 °C 정지가 맡음) */
+   uint8_t code_alt;    /* 1 = app_code 를 남은 시간과 번갈아 보일 것 (건조가 이어지는 동안의 E26). 소리 없음 */
+-  uint8_t hall_alt;  /* 드럼 신호가 절반인 운전이 끝난 뒤 (E47, LCD_REQ): 1 = 지금 끝 화면을, 2 = 지금 E47 을 보일 차례 (aux_alt 와 같은 박자, app_code 도 맞춰 줌). 덜 마른 끝 (H07) 이면 늘 2. 추가 소리·깜박임 없음. 글은 "멈췄습니다" 가 아니라 "운전이 끝났습니다" 쪽 (design/code_text_e47_e22) */
++  uint8_t hall_alt;  /* 드럼 신호가 절반인 운전이 끝난 뒤 (E47, LCD_REQ): 1 = 지금 끝 화면을, 2 = 지금 E47 을 보일 차례 (aux_alt 와 같은 박자, app_code 도 맞춰 줌). 덜 마른 끝 (H05·H06·H07·H67) 이면 늘 2. 추가 소리·깜박임 없음. 글은 "멈췄습니다" 가 아니라 "운전이 끝났습니다" 쪽 (design/code_text_e47_e22) */
++  uint8_t hall_end;  /* 1 = 덜 마른 채 끝났고 드럼 신호가 절반이었음: E47 만, 0:00 과 온도계·필터 그림 끔 (aux_end 와 같은 꼴) */
+   uint8_t hall_on;   /* 1 = 켠 뒤 5초, E47 을 깜박임 없이 (고칠 때까지 켤 때마다, 인증 229-2). 조작은 평소대로 */
+   uint8_t hall_beep; /* 1 = 이번 주기에 거절음 한 번: E47 이 남아 있는데 예약·원격을 켜거나 앱이 시작을 보냄. E47 은 hall_on 으로 5초 */
+   uint8_t hall_todo; /* 1 = E47 뒤 기사가 아직 안 봄. hall_bad 가 저절로 지워져도 남음. 앱의 점검 안내는 이것으로 켜고, "해결됨"·"정상" 이라고 쓰지 않음 (법률 63절) */
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/test_all.sh n41/test_all.sh
+--- n41_d13/test_all.sh	2027-01-01 11:48:43.531402070 +0000
++++ n41/test_all.sh	2027-01-01 11:56:11.214886436 +0000
+@@ -62,7 +62,7 @@
+ ct "예약·원격·자동 끔 연결" "-DHP_10KG" test_power_app.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "압축기 보호 E39·E49·E51·E52" "-DHP_10KG" test_trip.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "제품 빌드에서 점검 건너뛰기 막기" "-DHP_10KG -DHP_PRODUCT" test_trip.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+-ct "냉매 회로 불합격 E31·팬 고장 E27" "-DHP_10KG" test_leak.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "냉매 회로 불합격 E31·팬 고장 E27" "-DHP_10KG" test_leak.c app_view.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "온도 센서 바꿔 꽂힘 E54" "" test_ntc_mix.c ntc_mix.c
+ ct "저장 층: 빈 기판, 시리얼 명령, 정전" "-DHP_10KG" test_appnv.c rl78_boot.c svc_inputs.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "32판 되풀이·더운 방·넘침" "-DHP_10KG" test_fw32.c hp_ctrl.c
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/test_drum_drive.c n41/test_drum_drive.c
+--- n41_d13/test_drum_drive.c	2027-01-01 11:48:43.531417685 +0000
++++ n41/test_drum_drive.c	2027-01-01 11:57:12.184059504 +0000
+@@ -4,11 +4,12 @@
+ #include <stdio.h>
+ #include <string.h>
+ static int n, bad; static void ck(const char* s, float v, int ok) { n++; bad += !ok; printf("%s %s (%.2f)\n", ok ? "합격" : "불합격", s, (double)v); }
+-static DrumDrive d; static float w, integ, iq, kt, load, imax_seen, over; static int jam, naive; static uint32_t t;   // w: 모터 rpm, load: 모터 축 N·m, naive: 상한을 안 거침 (시험이 정말 보는지)
++static DrumDrive d; static float w, integ, iq, kt, load, imax_seen, over; static int jam, naive, wind; static float jump;   // wind: 적분을 안 묶음, jump: 축이 지령보다 앞선 최대 rpm
++ static uint32_t t;   // w: 모터 rpm, load: 모터 축 N·m, naive: 상한을 안 거침 (시험이 정말 보는지)
+ static void boot(void) { memset(&d, 0, sizeof d); w = integ = iq = imax_seen = over = 0; jam = 0; kt = 1.47f / 1.41421f; load = .79f; t = 0; }
+ static void ms(float cmd, float v, int ok) {
+   drum_drive_1ms(&d, cmd, w, w * DM_KE, v, (uint8_t)ok);
+-  if (!d.pwm) { integ = 0; iq = 0; } else { const float e = d.ref - w; integ += e * .0005f; if (integ > 20) integ = 20; if (integ < -20) integ = -20; const float c = e * .02f + integ; iq = naive ? c : drum_drive_iq(&d, c); }
++  if (!d.pwm) { integ = 0; iq = 0; } else { const float e = d.ref - w; integ += e * .0005f; if (wind) { if (integ > 20) integ = 20; if (integ < -20) integ = -20; } const float c = e * .02f + integ; iq = naive ? c : wind ? drum_drive_iq(&d, c) : drum_drive_pi(&d, e * .02f, &integ); if (fabsf(w) > 1 && fabsf(w) - fabsf(d.ref) > jump) jump = fabsf(w) - fabsf(d.ref); }
+   const float lim = drum_ilim(d.dir, w, v) + 1e-4f; if (fabsf(iq) > lim) over++; if (fabsf(iq) > imax_seen) imax_seen = fabsf(iq);
+   const float tq = iq * kt, J = 1.1e-3f; float a = tq; if (fabsf(w) > 1) a -= w > 0 ? load : -load; else a = fabsf(tq) > load ? tq - (tq > 0 ? load : -load) : 0;
+   const float o = w; if (jam) w = 0; else { w += a / J * 9.549f * .001f; if (o * w < 0 && fabsf(tq) < load) w = 0; if (fabsf(w) <= 1 && fabsf(tq) < load) w = 0; } t++; }
+@@ -28,4 +29,6 @@
+   boot(); go(3000, 46); ck("모르는 전류 지령은 0", 0, drum_drive_iq(&d, NAN) == 0 && drum_drive_iq(&d, INFINITY) == 0); ck("  큰 지령은 상한", drum_drive_iq(&d, 9), drum_drive_iq(&d, 9) == d.i_max && drum_drive_iq(&d, -9) == -d.i_max && d.i_max <= DI_MAX_A);
+   boot(); drum_drive_1ms(&d, NAN, 0, 0, 120, 1); ck("모르는 지령: 안 켬", 0, !d.pwm); drum_drive_1ms(&d, 46, NAN, NAN, 120, 1); ck("회전수를 모르면 새로 안 켬", 0, !d.pwm);
+   boot(); naive = 1; jam = 1; go(3000, 46); naive = 0; ck("(확인) 상한을 안 거치면 이 시험이 잡음", imax_seen, over > 0 && imax_seen > DI_MAX_A);
++  for (int k = 0; k < 4; k++) { boot(); load = k & 1 ? 1.47f : .79f; wind = k > 1; jump = 0; go(4000, 46); if (k < 2) ck("처음 움직일 때 지령보다 튀지 않음", jump, jump < 30 && over == 0 && d.mon.turning); else ck("  (확인) 적분을 안 묶으면 튐", jump, jump > 100); } wind = 0;
++  { float q = 5; drum_drive_pi(&d, 0, &q); ck("적분은 상한까지만", q, q == d.i_max); q = NAN; ck("  모르는 값이면 0", 0, drum_drive_pi(&d, 0, &q) == 0 && q == 0); go(3000, 0); q = 1; ck("  전류를 안 줄 때는 적분 0", 0, drum_drive_pi(&d, 1, &q) == 0 && q == 0); }
+   printf("드럼 모터 지령 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+diff -uN -r -x '*.so' -x __pycache__ n41_d13/test_leak.c n41/test_leak.c
+--- n41_d13/test_leak.c	2027-01-01 11:48:43.530993250 +0000
++++ n41/test_leak.c	2027-01-01 11:57:39.307251032 +0000
+@@ -1,5 +1,6 @@
+ // 냉매 누설 의심 (E31) 때 멈춤과 환기, 보조 팬 고장 (E27) 표시 (전장 12-27). 전원·모터 모형은 test_h63.c 에서 빌림. 원본 머리말: 정전 시험 (QA 12-26): 짧은 끊김은 이어서 운전, 긴 정전은 안전하게 멈추고 새 누름을 기다리며 E 코드로 잠기지 않음. 전원 모형은 가정 (전장)
+ // 버스 660 uF 380 V, 운전 700 W, 200 V 아래에서 모터 정지, 그 뒤 4 W 로 60 V 까지 약 3 s 버팀
++#include "app_view.h"
+ #include "rl78_app.h"
+ #include "ntc_plant.h"
+ #include "ntc_conv.h"
+@@ -11,7 +12,7 @@
+ #include "rx_model.h"   // 모터 모형과 RX26T 의 실제 판단 코드 (QA R45)
+ static float inv(float T, int d) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if ((d ? ntc_dis_c(m) : ntc_c(m)) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
+ static int n, bad; static void ck(const char* s, uint32_t d, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (끊김 %u ms)\n", s, d); } }
+-static int onemag, shc, sch, fit = 1, stuck, stl, svx, s57, lowstop, histop; static float tamb = 23; static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static int rxfirst, loose, moved, resets; static int phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
++static int stopd, onemag, shc, sch, fit = 1, stuck, stl, svx, s57, lowstop, histop; static float tamb = 23; static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static int rxfirst, loose, moved, resets; static int phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
+ static void comp(int alive, int mains) { int r = 0; if (!alive) rx_reset(); else r = rx_50ms(o.hp.comp ? o.hp.comp_hz : 0, mains ? 230.f : 0.f, vc, sqrtf(2 * E / 660e-6f), 1);
+   if (r && !phys) { if (t_off && t - t_off < 180000u) early++; t_run = t; } if (!r && phys) { t_off = t ? t : 1; stops++; } phys = r; }
+ static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
+@@ -20,7 +21,7 @@
+   int mot = vf > 10 && E > Em && !(rxfirst && noff > 500); in.door_a = in.door_b = (uint8_t)door; in.start_btn = (uint8_t)btn; in.hp_switch_ok = 1; in.filter_in = 255;
+   in.cmp_fire = o.safe.tst_fire; tfire = in.cmp_fire ? tfire + 50 : 0; if (!door || o.safe.latch_clr || tfire >= 1200) q = 0; else if (btn && !pb) q = 1; pb = (uint8_t)btn; in.latch_q = q;
+   int sup = !(loose && noff > 200); uint8_t e1 = sup && door && q && !in.cmp_fire, e2 = e1 && !o.safe.tst_hps; vf = e1 ? 15 : vf * .43f; vc = e2 ? 15 : vc * .43f;
+-  float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p) && !(onemag && ((long)floorf(th) & 1))) { in.hall_new = 1; in.hall_ms = t; }
++  float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (!stopd && floorf(th) != floorf(p) && !(onemag && ((long)floorf(th) & 1))) { in.hall_new = 1; in.hall_ms = t; }
+   fan += ((mot ? 28.f * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? 28.f * o.hp.fan_pct : 0, fan, mains ? 230.f : 0.f, vf, vc, 55) && !(rxfirst && noff > 500)) in.frame = f;
+   in.moist_pct = 60; if (sch) { in.arm_remote_btn = in.arm_sched_btn = 1; in.delay_min = 30; in.delay_local = 1; } in.st_level = (uint8_t)stl; in.svc_aux = (uint8_t)svx; in.svc_h57_clr = (uint8_t)s57; in.svc_hall_clr = (uint8_t)shc; in.aux_fit = fit; { static float ph; ph += (o.hp.aux_fan == 2 ? 2400 * !histop : o.hp.aux_fan && !lowstop ? 1300 : 0) * AUX_PPR / 60.f * .05f * !stuck; in.aux_pulses = (uint16_t)ph; ph -= in.aux_pulses; } in.r_drum_in = inv(o.hp.comp ? 58 : 30, 0); in.r_fire = inv(tdo, 0); in.r_drum_out = pl_seat(NS_OUT, tdo); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? 70 : 40, 1); in.r_amb = inv(tamb, 0);
+   app_step(&a, &in, &o); if (trip) mf = M_V15; trip = 0; comp(!(rxfirst && noff > 500), mains); moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
+@@ -112,7 +113,16 @@
+     begin(); hp_log.hall_bad = 1; hp_log.hall_n = 3; START; go(1000000, 1, 1, 0); FIN(ERR_NONE, ERRD_NONE); ck("  정상 창 30분이 안 되면 안 지워짐", a.m.d.good, hp_log.hall_bad);
+     begin(); hp_log.hall_bad = hp_log.hall_todo = 1; hp_log.hall_n = 3; START; go(2200000, 1, 1, 0); { const int g = a.m.d.good; FIN(ERR_NONE, ERRD_NONE); ck("  정상 창 30분 넘게 돌고 끝나면 지워짐, 횟수는 남음", (uint32_t)g, g >= 90 && !hp_log.hall_bad && hp_log.hall_n == 3); ck("    저절로 지워지면 점검 안내는 남음", 0, o.hall_todo); }
+     begin(); hp_log.hall_bad = hp_log.hall_todo = 1; stl = 1; go(500, 1, 1, 0); shc = 1; go(100, 1, 1, 0); shc = 0; stl = 0; ck("  기사가 지우면 둘 다 지워짐", 0, !hp_log.hall_bad && !hp_log.hall_todo); shc = 1; hp_log.hall_bad = 1; go(100, 1, 1, 0); shc = 0; ck("  서비스 단계가 아니면 안 지워짐", 0, hp_log.hall_bad);
+-    begin(); onemag = 1; START; FIN(ERR_TIMEOUT, ERRD_NONE); { int all = 1; for (int i = 0; i < 400; i++) { go(50, 1, 1, 0); all &= app_code(&o) == C_DRUM_HALL && !o.left.show; } ck("  덜 마른 끝 (H07): E47 만 이어서", 0, all); } go(500, 1, 0, 0); go(3000, 1, 1, 0); ck("  문을 열면 사라지고 H07 도 안 보임", (uint32_t)app_code(&o), app_code(&o) != C_DRUM_HALL && app_code(&o) != C_TIMEOUT); onemag = 0; }
++    begin(); onemag = 1; START; FIN(ERR_TIMEOUT, ERRD_NONE); { int all = 1; for (int i = 0; i < 400; i++) { go(50, 1, 1, 0); all &= app_code(&o) == C_DRUM_HALL && !o.left.show; } ck("  덜 마른 끝 (H07): E47 만 이어서", 0, all); } go(500, 1, 0, 0); go(3000, 1, 1, 0); ck("  문을 열면 사라지고 H07 도 안 보임", (uint32_t)app_code(&o), app_code(&o) != C_DRUM_HALL && app_code(&o) != C_TIMEOUT); 
++    for (int v = 0; v < 3; v++) { begin(); START; if (v < 2) { a.m.c.error = ERR_TIMEOUT; FIN(ERR_TIMEOUT, v ? ERRD_SOFT_HP_END : C_SHORT_CYCLE); } else { tamb = 38; go(3700000, 1, 0, 0); begin(); START; ck("  더운 방: 운전 중 안내는 그대로", o.hp.warn_hot, o.hp.warn_hot == 5); FIN(ERR_TIMEOUT, ERRD_NONE); }
++      int all = 1; for (int i = 0; i < 400; i++) { go(50, 1, 1, 0); all &= app_code(&o) == C_DRUM_HALL && !o.left.show && !o.hot_end && !o.hp.warn_hot; } ck("  덜 마른 끝 (H67, 부드러운 끝, 더운 방): E47 만", (uint32_t)v, all); go(500, 1, 0, 0); go(3000, 1, 1, 0); { const int k = app_code(&o); ck("    문을 열면 사라지고 까닭도 안 남음", (uint32_t)k, k != C_DRUM_HALL && k != C_TIMEOUT && k != C_SHORT_CYCLE && !o.hot_end); } tamb = 25; }
++    begin(); START; FIN(ERR_TIMEOUT, ERRD_NONE); go(2000, 1, 1, 0); hp_refc_fail(&a.m.c); go(2000, 1, 1, 0); ck("  E47 을 보이는 동안 E31 이 나면 E31", (uint32_t)app_code(&o), app_code(&o) == C_REFC);
++    { begin(); START; go(60000, 1, 1, 0); const int nt = hp_log.hall_bad; stopd = 1; int f = 0; for (int i = 0; i < 1200 && !f; i++) { go(50, 1, 1, 0); f = o.hp.err_detail == ERRD_BELT; } ck("  E47 이 기록된 뒤 벨트가 끊어지면 E22 를 보임", (uint32_t)app_code(&o), nt && f && app_code(&o) == C_BELT && hp_log.hall_bad); stopd = 0; onemag = 0; stl = 1; shc = 1; go(200, 1, 1, 0); shc = 0; stl = 0; go(200, 1, 1, 0); ck("    기사가 E47 을 지워도 E22 는 새 시작까지 남음", 0, !hp_log.hall_bad && !hp_log.hall_todo); app_new_program(&a, PRG_COTTON); START; ck("    벨트를 바꾸고 시작하면 둘 다 없음", (uint32_t)app_code(&o), o.hp.drum_dir && o.hp.error == ERR_NONE && !o.hall_bad); }
++    // 초안 14 (법률 64-3): 앱 값은 15분 동안 안 바뀜, 점검 안내 칸
++    for (int v = 0; v < 2; v++) { onemag = !v; begin(); hp_aux_min(1); if (v) { hp_log.aux_bad = 1; go(1000, 1, 1, 0); } else { START; } FIN(ERR_NONE, ERRD_NONE); go(200, 1, 1, 0); AppViewA p, q; memset(&p, 0, sizeof p); app_view_a(&a, &o, 1, t, &p); int ch = 0, lcd = 0, k0 = app_code(&o); for (int i = 0; i < 17000; i++) { go(50, 1, 1, 0); app_view_a(&a, &o, 1, t, &q); ch += !!memcmp(&p, &q, sizeof p); p = q; lcd += app_code(&o) != k0; k0 = app_code(&o); }
++      ck(v ? "  E27 끝: 화면은 번갈아도 앱 값은 그대로 27" : "  E47 끝: 화면은 번갈아도 앱 값은 그대로 47", (uint32_t)ch, ch == 0 && lcd > 200 && q.code == (v ? C_AUX_FAN : C_DRUM_HALL) && q.state == AV_DONE && q.todo == !v);
++      AppViewB b; app_view_b(&a, &o, &b); ck("    누를 때 묶음: E47 안내·횟수·지금 번호", (uint32_t)b.e47_n, b.e47 == !v && b.e47_n == !v && b.code == q.code); if (!v) { hp_log.hall_bad = 0; app_view_b(&a, &o, &b); ck("    저절로 지워져도 안내는 남음", 0, b.e47); } hp_log.aux_bad = 0; hp_aux_min(0); }
++    onemag = 0; }
+   begin(); fit = 0; stuck = 1; START; ck("신호 선 없는 판은 판정 안 함", 0, !o.aux_fault); fit = 1; stuck = 0;
+ #endif
+   hp_aux_min(0); printf("E31·E27 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }

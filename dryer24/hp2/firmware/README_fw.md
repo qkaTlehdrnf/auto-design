@@ -48,3 +48,24 @@ CAD 같은 때: 실내 NTC 를 z62 -> z78 (주머니 ntc_amb_pocket), 배수 이
 
 ## 12-27 17:4x UTC: 전장 fw_patch31 얹음 (본판 firmware_1525 위, patch 거부 0)
 43 °C 제어 규칙 (10분 뒤 64 °C 잠금, 62 °C 상한, 느린 기동), 둘째 넘침 센서 (젖으면 1초 뒤 E21; CAD overflow_probe), 더 마름 식, 물통 가득 뒤 이어 돌기, 시작 시간표. test_all: 전체 82, 불합격 0. QA zip: hp10/firmware_1745.zip
+
+## 12-28 15:4x UTC: 전장 fw_patch32 얹음 (본판 firmware_1745 위, patch 거부 0)
+내용은 electronics/fw_patch32/README.md (31판의 뜨거운 방 규칙·남은 시간·더 마름은 그대로). test_all.sh: 전체 85, 불합격 0. 계산·모의 시험이며 실물 측정은 없음. QA용 묶음 hp10/firmware_1545.zip (옛 1745·32 묶음은 지움).
+
+## 12-28 16:2x UTC: 전장 fw_patch33 얹음 (본판 firmware_1545 위, patch 거부 0)
+물통 쪽만 (감지 문턱 60 %, H68·H69, 배수 호스 맞춤). test_all.sh: 전체 87, 불합격 0. 알려진 문제 (전장): 35 °C 방 섬세 2 kg 이 43분에 38 % 젖은 채 H67 로 끝남, 34판에서 고침. 묶음에서 hp_ctrl.c.orig·__pycache__ 뺌 (인증 요청). QA용 hp10/firmware_1620.zip.
+
+## 12-28 18:3x UTC fw_patch34 합침 (기준 firmware_1620 = 33판)
+- `patch --binary -p1 < electronics/fw_patch34/sw.diff` 한 번, 거절 0. 방 30.5 °C 넘으면 시작 때 한 번 보조 팬 고속 (모든 코스), 데우기 잠금 61.5 °C 4초, 섬세 시작값 1:30, 출고 지역 저장 (REGION 0~3, ERR 8), r38 냉매량, r39 보조 팬 분, hp_diag.c (서비스 메뉴와는 아직 안 이어짐).
+- 글 표: 전장 묶음의 ext/service 는 약 1시간 전 판이라 service/codes 의 최신 codes.csv, fr_ca.csv, manual_text.csv 로 바꿈 (17:24~17:47 판).
+- test_all.sh 전체 90, 불합격 0 (글 표 바꾼 뒤 다시 돌림). QA 묶음 hp10/firmware_1835.zip (.orig·__pycache__ 없음).
+- 35판은 잘못 셋 (E31 뒤 서비스 메뉴, 모듈 교체 뒤 시작 막음, E31 3분 쉼 기록) 때문에 따로 내지 않음. 34 -> 35 -> 36 -> 37 차례로 patch, 거절 0.
+- 들어간 것: 냉매 점검 서비스 메뉴 (svc_menu.c, r38~r40), 호주 지역 4, SERIAL?, TEMP?, E31 푸는 길, E56, E26 (방열팬을 RL78 이 돌림, 멈추면 E26), r41·r42, 섬세 40 Hz 상한 (방 30 °C 초과), H66 시작 때 값으로. 부르는 쪽: svm_init 둘째 값이 NvIo 주소.
+- 글 표는 37판 묶음 것 = service/codes 최신과 같음 (36판 시험 때 서비스 display.csv 의 E26 줄 "남은 시간과 번갈아" 가 "E 번호 항상 보임" 규칙에 걸렸음; 37판에서 정리됨).
+- test_all.sh 전체 93, 불합격 0. QA 묶음 hp10/firmware_2045.zip.
+- 아직: 냉매 점검 하드웨어 코드 (관 온도 센서 둘, 화면), 송풍기·드럼까지 함께 끊는 줄.
+
+## 01-01 01:0x UTC 전장 40판 합침 (hp10/firmware_40.zip, 00:38 UTC 전체 묶음; 38·39판은 따로 안 합침)
+- 전장 묶음을 그대로 쓰고 글 표 넷 (app_fr_ca, codes, fr_ca, manual_text) 만 service/codes 최신으로 바꿈. test_all.sh 전체 94, 불합격 0 (저장 층 시험이 약 10분 걸림).
+- 인증 163절: 시제품용으로 받음 (7분·15분 쉼 포함). 저압 스위치·E58 은 41판.
+- QA 묶음 hp10/firmware_0105.zip (.orig·__pycache__ 없음).

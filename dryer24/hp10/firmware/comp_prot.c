@@ -28,3 +28,6 @@ int cur_unpack(const uint8_t f[CUR_LEN], CurStat* s) {
   s->seq = f[1]; for (int i = 0; i < 3; i++) { s->a[i] = (float)(uint16_t)(f[2 + 2 * i] | f[3 + 2 * i] << 8) * 0.01f; s->imb[i] = f[8 + i]; } s->heat = f[11]; return 1;
 }
 uint8_t cp_heat_pct(const CompProt* p) { return pct(p->heat); }
+uint8_t ipm_hot_1ms(IpmHot* h, float c) {
+  if (c >= IPM_HOT_C) { if (h->n < IPM_HOT_MS) h->n++; if (h->n >= IPM_HOT_MS) h->hot = 1; } else { h->n = 0; if (c < IPM_COOL_C) h->hot = 0; }   // NaN: 켜진 것은 그대로
+  return h->hot; }

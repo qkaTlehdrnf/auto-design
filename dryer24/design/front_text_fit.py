@@ -21,7 +21,7 @@ def hit(a, b, c, e, cx, cz, r): return math.hypot(cx-min(max(cx, a), b), cz-min(
 def parts(q, cap, ref):
     """[(글자, 크기, 기준 글자, 굵기, 왼쪽에서의 거리)]. E50 E31 은 굵게 6.4, 한글은 세미볼드(영문 미디엄과 같은 굵기로 보임)"""
     o, x = [], 0
-    if q[:3] == 'E50': k = 8 if q[7:8] == ':' else 7; o.append((q[:k], 6.4, 'H', 'b', 0)); x = font(6.4, 'H', 'b').getlength(q[:k])/K + 2.6; q = q[k:].strip()
+    if q[:3] == 'E50': k = 9 if q[7:9] == ' :' else 8 if q[7:8] == ':' else 7; o.append((q[:k], 6.4, 'H', 'b', 0)); x = font(6.4, 'H', 'b').getlength(q[:k])/K + 2.6; q = q[k:].strip()
     if q: w = 's' if ref == '한' else 'm'; o.append((q, cap, ref, w, x)); x += font(cap, ref, w).getlength(q)/K
     return o, x
 def put(d, n, x, z, q, cap, col, ref='H', band=True):
@@ -33,13 +33,14 @@ def put(d, n, x, z, q, cap, col, ref='H', band=True):
     if not ok: BAD.append((n, q))
     print(n, repr(q), f'x {x:.0f}~{x+w:.1f} z {lo:.1f}~{hi:.1f}', f'버튼과 {b:.1f}' if band else '', '' if ok else '*** 넘침'); return x+w
 ZB = {5: (840, 828.1, 816.2, 804.3, 792.4), 6: (840, 829.2, 818.4, 807.6, 796.8, 786)}      # 줄 수마다 같은 간격 11.9 / 10.8
-EN = lambda no: ['E50 E31: Do not open the door.', "No flames. Don't touch", 'plugs or switches.', 'Get out.', f'Call service (fire: {no}).']
-BAND = {'한국': (['E50 E31 문을 열지 마세요', '불꽃 금지', '플러그와 스위치를', '만지지 마세요', '밖으로 나가', '서비스에 연락 (화재 119)'], 7, '한'),
-        '미국': (EN(911), 6.4, 'H'), '영국 999 (호주 000)': (EN(999), 6.4, 'H'),
-        '독일·오스트리아 (검수 전)': (['E50 E31: Tür nicht öffnen.', 'Keine Flammen.', 'Stecker, Schalter', 'nicht berühren.', 'Raum verlassen.', 'Service anrufen (Feuer: 112).'], 6.4, 'H')}
-CA = (["E50 E31: N'ouvrez pas la porte.", 'Pas de flamme. Ne touchez ni fiche', 'ni interrupteur.', 'Sortez. Appelez le service (feu : 911).'],
-      ['E50 E31: Do not open the door.', "No flames. Don't touch", 'plugs or switches.', 'Get out. Call service (fire: 911).'])
-ZC = (296, 285.6, 275.2, 264.8)
+# 01-01 인증 141-1: E50·E31 모두 집 밖, 신호나 무응답이면 신고. 뜻은 141-1, 줄 나눔은 여기. 전원 버튼 옆 (줄 2~4) 은 폭 80 mm 안
+EN = lambda no: ['E50 E31: Do not open the door.', "No flames. Don't touch", 'plugs or switches.', 'Leave home.', 'Call service.', f'Smoke, hiss, no answer: {no}.']
+BAND = {'한국': (['E50 E31 문을 열지 마세요', '불꽃 금지', '플러그와 스위치를', '만지지 마세요', '집 밖에서 서비스에 연락', '연기·쉭 소리·안 받으면 119'], 7, '한'),
+        '미국': (EN(911), 6.4, 'H'), '영국 999 (호주 000)': (EN(999), 6.2, 'H'),
+        '독일·오스트리아 (검수 전)': (['E50 E31: Tür nicht öffnen.', 'Keine Flammen. Stecker,', 'Schalter nicht berühren.', 'Ins Freie gehen.', 'Service anrufen.', 'Rauch, Zischen, keine Antwort: 112.'], 5.2, 'H')}
+CA = (["E50 E31 : N'ouvrez pas la porte.", 'Pas de flamme. Ne touchez ni fiche', 'ni interrupteur.', 'Quittez le logement. Appelez le service.', 'Fumée, sifflement ou', 'pas de réponse : 911.'],
+      ['E50 E31: Do not open the door.', "No flames. Don't touch", 'plugs or switches.', 'Leave home. Call service.', 'Smoke, hiss or', 'no answer: call 911.'])
+ZC = (316.8, 306.4, 296, 285.6, 275.2, 264.8)
 if __name__ == '__main__':
     ims = []
     for n, (R, cap, ref) in BAND.items():
@@ -52,3 +53,9 @@ if __name__ == '__main__':
     c = Image.new('RGB', (1200, len(ims)*340), 'white'); g = ImageDraw.Draw(c)
     for i, (n, a, top) in enumerate(ims): c.paste(a.crop((0, (Z0-top)*K, W*K, (Z0-top+150)*K)).resize((1200, 300), Image.LANCZOS), (0, i*340+36)); g.text((8, i*340+4), n, font=ImageFont.truetype(FP, 24), fill='black')
     c.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img_d2/front_text_fit.png') if os.path.isdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img_d2')) else 'lab4.png'); print('넘침', BAD or '없음')
+    import csv      # 서비스가 door_label.csv 로 옮길 줄 (번호 한 벌씩)
+    rows=[('판','줄','문구','글자 수','폭 mm','이 줄의 폭 한도 mm')]; LIM=(130,115,84,84,84,120)
+    for n,L,cap,ref in [('한국',)+BAND['한국'],('미국',)+BAND['미국'],('영국',)+BAND['영국 999 (호주 000)'],('호주',EN('000'),6.2,'H'),('독일·오스트리아 (검수 전)',)+BAND['독일·오스트리아 (검수 전)'],('캐나다 왼쪽 프랑스어 (검수 전)',CA[0],6.4,'H'),('캐나다 오른쪽 영어',CA[1],6.4,'H')]:
+        for i,q in enumerate(L): rows.append((n,i,q,len(q),round(parts(q,cap,ref)[1],1),165 if '캐나다' in n else LIM[i]))
+    csv.writer(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'front_text_lines.csv'),'w',encoding='utf-8-sig',newline='')).writerows(rows)
+    print('한도 넘음',[r for r in rows[1:] if r[4]>r[5]])

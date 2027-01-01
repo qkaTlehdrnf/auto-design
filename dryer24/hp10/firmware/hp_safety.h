@@ -36,6 +36,7 @@ enum { WW_HOT = 1, WW_OPEN, WW_SHORT };                                         
    // EEPROM. fail_n[이유], 화면 코드 E44, 화재 시험(SF_FIRE_*) 은 E45, 운전 중 SF_LOST·SF_COMM 은 E46 (화재 의심이면 E50), SF_NTC 는 E12. 단계: 1 문 열림 = SF_OPEN_ON, 2 누르기 전 = SF_LATCH_STUCK·SF_CLOSED_ON, 3 누른 직후 = 나머지
 extern SafeLog safe_log;
 void safe_init(void);
+void safe_cancel(void);   // 서비스 점검을 거둠 (35판): 자체 점검 중에 붙들고 있던 누름을 버리고 래치를 지움. 안 부르면 그 누름이 뒤늦게 보통 건조를 시작함. 다시 돌리려면 문을 한 번 열어야 함
 void safe_service_unlock(void);   // 서비스 모드에서만. 잠금: 최근 20번 점검 중 실패 3번 또는 연속 2번 (QA 12-26 잠정). lock 에는 화면 코드(44·45)가 남음
 // in 을 고쳐 hp_step 에 넘길 것: 점검이 끝날 때까지 시작 누름을 잡아 두고, 화재 NTC 가 더 뜨거우면 그 값을 드럼 출구로 씀
 void safe_step(HpCtrl* c, HpIn* in, const SafeIn* s, SafeOut* o);

@@ -8,7 +8,7 @@ def run(cut=60, us=1499, e=2, k=1.0, hq=650000, war=0, fee=0, acc=0, extra=0, ma
     n, y, T = c.run(cut - extra, us=us, e=e, k=k, hq=hq, make=make, detail=1); g = 0
     for m, w in dict(US=7.2, CA=5, KR=11.9).items():
         P, q, _ = T[m]; net = P * b.s.FX[b.s.M[m]['cur']] / (1 + b.s.M[m]['vat'])
-        g += q * (war * w + fee * .07 * net + acc * (m != 'KR') + dict(US=4.8, CA=0, KR=0.0)[m])   # 12-27 구매: KR −3.1 (26.8→29.9 보정) 은 volume_scn.WARRANTY KR 이 10 kg 값 29.6 으로 바뀌어 겹침 → 0
+        g += q * (war * w + fee * .07 * net + acc * (m != 'KR') + dict(US=0.0, CA=0, KR=0.0)[m])   # 01-01: 미국 보증비를 마케팅 최신 손익과 같은 42 $ 로 통일 (4.8 보정 뺌); 12-27 구매: KR −3.1 (26.8→29.9 보정) 은 volume_scn.WARRANTY KR 이 10 kg 값 29.6 으로 바뀌어 겹침 → 0
     g -= war * 1.25 * n
     return n, c.run(cut - extra, us=us, e=e, k=k, hq=hq, make=make) + g / 1e4
 def rng(**k):

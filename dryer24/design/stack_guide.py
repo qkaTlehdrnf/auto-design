@@ -2,7 +2,8 @@
 import os,math
 from PIL import Image, ImageDraw, ImageFont
 D=os.path.dirname(os.path.abspath(__file__)); FONT='KR.otf' if os.path.exists('KR.otf') else os.path.expanduser('~/work/KR.otf')
-S=3; W,H=1650,1010; im=Image.new('RGB',(W*S,H*S),'#FFFFFF'); d=ImageDraw.Draw(im)
+LIM=95      # 세탁기 허용 무게 kg (인증 112절). 제품 무게가 정해지면 이 숫자만 고침
+S=3; W,H=1650,1180; im=Image.new('RGB',(W*S,H*S),'#FFFFFF'); d=ImageDraw.Draw(im)
 K,G,O,B='#1D1E20','#C9C5BE','#E8742A','#4C8FBF'
 T=lambda x,y,t,n=26,c=K,a='lm': d.text((x*S,y*S),t,font=ImageFont.truetype(FONT,n*S),fill=c,anchor=a)
 def L(p,c=K,w=4,cl=False):
@@ -46,8 +47,13 @@ c,s=math.cos(math.radians(35)),math.sin(math.radians(35)); rot=lambda u,v:(sx+62
 L([rot(*q) for q in((0,0),(180,0),(180,80),(0,80))],K,4,True); a=rot(180,8); L(bez(a,(a[0]+38,a[1]+2),(a[0]+48,a[1]+20),(a[0]+48,sy+196)),B,10); cx,cy=rot(52,40); L([rot(45,24),rot(45,56)],O,16)
 T(x0+10,752,'무겁습니다. 물통이 눈높이보다 높으면 튼튼한',19); T(x0+10,780,'발판에 서서 꺼내세요. 세탁기나 열린 문을',19); T(x0+10,808,'딛지 마세요.',19)
 for q in(540,1090): L([(q,50),(q,820)],G,2)
-R(50,850,1600,985,8,K,3,'#FFF6DD'); d.polygon([(105*S,872*S),(68*S,936*S),(142*S,936*S)],outline=K,fill='#F6C945',width=4*S); T(105,914,'!',38,K,'mm')
-T(170,880,'설치, 이동, 내리기는 서비스 기사만 합니다. 고정 키트와 벽 끈을 풀지 마세요. 확인된 세탁기 위에만 쌓습니다.',22)
-T(170,917,'E31이 나오면 두 기기 모두 만지지 말고 설명서를 따르세요.',22)
-R(172,942,196,970,2,K,3); L([(184,944),(184,968)],K,2); T(208,956,'설치 전에 설명서를 읽으세요.',22)
+R(50,850,1600,1155,8,K,3,'#FFF6DD'); d.polygon([(105*S,872*S),(68*S,936*S),(142*S,936*S)],outline=K,fill='#F6C945',width=4*S); T(105,914,'!',38,K,'mm')
+T(170,882,'쌓기 전에 모두 맞는지 확인합니다. 하나라도 확인되지 않으면 쌓지 않습니다.',24,'#B3261E')
+for n,(a,b) in enumerate((('세탁기','앞에서 빨래를 넣는 세탁기'),('제조사','다른 회사 건조기를 쌓아도 된다고 설명서에 적혀 있음'),('허용 무게',f'{LIM} kg 이상'),('크기','폭 595~600 mm, 깊이 550 mm 이상'),('윗판','평평하고 단단함'),('바닥','수평'))):
+    x,y=170+(n%2)*560,928+(n//2)*40; R(x,y-11,x+22,y+11,3,K,3); T(x+36,y,a,21,'#5A5A5A'); T(x+130,y,b,21)
+L([(170,1040),(1570,1040)],G,2)
+T(170,1064,'설치, 이동, 내리기는 서비스 기사만 합니다. 고정 키트와 벽 끈을 풀지 마세요.',22)
+T(170,1098,'E31이 나오면 두 기기 모두 만지지 말고 집 밖으로 나와 서비스에 연락하세요.',22)
+R(172,1120,196,1146,2,K,3); L([(184,1122),(184,1144)],K,2); T(208,1133,'설치 전에 설명서를 읽으세요.',22)
+T(1580,1133,'보류 중 초안: 지금은 쌓기 키트를 팔지 않음',22,'#B3261E','rm')
 im.resize((W,H),Image.LANCZOS).save(D+'/img_d2/stack_guide.png')

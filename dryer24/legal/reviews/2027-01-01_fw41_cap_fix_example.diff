@@ -1,0 +1,15 @@
+--- 41판 초안/hp_ctrl.c	2027-01-01 02:26:22.484138604 +0000
++++ 법률 제안/hp_ctrl.c	2027-01-01 02:27:02.054495942 +0000
+@@ -888,8 +888,10 @@
+       const float hot = s_alt ? 30.0f : 35.0f;   // QA 12-26: 약 1,000 m 이상이면 더운 방 감속을 30 °C 부터 (안내 H05·H06 은 35 °C 그대로)
+       const float rm = room_c(in); s_amb_lv = rm > hot ? 2 : rm > 30.0f ? 1 : 0;   // 응축 온도로 하는 감속 (62 °C) 과 SW 정지 (66 °C) 는 이와 상관없이 바로
+       float al = s_amb_lv == 2 ? (hp_param.hz_pts[0] > 0.0f && !s_alt ? HOT_ROOM_HZ : hp_param.hz_amb35) : hp_param.hz_amb30;   // 43 °C 방 45 Hz 까지 (QA·마케팅 12-27)
+-      const int hold = AUX_HOLD && !s_cap_hit && !s_alt && s_amb_fan && c->aux == 2 && s_aux_ok && !hp_log.aux_bad;   // 64 °C 로 켜진 팬 (s_amb_fan 0) 과 고지대는 해당 없음. 62·64·66 °C, 입구, 방열판, 전압 보호와 데우기 끝 잠금은 그대로
+-      if (s_amb_lv && !hold) { if (want_hz > al) want_hz = al; if (c->hz >= al - 0.1f) s_cap_hit = 1; }
++      { static uint8_t was; static uint32_t t0; if (t0 != c->t_comp_change) { t0 = c->t_comp_change; was = 0; } if (s_aux_ok) was = 1; else if (was && c->aux == 2) s_cap_hit = 1; }
++      const int hold = AUX_HOLD && !s_cap_hit && !s_alt && s_del_cap && s_amb_fan && c->aux == 2 && s_aux_ok && !hp_log.aux_bad;   // 64 °C 로 켜진 팬 (s_amb_fan 0) 과 고지대는 해당 없음. 62·64·66 °C, 입구, 방열판, 전압 보호와 데우기 끝 잠금은 그대로
++      if (s_del_cap && !s_amb_lv) al = 45.0f;
++      if ((s_amb_lv || s_del_cap) && !hold) { if (want_hz > al) want_hz = al; if (c->hz >= al - 0.1f) s_cap_hit = 1; }
+     }
+     if (s_svc_test == 2 && want_hz > SVC_REF_HZ) want_hz = SVC_REF_HZ;
+     if (hp_param.hz_pts[0] <= 0.0f && want_hz > HZ_HI_LIM) want_hz = HZ_HI_LIM;   // 전장·성능 12-26: 온도가 낮을 때만 55 Hz 넘게 허용하던 조건을 지움 (쓰지 않는 길이고 법률 요청). 실제 850 W 한도는 RX26T 가 버스 전력으로 지킴

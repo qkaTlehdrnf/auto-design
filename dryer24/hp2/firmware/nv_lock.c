@@ -1,12 +1,12 @@
 #include "nv_lock.h"
 #include <string.h>
-static NvLock collect(const HpLog* h, const SafeLog* s) { NvLock k = {0}; k.fire_lock = h->fire_lock; k.comp_lock = h->comp_lock; k.comp_sw = h->comp_sw; k.hps_lock = h->hps_lock; k.comp_trip = h->comp_trip; k.shell_hot = h->shell_hot; k.leak = h->leak; k.safe_lock = s->lock; k.fire_latch_bad = s->fire_latch_bad; return k; }
+static NvLock collect(const HpLog* h, const SafeLog* s) { NvLock k = {0}; k.fire_lock = h->fire_lock; k.comp_lock = h->comp_lock; k.comp_sw = h->comp_sw; k.hps_lock = h->hps_lock; k.comp_trip = h->comp_trip; k.shell_hot = h->shell_hot; k.refc = h->refc; k.safe_lock = s->lock; k.fire_latch_bad = s->fire_latch_bad; return k; }
 #define N_BIT (sizeof(NvLock) - 1u)   // prov 뒤의 칸 모두
 static const uint8_t* bits(const NvLock* k) { return (const uint8_t*)k + 1; }
 static uint8_t any(const NvLock* k) { uint8_t r = 0; for (unsigned i = 0; i < N_BIT; i++) r |= bits(k)[i]; return r != 0; }
 static void merge(const NvLock* k, HpLog* h, SafeLog* s) {   // 기록에 있는 잠금은 켜기만 함
   if (k->fire_lock) h->fire_lock = k->fire_lock; if (k->comp_lock) h->comp_lock = k->comp_lock; if (k->comp_sw) h->comp_sw = k->comp_sw; if (k->hps_lock) h->hps_lock = k->hps_lock;
-  if (k->comp_trip) h->comp_trip = k->comp_trip; if (k->shell_hot) h->shell_hot = k->shell_hot; if (k->leak) h->leak = k->leak; if (k->safe_lock) s->lock = k->safe_lock; if (k->fire_latch_bad) s->fire_latch_bad = k->fire_latch_bad; }
+  if (k->comp_trip) h->comp_trip = k->comp_trip; if (k->shell_hot) h->shell_hot = k->shell_hot; if (k->refc) h->refc = k->refc; if (k->safe_lock) s->lock = k->safe_lock; if (k->fire_latch_bad) s->fire_latch_bad = k->fire_latch_bad; }
 static uint8_t hard(const NvLock* k) { NvLock x = *k; x.lost = 0; return any(&x); }   // 깨짐 표시 말고 진짜 잠금
 static uint8_t flag_blank(const NvIo* io) { uint8_t b[32]; for (uint16_t i = 0; i < NV_BLOCK; i += sizeof b) { io->read((uint16_t)(NV_FLAG_OFF + i), b, sizeof b); for (unsigned j = 0; j < sizeof b; j++) if (b[j] != 0xFF) return 0; } return 1; }
 // 가열 허용은 RAM 에 값과 뒤집은 값으로 (인증 12-27, 클래스 B): 한 비트만 뒤집혀도 금지

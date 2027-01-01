@@ -6,7 +6,7 @@
 #include "hp_ctrl.h"
 #define SVC_MAX 16u
 #define SVC_LIST (SVC_MAX + 4u)
-typedef struct { uint8_t e31 /* HpLog.leak 그대로: 1~3 이면 E31 뒤에 c01~c03 */, e35, e37, e39, e49, e44, e45, e50, preheat_ban, cal_differ, cal_none, blower_check, discharge_warn, coil_check, e52, e53; uint8_t stop_ok, stop_why; } SvcIn;   // 지금 켜진 것만. 지난 기록은 넣지 않음
+typedef struct { uint8_t e31 /* HpLog.refc 그대로: 1~3 이면 E31 뒤에 c01~c03 */, e35, e37, e39, e49, e44, e45, e50, preheat_ban, cal_differ, cal_none, blower_check, discharge_warn, coil_check, e52, e53; uint8_t stop_ok, stop_why; } SvcIn;   // 지금 켜진 것만. 지난 기록은 넣지 않음
 typedef struct { uint8_t list[SVC_LIST], n, all, pos, btn_prev, open; } SvcView;
 void    svc_view_step(SvcView* v, const SvcIn* in, uint8_t service_mode, uint8_t next_btn);   // 50 ms 마다. service_mode 0 이면 닫힘
 void    svc_view_text(const SvcView* v, char out[4]);     // "n03", "E70", 닫혀 있으면 "". E52·E37·E39·E49 바로 뒤에 마지막 멈춤의 까닭 "c07" (service/codes/stop_reasons.csv, c00 = 기록을 못 받음), 있을 때만 "o1" 그때 과전류, "u1" 그때 입력 낮음

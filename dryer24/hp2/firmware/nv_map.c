@@ -10,7 +10,8 @@ const NvPlace NV_PLACE[NV_N] = {
   /* NV_FACTORY */ {0x1200,  256,  240},   // 공장 시험 값, 시리얼 키 바꾼 기록, 푼 횟수
   /* NV_KEYS    */ {0x1600,  256,   32},   // 시리얼 명령 열쇠 둘 (허가, 공장 쓰기)
   /* NV_SHIP    */ {0x1800,  256,   16},   // 출하 완료 표시: "안 잠김" 을 한 번이라도 쓴 기판 (QA·인증 12-27). 잠금 기록과 다른 블록
-};                                         // 0x1400 잠금 표시 블록, 0x1A00~0x1BFF 되풀이 횟수 (app_nv.c), 0x1500 과 0x1C00~0x1FFF 예비
+  /* NV_TANK    */ {0x1E00,  256,   32},   // 물통 홀 둘의 0 점과 가득 문턱 (공장, tank_sense.c)
+};                                         // 0x1400 잠금 표시 블록, 0x1A00~0x1BFF 되풀이 횟수 (app_nv.c), 0x1C00~0x1DFF 물통 펌프 횟수와 배수 호스 (tank_sense.c), 0x1500 예비
 #define MAGIC 0x4E56u
 typedef struct { uint16_t magic; uint8_t id, ver; uint16_t len, rsv; uint32_t seq, crc; } Head;   // 16 B
 static uint32_t crc32(uint32_t c, const uint8_t* p, uint16_t n) { while (n--) { c ^= *p++; for (int k = 0; k < 8; k++) c = (c >> 1) ^ (0xEDB88320u & (0u - (c & 1u))); } return c; }
@@ -37,6 +38,7 @@ uint8_t nv_load(const NvIo* io, uint8_t id, uint8_t ver, void* p, uint16_t n) {
   io->read(NV_PLACE[id].off + k * NV_PLACE[id].slot + NV_HEAD, p, h[k].len);
   return NV_OK;
 }
+uint16_t nv_len(const NvIo* io, uint8_t id, uint8_t* ver) { Head h[2]; int s[2], k = id < NV_N ? newest(io, id, h, s) : -1; if (k < 0) return 0; *ver = h[k].ver; return h[k].len; }
 static uint8_t all_ff(const NvIo* io, uint16_t a, uint16_t n) { uint8_t b[32]; for (uint16_t i = 0; i < n; i += sizeof b) { io->read(a + i, b, sizeof b); for (unsigned j = 0; j < sizeof b; j++) if (b[j] != 0xFF) return 0; } return 1; }
 uint8_t nv_slot(const NvIo* io, uint8_t id, uint8_t ver, uint8_t k, void* p, uint16_t n) {
   Head h; memset(p, 0, n); if (id >= NV_N || k > 1) return NV_LOST;

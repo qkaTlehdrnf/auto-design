@@ -1,0 +1,12 @@
+exec(open('/root/mfg/check/d2_1228/lock.py').read().split("print('물통")[0])
+B2=lambda x0,x1,y0,y1,z0,z1:cq.Solid.makeBox(x1-x0,y1-y0,z1-z0,V(x0,y0,z0))
+print([ (n,bb(L(n))) for n in BD if 'hinge_tap' in n or 'top_corner' in n or 'side_clip' in n])
+H=L('hinge_tap_1'); S=L('side_panel_R'); mv=lambda s,dy,dz:s.translate(V(0,dy,dz))
+q=lambda a,b:round(a.intersect(b).Volume(),2)
+print('올린 뒤 앞으로 당김 (겹침 mm3)'); 
+for dz in(8,8.5,9,9.5,10,10.5,11,11.5,12): print(dz,q(mv(H,0,dz),S),max(q(mv(H,-dy,dz),S) for dy in(1,2,3)))
+top=H.intersect(B2(584,593,3,9,600,640)); print('바깥 포크 위 끝',[bb(s) for s in top.Solids()])
+fl=S.intersect(B2(583,600,3,6,625,660)); print('옆판 턱 위쪽',[bb(s) for s in fl.Solids()])
+for x0,x1,m in((585.5,592,'오른쪽'),(8,14.5,'왼쪽')): print(m,'멈춤 턱 자리',hit(B2(x0,x1,3.9,9,634,646),()))
+print('폼',hit(L('top_corner_foam_L'),()) if 'top_corner_foam_L' in BD else '')
+sl=L('side_panel_L').intersect(B2(-1,20,620,648,843,850)); print('왼 옆판 위 턱',[bb(s) for s in sl.Solids()])

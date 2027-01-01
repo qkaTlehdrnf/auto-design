@@ -1,0 +1,224 @@
+diff -uN n41_d8/drum_hall.c n41/drum_hall.c
+--- n41_d8/drum_hall.c	2027-01-01 11:10:30.245117137 +0000
++++ n41/drum_hall.c	2027-01-01 11:10:50.999995995 +0000
+@@ -3,7 +3,11 @@
+ uint8_t drum_hall_step(DrumHall *d, uint32_t t, uint8_t run_dir, float rpm_cmd, uint8_t new_edge, uint32_t edge_ms, uint8_t motor_ok) {
+   if (d->fault) return d->fault;
+   if (!run_dir) { d->on = 0; return 0; }
+-  if (!d->on || d->dir != run_dir) { d->on = 1; d->dir = run_dir; d->t_on = t; d->t_last = t; d->t_win = t; d->edges = 0; d->seen = 0; d->raw = 0; return 0; }   // 새로 돌기 시작: 3 s 를 여기서부터
++  if (!d->on || d->dir != run_dir) { d->on = 1; d->dir = run_dir; d->t_on = t; d->t_last = t; d->t_win = t; d->edges = 0; d->seen = 0; d->raw = 0; d->t_spin = t; return 0; }   // 새로 돌기 시작: 3 s 를 여기서부터
++  if (motor_ok != 1 || new_edge || t - d->t_on < DS_STALE_MS) d->t_spin = t;   // 통신이 없어 모르면 (255) 세지 않음
++  uint32_t lim = DH_NO_TURN_MS, gap3 = rpm_cmd > 1.0f ? (uint32_t)(210000.0f / (rpm_cmd * (float)DH_MAGNETS)) : 0u;
++  if (gap3 > lim) lim = gap3;
++  if (t - d->t_spin >= (lim > DH_SPIN_MS ? lim : DH_SPIN_MS)) return d->fault = 22;
+   // 앞 방향에서 남은 신호 (시작 전 시각) 는 버림
+   if (new_edge && (int32_t)(edge_ms - d->t_on) >= 0 && (int32_t)(t - edge_ms) >= 0) {
+ #if DH_GAP_CHECK
+@@ -17,8 +21,6 @@
+     d->t_raw = edge_ms; d->raw = 1;
+   }
+   if (t - d->t_on < DH_SETTLE_MS) { d->t_win = t; d->edges = 0; return 0; }
+-  uint32_t lim = DH_NO_TURN_MS, gap3 = rpm_cmd > 1.0f ? (uint32_t)(210000.0f / (rpm_cmd * (float)DH_MAGNETS)) : 0u;
+-  if (gap3 > lim) lim = gap3;
+   uint32_t from = d->seen && (int32_t)(d->t_last - (d->t_on + DH_SETTLE_MS)) > 0 ? d->t_last : d->t_on + DH_SETTLE_MS;
+   uint8_t bad = (t - from) > lim;
+ #if DH_SLIP_CHECK
+diff -uN n41_d8/drum_hall.h n41/drum_hall.h
+--- n41_d8/drum_hall.h	2027-01-01 11:10:30.245187797 +0000
++++ n41/drum_hall.h	2027-01-01 11:10:30.312858389 +0000
+@@ -8,7 +8,8 @@
+ #define DH_SETTLE_MS   5000u    // QA 12-26: 기동·방향 전환 뒤 이 동안은 판정하지 않음 (잠정)
+ #define DH_MIN_GAP_MS  300u     // 46 rpm 이면 신호 간격 652 ms. 이보다 빠른 신호는 잡음으로 버림
+ #define DH_SLIP_WIN_MS 20000u   // 미끄러짐: 20 s 동안 센 회전이 기대의 40 % 아래. 자석 하나가 떨어지면 꼭 50 % 라서 그보다 낮게 (그 경우는 half 로 알려 자가 점검 E47)
+-typedef struct { uint32_t t_on, t_last, t_win, t_raw; uint16_t edges; uint8_t on, fault, dir, seen, half, raw; } DrumHall;
++#define DH_SPIN_MS     3000u    // 벨트 미끄럼 (41판 초안 9): 모터 축은 돈다고 이어서 확인되는데 이동안 자석 신호가 하나도 없으면 DH_SETTLE_MS 를 기다리지 않고 바로 E22. 세우기만 함: 방향·속도·재시도·시간을 이것으로 바꾸지 말 것 (법률 52절)
++typedef struct { uint32_t t_on, t_last, t_win, t_raw, t_spin; uint16_t edges; uint8_t on, fault, dir, seen, half, raw; } DrumHall;
+ typedef struct { uint8_t n, lvl; } DhPin;
+ // 따로 끄고 켤 수 있음. 정지 판정에만 쓰고 빨래양·회전수·열·남은 시간 계산에는 쓰지 말 것 (법률 12-26). 신호가 없으면 멈추는 기본 기능은 둘 다 0 이어도 그대로
+ #ifndef DH_GAP_CHECK
+diff -uN n41_d8/drum_ilim.c n41/drum_ilim.c
+--- n41_d8/drum_ilim.c	2027-01-01 11:10:30.261414813 +0000
++++ n41/drum_ilim.c	2027-01-01 11:10:30.312112796 +0000
+@@ -4,7 +4,17 @@
+   const float m = dir < 0.0f ? DI_REV_A : DI_MAX_A;
+   float p = v >= DI_V_LOW ? DI_P_W : DI_P_W - DI_W_PER_V * (DI_V_LOW - v);
+   if (!(p >= DI_P_MIN_W)) p = DI_P_MIN_W;                                  // NaN 포함
+-  const float n = isfinite(rpm) ? fabsf(rpm) : 1500.0f;
++  const float n = isfinite(rpm) ? fabsf(rpm) : DM_RPM_MAX;
+   const float a = 1.5f * DI_R_OHM, b = 1.5f * DI_KE * n, i = (sqrtf(b * b + 4.0f * a * p) - b) / (2.0f * a);
+   return i < m ? i : m;
+ }
++float drum_motor_cmd(float d) {
++  if (!isfinite(d)) return 0.0f;
++  const float m = d * DM_RATIO;
++  return m > DM_RPM_MAX ? DM_RPM_MAX : m < -DM_RPM_MAX ? -DM_RPM_MAX : m;
++}
++float drum_ilim_soft(float lim, uint32_t ms) {
++  if (ms >= DI_FULL_MS) return lim;
++  const float s = ms < DI_SOFT_MS ? DI_SOFT_A : DI_SOFT_A + (DI_MAX_A - DI_SOFT_A) * (float)(ms - DI_SOFT_MS) / (float)(DI_FULL_MS - DI_SOFT_MS);
++  return s < lim ? s : lim;
++}
+diff -uN n41_d8/drum_ilim.h n41/drum_ilim.h
+--- n41_d8/drum_ilim.h	2027-01-01 11:10:30.262451092 +0000
++++ n41/drum_ilim.h	2027-01-01 11:10:30.311809972 +0000
+@@ -4,16 +4,28 @@
+ // 드럼만 다룸: 압축기 지령, 온도, 방 온도, 함수율은 입력으로 받지 않는다 (받게 고치려면 법률에 먼저 물을 것)
+ #ifndef DRUM_ILIM_H
+ #define DRUM_ILIM_H
+-#define DI_MAX_A  1.7f       // 꼭지. 토크 1.41~1.72 N·m (토크 상수 ±10 %): 뭉친 10 kg 기동 1.3 을 채우고, 벨트 줄 힘을 195 N 안에. 2.2 A 면 낮은 회전수에서 2.2 N·m, 줄 힘 251 N 까지 감. 잠긴 채 권선 52 W (2.2 A 는 87 W)
++// 드럼 모터와 벨트의 값은 여기 한곳에만 (41판 초안 9: 풀리 Ø20, 토크 상수 1.47). 모터나 풀리를 바꾸면 이 묶음을 함께 고침. 하나라도 옛값이면 정상 제품이 E22·E24 로 섬 (인증 209-4)
++#include <stdint.h>
++#define DM_RATIO   27.9f     // 모터 / 드럼 회전 비 (드럼 벨트 자리 지름 / 풀리 유효 Ø20)
++#define DM_KE      0.0727f   // 상 역기전력 꼭지 V/rpm. 모터가 정말 도는지 보는 AxisCfg 도 이 값
++#define DM_RPM_MAX 1350.0f   // 모터 지령 상한 (드럼 48.4 rpm)
++#define DM_AXIS    {DM_KE, 0.5f, 200, 300}   // rx_status.h 의 AxisCfg
++#define DI_MAX_A  1.7f       // 꼭지. 토크 1.59~1.94 N·m (토크 상수 ±10 %): 뭉친 10 kg 기동 1.47 (풀리 Ø20) 을 채우고, 벨트 줄 힘을 195 N 안에. 잠긴 채 권선 약 67 W (식을 때)
+ #ifndef DI_REV_A
+-#define DI_REV_A  DI_MAX_A   // 거꾸로 돌 때의 제한. 설계·성능이 정하면 여기만 고침. 정속 0.70 N·m 은 약한 모터에서 0.85 A 가 있어야 하므로 그 아래면 거꾸로를 없애는 것이 맞음 (hp_ctrl 의 DRUM_REV)
++#define DI_REV_A  DI_MAX_A   // 거꾸로 돌 때의 제한. 설계·성능이 정하면 여기만 고침. 정속 0.79 N·m 은 약한 모터에서 0.85 A 가 있어야 하므로 그 아래면 거꾸로를 없애는 것이 맞음 (hp_ctrl 의 DRUM_REV)
+ #endif
+ #define DI_P_W    264.0f
+ #define DI_V_LOW  98.0f
+ #define DI_W_PER_V 12.0f
+ #define DI_P_MIN_W 170.0f
+-#define DI_R_OHM  12.0f      // 상 저항 (가정, 모터가 정해지면 고침)
+-#define DI_KE     0.0643f    // 상 역기전력 꼭지 V/rpm (토크 상수 1.3 N·m/A 실효)
++#define DI_R_OHM  15.4f      // 상 저항 (가정, 모터가 정해지면 고침)
++#define DI_KE     DM_KE      // 상 역기전력 꼭지 V/rpm (토크 상수 1.47 N·m/A 실효)
+ float drum_ilim(float rpm_cmd_dir, float rpm, float v_in);   // rpm_cmd_dir: 지령의 부호만 봄 (음수 = 거꾸로)
+ //   // 꼭지 A. rpm 은 부호 상관없음. 값을 모르면 (NaN) 낮은 쪽
++float drum_motor_cmd(float drum_rpm_dir);   // 드럼 rpm (음수 = 거꾸로) -> 모터 rpm. 상한 안, 모르면 0
++// 기동과 방향 바꿈: 전류를 주기 시작한 뒤 0.3초는 약 0.3 N·m 로 벨트와 모터 판을 천천히 당기고, 0.5초까지 상한으로 올림. 늘 같은 시간표 (짐, 전류, 미끄럼, 지난 기동으로 바꾸지 말 것: 법률 52절)
++#define DI_SOFT_A   0.29f
++#define DI_SOFT_MS  300u
++#define DI_FULL_MS  500u
++float drum_ilim_soft(float lim, uint32_t ms_on);   // lim: drum_ilim 의 값, ms_on: 멈춘 데서 전류를 주기 시작한 뒤의 시간
+ #endif
+Common subdirectories: n41_d8/ext and n41/ext
+Common subdirectories: n41_d8/retired and n41/retired
+diff -uN n41_d8/rx_model.h n41/rx_model.h
+--- n41_d8/rx_model.h	2027-01-01 11:10:30.253166737 +0000
++++ n41/rx_model.h	2027-01-01 11:10:30.312291142 +0000
+@@ -1,8 +1,9 @@
+ // 시험용: 모터·전류 모형 + RX26T 의 실제 판단 코드 + 실제 통신 묶음 (QA R45). 까닭이나 고장 비트를 손으로 넣지 않는다. 전기 값은 가정
+ #include "comp_sup.h"
++#include "drum_ilim.h"
+ enum { M_OK, M_STALL, M_NOSTART, M_OVER, M_PHASE, M_AMP0, M_AMPOFF, M_RESET, M_BUS, M_V15 };   // 회전자 잠김, 기동 실패, 과부하 4.5 A, 한 상 빠짐, 전류 증폭기가 0, 한 상 치우침, 모터 칩 재시작, 버스만 낮음, 15 V 순간 꺼짐
+ static float rx_hot = 50;   // 모터 칩이 스스로 읽는 IPM 온도
+-static const AxisCfg CAX = {0.03f, 0.5f, 200, 300}, DAX = {0.11f, 0.5f, 200, 300}, BAX = {0.02f, 0.5f, 200, 300};
++static const AxisCfg CAX = {0.03f, 0.5f, 200, 300}, DAX = DM_AXIS, BAX = {0.02f, 0.5f, 200, 300};
+ static CompSup su; static AxisMon dm, bm; static float rot; static int mf, ocp, norec;
+ static void rx_reset(void) { memset(&su, 0, sizeof su); memset(&dm, 0, sizeof dm); memset(&bm, 0, sizeof bm); rot = 0; }
+ // 50 ms. 반환 = 압축기 PWM 을 냄
+@@ -30,7 +31,7 @@
+ }
+ // 상태 묶음과 멈춤 기록을 50 ms 씩 번갈아. 드럼·송풍기도 축 감시를 거침. 반환 = 묶음 있음
+ static int rx_frame(uint8_t f[LINK_LEN], uint8_t* seq, uint32_t t, float cmd, float drum_cmd, float drum, float fan_cmd, float fan, float vin, float vf, float vc, float hs) {
+-  for (int k = 0; k < 50; k++) { axis_mon_1ms(&dm, &DAX, drum_cmd, drum, .11f * drum, drum_cmd != 0); axis_mon_1ms(&bm, &BAX, fan_cmd, fan, .02f * fan, fan_cmd != 0); }
++  for (int k = 0; k < 50; k++) { axis_mon_1ms(&dm, &DAX, drum_cmd, drum, DM_KE * drum, drum_cmd != 0); axis_mon_1ms(&bm, &BAX, fan_cmd, fan, .02f * fan, fan_cmd != 0); }
+   if (t % 100u < 50u) { rx_status_make_sd(f, seq, &dm, &bm, vin, vf, vc, hs, comp_sup_flag(&su, cmd), su.sd.low); return 1; }
+   return comp_sup_stop_frame(&su, f) && !norec;
+ }
+diff -uN n41_d8/test_drum_hall.c n41/test_drum_hall.c
+--- n41_d8/test_drum_hall.c	2027-01-01 11:10:30.255118470 +0000
++++ n41/test_drum_hall.c	2027-01-01 11:10:51.000556203 +0000
+@@ -14,8 +14,18 @@
+   if (kind == 8 && !d.half) return -1000;
+   if ((kind == 0) && d.half) return -1001;
+   return 0; }
++// 초안 9 벨트 미끄럼: 반환 = 멈춘 시각 (ms, 0 = 안 멈춤). mk: 축이 돈다고 확인되기 시작한 시각, v: 드럼 회전 (rpm, 0 = 안 돎), ph: 첫 자석까지 (신호 간격의 몇 배), one: 자석 하나
++static uint32_t spin9(uint32_t mk, float v, float ph, int one, int mok, uint32_t end, uint8_t* code) {
++  DrumHall d; drum_hall_init(&d); float th = 1.0f - ph; uint32_t e = 0; int k = 0;
++  for (uint32_t t = 100; t < end; t += 100) { uint8_t ne = 0; if (t >= mk) th += v / 60.0f * 2.0f * 0.1f; if (th >= 1.0f) { th -= 1.0f; if (!(one && (k & 1))) { ne = 1; e = t; } k++; }
++    if ((*code = drum_hall_step(&d, t, 1, 46, ne, e, (uint8_t)(t < mk && mok != 255 ? 0 : mok)))) return t; }
++  return 0; }
+ int main(void) { const char *N[] = {"정상","벨트 끊김","걸림","회전 30 %로 미끄러짐","홀 고장","정상+잡음","끊김+통신 없음","정상 90 %", "자석 하나 떨어짐"}; int want[] = {0,22,23,22,22,0,22,0,0}, bad = 0, n = 0; float R[] = {20,30,46,50};
+   for (int k = 0; k < 9; k++) { uint32_t mx = 0; for (int r = 0; r < 4; r++) for (int a = 0; a < 5; a++) for (int z = 0; z < 2; z++) for (int j = 0; j < 4; j++) {
+       uint32_t T[] = {0, 100000u, 239500u, 250000u}, l; int g = run(k, R[r], a * .2f, z ? 0xFFFF0000u : 0u, T[j], &l); n++; if (g != want[k]) { bad++; if (bad < 12) printf("틀림 %s rpm %.0f 위상 %.1f 시각 %u: %d\n", N[k], R[r], a*.2f, T[j], g); } if (g > 0 && l > mx) mx = l; }
+     printf("%s: 가장 늦은 감지 %.1f s\n", N[k], mx / 1000.f); }
+-  printf("사례 %d, 불합격 %d\n", n, bad); return bad != 0; }
++  int n9 = 0; { uint8_t c; uint32_t x = spin9(700, 0, 1, 0, 1, 60000, &c); int ok = c == 22 && x >= 3500 && x <= 4000; n9 += !ok; printf("초안 9: 벨트가 처음부터 미끄러지면 %.1f s 에 E%d %s\n", x / 1000.0, c, ok ? "합격" : "불합격");
++    int f = 0, m = 0; for (uint32_t mk = 300; mk <= 2900; mk += 200) for (float p = 0.05f; p < 1.01f; p += 0.05f) for (int o = 0; o < 2; o++) { f += spin9(mk, 46, p, o, 1, 60000, &c) != 0; m++; }
++    n9 += f != 0; printf("  정상 기동 (늦은 기동, 자석 하나도) %d 가지 가운데 헛 E22 %d %s\n", m, f, f ? "불합격" : "합격");
++    x = spin9(0, 0, 1, 0, 255, 60000, &c); ok = x >= 8000; n9 += !ok; printf("  통신이 없어 모르면 지금대로 %.1f s %s\n", x / 1000.0, ok ? "합격" : "불합격"); x = spin9(60000, 0, 1, 0, 0, 59000, &c); ok = c == 23 && x >= 8000; n9 += !ok; printf("  축이 안 돌면 E22 가 아님: %.1f s E%d %s\n", x / 1000.0, c, ok ? "합격" : "불합격"); }
++  bad += n9; printf("사례 %d, 불합격 %d\n", n, bad); return bad != 0; }
+diff -uN n41_d8/test_drum_start.c n41/test_drum_start.c
+--- n41_d8/test_drum_start.c	2027-01-01 11:10:30.262510320 +0000
++++ n41/test_drum_start.c	2027-01-01 11:11:14.733758085 +0000
+@@ -41,8 +41,8 @@
+   // 돌다가 섬: 재시도 없이 지금대로
+   jam = jm; jmid = 0; boot(); press(); go(60); jmid = 1; { const uint32_t a = t; go(30); ck("돌다가 걸림: 재시도 없이 E23 (5초 안)", att == 1 && !m.ds.cnt && m.o.err_detail == ERRD_DRUM_JAM && t_e - a <= 5500u); } jmid = 0;
+   // 벨트: 축은 돎
+-  jam = 0; boot(); belt = 0; press(); go(30); ck("축은 도는데 드럼이 안 돎: 재시도 없이 8초대 E22", att == 1 && !m.ds.cnt && m.o.err_detail == ERRD_BELT && t_e - on_at[0] >= 8000u && t_e - on_at[0] <= 9500u);
+-  jam = jx2; boot(); belt = 0; press(); go(40); ck("  재시도로 축이 돈 뒤 드럼이 안 돌아도 E22, 그 시도부터 늦추지 않음", att == 2 && m.o.err_detail == ERRD_BELT && t_e - on_at[1] <= 9500u && !m.o.comp);
++  jam = 0; boot(); belt = 0; press(); go(30); ck("축은 도는데 드럼이 안 돎: 재시도 없이 3~5초에 E22 (초안 9)", att == 1 && !m.ds.cnt && m.o.err_detail == ERRD_BELT && t_e - on_at[0] >= 3000u && t_e - on_at[0] <= 5000u);
++  jam = jx2; boot(); belt = 0; press(); go(40); ck("  재시도로 축이 돈 뒤 드럼이 안 돌아도 E22, 그 시도부터 늦추지 않음", att == 2 && m.o.err_detail == ERRD_BELT && t_e - on_at[1] <= 5000u && !m.o.comp);
+   // 통신 없음
+   jam = jx1; boot(); link = 0; press(); go(40); ck("모터 칩 통신 없음: 재시도 안 함", att == 1 && !m.ds.cnt && m.o.error != ERR_NONE);
+   // 문
+diff -uN n41_d8/test_ilim.c n41/test_ilim.c
+--- n41_d8/test_ilim.c	2027-01-01 11:10:30.262590457 +0000
++++ n41/test_ilim.c	2027-01-01 11:10:30.312596453 +0000
+@@ -6,22 +6,24 @@
+ static float pw(float i, float rpm, float k, float r) { return 1.5f * DI_R_OHM * r * i * i + 1.5f * DI_KE * k * rpm * i + 3.5f; }
+ int main(void) {
+   float worst = 0, worst90 = 0, nom = 0, tmin = 9, t90 = 9, t0 = 9; int mono = 1; float last = 9;
+-  for (int rpm = 0; rpm <= 1450; rpm += 10) {
++  for (int rpm = 0; rpm <= 1283; rpm += 10) {
+     const float i = drum_ilim(1, (float)rpm, 98.0f), j = drum_ilim(1, (float)rpm, 90.0f); if (i > last + 1e-6f) mono = 0; last = i;
+     nom = fmaxf(nom, pw(i, (float)rpm, 1, 1));
+     for (float k = .9f; k < 1.11f; k += .1f) for (float r = .8f; r < 1.41f; r += .2f) { worst = fmaxf(worst, pw(i, (float)rpm, k, r)); worst90 = fmaxf(worst90, pw(j, (float)rpm, k, r)); }
+-    for (float k = .9f; k < 1.11f; k += .1f) { tmin = fminf(tmin, i / 1.41421f * 1.3f * k); t90 = fminf(t90, j / 1.41421f * 1.3f * k); if (rpm <= 800) t0 = fminf(t0, i / 1.41421f * 1.3f * k); }
++    for (float k = .9f; k < 1.11f; k += .1f) { tmin = fminf(tmin, i / 1.41421f * 1.47f * k); t90 = fminf(t90, j / 1.41421f * 1.47f * k); if (rpm <= 800) t0 = fminf(t0, i / 1.41421f * 1.47f * k); }
+   }
+   ck("98 V 보통 모터: 드럼 입력 최대 280 W 안", nom, nom <= 280.0f);
+   ck("98 V 나쁜 모터: 321 W 안 (압축기 최고 회전수와 겹쳐 PFC 꼭지 17.3 A)", worst, worst <= 321.0f);
+   ck("90 V 나쁜 모터: 230 W 안", worst90, worst90 <= 230.0f);
+-  ck("약한 모터도 800 rpm 까지 1.3 N·m (뭉친 10 kg 기동) 이상", t0, t0 >= 1.3f);
+-  ck("약한 모터도 정속에서 1.2 N·m 이상 (정속 0.7 을 빼고 0.5 가 가속에 남음)", tmin, tmin >= 1.2f);
+-  ck("90 V 에서도 정속 0.7 N·m 의 1.2배 이상", t90, t90 >= 0.84f);
++  ck("약한 모터도 800 rpm 까지 1.47 N·m (뭉친 10 kg 기동) 이상", t0, t0 >= 1.47f);
++  ck("약한 모터도 정속에서 1.3 N·m 이상 (정속 0.79 를 빼고 0.5 가 가속에 남음)", tmin, tmin >= 1.3f);
++  ck("90 V 에서도 정속 0.79 N·m 의 1.2배 이상", t90, t90 >= 0.948f);
+   ck("회전수가 오르면 제한은 오르지 않음", 0, mono);
+   ck("역회전도 같음", drum_ilim(1, -1000, 120), drum_ilim(1, -1000, 120) == drum_ilim(1, 1000, 120));
+-  ck("전압을 모르면 낮은 쪽", drum_ilim(1, 1450, NAN), drum_ilim(1, 1450, NAN) <= drum_ilim(1, 1450, 90) && drum_ilim(1, 1450, NAN) > 0.8f);
+-  ck("회전수를 모르면 정속 값보다 낮음", drum_ilim(1, NAN, 120), drum_ilim(1, NAN, 120) < drum_ilim(1, 1450, 120));
++  ck("전압을 모르면 낮은 쪽", drum_ilim(1, 1283, NAN), drum_ilim(1, 1283, NAN) <= drum_ilim(1, 1283, 90) && drum_ilim(1, 1283, NAN) > 0.8f);
++  ck("회전수를 모르면 정속 값보다 낮음", drum_ilim(1, NAN, 120), drum_ilim(1, NAN, 120) < drum_ilim(1, 1283, 120));
+   ck("멈춘 드럼은 전류 제한 그대로", drum_ilim(1, 0, 120), drum_ilim(1, 0, 120) == DI_MAX_A);
+-  { const float tq = DI_MAX_A / 1.41421f * 1.43f; ck("센 모터의 벨트 줄 힘 200 N 안 (풀리 반지름 8.85 mm)", tq / 0.00885f, tq / 0.00885f <= 200.0f); ck("거꾸로는 DI_REV_A 까지만, 1000 rpm 위에서는 전력 제한이 함께", drum_ilim(-1, -100, 120), drum_ilim(-1, -100, 120) == DI_REV_A && drum_ilim(-1, -1450, 120) <= drum_ilim(1, 1450, 120)); }
++  { const float tq = DI_MAX_A / 1.41421f * 1.617f; ck("센 모터의 벨트 줄 힘 200 N 안 (풀리 반지름 10 mm)", tq / 0.0100f, tq / 0.0100f <= 200.0f); ck("거꾸로는 DI_REV_A 까지만, 1000 rpm 위에서는 전력 제한이 함께", drum_ilim(-1, -100, 120), drum_ilim(-1, -100, 120) == DI_REV_A && drum_ilim(-1, -1283, 120) <= drum_ilim(1, 1283, 120)); }
++  ck("드럼 46 rpm -> 모터 1,283", drum_motor_cmd(46), fabsf(drum_motor_cmd(46) - 1283.4f) < 1); ck("거꾸로도 같은 크기", drum_motor_cmd(-46), drum_motor_cmd(-46) == -drum_motor_cmd(46)); ck("60 rpm 을 지령해도 1,350 까지", drum_motor_cmd(60), drum_motor_cmd(60) == 1350 && drum_motor_cmd(-60) == -1350); ck("모르는 지령은 0", 0, drum_motor_cmd(NAN) == 0);
++  { int up = 1; float p = 0; for (uint32_t t = 0; t <= 600; t++) { const float s = drum_ilim_soft(1.7f, t); if (s < p) up = 0; p = s; } ck("기동 전류는 내려가지 않고 오름", p, up && p == 1.7f); ck("0.3초까지 0.25~0.35 N·m", DI_SOFT_A / 1.41421f * 1.47f, drum_ilim_soft(1.7f, 299) == DI_SOFT_A && fabsf(DI_SOFT_A / 1.41421f * 1.47f - .3f) < .05f); ck("0.5초에 상한", 0, drum_ilim_soft(1.7f, 500) == 1.7f); ck("전력 제한이 더 낮으면 그것", 0, drum_ilim_soft(0.2f, 100) == 0.2f); }
+   printf("드럼 전류 제한 %d, 불합격 %d\n", n, bad); return bad != 0; }
+diff -uN n41_d8/test_rx.c n41/test_rx.c
+--- n41_d8/test_rx.c	2027-01-01 11:10:30.242589450 +0000
++++ n41/test_rx.c	2027-01-01 11:10:30.312442526 +0000
+@@ -1,17 +1,19 @@
+ #include "rx_status.h"
++#include "drum_ilim.h"
+ #include <stdio.h>
+ #include <math.h>
+ #include <string.h>
+ static int bad, n; static void ck(const char* s, int ok) { n++; if (!ok) { bad++; printf("불합격 %s\n", s); } }
+-int main(void) { AxisCfg c = {0.11f, 0.5f, 200, 300}; AxisMon m, b; uint32_t r = 1;
++int main(void) { AxisCfg c = DM_AXIS; AxisMon m, b; uint32_t r = 1;
+   #define RUN(ms, cmd, est, emf, drv) for (int i = 0; i < (ms); i++) axis_mon_1ms(&m, &c, cmd, est, emf, drv)
+   for (int k = 0; k < 2; k++) { float g = k ? -1.f : 1.f; memset(&m, 0, sizeof m);
+-    RUN(190, 1449*g, 1449*g, 159, 1); ck("200 ms 전에는 아직", !m.turning); RUN(20, 1449*g, 1449*g, 159, 1); ck("정상", m.turning && fabsf(m.rpm-1449) < 1);
+-    RUN(250, 1449*g, 1449*g, 5, 1); ck("짧은 튐 무시", m.turning); RUN(400, 1449*g, 1449*g, 5, 1); ck("묶였는데 추정기가 정상 속도라 함", !m.turning && m.rpm == 0);
+-    RUN(500, 1449*g, 1449*g, 159, 1); RUN(400, 1449*g, 100*g, 11, 1); ck("느림", !m.turning); RUN(500, 1449*g, -1449*g, 159, 1); ck("거꾸로 돎", !m.turning);
+-    RUN(500, 1449*g, 6000*g, 660, 1); ck("추정기 튐", !m.turning); RUN(500, 1449*g, NAN, 159, 1); ck("NaN 속도", !m.turning); RUN(500, 1449*g, 1449*g, 159, 1); RUN(400, 1449*g, 1449*g, NAN, 1); ck("NaN 역기전력", !m.turning);
+-    RUN(500, 1449*g, 1449*g, 159, 1); RUN(1, 1449*g, 1449*g, 159, 0); ck("구동 끄면 바로 0", !m.turning); RUN(500, 0, 0, 0, 1); ck("지령 0", !m.turning); }
+-  for (int k = 0; k < 9; k++) { float ke = .85f + .15f * (k % 3), em = .9f + .1f * (k / 3); memset(&m, 0, sizeof m); RUN(400, 1449, 1449, 159 * ke * em, 1); ck("Ke ±15 %, 측정 ±10 % 정상", m.turning); }
++    RUN(190, 1283*g, 1283*g, 93.3f, 1); ck("200 ms 전에는 아직", !m.turning); RUN(20, 1283*g, 1283*g, 93.3f, 1); ck("정상", m.turning && fabsf(m.rpm-1283) < 1);
++    RUN(250, 1283*g, 1283*g, 5, 1); ck("짧은 튐 무시", m.turning); RUN(400, 1283*g, 1283*g, 5, 1); ck("묶였는데 추정기가 정상 속도라 함", !m.turning && m.rpm == 0);
++    RUN(500, 1283*g, 1283*g, 93.3f, 1); RUN(400, 1283*g, 100*g, 7.3f, 1); ck("느림", !m.turning); RUN(500, 1283*g, -1283*g, 93.3f, 1); ck("거꾸로 돎", !m.turning);
++    RUN(500, 1283*g, 6000*g, 436, 1); ck("추정기 튐", !m.turning); RUN(500, 1283*g, NAN, 93.3f, 1); ck("NaN 속도", !m.turning); RUN(500, 1283*g, 1283*g, 93.3f, 1); RUN(400, 1283*g, 1283*g, NAN, 1); ck("NaN 역기전력", !m.turning);
++    RUN(500, 1283*g, 1283*g, 93.3f, 1); RUN(1, 1283*g, 1283*g, 93.3f, 0); ck("구동 끄면 바로 0", !m.turning); RUN(500, 0, 0, 0, 1); ck("지령 0", !m.turning); }
++  for (int k = 0; k < 9; k++) { float ke = .85f + .15f * (k % 3), em = .9f + .1f * (k / 3); memset(&m, 0, sizeof m); RUN(400, 1283, 1283, 93.3f * ke * em, 1); ck("Ke ±15 %, 측정 ±10 % 정상", m.turning); }
++  { const AxisCfg old = {0.11f, 0.5f, 200, 300}; memset(&m, 0, sizeof m); for (int i = 0; i < 400; i++) axis_mon_1ms(&m, &old, 1283, 1283, 93.3f * .88f, 1); ck("옛 모터 상수로 두면 약한 새 모터를 안 돈다고 함 (그래서 DM_KE 한곳에서만)", !m.turning); }
+   uint8_t f[LINK_LEN], seq = 250; RxStat s; memset(&b, 0, sizeof b); b.turning = 1; b.rpm = 2800; memset(&m, 0, sizeof m); m.turning = 1;
+   for (int i = 0; i < 10; i++) { rx_status_make(f, &seq, &m, &b, 230.4f, 15.1f, NAN, i ? NAN : 55.5f, 0); ck("묶음 풀림", link_unpack(f, &s) && s.flags == RXF_DRUM_TURN && fabsf(s.v_in-230.4f) < .11f && s.v15_comp == 0 && s.fan_rpm == 2800 && (i ? isnan(s.t_hs) : fabsf(s.t_hs-55.5f) < .11f) && s.seq == seq); }
+   int miss = 0; for (int i = 0; i < 200000; i++) { uint8_t g[LINK_LEN]; memcpy(g, f, LINK_LEN); int e = 1 + i % 3; for (int j = 0; j < e; j++) { r = r * 1103515245u + 12345u; g[(r >> 16) % LINK_LEN] ^= (uint8_t)(1u << ((r >> 24) & 7u)); } if (memcmp(g, f, LINK_LEN) && link_unpack(g, &s)) miss++; } ck("1~3 비트 깨짐 20만 번 모두 거름", !miss);

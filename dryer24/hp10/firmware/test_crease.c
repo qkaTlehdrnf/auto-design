@@ -21,5 +21,5 @@ int main(void) {
   dry(1); go(295, 1, 0); fault = ERRD_BELT; go(2, 1, 0); ck("벨트 끊김: 드럼 멈춤", !o.drum_dir && o.err_detail == ERRD_BELT);
   dry(1); go(60, 1, 0); tdo = 91; go(3, 1, 0); ck("출구 91 C: E50", o.state == ST_FAULT && o.error == ERR_FIRE); memset(&hp_log, 0, sizeof hp_log);
   hp_crease_quiet(1); dry(1); go(7100, 1, 0); int early20 = early; go(120, 1, 0); printf("  저소음: %d 번\n", turns); ck("저소음: 6번, 송풍 먼저, 120분에 끝", turns == 6 && dirs == 3 && !early && !early20 && o.state == ST_DONE); hp_crease_quiet(0);
-  dry(1); hp_log.leak = 1; go(1, 1, 0); ck("누설 의심: 구김 방지 멈춤", o.state != ST_CREASE && !o.drum_dir); hp_log.leak = 0;
+  dry(1); hp_log.refc = 1; go(1, 1, 0); ck("누설 의심: 구김 방지 멈춤", o.state != ST_CREASE && !o.drum_dir); hp_log.refc = 0;
   printf("전체 %d, 불합격 %d\n", n, bad); return bad != 0; }

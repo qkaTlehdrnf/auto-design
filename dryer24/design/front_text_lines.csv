@@ -1,0 +1,43 @@
+﻿판,줄,문구,글자 수,폭 mm,이 줄의 폭 한도 mm
+한국,0,E50 E31 문을 열지 마세요,17,89.0,130
+한국,1,불꽃 금지,5,29.6,115
+한국,2,플러그와 스위치를,9,57.2,84
+한국,3,만지지 마세요,7,43.4,84
+한국,4,집 밖에서 서비스에 연락,13,74.8,84
+한국,5,연기·쉭 소리·안 받으면 119,17,84.7,120
+미국,0,E50 E31: Do not open the door.,30,127.9,130
+미국,1,No flames. Don't touch,22,92.7,115
+미국,2,plugs or switches.,18,74.2,84
+미국,3,Leave home.,11,51.9,84
+미국,4,Call service.,13,49.9,84
+미국,5,"Smoke, hiss, no answer: 911.",28,116.1,120
+영국,0,E50 E31: Do not open the door.,30,125.5,130
+영국,1,No flames. Don't touch,22,90.1,115
+영국,2,plugs or switches.,18,72.1,84
+영국,3,Leave home.,11,50.5,84
+영국,4,Call service.,13,48.5,84
+영국,5,"Smoke, hiss, no answer: 999.",28,116.0,120
+호주,0,E50 E31: Do not open the door.,30,125.5,130
+호주,1,No flames. Don't touch,22,90.1,115
+호주,2,plugs or switches.,18,72.1,84
+호주,3,Leave home.,11,50.5,84
+호주,4,Call service.,13,48.5,84
+호주,5,"Smoke, hiss, no answer: 000.",28,115.9,120
+독일·오스트리아 (검수 전),0,E50 E31: Tür nicht öffnen.,26,93.7,130
+독일·오스트리아 (검수 전),1,"Keine Flammen. Stecker,",23,80.6,115
+독일·오스트리아 (검수 전),2,Schalter nicht berühren.,24,79.2,84
+독일·오스트리아 (검수 전),3,Ins Freie gehen.,16,52.1,84
+독일·오스트리아 (검수 전),4,Service anrufen.,16,53.9,84
+독일·오스트리아 (검수 전),5,"Rauch, Zischen, keine Antwort: 112.",35,116.4,120
+캐나다 왼쪽 프랑스어 (검수 전),0,E50 E31 : N'ouvrez pas la porte.,32,130.6,165
+캐나다 왼쪽 프랑스어 (검수 전),1,Pas de flamme. Ne touchez ni fiche,34,143.4,165
+캐나다 왼쪽 프랑스어 (검수 전),2,ni interrupteur.,16,60.1,165
+캐나다 왼쪽 프랑스어 (검수 전),3,Quittez le logement. Appelez le service.,40,161.7,165
+캐나다 왼쪽 프랑스어 (검수 전),4,"Fumée, sifflement ou",20,85.6,165
+캐나다 왼쪽 프랑스어 (검수 전),5,pas de réponse : 911.,21,85.5,165
+캐나다 오른쪽 영어,0,E50 E31: Do not open the door.,30,127.9,165
+캐나다 오른쪽 영어,1,No flames. Don't touch,22,92.7,165
+캐나다 오른쪽 영어,2,plugs or switches.,18,74.2,165
+캐나다 오른쪽 영어,3,Leave home. Call service.,25,103.9,165
+캐나다 오른쪽 영어,4,"Smoke, hiss or",14,59.5,165
+캐나다 오른쪽 영어,5,no answer: call 911.,20,78.8,165

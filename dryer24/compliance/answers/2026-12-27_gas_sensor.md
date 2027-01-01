@@ -51,6 +51,9 @@ safety_circuit.md: 문 채널 A·B 가 옵토 1 → P-FET 1 로 송풍·드럼 1
 ## 9. 고친 E31 문구 (확정, 지금 E31 에도 적용)
 - KO: 가스 누설이 의심됩니다. 건조기 문을 열지 마세요. 그 방의 전기 스위치, 콘센트, 플러그, 차단기를 만지지 말고 불꽃을 쓰지 마세요. 건조기의 팬이 계속 도는 것은 가스를 내보내려는 정상 동작이니 끄지 마세요. 창문을 열고 방에서 나와 밖에서 서비스에 연락하세요.
 - EN: Possible gas leak. Do not open the dryer door. Do not touch switches, outlets, plugs or breakers in that room, and do not use flames. The fan in the dryer keeps running on purpose to clear the gas. Do not turn it off. Open windows, leave the room and call service from outside.
+
+> **12-31 에 바뀜:** 위 고객 문장의 팬 부분 (팬이 가스를 내보낸다는 말) 은 쓰지 않음. 지금 문장은 2026-12-27_options_courses.md 86절과 service/codes/codes.csv 의 E31.
+
 - FR-CA (검수 전): Fuite de gaz possible. N'ouvrez pas la porte de la sécheuse. Dans cette pièce, ... (나머지는 그대로)
 - 고객 화면은 E31 하나, 세부 E31-1/2/3 은 서비스 모드에만: 동의. 센서가 정해지면 앞 문장을 합친 문구로 바꿀 수 있음 (E31 하나이므로 모든 E31 에 같은 문구).
 출처: https://www.asercom.org/wp-content/uploads/2026/10/En_Components-for-Flammable-Refrigerants_2026__final.pdf , https://ozone.unep.org/system/files/documents/MOP-30-INF3.pdf , https://discovery-pp.ucl.ac.uk/10107618/ , https://www.giz.de/de/downloads/giz_2018_Safety_Standards.pdf

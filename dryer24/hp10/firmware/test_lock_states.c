@@ -26,7 +26,7 @@ int main(void) {
   { memset(F, 0xFF, sizeof F); boot(); ck("플래시 전체가 지워짐: 새 기판과 구분 못 함 (E53, 금지)", !lk_heat_ok(&m) && !h.fire_lock); }
   // 85 도 표시가 켜진 채 압축기 가열 잠금을 쓰다 정전 -> E50 을 풀면 압축기 잠금 없이 가열이 되는가
   const char* nm[] = {"압축기 가열 잠금", "누설 잠금", "안전 회로 잠금"};
-  for (int L = 0; L < 3; L++) { int open = 0, c04 = 0; long first = -1, n = 0, end = 2000; for (long k = 0; k <= end; k++) { memcpy(F, good, sizeof F); boot(); lk_prearm(&m, &IO, 100, 86, 86); if (L == 0) h.comp_lock = 1; else if (L == 1) h.leak = 1; else s.lock = 1;
-      power(k); steps(1000, 3); int cut = dead; if (!cut) end = k; boot(); if (h.comp_lock || h.leak || s.lock) continue; n++; c04 += h.fire_lock && s.fire_why == FW_MARK; steps(5000, 4); /* 켠 뒤 E50 이 기록됨 */ boot(); steps(5000, 4); h.fire_lock = 0; /* 기사가 E50 순서로 해제 */ steps(20000, 6); boot(); if (lk_heat_ok(&m)) { open++; if (first < 0) first = k; } }
+  for (int L = 0; L < 3; L++) { int open = 0, c04 = 0; long first = -1, n = 0, end = 2000; for (long k = 0; k <= end; k++) { memcpy(F, good, sizeof F); boot(); lk_prearm(&m, &IO, 100, 86, 86); if (L == 0) h.comp_lock = 1; else if (L == 1) h.refc = 1; else s.lock = 1;
+      power(k); steps(1000, 3); int cut = dead; if (!cut) end = k; boot(); if (h.comp_lock || h.refc || s.lock) continue; n++; c04 += h.fire_lock && s.fire_why == FW_MARK; steps(5000, 4); /* 켠 뒤 E50 이 기록됨 */ boot(); steps(5000, 4); h.fire_lock = 0; /* 기사가 E50 순서로 해제 */ steps(20000, 6); boot(); if (lk_heat_ok(&m)) { open++; if (first < 0) first = k; } }
     printf("%s: 잠금이 사라진 정전 자리 %ld (c04 %d), E50 해제 뒤 가열 허용 %d (첫 자리 %ld)\n", nm[L], n, c04, open, first); ck("표시를 쓴 뒤 (자리 1 부터) 에는 허용 0", open <= 1); }
   printf("불합격 %d\n", bad); return bad != 0; }

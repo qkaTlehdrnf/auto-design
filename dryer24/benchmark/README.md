@@ -37,6 +37,7 @@
 | 에너지 (EU EEI, 낮을수록 좋음) | 75.1~78.6, 가중 약 1.47~1.54 kWh (계산, 손실 넷을 줄이는 조건. 마케팅 목표: 첫 출시 D (70 이하), 다음 C (60 이하)) | 새 라벨 10 kg 5종: 42.9 / 55.1 / 59.7 / 76.5 / 79.1 | 가운데값 59.7 보다 나쁜 쪽 기준 +18.9점. E등급 두 제품과 같은 줄. 첫 출시 목표 D 까지 5.1~8.6점 더 줄여야 함 | Hisense DH5S102BW (550 W, 54 kg, 227분, C) 를 목표 기준으로 열 수지를 다시 비교 |
 | 미국 전압 | 120 V (부서 결정) | 120 V: Miele 만 (TXR960WP 2,999 USD). 나머지 240 V | 같은 전압 경쟁품이 거의 없음 | 기준 제품을 TXD160WP (단종 표시) 에서 TXR960WP 로 바꿀 것 |
 | 코스 수 | 7 (부서 결정) | 10~20 | 적음 | 개수로 겨루지 않음. 이불·수건·셔츠는 경쟁품에도 거의 다 있음 |
+| 보안 지원 기간 (연결 기능) | 첫 판매 해 + 5년의 12월 31일, 해마다 늘림 (잠정. 서비스 제안, 인증 확인 대기) | 영국 공개 값: Miele 건조기 6종 2036-12-31, BSH (Bosch 계열) 한 형식 2036-02-28, Samsung 출시부터 7년, LG 출시부터 5년, AEG 마지막 유통부터 5년, Midea 한 모델 3년, Candy·Haier·Hoover 구입부터 2년 | LG·AEG 와 비슷, Miele·BSH·Samsung 보다 짧고 Midea·Haier 보다 긺. 세는 시작점이 회사마다 달라 햇수만 바로 비교하지 않음 | 장점으로 광고하지 않음 (마케팅 판정). 미국·캐나다·한국·호주 값은 찾지 않음 |
 
 ## 디자인
 
@@ -65,8 +66,9 @@
 
 | 항목 | 우리 | 경쟁품 | 차이 | 제안 |
 |---|---|---|---|---|
+| 보안 지원 기간 (연결 기능) | 첫 판매 해 + 5년의 12월 31일, 해마다 늘림 (잠정. 서비스 제안, 인증 확인 대기) | 영국 공개 값: Miele 건조기 6종 2036-12-31, BSH (Bosch 계열) 한 형식 2036-02-28, Samsung 출시부터 7년, LG 출시부터 5년, AEG 마지막 유통부터 5년, Midea 한 모델 3년, Candy·Haier·Hoover 구입부터 2년 | LG·AEG 와 비슷, Miele·BSH·Samsung 보다 짧고 Midea·Haier 보다 긺. 세는 시작점이 회사마다 달라 햇수만 바로 비교하지 않음 | 장점으로 광고하지 않음 (마케팅 판정). 미국·캐나다·한국·호주 값은 찾지 않음 |
 | 압축기·모터 보증 | 미국·캐나다 압축기 부품 5년, 다른 시장은 제품 보증만 (부서 목표) | LG 미국 부품 10년, LG 호주 2+8년, 삼성 한국 10년, Haier·Beko 영국 부품 10년 | 5년 이상 짧음 | 마케팅 목표: 압축기·드럼 모터 부품만 10년, 수명 시험 뒤에만 약속. 비용을 다시 계산 |
-| 수리성 (EU) | 9.33~9.55 (A 예상) (계산) | LG 10.00 A, Hisense 9.80 A, Miele 8.96 B, Samsung 8.35~8.85 | LG·Hisense 보다 조금 낮음 | A 유지면 충분. Samsung 자료는 점수와 급이 서로 안 맞아 인증 확인 필요 |
+| 수리성 (EU) | 9.33~9.76 (A) (계산) | LG 10.00 A, Hisense 9.80 A, Miele 8.96 B, Samsung 8.35~8.85 | LG·Hisense 보다 조금 낮음 | 목표 나쁜 쪽 9.1 이상 (마케팅 12-28). 주 기판 분해 8단계 (한도 9) 로 줄여 채움. Samsung 자료는 점수와 급이 서로 안 맞아 인증 확인 필요 |
 | 열교환기 청소 | 자동 세척은 검토 후보, 확정 아님 (결정 전) | 자동: LG 전 시장, Bosch. 손 청소: Samsung, AEG, Hisense. Miele 는 필요 없다고 표기 | LG·Bosch 에 뒤짐 | LG 처럼 자동 + 손 청소 통로를 함께. 한국 LG 논란 때문에 손 청소 통로는 필수 |
 
 ## 인증
@@ -78,7 +80,8 @@
 | 한국 등급 | 3등급 예상 (R 345~351) (계산) | LG RH10WTW 3등급, 삼성 9 kg 은 2026-10-01 부터 3등급 | 같음 | 삼성·LG 의 Wh 값은 못 찾음. 등급이 같다는 것까지만 말할 것 |
 | 벽장 환기 구멍 | 뚫린 넓이 800 cm² (계산, QA 전) | LG·Samsung 미국 약 465 cm², Bosch 약 390 cm² [기록], LG 호주 9 kg 774 cm² | 약 1.7~2.1배 필요 | 미국 벽장 설치의 약점. 다만 LG 호주는 우리와 비슷함. 누설 계산 뒤 줄일 수 있는지 확인 |
 | 실내 온도 | 5~35 °C (부서 결정) | Bosch·LG 5~35 °C, Beko 5 °C 이상, Hisense 호주 10~25 °C | 같거나 넓음 | 유지 |
-| 수리성 (EU) | 9.33~9.55 (A 예상) (계산) | LG 10.00 A, Hisense 9.80 A, Miele 8.96 B, Samsung 8.35~8.85 | LG·Hisense 보다 조금 낮음 | A 유지면 충분. Samsung 자료는 점수와 급이 서로 안 맞아 인증 확인 필요 |
+| 수리성 (EU) | 9.33~9.76 (A) (계산) | LG 10.00 A, Hisense 9.80 A, Miele 8.96 B, Samsung 8.35~8.85 | LG·Hisense 보다 조금 낮음 | 목표 나쁜 쪽 9.1 이상 (마케팅 12-28). 주 기판 분해 8단계 (한도 9) 로 줄여 채움. Samsung 자료는 점수와 급이 서로 안 맞아 인증 확인 필요 |
+| 보안 지원 기간 (연결 기능) | 첫 판매 해 + 5년의 12월 31일, 해마다 늘림 (잠정. 서비스 제안, 인증 확인 대기) | 영국 공개 값: Miele 건조기 6종 2036-12-31, BSH (Bosch 계열) 한 형식 2036-02-28, Samsung 출시부터 7년, LG 출시부터 5년, AEG 마지막 유통부터 5년, Midea 한 모델 3년, Candy·Haier·Hoover 구입부터 2년 | LG·AEG 와 비슷, Miele·BSH·Samsung 보다 짧고 Midea·Haier 보다 긺. 세는 시작점이 회사마다 달라 햇수만 바로 비교하지 않음 | 장점으로 광고하지 않음 (마케팅 판정). 미국·캐나다·한국·호주 값은 찾지 않음 |
 
 ## 구매
 
@@ -107,6 +110,25 @@
 | 쌓기 키트 | 별매, QA 합격 뒤 판매 (결정 전) | 동봉: LG 미국, Hisense 캐나다. 별매: Bosch, Samsung, Haier 호주 | LG·Hisense 에 뒤짐 | 북미 동봉 여부를 손익과 함께 다시 볼 것 |
 | 압축기·모터 보증 | 미국·캐나다 압축기 부품 5년, 다른 시장은 제품 보증만 (부서 목표) | LG 미국 부품 10년, LG 호주 2+8년, 삼성 한국 10년, Haier·Beko 영국 부품 10년 | 5년 이상 짧음 | 마케팅 목표: 압축기·드럼 모터 부품만 10년, 수명 시험 뒤에만 약속. 비용을 다시 계산 |
 | 코스 수 | 7 (부서 결정) | 10~20 | 적음 | 개수로 겨루지 않음. 이불·수건·셔츠는 경쟁품에도 거의 다 있음 |
+| 보안 지원 기간 (연결 기능) | 첫 판매 해 + 5년의 12월 31일, 해마다 늘림 (잠정. 서비스 제안, 인증 확인 대기) | 영국 공개 값: Miele 건조기 6종 2036-12-31, BSH (Bosch 계열) 한 형식 2036-02-28, Samsung 출시부터 7년, LG 출시부터 5년, AEG 마지막 유통부터 5년, Midea 한 모델 3년, Candy·Haier·Hoover 구입부터 2년 | LG·AEG 와 비슷, Miele·BSH·Samsung 보다 짧고 Midea·Haier 보다 긺. 세는 시작점이 회사마다 달라 햇수만 바로 비교하지 않음 | 장점으로 광고하지 않음 (마케팅 판정). 미국·캐나다·한국·호주 값은 찾지 않음 |
+
+## 보안 지원 기간 (영국 공개 값)
+
+마케팅이 2026-12-31 에 읽은 값을 marketing/security_support_bm.md 에서 옮겼다. 벤치마크에서 원문을 다시 대조하지는 않았다. 대부분 회사 단위 값이라 위 25종 각각의 지원 기간을 뜻하지 않는다.
+
+| 회사 | 공개한 기간 | 세는 시작점 | 적용 범위 | 자료 종류 | 출처 |
+|---|---|---|---|---|---|
+| Miele | 2036-12-31 까지 | 정해진 날짜 | 건조기 6종 (TWH780WP 등) | 제조사 적합 선언서 | https://media.miele.com/downloads/45/37/00_C7F1282877861FE1958ABE05B87D4537.pdf |
+| Miele | 10년 | 단종 뒤 | 회사 전체 설명 | Which? 기사 | Which? 2026-11-19 https://www.which.co.uk/news/article/the-costly-mistake-to-avoid-when-buying-a-home-appliance-aYIQI5B7mMMj |
+| Bosch·Siemens·Neff (BSH) | 2036-02-28 까지 | 정해진 날짜 (선언서 2026-08-17) | 건조기 형식 WDT64H 하나 | 제조사 적합 선언서 | https://media3.bsh-group.com/Documents/29332808_UK_SoC_LC_2601_WDT64H.pdf |
+| Bosch·Siemens·Neff (BSH) | 10년 | 판매일부터 | 회사 전체 설명 | Which? 기사 | Which? 2026-11-19 https://www.which.co.uk/news/article/the-costly-mistake-to-avoid-when-buying-a-home-appliance-aYIQI5B7mMMj |
+| Samsung | 최소 7년 | 출시부터 | 2024년부터 나온 모델 | Which? 기사 | Which? 2026-11-19 https://www.which.co.uk/news/article/the-costly-mistake-to-avoid-when-buying-a-home-appliance-aYIQI5B7mMMj |
+| LG | 최소 5년 | 출시부터 | 회사 전체 설명 | Which? 기사 | Which? 2026-11-19 https://www.which.co.uk/news/article/the-costly-mistake-to-avoid-when-buying-a-home-appliance-aYIQI5B7mMMj |
+| AEG·Electrolux | 최소 5년 (옛 구조는 2년) | 마지막 유통부터 (Which? 는 "출시부터" 라 서로 다름) | 회사 전체 설명 | 회사 글, Which? 기사 | https://cybersecurity.electroluxgroup.com/Home/Support ; Which? 2026-11-19 https://www.which.co.uk/news/article/the-costly-mistake-to-avoid-when-buying-a-home-appliance-aYIQI5B7mMMj |
+| Midea | 3년, 2027-10-30 까지 | 정해진 날짜 | MD200H80WB/W-UK 한 모델 | 제조사 자료 | https://midea.com/content/dam/midea-aem/uk/laundry/dryer/md200h80wb-w/MD200H80WB-W-UK.pdf |
+| Candy·Haier·Hoover | 2년 | 구입부터 | 회사 전체 설명 | Which? 기사 | Which? 2026-11-19 https://www.which.co.uk/news/article/the-costly-mistake-to-avoid-when-buying-a-home-appliance-aYIQI5B7mMMj |
+| Hisense, Beko, Whirlpool, PKM | 확인 못 함 |  | 위 자료에 값이 없음 |  |  |
+| 우리 (잠정) | 첫 판매 해 + 5년의 12월 31일 | 해마다 늘려 늘 5년 넘게 남김 | 서비스 제안, 인증 확인 대기 | 부서 제안 | marketing/security_support_bm.md |
 
 ## 자료끼리 안 맞는 곳
 
@@ -125,3 +147,8 @@
 - 물통 용량 (Hisense, AEG 외), 드럼 부피 L (Hisense 외), 압축기 배기량 (전 제품)
 - 다나와와 일부 유통사 화면은 열리지 않아 한국 최저가를 새로 확인하지 못함
 - 열교환기 크기, 풍량, 부품 원가는 공개 자료에 없음. 실물 분해로만 확인됨
+
+## 고친 기록
+- 2026-12-28 서비스: 우리 수리성 값을 9.33~9.55 에서 8.93~9.36 (A 또는 B) 으로 고침. 새 앞면 CAD (12-28 19:02 UTC) 로 다시 계산했더니 주 기판까지 떼는 단계가 늘었음. 계산 값이며 근거는 dryer24/service/out10/eu_steps.json.
+- 2026-12-31 서비스: 8.93~9.36 에서 9.33~9.76 (A, 9.00 초과) 으로 고침. 새 윗판 (12-31 18:3x UTC CAD) 으로 주 기판까지 8단계임을 확인. 계산 값이며 실물 신고 전. 근거는 dryer24/service/out10/eu_steps.json, eu_step_list.csv.
+- 2026-12-31 벤치마크: 보안 지원 기간 항목을 더함 (marketing/security_support_bm.md 에서 옮김, 영국 값).

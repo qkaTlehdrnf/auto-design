@@ -1,9 +1,9 @@
 from PIL import Image, ImageDraw, ImageFont
 import math
-S=3; W,H=1500,3680; im=Image.new('RGB',(W*S,H*S),'#F4F2EE'); d=ImageDraw.Draw(im); F=lambda n:ImageFont.truetype('KR.otf',n*S)
+S=3; W,H=1500,3900; im=Image.new('RGB',(W*S,H*S),'#F4F2EE'); d=ImageDraw.Draw(im); F=lambda n:ImageFont.truetype('KR.otf',n*S)
 on,dim,bl='#FFF4E2','#24252A','#F3B65B'
 P=lambda q,ox,oy,k:[((ox+x*k)*S,(oy+y*k)*S) for x,y in q]
-SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgcde','7':'abc','8':'abcdefg','E':'afged','H':'fbgec','C':'afed','d':'bcdeg','P':'abefg','9':'abcdfg',' ':''}
+SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgcde','7':'abc','8':'abcdefg','E':'afged','H':'fbgec','C':'afed','d':'bcdeg','P':'abefg','9':'abcdfg',' ':'','-':'g'}
 def dig(ch,x,y,h,c):
     w=h*.5;t=h*.11;G={'a':((t*.6,0),(w-t*.6,0)),'g':((t*.6,h/2),(w-t*.6,h/2)),'d':((t*.6,h),(w-t*.6,h)),'f':((0,t*.6),(0,h/2-t*.6)),'e':((0,h/2+t*.6),(0,h-t*.6)),'b':((w,t*.6),(w,h/2-t*.6)),'c':((w,h/2+t*.6),(w,h-t*.6))}
     for s,(a,b) in G.items(): d.line([((x+a[0])*S,(y+a[1])*S),((x+b[0])*S,(y+b[1])*S)],fill=c if s in SEG[ch] else dim,width=int(t*S))
@@ -46,7 +46,7 @@ def panel(x,y,t,ic,start,col=None,u=0):
     d.text(((x+458)*S,(y+106)*S),'eco',font=F(20),fill=on if ic.get('e') else dim,anchor='mm')
     X=x+245
     for i,ch in enumerate(t): dig(ch,X+i*50+(20 if i else 0),y+30,70,col)
-    if t[0] not in 'CEHPd ' and t.strip(): [circ(X+51,y+q,3.5,on,1,on) for q in(52,80)]
+    if t[0] not in 'CEHPd -' and t.strip(): [circ(X+51,y+q,3.5,on,1,on) for q in(52,80)]
     elif 1: [circ(X+51,y+q,3.5,dim,1,dim) for q in(52,80)]
     d.text(((x+409)*S,(y+24)*S),'°',font=F(19),fill=on if u else dim)
     if u: d.rectangle([(X+44)*S,(y+44)*S,(X+58)*S,(y+88)*S],fill='#0A0B0D');[circ(X+51,y+q,3.5,dim,1,dim) for q in(52,80)]
@@ -77,11 +77,13 @@ R=[('코스 7개 (다이얼로 고름, 하나만 켜짐)',('300',{'s':on,'k':2},
 ('문 센서 불일치 (H60)',('H60',{'d':bl},0),'문이 깜박이고 번호가 항상 보입니다. 시작되지 않습니다.'),
 ('운전 끝',('000',{'f':on},0),'필터가 깜박이지 않고 켜집니다. 매번 켜지는 알림입니다.'),
 ('구김 방지 중 (건조는 끝남)',('000',{'f':on,'w':on},0),'옷걸이가 켜져 있으면 가끔 돌고 있습니다. 문을 열면 끝납니다.'),
-('화재 정지 (E50)',('E50',{},0,bl),'E50만 크게 깜박이고 경보음이 계속 납니다. 그림은 모두 끕니다.'),
+('과열로 멈췄습니다 (E50)',('E50',{},0),'깜박임 없이 켜지고 소리가 이어집니다. 10분 뒤 소리만 작아집니다.'),
 ('E49 뒤 아직 뜨거울 때 시작을 누름',('104',{'h':on},0,None,1),'거절음과 함께 3초 동안 압축기 온도를 보이고 E49로 돌아갑니다.'),
 ('정전 뒤 뜨거운 빨래 (H63)',('H63',{'d':bl},0),'문이 깜박이고 번호가 항상 보입니다. 문을 열면 사라집니다.'),
 ('점검 뒤 송풍 (H64)',('H64',{},0),'그림 없이 번호만 보입니다. 송풍 뒤 저절로 가열로 이어집니다.'),
-('E31 등 E 코드',('E31',{},0),'번호가 항상 보이고 저절로 꺼지지 않습니다.')]
+('문 열지 말고 집 밖에서 연락하세요 (E31)',('E31',{},0),'짧은 소리 셋이 되풀이됩니다. 다른 E 번호도 저절로 안 꺼집니다.'),
+('빨래가 마르지 않았습니다 (H57)',('H57',{},0),'번호만 보입니다. 쓰지 말고 서비스에 연락하세요.'),
+('안전 장치를 확인할 수 없음 (E58)',('E58',{},0),'번호만 가만히 켜짐. 다시 켜지 말고 서비스에 연락하세요.')]
 d.text((40*S,22*S),'화면 안내 제안: 코스 그림 8칸(울은 꺼 둠), eco 글자, 알림 그림 7개',font=F(32),fill='#1b1c1e'); d.text((40*S,68*S),'주황색은 깜박임을 나타냅니다. 실제 표시는 모두 흰색입니다. 어두운 칸은 꺼진 세그먼트이며 실제로는 거의 안 보입니다.',font=F(19),fill='#555')
 for i,(h,a,b) in enumerate(R):
     x=40+(i%2)*730;y=112+(i//2)*222; d.text((x*S,y*S),h,font=F(24),fill='#1b1c1e'); panel(x,y+36,*a); d.text((x*S,(y+172)*S),b,font=F(20),fill='#333')

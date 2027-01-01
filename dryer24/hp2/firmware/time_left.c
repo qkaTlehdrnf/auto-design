@@ -25,7 +25,8 @@ static void minute(TimeLeft* x, const TlIn* in) {
   float fix = 0.35f * (float)x->full; if (fix > (float)TL_FIX_MIN) fix = TL_FIX_MIN; if (fix < 6.0f) fix = 6.0f;   // 짧은 코스는 더 일찍, 5분 안에는 절대 안 함 (법률)
   if (!x->fixed && cls > 0.0f && act >= (float)TL_CLS_MIN) { x->fixed = 1; if (cls - act < x->left) x->left = cls - act; return; }
   if (!x->fixed && act >= (float)TL_CALC_MIN) x->fixed = 1;
-  if (act < fix) return;
+  if (act < fix || in->held_wait) return;
+  if (x->hold && x->m > in->target + 15.0f) return;   // 압축기가 쉬는 동안의 느린 기울기로 이리저리 바꾸지 않음
   if (x->m > in->target + 0.6f) x->dry_at = 0.0f; else if (x->dry_at <= 0.0f) x->dry_at = act;
   float e;
   if (r > 0.0f || x->dry_at > 0.0f) { e = x->m > in->target && r > 0.0f ? (x->m - in->target) / r * TAIL_K : 0.0f; float more = in->more_add + in->more_k * (x->dry_at > 0.0f ? x->dry_at : act + e); if (more > 36.0f) more = 36.0f;
@@ -50,6 +51,8 @@ TlOut tl_step(TimeLeft* x, const TlIn* in) {
   if (in->state == ST_IDLE || in->state == ST_FAULT) { x->on = 0; return o; }
   if (in->state == ST_DONE || in->state == ST_CREASE) { o.show = x->on || x->was; x->was = o.show; x->on = 0; return o; }   // 0:00 은 여기서만
   if (!x->on) { if (!dry && !pause) return o; tl_init(x); x->t_prev = in->t_ms; x->on = 1; x->full = in->full_min; x->left = in->full_min; x->m = NAN; dt = 0; }
+  if (in->hot_min > x->full && !x->hot) { x->hot = 1; x->hot_t = in->t_ms; x->left += (float)(in->hot_min - x->full); x->full = in->hot_min; }   // 고정 값 둘 가운데 하나로 한 번에 (법률·디자인 12-28)
+  if (in->held_min && !x->hold) { x->hold = 1; const float a = (float)in->held_min - (float)x->ms / 60000.0f; x->full = in->held_min; if (a > x->left) { x->left = a; x->hot = 1; x->hot_t = in->t_ms; } }
   o.show = 1;
   if (dry) {
     const uint32_t m0 = x->ms / 60000u; x->ms += dt; x->cool_ms = 0;

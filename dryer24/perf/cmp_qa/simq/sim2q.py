@@ -1,3 +1,4 @@
+import os
 # 자동 생성 (perf/cmp_qa/simq): hp10/sim2.py 에 QA 끝 판정만 바꾼 복사본. 원본은 고치지 않음
 """고해상도 건조 시뮬레이션 (hp2 형상). 관 단위 열교환기 + 모세관·충전량 닫힘 사이클 + 빨래 덩어리 N 개.
 
@@ -16,6 +17,8 @@ from hx2 import _T, _lnP
 import perf_air as PA
 
 EV = Coil("evap", 3, 8, 18.75, 58.6 / 3, 2.54, 256.0, nseg=8)
+if os.environ.get("SIMQ_EVAP") == "2":   # 12-28 밤: hp10/sim2.py 와 같은 새 증발기 (Ø5 24관 2회로). 기본은 옛 값 (앞선 결과 재현용)
+    EV = Coil("evap", 3, 8, 18.75, 58.6 / 3, 2.54, 256.0, Do=5.0, Di=4.6, nseg=8, ncirc=2)
 CO = Coil("cond", 4, 7, 150.0 / 7, 76.8 / 4, 1.81, 256.0, Do=5.0, Di=4.6, nseg=8)   # Ø5 관 (CAD 와 같음)
 AUXC = Coil("aux", 2, 8, 21.25, 14.0, 2.0, 90.0, nseg=4, order="counter")
 
@@ -77,7 +80,7 @@ class Cycle2:
                 hd = c["h2"] - getattr(self, "dis_UA", 3.0) * (T2 - Tamb) / m   # 토출관 방열 3 W/K (12-27: dis_UA 인자)
                 # 응축기 공기 입구 = 증발기 공기 출구. 냉매는 응축기 -> 증발기 순서라 지난번 증발기 출구값을 쓰고 되풀이
                 Ta_c, wa_c = self.st.get("evap_air_out", (Ta_e - 8, wa_e * 0.8))
-                ma_aux = 0.045 if aux_on else getattr(self, "aux_nat", 0.004)
+                ma_aux = getattr(self, "aux_ma", 0.045) if aux_on else getattr(self, "aux_nat", 0.004)
                 if self.aux_pos == "liquid":
                     rc = solve_coil(CO, "cond", Pc, hd, m, Ta_c, wa_c, ma, iters=5, state=self.st.get("co"), Twall_fouling=foul_c)
                     ra = solve_coil(AUXC, "cond", rc["P_out"], rc["h_out"], m, Tamb, 0.008, ma_aux, iters=3, state=self.st.get("ax"))
@@ -108,21 +111,34 @@ class Cycle2:
                            oil=Moil, acc=M_acc, total=Mtot), dPe=self.st["dpe"], dPc=Pc - rc["P_out"])
                 self.st.update(h1=hh1, co=rc["grid"], ev=re["grid"], ax=ra["grid"])
             return r, out
-        for k in range(maxit):
-            r, _ = F(x)
-            if np.max(np.abs(r)) < 0.004:
-                break
-            J = np.zeros((2, 2))
-            for i in range(2):
-                dx = x.copy(); dx[i] *= 1.004
-                J[:, i] = (F(dx)[0] - r) / (dx[i] - x[i])
-            try:
-                step = np.linalg.solve(J, -r)
-            except np.linalg.LinAlgError:
-                step = -r * x * 0.1
-            lim = 0.15 * x
-            step = np.clip(step, -lim, lim)
-            x = x + step
+        def newton(x, maxit, limf, fd):
+            best = (9e9, x.copy())
+            for k in range(maxit):
+                r, _ = F(x)
+                nr = float(np.max(np.abs(r)))
+                if nr < best[0]: best = (nr, x.copy())
+                if nr < 0.004:
+                    break
+                J = np.zeros((2, 2))
+                for i in range(2):
+                    dx = x.copy(); dx[i] *= (1 + fd)
+                    J[:, i] = (F(dx)[0] - r) / (dx[i] - x[i])
+                try:
+                    step = np.linalg.solve(J, -r)
+                except np.linalg.LinAlgError:
+                    step = -r * x * 0.1
+                lim = limf * x
+                step = np.clip(step, -lim, lim)
+                x = x + step
+            return best
+        nr, x = newton(x, maxit, 0.15, 0.004)
+        if os.environ.get("SIMQ_ROBUST") == "1" and nr > 0.004:   # 12-31 코디 요청: 안 풀린 점 다시 풀기
+            tries = [(x, 0.06, 0.002), (np.array(guess, float), 0.06, 0.002),
+                     (np.array((sat_T_inv(Ta_e - 18), sat_T_inv(Ta_e + 22)), float), 0.06, 0.002)]
+            for x0, lf, fd in tries:
+                nr2, x2 = newton(x0.copy(), 40, lf, fd)
+                if nr2 < nr: nr, x = nr2, x2
+                if nr < 0.004: break
         r, out = F(x, keep=True)
         out["resid"] = r.tolist()
         self.x = tuple(x)
@@ -139,13 +155,13 @@ SNAP = {}
 def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH_amb=0.55, f_leak=0.05, lint=0.0,
         sponge=0.0, aux_ok=True, volt=230.0, charge_f=1.0, foul_e=1.0, foul_c=1.0, fan_ok=True, nl=30, seed=0,
         tmax=300 * 60, dt=5.0, dtc=45.0, Xend_tol=0.02, fan_rpm=None, verbose=False, trace=False, drum_motor_W=135.0, aux_nat=0.004, fan_pf=1.0,
-        inv_loss=True, ctrl_W=9.5, snap_t=None, UA_cab=6.0, UA_duct=3.0, hz_warm=55.0, hz_run=45.0, warm_gate=False, drop_at=None, drop_hz=None, law31=False, oil_mode=None, oil_period=3600.0, ramp_up=0.5, latch64=False, rule1227=False, start_rate=0.5, lock60=False, amb_bias=0.0, lock_after=0.0, cap62=False, tin_lim=None, no_slow=False, no_trip=False, tin_tgt=None, dis_UA=3.0, suc_UA=6.0):
+        inv_loss=True, ctrl_W=9.5, snap_t=None, UA_cab=6.0, UA_duct=3.0, hz_warm=55.0, hz_run=45.0, warm_gate=False, drop_at=None, drop_hz=None, law31=False, oil_mode=None, oil_period=3600.0, ramp_up=0.5, latch64=False, rule1227=False, start_rate=0.5, lock60=False, amb_bias=0.0, lock_after=0.0, cap62=False, tin_lim=None, no_slow=False, no_trip=False, tin_tgt=None, dis_UA=3.0, suc_UA=6.0, latch615=False, slow_floor=None, tc_off=-1.0, aux_room=35.0, amb_ramp=None, aux_live=False, hot_latch_C=None, hot_latch_min=None, hz_start=None, stop_fix=None, pt_snap=False, fw_end=False, room_drop_C=None, live_C=None, live_min=0.0, live_cap_hz=None, stop_cap_hz=28.2, live_wait=0.0, sens_R=0.0, sens_tau=40.0, sens_rest=1.0, sens_run=0.0, fw40=False, fw40_A=15.0, fw40_off=5.0, start_lim=False, start_ex=False, off_alt=False, fw40_rest=0.0, fw40_max=999.0, fan_stop_t=None, warm_dK=0.0, drum_heat_f=0.0, fan_dead=False, aux_ma=0.045):
     rng = np.random.default_rng(seed)
     cyc = Cycle2(DESIGN["charge_g"] * charge_f, DESIGN["cap_D"], DESIGN["cap_L"])
     INV = DESIGN.get("inverter", False)
     if INV:   # 12-24: 7 cc 인버터 에코 규칙 (펌웨어와 같음): 데우기 55 Hz -> 응축 60 C 처음 넘으면 45 Hz 상한 -> 64 C 넘으면 1 K 당 10 Hz 감속, 하한 35 Hz
         cyc.comp.inverter = True; cyc.comp.em0 = 0.93
-        hz = hz_warm; warm_done = False; hz_log = []
+        hz = hz_warm if hz_start is None else hz_start; warm_done = False; hz_log = []   # 12-28 hz_start: 34판 섬세 28.2 Hz 시작
     hz_floor = min(35.0, hz_warm, hz_run)   # 12-26: 7 cc 점 표 (28.2·32.6 Hz) 를 쓰면 하한도 내려감
     w_amb = RH_amb * w_sat(T_amb)
     # 풍량 (팬 곡선 x 계통)
@@ -172,19 +188,35 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
     Tl = np.full(nl, T_amb)
     # 금속 열용량: 드럼 9 kg 강, 덕트/모듈 플라스틱 6 kg, 열교환기 구리·알루미늄 4 kg
     C_m = 9 * 500 + 6 * 1500 * 0.4 + 4 * 600
-    Tm = T_amb
+    Tm = T_amb + warm_dK   # 01-01 이어 돌림: 드럼·덕트 남은 열
     # UA_cab 6.0, UA_duct 3.0 W/K 기본 (12-24 단열 민감도용 인자로 뺌)
     Ta_in = T_amb; w_in = w_amb
     T_out, w_out = T_amb, w_amb
     comp, comp_t, aux = True, 0.0, False
     t = 0.0; E = 0.0; water = 0.0; lastc = -1e9; s = None
-    phase = "dry"; t_cool = None; hist = []; contacts = []; _qa_t = 0.0; _wg = 0.0; _tmin = 0.0; _oil_until = 0.0; _oil_n = 0; _aux_t = 0.0; _aux_lock = False; _slow = False; _t64 = 0.0; _cap = None; _n62 = 0; _t62 = 0.0; _in62 = False
+    phase = "dry"; t_cool = None; hist = []; contacts = []; _qa_t = 0.0; _wg = 0.0; _tmin = 0.0; _oil_until = 0.0; _oil_n = 0; _aux_t = 0.0; _aux_lock = False; _slow = False; _t64 = 0.0; _cap = None; _n62 = 0; _t62 = 0.0; _in62 = False; _conf_t = None; _conf_len = 0.0; _live = False; _live_t = 0.0; _l40 = 0.0; _w40 = False; _starts = [0.0]; _ex_used = False; _last_trip = None
     mx = dict(Tin=0, Tcl=0, Tc=0, Tdis=0, Pc=0)
     trips = []; log = []
     Wel = 0.0; mcond = 0.0; T3 = T_amb; w3 = w_amb
     t0 = time.time()
     AUD = dict(leak_sens=0.0, leak_lat=0.0, cabinet=0.0, duct=0.0, aux=0.0, shell=0.0, cloth_lat=0.0, cond_water_lat=0.0)
+    T_amb0 = T_amb
     while True:
+        if amb_ramp is not None:   # 12-28 인증 (가): (시작분, 끝분, 끝 온도) 방 온도 직선 상승
+            _a, _b, _Te = amb_ramp
+            T_amb = T_amb0 + (_Te - T_amb0) * min(max((t / 60 - _a) / max(_b - _a, 1e-6), 0.0), 1.0)
+            w_amb = RH_amb * w_sat(T_amb)
+        if live_C is not None and not _live and phase == "dry":   # 12-31 법률 (1)+(2): 방 시계는 압축기 상태와 상관없이 셈. 팬은 압축기가 돌 때만 (보호 쪽에서), 끝까지
+            _rd = T_amb + amb_bias + sens_R * math.exp(-(sens_rest + t / 60) / sens_tau) + (sens_run if t >= 600 else 0.0)   # 12-31 40판: 앞 운전 남은 열 + 운전 중 데워짐
+            if fw40:   # 40판 초안 (electronics/fw_patch40_draft/room_threshold.md): 남은 열 = 15 e^(-분/40) - 5, 시작 판단 때 따뜻하면만
+                if t <= dt: _w40 = _rd > live_C
+                _res = (max(0.0, fw40_A * math.exp(-(t / 60 + fw40_rest) / 40.0) - fw40_off) if t / 60 < fw40_max else 0.0) if _w40 else 0.0
+                _live_t = (_live_t + dt) if _rd > live_C else 0.0
+                _l40 = (_l40 + dt) if (_rd - _res) > live_C else 0.0
+                if _live_t >= live_min * 60 and _l40 >= 60: _live = True
+            else:
+                _live_t = (_live_t + dt) if (_rd > live_C and t >= live_wait * 60) else 0.0   # 40판 기다림: 이 시간 전에는 방 시계 안 셈
+                if _live_t >= live_min * 60: _live = True
         zt = zt * math.exp(-dt / 300.0) + math.sqrt(1 - math.exp(-2 * dt / 300.0)) * rng.standard_normal(nl)
         e = expo(); hA = hA_tot * (mi / Md) * e; kk = hA / cp_a
         # --- 드럼 (CSTR)
@@ -208,13 +240,17 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
         # --- 사이클 (dtc 마다)
         if phase == "dry" and comp and ma > 0:
             if t - lastc >= dtc or s is None:
-                cyc.aux_nat = aux_nat; cyc.dis_UA = dis_UA; cyc.suc_UA = suc_UA
+                cyc.aux_nat = aux_nat; cyc.aux_ma = aux_ma; cyc.dis_UA = dis_UA; cyc.suc_UA = suc_UA
                 if INV:
-                    Tc_n = s["Tc"] - 1.0 if s is not None else 30.0
+                    Tc_n = s["Tc"] + tc_off if s is not None else 30.0
                     if warm_gate:   # 성능 12-27 제안: 기동 10 분 뒤, 60 C 가 60 초 이어질 때만
                         _wg = (_wg + dtc) if (Tc_n > 60 and t >= 600) else 0.0
                         if _wg >= 60: warm_done = True
                     elif Tc_n > 60: warm_done = True
+                    if latch615 and t >= 600 and Tc_n >= 61.5: warm_done = True
+                    _room_fan = (T_amb0 + amb_bias) > aux_room   # 12-28 법률 안: 시작 직전 방 온도로 한 번
+                    if _room_fan and hot_latch_C is not None and t >= 600 and Tc_n > hot_latch_C: warm_done = True   # 안 1: 데우기 잠금 55 C
+                    if _room_fan and hot_latch_min is not None and t >= hot_latch_min * 60: warm_done = True   # 안 2: 정한 시간에 45 Hz   # 12-28 데우기 잠금 61.5 C 한 번 (기동 10분 뒤)
                     base = hz_run if warm_done else hz_warm   # 12-26 10 kg: 회전수 규칙 인자로
                     if drop_at is not None and float(((X * mi).sum() / Md - regain) / (1 + regain)) <= drop_at: base = min(base, drop_hz)
                     if cap62 and t >= 600:   # 12-27 QA 안: 10분 뒤 62 C 감속 두 번째 또는 62 C 이상 누적 10분이면 바로 아래 점을 끝까지 상한 (팬 안 켬)
@@ -225,10 +261,14 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
                         if _cap is None and (_n62 >= 2 or _t62 >= 600):
                             _pts = [28.2, 32.6, 40.0, 45.0, 49.0, 55.7]
                             _cap = max([p_ for p_ in _pts if p_ < hz - 0.3] or [28.2])
+                    if _live and live_cap_hz is not None: base = min(base, live_cap_hz)
+                    if fan_stop_t is not None and t >= fan_stop_t * 60: base = min(base, 45.0)   # 01-01 41판: 팬 멈추면 45 Hz
+                    if room_drop_C is not None and T_amb > room_drop_C: _cap = 28.2   # 12-28 법률 계기 (1): 운전 중 방 온도가 넘으면 28.2 Hz, 끝까지 (팬 안 켬)
                     if _cap is not None: base = min(base, _cap)
                     want = base - (0.0 if no_slow else max(0.0, Tc_n - 62.0) * 10.0)
                     if tin_lim is not None: want = min(want, base - max(0.0, Ta_in - ((tin_tgt if tin_tgt is not None else tin_lim) - 2.0)) * 8.0)   # 12-27 드럼 입구 한도 (섬세)
                     if law31: hz_floor = 28.2
+                    if slow_floor is not None and not _aux_lock: hz_floor = slow_floor   # 12-28 법률 안: 62 C 감속 바닥, 28.2 는 64 C 강하 때만
                     if rule1227:   # 12-27 확정: 기동 올림은 start_rate, 감속이 한 번 나면 그 뒤 다시 올림은 ramp_up (분당 1 Hz)
                         if want < hz - 0.01 and t >= 120: _slow = True
                         rate = ramp_up if _slow else start_rate
@@ -249,7 +289,10 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
                             _oil_n += 1; _tmin = 0.0
                             if oil_mode == "raise" and not aux and Tc_n < 63: _oil_until = t + 120.0; hz = 45.0
                             elif oil_mode is not None: comp, comp_t = False, 0.0; trips.append((round(t / 60, 1), "오일 회수 멈춤"))
-                    cyc.comp.n = hz; hz_log.append(hz)
+                    _n = hz
+                    if pt_snap:   # 12-28 밤: 펌웨어처럼 점에만 머묾 (원하는 값 이하의 가장 높은 점)
+                        _n = max([p_ for p_ in (28.2, 32.6, 40.0, 45.0, 49.0, 55.7) if p_ <= hz + 0.01] or [28.2])
+                    cyc.comp.n = _n; hz_log.append(_n)
                 s = cyc.solve((Ta_e, wa_e, ma, T_amb, aux and aux_ok, foul_e, foul_c, volt))
                 lastc = t
                 T3, w3 = s["cond"]["Ta_out"], s["cond"]["wa_out"]
@@ -258,7 +301,7 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
             if phase != "dry" or not comp:
                 T3, w3, mcond, Wel = Ta_e, wa_e, 0.0, 0.0
         # --- 팬 열, 덕트 손실, 드럼 입구 (열 지연 40 s)
-        T3f = T3 + (P_fan * 0.92) / max(ma * cp_a, 1e-3) if ma > 0 else T3
+        T3f = T3 + (P_fan * 0.92 + drum_motor_W * drum_heat_f) / max(ma * cp_a, 1e-3) if ma > 0 else T3   # 01-01 인증 202-4: 드럼 일도 바람 열로
         T_tgt = T3f - UA_duct * (T3f - T_amb) / max(ma * cp_a, 1e-3)
         Ta_in += (T_tgt - Ta_in) * dt / 40.0
         w_in = w3
@@ -287,10 +330,10 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
         # --- 보호·제어
         comp_t += dt
         if s is not None and comp and phase == "dry":
-            mx["Tc"] = max(mx["Tc"], s["Tc"]); mx["Tdis"] = max(mx["Tdis"], s["T2"]); mx["Pc"] = max(mx["Pc"], s["Pc"] / 1e5)
-            Tc_ntc = s["Tc"] - 1.0            # 응축기 중간 굽힘 NTC
+            if t >= 60: mx["Tc"] = max(mx["Tc"], s["Tc"]); mx["Tdis"] = max(mx["Tdis"], s["T2"]); mx["Pc"] = max(mx["Pc"], s["Pc"] / 1e5)   # 01-01 인증 177: 0분 첫 풀이 점은 최고값에 안 넣음
+            Tc_ntc = s["Tc"] + tc_off            # 응축기 중간 굽힘 NTC (12-28 tc_off, 기본 −1)
             if law31 and rule1227:   # 12-27 QA·법률 확정: 62 C 약풍 없음, 64 C 강하 때 팬 고속 끝까지, 35 C 넘는 방은 압축기 도는 내내 (hp_ctrl.c 704)
-                aux = _aux_lock or (T_amb + amb_bias) > 35.0
+                aux = (_aux_lock and not (fan_dead and fan_stop_t is not None and t >= fan_stop_t * 60)) or ((_live or ((T_amb if aux_live else T_amb0) + amb_bias) > aux_room) and not (fan_stop_t is not None and t >= fan_stop_t * 60))
                 if Tc_ntc >= 66 and comp_t >= 180: comp, comp_t = False, 0.0; trips.append((round(t / 60, 1), "SW 66 C"))
             elif law31:
                 if cyc.comp.n <= 28.7 and Tc_ntc >= 62 and not aux: aux = True; _aux_t = t
@@ -305,9 +348,11 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
             elif tin_lim is not None and Ta_in >= (tin_lim if tin_tgt is not None else tin_lim + 0.5) and cyc.comp.n <= hz_floor + 0.5: trip = "입구 한도"
             if no_trip: trip = None
             if trip and comp_t >= 180:
-                comp, comp_t = False, 0.0; trips.append((round(t / 60, 1), trip))
-        elif not comp and phase == "dry" and comp_t >= 180 and Ta_in < ((tin_lim - 3.0) if tin_lim is not None else 62):
-            comp, comp_t = True, 0.0; s = None
+                comp, comp_t = False, 0.0; trips.append((round(t / 60, 1), trip)); _last_trip = trip
+                if stop_fix is not None and sum(1 for _x in trips if _x[1] == "입구 한도") >= stop_fix: _cap = stop_cap_hz   # 12-28 법률 안: 한도 정지 N번 뒤 28.2 Hz 고정, 끝까지 안 올림
+        elif not comp and phase == "dry" and comp_t >= (180 if not off_alt else ((900 if _live else 420) if (_w40 and _last_trip == "입구 한도") else 180)) and Ta_in < ((tin_lim - 3.0) if tin_lim is not None else 62) and (not start_lim or sum(1 for _x in _starts if t - _x < 3600.0) < 6 or (start_ex and _live and not _ex_used)):
+            if start_lim and sum(1 for _x in _starts if t - _x < 3600.0) >= 6: _ex_used = True   # 인증 156절 (가): 더운 방 판단 뒤 첫 기동 하나만 뺌
+            comp, comp_t = True, 0.0; s = None; _starts.append(t)   # 12-31 인증 147절: 펌웨어 CMP_HR_N 시간당 6번
         # --- 수분 전극
         if phase == "dry":
             i = rng.choice(nl, p=mi / Md)
@@ -317,18 +362,23 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
             _xm = float(((X * mi).sum() / Md - regain) / (1 + regain))
             _qa_ok = _xm <= Xend + 0.005   # 12-27: 끝 목표 Xend (기본 0) 반영
             _qa_t = (_qa_t + dt) if _qa_ok else 0.0
-            if t > 600 and _qa_t >= 60:   # 성능 12-27: QA 끝 판정 (평균 조건 함수율 0 % + 0.5 %p 에 60 초)
+            if fw_end:   # 12-28 밤: 펌웨어 끝 = 전극 2분 젖음 없음 → 확인 회전 2~5분 (감지 60→120분 직선) → 식힘
+                if _conf_t is None and t > 600 and len(contacts) >= 20 and not any(w_ for _, w_ in contacts):
+                    _conf_t = t; _conf_len = 120.0 + 180.0 * min(max((t / 60 - 60.0) / 60.0, 0.0), 1.0)
+                if _conf_t is not None and t - _conf_t >= _conf_len:
+                    phase, t_cool = "cool", t
+            elif t > 600 and _qa_t >= 60:   # 성능 12-27: QA 끝 판정 (평균 조건 함수율 0 % + 0.5 %p 에 60 초)
                 phase, t_cool = "cool", t
             if t >= tmax:
                 phase, t_cool = "cool", t; trips.append((round(t / 60, 1), "최대 시간"))
         elif t - t_cool >= 180:
             break
-        if trace and int(t) % 60 == 0:
+        if trace and int(t) % int(os.environ.get("SIMQ_TRACE_S", "60")) == 0:
             log.append(dict(t=t / 60, Tin=Ta_in, Tout=T_out, Xm=float((X * mi).sum() / Md), Xmax=float(X.max()),
                             Te=s["Te"] if s and comp and phase == "dry" else None, Tc=s["Tc"] if s and comp and phase == "dry" else None,
                             Tdis=s["T2"] if s and comp and phase == "dry" else None, W=Wel, SH=s["SH"] if s and comp and phase == "dry" else None,
                             SC=s["SC"] if s and comp and phase == "dry" else None, cond_gh=mcond * 3600, aux=aux, hz=float(hz_log[-1]) if hz_log else None, comp=bool(comp),
-                            Mev=s["M"]["evap"] * 1000 if s else None, Mco=s["M"]["cond"] * 1000 if s else None))
+                            res=(float(max(abs(v_) for v_ in s.get('resid', [0]))) if s else None), Mev=s["M"]["evap"] * 1000 if s else None, Mco=s["M"]["cond"] * 1000 if s else None))
         if verbose and int(t) % 600 == 0:
             print(name, round(t / 60), round(Ta_in, 1), round(float((X * mi).sum() / Md), 3), s and round(s["Tc"], 1), round(time.time() - t0), flush=True)
         t += dt

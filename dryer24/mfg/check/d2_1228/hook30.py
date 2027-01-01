@@ -1,0 +1,11 @@
+exec(open('/root/mfg/check/d2_1228/stop.py').read().split("print([ (n")[0])
+# 옆 모양 (y-z): 다리 -> 바깥 R2 -> 팔
+W=lambda x0,x1,y1:(cq.Workplane('YZ',origin=(x0,0,0)).moveTo(.8,842.6).lineTo(.8,846).radiusArc((2.8,848),2.0).lineTo(y1,848).lineTo(y1,846.8).lineTo(2.8,846.8).radiusArc((2,846),-.8).lineTo(2,842.6).close().extrude(x1-x0)).val()
+K=W(553,583,44).fuse(W(523,553,7)).fuse(B2(583,588.2,14,44,846.8,848)).clean()
+print('조각',len(K.Solids()),'kg',round(K.Volume()*7.85e-6,4),bb(K))
+try: K=cq.Workplane(K).edges('|Z').edges(cq.selectors.BoxSelector((582.5,13.5,846),(583.5,14.5,849))).fillet(2).val()
+except Exception as e: print('R2 는 도면 글로',e)
+sk2=('top_slide_hook','top_hook_felt','top_panel'); print('자리',hit(K,sk2),'윗판과',round(K.intersect(L('top_panel')).Volume(),2))
+R=lambda a,dy,dz=0:K.translate(V(-4.6,0,0)).rotate(V(0,645.6,849.5),V(1,645.6,849.5),-a).translate(V(0,dy,dz))
+for p in((0,0),(1,0),(1,-2),(1,-4),(4,-4),(12,-4),(12,-6,15)): print(p,hit(R(*p),sk2+sk+('band_drawer',)))
+cq.exporters.export(cq.Workplane(K),'top_slide_hook.step')

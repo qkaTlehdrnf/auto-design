@@ -3,12 +3,12 @@ import ctypes as C, json, math, itertools, subprocess, os, sys
 MID = "--old" not in sys.argv   # 응축 NTC 자리: 기본 중간 관, --old 출구 관
 D = os.path.dirname(os.path.abspath(__file__)); subprocess.check_call(["gcc", "-std=c99", "-Wall", "-Wextra", "-O2", "-shared", "-fPIC", f"-DCOND_NTC_MID={int(MID)}", "-o", "/tmp/libdiag.so", f"{D}/hp_diag.c", "-lm"])
 L = C.CDLL("/tmp/libdiag.so"); f, u = C.c_float, C.c_uint8
-class I(C.Structure): _fields_ = [("t0", f * 9), ("cold", u), ("v_in", f), ("ipm_fault", u), ("door_closed", u), ("tank_full", u), ("float_moved", u), ("hp_switch_ok", u), ("hp_tripped", u), ("pump_mA", f), ("drum_rpm_pct", f), ("drum_W", f), ("drum_accel_pct", f), ("drum_hall_ok", u), ("blow_rpm_pct", f), ("blow_W", f), ("ipm_fan_pct", f), ("aux_fan_mA", f), ("comp_rpm_pct", f), ("comp_W", f), ("t", f * 9), ("mo", f), ("ms", f)]
-class O(C.Structure): _fields_ = [("code", u * 8), ("n", u), ("sh", f), ("x", f), ("dt", f)]
-sig = json.load(open(f"{D}/sig.json"))
+class I(C.Structure): _fields_ = [("t0", f * 9), ("cold", u), ("v_in", f), ("ipm_fault", u), ("door_closed", u), ("tank_full", u), ("float_moved", u), ("hp_switch_ok", u), ("hp_tripped", u), ("pump_mA", f), ("drum_rpm_pct", f), ("drum_W", f), ("drum_accel_pct", f), ("drum_hall_ok", u), ("blow_rpm_pct", f), ("blow_W", f), ("ipm_fan_pct", f), ("aux_fan_mA", f), ("comp_rpm_pct", f), ("comp_W", f), ("t", f * 9), ("charge_g", f), ("mo", f), ("ms", f)]
+class O(C.Structure): _fields_ = [("code", u * 8), ("n", u), ("sh", f), ("x", f), ("dt", f), ("s", f), ("skip", u)]
+SIG = json.load(open(f"{D}/sig_d5.json")); sig = SIG["140"]   # 새 증발기, 냉매량마다 정상이 다름
 def temps(s, Ta):  # 센서가 읽는 값: 증발기 입구 관 = 증발 온도, 흡입 = +과열도
     return [s["Tair_out"], s["Tair_in"], s["Tair_in"], s["Te"], s["Te"] + s["SH"], s["Tc"] if MID else s["Tliq"], s["Tdis"], Ta, Ta + 15]
-BASE = dict(t0=[23.0] * 9, cold=1, v_in=230, ipm_fault=0, door_closed=1, tank_full=0, float_moved=1, hp_switch_ok=1, hp_tripped=0, pump_mA=350, drum_rpm_pct=100, drum_W=45, drum_accel_pct=100, drum_hall_ok=1, blow_rpm_pct=100, blow_W=64, ipm_fan_pct=100, aux_fan_mA=250, comp_rpm_pct=100, comp_W=276, t=temps(sig["정상"]["실내 35"], 35), mo=2e7, ms=5e4)
+BASE = dict(t0=[23.0] * 9, cold=1, v_in=230, ipm_fault=0, door_closed=1, tank_full=0, float_moved=1, hp_switch_ok=1, hp_tripped=0, pump_mA=350, drum_rpm_pct=100, drum_W=45, drum_accel_pct=100, drum_hall_ok=1, blow_rpm_pct=100, blow_W=64, ipm_fan_pct=100, aux_fan_mA=250, comp_rpm_pct=100, comp_W=276, t=temps(sig["정상"]["실내 35"], 35), charge_g=140, mo=2e7, ms=5e4)
 def go(**k):
     d = {**BASE, **k}; i = I(); 
     for n, v in d.items(): setattr(i, n, (f * 9)(*v) if n in ("t0", "t") else v)
@@ -25,17 +25,25 @@ for n, k, w in T:
     g = go(**k); ok = g == w; bad += not ok; res.append(dict(case=n, want=w, got=g, ok=ok))
     if not ok: print("틀림", n, w, g)
 E1 = {"정상": 0, "정상 충전 +4%": 0, "정상 풍량 -10%": 0, "냉매 -15%": 31, "냉매 -30%": 31, "냉매 -45%": 31, "모세관 막힘 (안지름 -10%)": 32, "모세관 막힘 (안지름 -20%)": 32, "풍량 -35%": 1, "풍량 -55%": 1}
-ref = []
-for n, w in E1.items():
+ref = []; E1["증발기 한 회로 막힘"] = 0
+for ch, n, w in [(c, n, w) for c in SIG for n, w in E1.items()]:
     for a, Ta in (("실내 23", 23), ("실내 35", 35)):
-        s = sig[n].get(a)
-        if not s or not s.get("ok"): ref.append(dict(case=n, air=a, result="계산 안 풀림")); continue
+        s = SIG[ch].get(n, {}).get(a)
+        if not s or not s.get("ok"): ref.append(dict(g=ch, case=n, air=a, result="계산 안 풀림")); continue
         b = temps(s, Ta); hit = 0; wrong = 0; tot = 0
         q = {"풍량 -35%": .72, "풍량 -55%": .55, "정상 풍량 -10%": .93}.get(n, 1)
-        for e in itertools.product((-1, 1), repeat=5):
+        for e in itertools.product((-1, 1), repeat=6):
             t = list(b)
-            for i, d in zip((0, 1, 3, 4, 5), e): t[i] += d
-            g = go(t=t, blow_W=64 * q); tot += 1; g0 = g[0] if g else 0; hit += g0 == w; wrong += g0 not in (w, 0)
-        g = go(t=b, blow_W=64 * q); ref.append(dict(case=n, air=a, want=w, nominal=g, corners_hit=hit, corners_wrong=wrong, corners=tot, SH=s["SH"], X=round((s["Tc"] if MID else s["Tliq"]) - s["Tair_in"], 1), dT=round(s["Tair_out"] - s["Tair_in"], 1)))
+            for i, d in zip((0, 1, 3, 4, 5, 6), e): t[i] += d
+            g = go(t=t, blow_W=64 * q, charge_g=float(ch)); tot += 1; g0 = g[0] if g else 0; hit += g0 == w; wrong += g0 not in (w, 0)
+        g = go(t=b, blow_W=64 * q, charge_g=float(ch)); ref.append(dict(g=ch, case=n, air=a, want=w, nominal=g, corners_hit=hit, corners_wrong=wrong, corners=tot, SH=s["SH"], S=round(s["SH"] + s["Tdis"] - s["Tc"], 1), X=round((s["Tc"] if MID else s["Tliq"]) - s["Tair_in"], 1), dT=round(s["Tair_out"] - s["Tair_in"], 1)))
+for ch in SIG:   # 냉매량을 모를 때: E31 이 나오면 안 되고, 판정 안 함 표시가 서야 함
+    for n in SIG[ch]:
+        g = go(t=temps(SIG[ch][n]["실내 35"], 35), charge_g=0); assert 31 not in g, (ch, n, g)
+# 필터 번호 (1) 는 온도와 방 온도로 나오면 안 됨 (LAW-29): 송풍 전력이 정상이면 어떤 온도에서도 H01 없음
+for dt in range(0, 40, 2):
+    for Ta in range(5, 46, 5):
+        for w, want in ((64, False), (46, True)):
+            t = temps(sig["정상"]["실내 35"], Ta); t[0] = t[1] + dt; assert (1 in go(t=t, blow_W=w)) == want, (dt, Ta, w)
 for r in ref: print(r)
 print(f"단일 고장 {len(T)}건 중 {len(T) - bad}건 맞음"); json.dump(dict(single=res, refrigerant=ref), open(f"{D}/test_diag{"" if MID else "_old"}.json", "w"), indent=1, ensure_ascii=False)

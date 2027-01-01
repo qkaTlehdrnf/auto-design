@@ -1,17 +1,21 @@
 #include "hp_diag.h"
 #include <math.h>
-// 냉매 회로 문턱값: sim2 특징표 (diag/sig.json, 45 Hz, 빈 드럼, 실내 23/35 C) + NTC 오차 각 ±1 K
-#define SH_LEAK   14.0f   // 흡입 과열도. 설계 정상 범위 6.9~11.9 K + 오차 2 K
+// 냉매 회로 문턱값: hp10 sim2 특징표 (diag/sig_d5.json, 증발기 Ø5 2회로, 45 Hz, 빈 드럼, 실내 23/35 C) + NTC 오차 각 ±1 K. 계산값이라 시제품 충전 시험 뒤 다시 정함
+// 누설 = 흡입 과열도 + (토출관 - 응축 중간 관). 과열도 하나 (옛 문턱 14 K) 로는 30 % 부족을 놓침
+#define S_LEAK_140 23.0f  // 실내 23 C. 정상 17.4, 30 % 부족 28.3 (오차 ±4)
+#define S_LEAK_114 29.0f  // 실내 23 C. 정상 23.1, 30 % 부족 35.0. 140 g 문턱을 쓰면 정상 제품이 E31 로 읽힘
+#define S_PER_K     0.41f // 실내 1 K 마다
 #define X_CAP      4.0f   // 응축기 출구 관 - 드럼 출구 공기. 정상 7~10 K, 관이 막히면 1 K 아래
 #ifndef COND_NTC_MID
 #define COND_NTC_MID 1        // 1 = 응축 NTC 가 응축기 중간 관 (QA 동의 12-26, 고압 보호용). 0 = 예전 출구 관
 #endif
-#define X_CAP_MID 13.2f   // 중간 관이면 관이 막힐 때 값이 오른다. 정상 최대 11.1 K + 오차 2 K
-#define DT_FLOW    7.4f   // 드럼 입구 - 출구 공기 (빈 드럼). 정상 4 K, 바람이 절반이면 9 K 이상
-#define DT_FLOW_W  5.9f   // 송풍 전력까지 같이 낮을 때의 문턱
+#define X_CAP_MID 12.6f   // 실내 23 C. 중간 관이면 관이 막힐 때 값이 오른다. 정상 9.8~10.3, 안지름 -20 % 13.8 (겹침: 23 C 에서는 E31 로 나올 수 있음, 조치는 더 안전한 쪽)
+#define X_CAP_PER_K 0.18f // 실내 1 K 마다. 35 C 에서 14.8 (정상 11.3~12.3, 막힘 16.0~17.4)
+#define DT_FLOW    7.4f   // 이보다 크면 냉매 판정을 안 함 (필터 판정에는 쓰지 않음). 드럼 입구 - 출구 공기 (빈 드럼), 실내 23 C. 정상 4~5 K, 바람 -35 % 이면 7~8 K. 실내 35 C 는 정상도 6.7 K 까지라 온도로 올림
+#define DT_PER_K  0.115f
 static void add(DiagOut* o, uint8_t c) { for (int i = 0; i < o->n; i++) if (o->code[i] == c) return; if (o->n < 8) o->code[o->n++] = c; }
 void hp_diag(const DiagIn* in, DiagOut* o) {
-  o->n = 0; o->sh = o->x_liq = o->dt_air = NAN;
+  o->n = 0; o->sh = o->x_liq = o->dt_air = o->s_leak = NAN; o->leak_skipped = 0;
   if (in->v_in < 90.0f || in->v_in > 264.0f) { add(o, C_LINE); return; }
   if (!in->door_closed) { add(o, C_DOOR); return; }          // 문이 열리면 하드웨어가 구동 전원을 끊어 다음 단계가 의미 없음
   if (in->ipm_fault) { add(o, C_IPM); return; }
@@ -34,10 +38,15 @@ void hp_diag(const DiagIn* in, DiagOut* o) {
   if (bad || !blow_ok) return;                               // 센서·송풍이 나쁘면 냉매 판정을 하지 않음 (멀쩡한 모듈을 바꾸는 일을 막음)
   o->sh = in->t[NTC_SUCTION] - in->t[NTC_EVAP_IN];
   o->x_liq = in->t[NTC_COND_OUT] - in->t[NTC_AIR_OUT];
+  o->s_leak = o->sh + in->t[NTC_DISCHARGE] - in->t[NTC_COND_OUT];
+  const float da = in->t[NTC_AMB] - 23.0f; const float s_th = (in->charge_g < 127.0f ? S_LEAK_114 : S_LEAK_140) + S_PER_K * da;
   o->dt_air = in->t[NTC_AIR_IN] - in->t[NTC_AIR_OUT];
   int low_w = in->blow_W < 0.80f * 64.0f;
   if (!COND_NTC_MID && o->x_liq < X_CAP) { add(o, C_CAPILLARY); return; }     // 관 막힘을 먼저: 바람이 줄면 이 값이 오히려 커지므로 겹치지 않음
-  if (o->dt_air > DT_FLOW || (o->dt_air > DT_FLOW_W && low_w)) { add(o, C_FILTER); return; }   // 필터 청소 뒤에도 같으면 C04 코일 청소 (상위 메뉴에서 바꿈)
-  if (o->sh > SH_LEAK) { add(o, C_LEAK); return; }
-  if (COND_NTC_MID && !low_w && o->x_liq > X_CAP_MID) add(o, C_CAPILLARY);   // 누설과 막힘은 조치가 같음 (모듈 교체)
+  // 필터 막힘은 송풍 회전수와 전력으로만 판정함. 온도 차와 방 온도로 필터 번호를 내지 않음 (LAW-29, EP2333149B1, 법률 12-28)
+  if (low_w) { add(o, C_FILTER); o->leak_skipped = 2; return; }   // 필터 청소 뒤에도 같으면 C04 코일 청소 (상위 메뉴에서 바꿈)
+  if (o->dt_air > DT_FLOW + DT_PER_K * da) { o->leak_skipped = 2; return; }   // 온도 차만 크면 까닭을 말하지 않고 냉매 판정만 안 함
+  if (COND_NTC_MID && o->x_liq > X_CAP_MID + X_CAP_PER_K * da) { add(o, C_CAPILLARY); return; }   // 막힘을 먼저: 막혀도 s_leak 가 조금 오름
+  if (!(in->charge_g >= 100.0f && in->charge_g <= 150.0f)) { o->leak_skipped = 1; return; }   // 냉매량을 모르면 어느 문턱도 맞지 않음: 140 문턱은 114 g 정상을 E31 로, 114 문턱은 140 g 의 30 % 부족을 놓침. 화면에 "판정 안 함" 을 보일 것
+  if (o->s_leak > s_th) add(o, C_LEAK);   // 누설과 막힘은 조치가 같음 (모듈 교체)
 }

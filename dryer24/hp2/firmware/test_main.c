@@ -26,6 +26,7 @@ static void run(int kind, uint32_t tf) {
     if (!stop) { ran |= m.o.comp; if (m.o.error) { bad++; printf("틀림 kind%d tf%u: 정상인데 고장 %d/%d t%u\n", kind, tf, m.o.error, m.o.err_detail, t); return; } }
     else {
       if (!m.o.comp && !off) { off = 1; lat = (t - tf) / 1000.f; }
+      if ((kind == 1 || kind == 2) && off && m.o.drum_dir) { bad++; printf("틀림 kind%d: 압축기를 끈 뒤 드럼 모터가 돎 (%.1f s)\n", kind, (t - tf) / 1000.f); return; }   // 인증 80절
       if (off && m.o.comp) { bad++; printf("틀림 kind%d: 압축기 다시 켜짐\n", kind); return; }
       if (kind == 3 && !alloff && !m.o.comp && !m.o.fan_pct && !m.o.drum_dir) alloff = 1;
       if ((kind == 1 || kind == 2) && t == tf + 60000u && !m.o.fan_pct) { bad++; printf("틀림 kind%d: 식힘 송풍 없음\n", kind); return; }

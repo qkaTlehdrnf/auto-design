@@ -3,7 +3,7 @@
 import sys, json, numpy as np
 from multiprocessing import Pool
 import sweep as W
-T = ["펌프", "주기판", "방열팬", "전기함", "전기함덮개", "송풍기", "드럼모터", "보조팬", "아이들러", "HP모듈", "모듈덮개", "뒤덕트", "드럼", "앞칸막이", "모터받침", "베어링"]
+T = ["펌프", "주기판", "전기함", "전기함덮개", "송풍기", "드럼모터", "보조팬", "아이들러", "HP모듈", "모듈덮개", "뒤덕트", "드럼", "앞칸막이", "모터받침", "베어링"]
 H = (16, 40, 80, 150, 260)
 def seg(g, o0, v, L, st, blk):
     for s in np.arange(st, L + st, st):

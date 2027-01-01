@@ -1,0 +1,146 @@
+--- ../n41_d7/drum_hall.c	2027-01-01 06:30:26.692536064 +0000
++++ drum_hall.c	2027-01-01 06:30:50.281941019 +0000
+@@ -39,3 +39,22 @@
+   if (++p->n < DH_PULSE_MS) return 0;
+   p->n = 0; p->lvl = active != 0; return p->lvl;
+ }
++uint8_t drum_start_step(DrumStart* s, uint32_t t, uint8_t dir, uint8_t motor_ok, uint8_t hall_seen, uint8_t alone) {
++  if (s->fault) return 0;
++  if (!dir) { s->dir = s->n = s->on = s->ok = s->again = s->hold = 0; return 0; }   // 멈춤·문 열림·15 V 차단: 다음에는 처음부터
++  if (dir != s->dir) { s->dir = dir; s->n = s->on = 1; s->ok = s->again = 0; s->hold = 1; s->t0 = s->t_seg = t; return dir; }
++  if (!s->ok) {
++    const uint32_t d = t - s->t_seg;
++    if (s->on) {
++      if (d >= DS_STALE_MS && motor_ok == 1) s->ok = 1;
++      else if (d >= DS_ON_MS) {
++        if (motor_ok != 0) s->ok = 1;                                                     // 모름: 재시도 안 함
++        else if (s->n >= (alone ? DS_TRIES_1 : DS_TRIES)) { s->fault = 23; s->hold = 2; return 0; }
++        else { s->on = 0; s->again = 1; s->t_seg = t; if (s->cnt < 65535u) s->cnt++; }
++      }
++    } else if (d >= DS_REST_MS) { s->on = 1; s->n++; s->t_seg = t; }
++  }
++  if (s->again && s->ok && hall_seen) s->again = 0;
++  s->hold = s->again ? (t - s->t0 >= DS_HEAT_MS || s->hold == 2 ? 2 : 1) : !s->ok;
++  return s->on ? dir : 0;
++}
+--- ../n41_d7/drum_hall.h	2027-01-01 06:30:26.692628917 +0000
++++ drum_hall.h	2027-01-01 06:30:50.282426769 +0000
+@@ -24,4 +24,15 @@
+ // edge_ms: 마지막 홀 신호 시각 (인터럽트가 기록), new_edge: 지난번 뒤 새 신호가 있었는지, motor_ok: RX26T 가 모터 회전을 확인 (1/0, 255 통신 없음)
+ // 반환: 0 또는 22 (모터는 도는데 드럼이 안 돎 = 벨트), 23 (둘 다 안 돎 = 걸림). 한 번 정하면 drum_hall_init 까지 유지
+ uint8_t drum_hall_step(DrumHall *d, uint32_t t, uint8_t run_dir, float rpm_cmd, uint8_t new_edge, uint32_t edge_ms, uint8_t motor_ok);
++// 드럼 기동 재시도 (41판 초안 8. 인증 218-2, 법률 53-3·55절). 기동과 방향 바꿈 때만: 3초 동안 모터 축이 안 돌면 전류를 끊고 3초 쉰 뒤 **같은 방향으로** 다시. 모두 세 번 (구김 방지·원격·예약은 두 번), 그래도 안 되면 E23.
++// 지킬 것: 시간으로만 정함. 방향을 바꾸거나, 각도로 흔들거나, 빨래 양·전류 제한 횟수·지난 성공과 실패로 시간·횟수·방향을 바꾸지 말 것. 드럼 홀이나 미끄럼을 재시도의 계기로 쓰지 말 것.
++// 축이 한 번이라도 돌았으면 (돌다가 섬, 벨트) 재시도 없이 drum_hall_step 이 지금대로 판정. 통신이 없어 모르면 (255) 재시도 없이 drum_hall_step 에 맡김
++#define DS_ON_MS     3000u
++#define DS_REST_MS   3000u
++#define DS_TRIES     3u
++#define DS_TRIES_1   2u       // 옆에 사람이 없는 때: 재시도 한 번
++#define DS_HEAT_MS   8000u    // 첫 시도부터 이때까지 드럼이 도는 것을 홀로 못 봤으면 가열을 끔 (지금까지 드럼이 안 돌 때 끊던 시각과 같음)
++#define DS_STALE_MS  500u     // 전류를 준 직후의 회전 확인은 앞 것일 수 있어 안 봄
++typedef struct { uint32_t t0, t_seg; uint8_t dir, n, on, ok, again, hold, fault; uint16_t cnt; } DrumStart;   // cnt: "기동 안 됨" 으로 다시 한 횟수 (기록만)
++uint8_t drum_start_step(DrumStart* s, uint32_t t, uint8_t dir, uint8_t motor_ok, uint8_t hall_seen, uint8_t alone);   // 반환 = 모터에 낼 방향. s->hold: 1 압축기를 새로 켜지 않음 (도는 것은 그대로), 2 끔. s->fault: 23
+ #endif
+--- ../n41_d7/hp_main.c	2027-01-01 06:30:26.696943774 +0000
++++ hp_main.c	2027-01-01 06:30:26.749904807 +0000
+@@ -14,10 +14,13 @@
+   if (m->fan_seen && m->o.fan_pct && mi->drive_15v && in->fan_rpm <= 0.0f) { if (!m->t_fan0) m->t_fan0 = t ? t : 1; else if (t - m->t_fan0 >= HM_FAN_DEAD_MS) m->fan_dead = 1; }
+   else m->t_fan0 = 0;
+   // 3) 우선순위: 송풍기 25 (모두 끔) > 칩 고장 > 홀 판정
+-  uint8_t f = m->fan_dead ? ERRD_BLOWER : (mi->chip_fault == ERRD_BLOWER ? ERRD_BLOWER : (mi->chip_fault ? mi->chip_fault : hall));
++  uint8_t f = m->fan_dead ? ERRD_BLOWER : (mi->chip_fault == ERRD_BLOWER ? ERRD_BLOWER : (mi->chip_fault ? mi->chip_fault : m->ds.fault ? m->ds.fault : hall));
+   in->mot_fault = f;
++  hp_drum_hold(m->ds.hold);
+   hp_step(&m->c, in, &m->o);
++  // 드럼 기동 재시도: 모터에 낼 방향만 거름. hp_ctrl 의 방향 차례와 시각은 안 바꿈. 쉬는 동안 0 이 나가므로 홀 판정은 시도마다 새로 셈
++  { const uint8_t run = in->door_closed && door2_closed(in->door_closed, in->door2) && mi->drive_15v; m->o.drum_dir = drum_start_step(&m->ds, t, run ? m->o.drum_dir : 0, mi->motor_ok, m->d.on && m->d.seen, mi->alone || m->c.state == ST_CREASE); }
+   // 4) 고장이 풀리면 (서비스·새 시작) 홀·송풍 판정도 새로
+-  if (m->last_err && !m->o.error) { drum_hall_init(&m->d); m->fan_dead = 0; m->t_fan0 = 0; m->fan_seen = 0; }
++  if (m->last_err && !m->o.error) { drum_hall_init(&m->d); { const uint16_t n = m->ds.cnt; memset(&m->ds, 0, sizeof m->ds); m->ds.cnt = n; } m->fan_dead = 0; m->t_fan0 = 0; m->fan_seen = 0; }
+   m->last_err = m->o.error;
+ }
+--- ../n41_d7/hp_main.h	2027-01-01 06:30:26.696999616 +0000
++++ hp_main.h	2027-01-01 06:30:26.749689477 +0000
+@@ -8,7 +8,7 @@
+ #include "drum_hall.h"
+ #define HM_DRUM_RPM   46.0f     // 드럼 지령 rpm (RX26T 정속 지령과 같은 값)
+ #define HM_FAN_DEAD_MS 3000u    // 송풍 지령 중 회전수 0 이 이만큼 이어지면 송풍기 고장 (25)
+-typedef struct { HpCtrl c; HpOut o; DrumHall d; uint32_t t_fan0; uint8_t fan_dead, fan_seen; uint8_t last_err;
++typedef struct { HpCtrl c; HpOut o; DrumHall d; DrumStart ds; uint32_t t_fan0; uint8_t fan_dead, fan_seen; uint8_t last_err;
+  } HpMain;
+ typedef struct {
+   uint8_t new_edge;     // 지난 tick 뒤 드럼 홀 신호가 새로 있었는지 (인터럽트가 세움)
+@@ -17,6 +17,7 @@
+   uint8_t chip_fault;   // RX26T 가 확정해 보낸 모터 고장 (0, 22~25). 통신 없으면 0
+   uint8_t drive_15v;    // 하드웨어 차단 뒤 구동 15 V 가 살아 있는지 (0 이면 드럼 판정 안 함)
+   float drum_rpm;       // QA 12-26: RX26T 에 보낸 실제 드럼 지령 rpm (코스별). 0 이면 hm_course_rpm (프로그램 표)
++  uint8_t alone;        // 1 = 원격·예약으로 시작한 운전 (옆에 사람이 없음): 드럼 기동 재시도 한 번만
+ } HpMainIn;
+ // 코스별 드럼 지령 rpm 표 (성능이 코스별 값을 정하면 여기와 RX26T 지령을 같이 바꿈). 지금 건조 제어 코스 3개는 모두 46
+ float hm_course_rpm(uint8_t program);
+--- ../n41_d7/hp_ctrl.c	2027-01-01 06:30:26.705724092 +0000
++++ hp_ctrl.c	2027-01-01 06:30:50.283973878 +0000
+@@ -458,7 +458,8 @@
+ static int fan_wait(uint32_t t) { return s_run_res && s_run_cap && !s_run_hot && t - s_res_t0 < RUN_RES_MAX; }   // 40판: 방이 더워 보조 팬이 곧 켜질 것인데 앞 운전의 남은 열일까 봐 기다리는 중. 그동안 입구 한도로 멈춘 횟수로 젖은 채 끝내지 않음 (H05·H67). 팬을 켜는 조건은 안 바뀜 (방 온도와 시간뿐)
+ // 죽은 보조 팬 찾기 (법률 54절, 41판 초안 7): 그 운전의 압축기가 처음 켜진 뒤 정한 시간에 최소 단 20초, 한 번. 모든 코스 같게. 온도·습기·빨래 양·전류를 조건에 넣지 말 것.
+ // 압축기보다 먼저 돌리거나, 식힘에서 돌리거나, 압축기가 다시 켜질 때 되풀이하지 말 것. 이미 팬이 도는 운전은 그 회전 신호를 씀. 판정은 RL78 이 회전 신호로만 (aux_mon)
+-#define AUX_CHK_AT 60000u
++static uint8_t s_dr_hold = 0; void hp_drum_hold(uint8_t on) { s_dr_hold = on; }
++#define AUX_CHK_AT 180000u   // 인증 219-1: 저압 스위치를 봐주는 60초와 겹치지 않게 (60 → 180)
+ #define AUX_CHK_MS 20000u   // 판정은 켠 뒤 15초
+ static uint32_t s_ac_t = 0;
+ uint8_t hp_aux_used(void) { return s_aux_sum > 0u; }   // 이번 운전에 팬이 필요해서 지령됨 (점검 20초는 안 셈)
+@@ -817,6 +818,8 @@
+     if (c->blow_only || s_fchk || sump_stop) want = 0;   /* 12-26: 물받이 높음이면 압축기 끔 */   // 12-26: H09 (막힘 심함) 송풍만, 재확인 60 s 동안도 압축기 끔
+     if (s_lp >= 2u || (s_lp && !c->comp)) want = 0;   // 저압 스위치 (41판)
+     if (s_lp >= 2u && c->comp) { c->comp = 0; c->t_comp_change = t; s_ctl_stop = 1; }   // 다시 켜면 시간당 횟수에 셈
++    if (s_dr_hold && !c->comp) want = 0;   // 드럼이 도는 것을 아직 못 봄: 압축기가 몇 초 만에 꺼지지 않게 새로 켜지 않음
++    if (s_dr_hold >= 2u) { want = 0; if (c->comp) { c->comp = 0; c->t_comp_change = t; s_ctl_stop = 1; } }   // 드럼 기동 재시도가 8초를 넘김 (인증 218-2)
+     if (want && !c->comp) comp_set(c, 1, t);
+     if ((sump_stop || HB) && c->comp) { c->comp = 0; c->t_comp_change = t; }   // 임시 허가가 끝나도 바로 정지
+   } else if (c->comp) {
+--- ../n41_d7/hp_ctrl.h	2027-01-01 06:30:26.706260529 +0000
++++ hp_ctrl.h	2027-01-01 06:30:50.282963941 +0000
+@@ -14,6 +14,7 @@
+ typedef struct { float target, t_in, hz_max; uint16_t max_min, full_min, min_min; float more_k; uint16_t cls_min[2]; } HpCourse;   // min_min: 이보다 일찍 안 끝냄, more_k: 0 % 까지 걸린 시간의 이만큼 더 말림. 앞 다섯:   // 끝 함수율 %, 드럼 입구 상한 °C, 압축기 상한 Hz (0 = 보통), 최대 시간 (분, 10 kg 점 표), 가장 많은 양의 시간 (남은 시간 표시의 시작 값)
+ extern const HpCourse hp_course[PRG_N];
+ uint8_t hp_h57(void);   // 1 = H57 을 보일 때 (인증 100절)
++void hp_drum_hold(uint8_t on);   // 드럼이 다시 기동하는 중 (hp_main): 1 압축기를 새로 켜지 않음, 2 끄고 안 켬
+ uint8_t hp_aux_used(void);   // 이번 운전에 보조 팬이 필요했음 (초안 7)
+ void hp_aux_running(uint8_t ok);   // 41판: 보조 팬이 정말 돎 (회전 신호로 확인). 켠 뒤 10초부터. 신호 선이 없는 판이면 늘 0
+ void hp_aux_fan_test(uint8_t lv);   // 서비스 "보조 팬" 항목: 0 끔, 1 느린 단, 2 최대
+--- ../n41_d7/rl78_app.c	2027-01-01 06:30:26.703821612 +0000
++++ rl78_app.c	2027-01-01 06:30:26.752777582 +0000
+@@ -121,9 +121,10 @@
+     if (!st && !rl && in->arm_remote_btn) hp_power_arm_remote(&a->pw, t, dc);
+     if (!st && !rl && in->arm_sched_btn) hp_power_arm_sched(&a->pw, t, dc);
+     if (!st && !rl && dc && in->delay_min && (in->delay_local || a->pw.sched_armed) && hp_power_set_delay(&a->pw, a->region, t, (uint32_t)in->delay_min * 60000u) && !in->delay_local) a->pw.sched_armed = 0;   /* 인증 12-27: 앱 예약 허용은 한 번만 */
+-    if (in->remote_req && hp_power_remote_start(&a->pw, t, dc, rl || st) == 1) s.go = 1;
++    if (in->remote_req && hp_power_remote_start(&a->pw, t, dc, rl || st) == 1) s.go = a->alone = 1;
+     const uint8_t cs = a->m.c.state, running = cs != ST_IDLE && cs != ST_DONE && cs != ST_FAULT;
+-    if (hp_power_step(&a->pw, a->region, t, running) == 1) s.go = 1;
++    if (hp_power_step(&a->pw, a->region, t, running) == 1) s.go = a->alone = 1;
++    if (in->start_btn) a->alone = 0;
+     if (running && !a->pw.was_started) { hp_power_started(&a->pw); }   /* 인증 12-27: 어떤 길로든 운전이 시작되면 예약·두 허용을 지움 (본체 버튼 포함) */
+     a->pw.was_started = running;
+     s.hold = s.hold || a->pw.delay_on || a->pw.remote_armed;
+@@ -190,7 +191,7 @@
+   if (in->wipe) { wiped = 2;   // 기록은 아래 값만 비움. 예약·원격·무선 허용과 코스 설정은 처음 값으로
+     if (still && !in->st_level && s_nv) { hp_wipe_last(); hp_more_dry(&a->m.c, 0); hp_set_timed(&a->m.c, 0); a->pw.remote_armed = a->pw.sched_armed = a->pw.delay_on = a->pw.wifi_on = 0; if (anv_wipe(s_nv)) wiped = 1; } }
+   const uint8_t why_n = safe_log.fire_why_n; memset(out, 0, sizeof *out); safe_step(&a->m.c, &h, &s, &out->safe);
+-  HpMainIn mi = { in->hall_new, in->hall_ms, link ? (uint8_t)(a->rx.flags & RXF_DRUM_TURN) : 255, a->blow_dead ? ERRD_BLOWER : 0, power, in->drum_rpm };
++  HpMainIn mi = { in->hall_new, in->hall_ms, link ? (uint8_t)(a->rx.flags & RXF_DRUM_TURN) : 255, a->blow_dead ? ERRD_BLOWER : 0, power, in->drum_rpm, a->alone };
+   { const uint8_t f0 = hp_log.fire_lock, n0 = why_n, b0 = a->m.c.err_detail == ERRD_BLOWER && a->m.c.state == ST_FAULT; hp_tick(&a->m, &h, &mi);
+     if (!b0 && a->m.c.err_detail == ERRD_BLOWER && a->m.c.state == ST_FAULT) safe_log.wind_why = 0;   // 회전 문제로 멈춤: 전에 남은 권선 까닭을 보이지 않음 (서비스 12-27)
+     if (!f0 && hp_log.fire_lock && safe_log.fire_why_n == n0) { safe_log.fire_why = FW_HOT; if (safe_log.fire_why_n < 255u) safe_log.fire_why_n++; } }   // 펌웨어의 90 도 판정 (c01)
+--- ../n41_d7/rl78_app.h	2027-01-01 06:30:26.706785665 +0000
++++ rl78_app.h	2027-01-01 06:30:26.753126138 +0000
+@@ -113,7 +113,7 @@
+ #ifndef AUX_BAD_BLOCK
+ #define AUX_BAD_BLOCK 0   // 보조 팬 고장 (E27) 인 채: 0 막지 않음, 1 예약·원격만 거절 (E26 과 같음), 2 본체 시작도 막음. 인증 판정 대기 (12-31)
+ #endif
+-typedef struct { uint8_t region_ok, ae_run, ae_wet; uint32_t ae_t, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
++typedef struct { uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
+ #define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+ #define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+ //   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)

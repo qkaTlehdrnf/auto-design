@@ -7,3 +7,5 @@ ke_meas.c: 송풍기 토크 상수 스스로 재기 (test_ke.c 11, 최악 오차
 preheat_drive.c: 권선 직류 예열의 전류 지령 (2초 경사, 품번마다 고정 전류), 과전류·50 W 차단, 단선 차단. 예열 스위칭 주파수가 운전보다 낮으면 빌드가 멈춘다. 온도와 시각은 입력으로 받지 않는다 (법률 조건, ../safety/preheat.md). test_preheat.c 43, 모형 입력. PWM·전류 제어기, 저항으로 구한 권선 80 °C 차단, RL78 쪽 시작·끝 판정은 아직 없음.
 
 comp_sup.c: 압축기 보호 조각들 (axis_mon, sd_sense, comp_prot, comp_guard, comp_snap) 을 1 ms 마다 잇는 한 함수. 구동 코드는 이것만 부를 것. rx_model.h 는 시험용 모터 모형 (fw_patch16, 12-27).
+
+drum_ilim.c: 드럼 모터 전류·전력 제한 (120 W 급, 01-01). 압축기 지령이나 온도는 입력으로 받지 않는다. 까닭은 ../drum_motor_120w.md 6절, 시험 test_ilim.c 13

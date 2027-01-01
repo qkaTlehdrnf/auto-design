@@ -1,0 +1,53 @@
+diff -uN n41_d10/drum_hall.c n41/drum_hall.c
+--- n41_d10/drum_hall.c	2027-01-01 11:33:08.490216546 +0000
++++ n41/drum_hall.c	2027-01-01 11:33:08.554053168 +0000
+@@ -35,7 +35,7 @@
+       const float q = 60000.0f / (rpm_cmd * (float)DH_MAGNETS) * (float)d->g_n / d->g_sum; const uint8_t k = run_dir < 3u ? run_dir : 0u;
+       const uint8_t one = q >= DH_ONE_LO && q <= DH_ONE_HI;
+       if (!one && q < DH_SLIP_LOW) { if (++d->slow[k] >= 2u) bad = 1; } else d->slow[k] = 0;
+-      if (!one) d->one_n = 0; else if (++d->one_n >= 2u) { d->one_n = 2; d->note = 1; }
++      if (one && ++d->one_n >= 2u) { d->one_n = 2; d->note = 1; }   // 한 운전에서 합쳐 두 번 (인증 228절). 운전이 시작될 때 rl78_app 이 0 으로
+     }
+     d->t_win = t; d->edges = 0; d->g_sum = 0; d->g_n = 0;
+   }
+diff -uN n41_d10/drum_hall.h n41/drum_hall.h
+--- n41_d10/drum_hall.h	2027-01-01 11:33:08.490277072 +0000
++++ n41/drum_hall.h	2027-01-01 11:33:50.620497867 +0000
+@@ -10,9 +10,9 @@
+ #define DH_SLIP_WIN_MS 20000u   // 미끄러짐: 20 s 동안 센 회전이 기대의 40 % 아래. 자석 하나가 떨어지면 꼭 50 % 라서 그보다 낮게 (그 경우는 half 로 알려 자가 점검 E47)
+ #define DH_SPIN_MS     3000u    // 벨트 미끄럼 (41판 초안 9): 모터 축은 돈다고 이어서 확인되는데 이동안 자석 신호가 하나도 없으면 DH_SETTLE_MS 를 기다리지 않고 바로 E22. 세우기만 함: 방향·속도·재시도·시간을 이것으로 바꾸지 말 것 (법률 52절)
+ // 조금씩 미끄러지는 벨트 (41판 초안 10, 인증 227절): 20초 동안 받은 신호 간격의 평균으로 본 회전이 지령의 85 % 아래인 창이 같은 방향에서 이어서 두 번이면 E22.
+-// 44~53 % 는 자석 하나가 빠진 것일 수 있어 세우지 않고 note 만 (운전이 끝나면 E47). 세우기와 알리기에만 씀 (지난번 E22 로 다음 방향을 고르거나, 습도 센서로 벨트를 판정하지도 말 것: 법률 60절): 방향·속도·재시도·시간을 이것으로 바꾸지 말 것 (법률 52절)
++// 44~53 % 는 자석 하나가 빠진 것일 수 있어 세우지 않고, 한 운전에서 합쳐 두 번이면 note 만 (운전이 끝나면 E47). 세우기와 알리기에만 씀 (지난번 E22 로 다음 방향을 고르거나, 습도 센서로 벨트를 판정하지도 말 것: 법률 60절): 방향·속도·재시도·시간을 이것으로 바꾸지 말 것 (법률 52절)
+ #define DH_SLIP_LOW    0.85f    // 부서 어림. 시제품에서 정상 값 (뭉친 10 kg, 짧은·긴 벨트, 보풀) 이 95 % 이상인지 재고 정함
+-#define DH_ONE_LO      0.44f    // 인증안은 47 %. QA 의 "자석 하나 + 회전 90 %" (= 45 %) 정상 제품이 헛 E22 로 서서 44 % 로 넓힘 (인증 확인 대기)
++#define DH_ONE_LO      0.44f    // 인증안은 47 %. QA 의 "자석 하나 + 회전 90 %" (= 45 %) 정상 제품이 헛 E22 로 서서 44 % 로 넓힘 (인증 228절이 받음)
+ #define DH_ONE_HI      0.53f
+ #define DH_SLIP_MIN_N  6u       // 창 안에 믿을 간격이 이보다 적으면 판정하지 않음 (그런 창은 40 % 규칙이나 신호 없음이 맡음)
+ typedef struct { float g_sum; uint16_t g_n; uint8_t slow[3], one_n, note; uint32_t t_on, t_last, t_win, t_raw, t_spin; uint16_t edges; uint8_t on, fault, dir, seen, half, raw; } DrumHall;
+Common subdirectories: n41_d10/ext and n41/ext
+Common subdirectories: n41_d10/retired and n41/retired
+diff -uN n41_d10/rl78_app.c n41/rl78_app.c
+--- n41_d10/rl78_app.c	2027-01-01 11:33:08.504131434 +0000
++++ n41/rl78_app.c	2027-01-01 11:33:08.555192883 +0000
+@@ -266,7 +266,7 @@
+       out->aux_end = a27 && wet && (!act || cs == ST_COOL); out->aux_beep = out->aux_alt = 0;
+       if (done && a->ae_run && hp_log.aux_bad) { if (wet) { if (a27) { a->ae_wet = 1; out->aux_beep = 1; } } else if (out->hp.error == ERR_NONE) a->ae_t = t ? t : 1; }
+       // 초안 10 (인증 227-2): 자석 하나가 빠졌거나 벨트가 절반으로 미끄러진 채 끝난 운전. 끝난 뒤 E47 을 E27 과 같은 박자로 번갈아. 멈추지 않고, 다음 운전이 시작되면 다시 봄. E27 이 있으면 E27 먼저
+-      if (act && !a->ae_run) a->m.d.note = 0;
++      if (act && !a->ae_run) a->m.d.note = a->m.d.one_n = 0;
+       if (done && a->ae_run && a->m.d.note) a->hn_t = t ? t : 1;
+       if (a->hn_t && (!done || !(h.door_closed && h.door2) || in->start_btn || !out->powered || t - a->hn_t >= 900000u)) a->hn_t = 0;
+       a->ae_run = act; if (!done) a->ae_t = 0; if (!done) a->ae_wet = 0;   /* ae_wet 1: 덜 마른 끝을 보이는 중, 2: 사람이 문을 열거나 시작을 눌러 봄, 3: 화면이 꺼짐 (다시 켜면 aux_on 5초) */
+diff -uN n41_d10/test_drum_hall.c n41/test_drum_hall.c
+--- n41_d10/test_drum_hall.c	2027-01-01 11:33:08.510467513 +0000
++++ n41/test_drum_hall.c	2027-01-01 11:33:26.845861823 +0000
+@@ -38,6 +38,8 @@
+     x = spin9(0, 0, 1, 0, 255, 60000, &c); ok = x >= 8000; n9 += !ok; printf("  통신이 없어 모르면 지금대로 %.1f s %s\n", x / 1000.0, ok ? "합격" : "불합격"); x = spin9(60000, 0, 1, 0, 0, 59000, &c); ok = c == 23 && x >= 8000; n9 += !ok; printf("  축이 안 돌면 E22 가 아님: %.1f s E%d %s\n", x / 1000.0, c, ok ? "합격" : "불합격"); }
+ { uint8_t c, m; for (int i = 0; i <= 23; i++) { const float r = i * .05f; const float x = slip10(r, 0, 0, 0, &c, &m); const int half = i == 9 || i == 10, stop = r < .849f && !half, ok = stop ? c == 22 && x < 60 : !c && m == half; n9 += !ok; n++; if (!ok || i == 9 || i == 10 || i == 16 || i == 17 || i == 18) printf("초안 10: 드럼 %d %%: %.1f s E%d 알림 %d %s\n", i * 5, x, c, m, ok ? "합격" : "불합격"); }
+     for (int i = 0; i < 4; i++) { const float r = .90f + .04f * i, x = slip10(r, 1, 0, 0, &c, &m); const int ok = !c && m; n9 += !ok; n++; printf("  자석 하나, 드럼 %.0f %%: %.1f s E%d 알림 %d %s\n", r * 100, x, c, m, ok ? "합격" : "불합격"); }
++    { DrumHall d; drum_hall_init(&d); float th = .5f; uint32_t e = 0; uint8_t f = 0; for (uint32_t t = 100; t < 600000u && !f; t += 100) { uint8_t ne = 0; th += ((t + 14900u) / 20000u & 1u ? .5f : .9f) * 46 / 60.f * 2 * .1f; if (th >= 1) { th -= 1; ne = 1; e = t; } f = drum_hall_step(&d, t, 1, 46, ne, e, 1); if (t < 40000u && d.note) f = 99; }
++      const int ok = f != 99 && d.note; n9 += !ok; n++; printf("  50 %% 와 90 %% 를 오감: E%d 알림 %d %s\n", f, d.note, ok ? "합격" : "불합격"); }
+     { const float x = slip10(1, 0, 1, 1, &c, &m); const int ok = !c && !m; n9 += !ok; n++; printf("  정상 + 잡음 (평균 7초마다): %.1f s E%d 알림 %d %s\n", x, c, m, ok ? "합격" : "불합격"); }
+     { const float x = slip10(.6f, 0, 0, 1, &c, &m); const int ok = c == 22 && x < 1000; n9 += !ok; n++; printf("  거꾸로 돌 때만 60 %%: %.0f s E%d %s\n", x, c, ok ? "합격" : "불합격"); } }
+     bad += n9; printf("사례 %d, 불합격 %d\n", n, bad); return bad != 0; }

@@ -1,4 +1,4 @@
-"""보고서용 기준 하나 (12-27): 구매·마케팅·서비스·인증 검토를 모두 넣음. 실행: python3 -B final.py -> final.md
+"""(2027-01-01: 캐나다 유통사 판매와 새 비용 줄은 여기 없음. 최신 값은 combos.py) 보고서용 기준 하나 (12-27): 구매·마케팅·서비스·인증 검토를 모두 넣음. 실행: python3 -B final.py -> final.md
 기준 = beyond_cost.run (여섯 시장 겨루는 값, 위탁 + 간이 금형, 본사·개발 65만, 서비스 보증비 3배 고장), 추가 판매 벌이 0.
 개선 = 부속 10 $ (미국·캐나다) + 모듈 공급사 3년 보증. 자체 매장 20 % 는 광고비 19 % 와 상쇄돼 0 으로 둠 (마케팅)."""
 import os, copy, breakeven as b, compete as c, beyond_cost as y, full_cost as f
@@ -20,7 +20,7 @@ def price(cut, up, e_eff, us, e, **k):
             pass
         q = {m: T[m][1] * (up ** e if e_eff == 0 else 1) for m in T}
     finally: b.UP.update(o_up); c.W.update(o_w)
-    N = sum(q.values()); g = sum(q[m] * T[m][2] for m in T) + q['US'] * 4.8 - q['KR'] * 0.0   # 12-27 구매: KR 보정 3.1 은 volume_scn.WARRANTY KR 29.6 (10 kg) 과 겹쳐 0
+    N = sum(q.values()); g = sum(q[m] * T[m][2] for m in T)   # 01-01: 미국 보증비도 마케팅과 같은 42 $ 로 통일 (4.8 보정 뺌). 12-27 구매: KR 보정 3.1 은 volume_scn.WARRANTY KR 29.6 (10 kg) 과 겹쳐 0
     return (g - f.fix(N, '위탁', 650000, 1, 0) - c.CS) / 1e4
 if __name__ == '__main__':
     o = []

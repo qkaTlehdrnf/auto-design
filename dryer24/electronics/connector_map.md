@@ -84,3 +84,23 @@
 식은 제품의 첫 전원에서 E54 가 없고 c05 가 풀렸는지 (`ntc_mix` = 0), 문 A·B·필터·물통·플로트를 하나씩 움직여 그 입력 하나만 바뀌는지, 모터 셋의 전류와 드럼 홀.
 
 출처: [TE Power Triple Lock 안내서](https://www.mouser.com/datasheet/2/418/9/ENG_DS_9_1773465_1PTLQRG_A318-3355398.pdf), [Molex Micro-Fit+ Versa 소개](https://www.mouser.com/pdfDocs/ProductPresentationExtensionMicro-FitPlusVersaConnectors.pdf), [DigiKey 소개](https://www.digikey.com/en/product-highlight/m/molex/micro-fit-plus-versa-connectors), [TE Signal Double Lock](https://www.te.com/content/dam/te-com/documents/appliances/global/2.5mm%20Signal%20Double%20Lock.pdf), [RAST 2.5 표준](https://www.zvei.org/fileadmin/user_upload/Verband/Fachverbaende/Elektro-Haushalt-Grossgeraete/Downloads/RAST2_5_rev06.pdf)
+
+### 퓨즈 4핀을 2핀 둘로 나눔 (12-31, 인증 154절)
+- 까닭: 화재 NTC 선이 끊기면 E50 이 헛뜸 (c06, 3만 대에 한 해 13~53번 어림). 퓨즈 2핀과 화재 NTC 2핀으로 나누고, 둘 다 잠금 걸쇠 + 금도금 접점 (양쪽). 24 V 와 NTC 가 이웃하지 않게 되어 위의 이웃 단락 (3-4) 도 없어짐. 신호 줄의 10 kΩ 과 보호 다이오드는 그대로 둠.
+- 조건: 두 2핀과 실내 NTC (파랑 2핀), 입구 NTC 가 서로 안 꽂히게 키와 색을 모두 다르게. 화재 NTC 와 입구·실내 NTC 는 모두 10 kΩ 이라 바뀌면 저항으로 못 가름. 위의 퓨즈 4핀 줄과 단락 시험은 2핀 둘에 맞춰 인증·QA 가 다시 볼 것.
+
+## 2027-01-01 더함
+- 조작 기판: 스피커 2핀 잠금 커넥터, 뒷면 x475~490 z810~822 (다른 2핀과 키를 다르게, 꽂은 뒤 끝 y13~18, 잠긴 뒤 10 N 당김). 뒷면 (x343.3·456.7, z788·828) 지름 8 은 비움 (스피커 통 나사 기둥).
+- 고압선 묶음 (harness_drive): 모듈 앞 왼쪽 모서리 굽는 구간에 열수축 관. 세운 절연 관 속 z60 에서 시작해 x145 까지, VW-1 급, 오그린 뒤 벽 0.4~0.8 mm (최소 벽은 인증 판정 대기), 105 °C 이상. 배선 공급사가 단자 누르기 전에 끼워 오그림. 모듈 나사는 낮은 머리로 바꿈 (생산기술: 윗면 z26.4).
+
+### 고압 묶음과 저압 묶음 나누기 (인증 207-1, **시제품 전 필수**. 커넥터는 이미 나뉘어 있고 CAD 의 묶음 하나가 섞여 있음)
+| 묶음 | 들어가는 선 | 전선 |
+|---|---|---|
+| **harness_drive (고압, 310~380 V)** | 압축기 U V W + 접지, 드럼 모터 U V W + 접지, 송풍기 U V W + 접지. 이 12선뿐 | 600 V 105 °C. 접지 핀이 먼저 닿음 |
+| **harness_low (저압, 새로 그릴 것)** | 드럼 홀 3, 보조 팬 3 (24 V, 회전 신호), 송풍기 권선 NTC 2, 드럼 입구 NTC 2, 실내 NTC 2 | 24 V 팬 AWG22, 신호 AWG24. 드럼 홀은 꼬아서 |
+| 지금처럼 따로 | 모듈 센서 12, 퓨즈 2 + 화재 NTC 2, 앞쪽 묶음 8, 조작부, 문, 물통, 펌프 | |
+- **송풍기·드럼 모터에는 회전 신호 선이 없음** (센서 없는 구동, 회전수는 모터 칩이 셈). 그래서 저압으로 옮길 송풍 신호 선도 없음. 회전 신호가 있는 것은 보조 팬과 방열팬뿐.
+- 간격: 두 묶음은 겉에서 겉까지 20 mm. 안 되는 자리는 고압 쪽에 고정된 관. 전기함에서 나오는 구멍도 따로. 엇갈릴 때는 직각으로.
+- 권선 NTC 는 고압 권선에 닿아 있으므로 그 절연은 센서 쪽 강화 절연으로 (앞 조건 그대로), 선은 송풍기에서 나오자마자 3상선과 갈라 저압 묶음으로.
+- 고압 묶음 x458~591.5: 긁힘 막이 관 + 고정 클립 둘 이상 (207-1 나). 설계 CAD 몫.
+- 바꿀 것: build2.py 의 harness_drive 설명에서 "보조 팬·센서" 를 빼고 harness_low 의 길을 그림 (설계).

@@ -58,8 +58,8 @@ DRUM_HOLE_R, DRUM_HOLE_P = (150, 165, 180, 195, 210, 225), 10.0   # 서버 피�
 # ---------------- M1 외장·구조
 module("M1")
 for y in (80, 320, 566):   # 12-27 디자인: 옆 눌림 세로줄 맞춤 (100 -> 80 롤러 받침 줄, 540 -> 566 뒤 칸막이 줄)
-    joint(f"scr_sL_base_{y}", "ST4.2x9.5 태핑" + (" + 톱니 와셔·도장 뚫는 톱니 나사 (접지, 맨 금속 자리 마스킹)" if y in (80, 566) else ""), (2.5, y, 30), (1, 0, 0), 4.2, 6, 12, thread_into="base_pan", clamps=["side_panel_L"])
-    joint(f"scr_sR_base_{y}", "ST4.2x9.5 태핑" + (" + 톱니 와셔·도장 뚫는 톱니 나사 (접지, 맨 금속 자리 마스킹)" if y in (80, 566) else ""), (597.5, y, 30), (-1, 0, 0), 4.2, 6, 13, thread_into="base_pan", clamps=["side_panel_R"])
+    joint(f"scr_sL_base_{y}", "M4x8 T20 + 바닥판 안쪽 DIN 929 M4 용접 너트, 1.5 ±0.2 N·m (01-01 생산기술)" + (" + 톱니 와셔·도장 뚫는 톱니 나사 (접지, 맨 금속 자리 마스킹)" if y in (80, 566) else ""), (2.5, y, 30), (1, 0, 0), 4, 6, 12, thread_into="base_pan", clamps=["side_panel_L"])
+    joint(f"scr_sR_base_{y}", "M4x8 T20 + 바닥판 안쪽 DIN 929 M4 용접 너트, 1.5 ±0.2 N·m (01-01 생산기술)" + (" + 톱니 와셔·도장 뚫는 톱니 나사 (접지, 맨 금속 자리 마스킹)" if y in (80, 566) else ""), (597.5, y, 30), (-1, 0, 0), 4, 6, 13, thread_into="base_pan", clamps=["side_panel_R"])
 for z in (380, 600, 820):
     joint(f"scr_rbh_L_{z}", "ST4.2x9.5 태핑", (2.5, 566, z), (1, 0, 0), 4.2, 6, 14, thread_into="rear_bulkhead", clamps=["side_panel_L"])
     joint(f"scr_rbh_R_{z}", "ST4.2x9.5 태핑", (597.5, 566, z), (-1, 0, 0), 4.2, 6, 14, thread_into="rear_bulkhead", clamps=["side_panel_R"])
@@ -80,7 +80,7 @@ for z in (150, 750):   # 12-25 QA·생산기술: 뒤판 나사 16 -> 12 (옆 가
 for x in ():
     joint(f"scr_rp_base_{x}", "ST4.2x9.5 태핑", (x, 647, 30), (0, -1, 0), 4.2, 5, 28, thread_into="base_pan", clamps=["rear_panel"])
 for x in (247, 353):   # 뒤판 보강 채널 아래 끝을 바닥판에 (채널 플랜지 + 뒤판 + 바닥판 뒤 플랜지)
-    joint(f"scr_rp_base_{x}", "ST4.2x9.5 태핑 (끝이 송풍기 하우징 앞 0.4 mm) + 톱니 와셔·도장 뚫는 톱니 나사 (접지, 맨 금속 자리 마스킹)", (x, 648.6, 30), (0, -1, 0), 4.2, 4.8, 28, thread_into="base_pan", clamps=["rear_panel_stiffener", "rear_panel"])
+    joint(f"scr_rp_base_{x}", "M4x8 T20 + 바닥판 뒤 플랜지 DIN 929 M4 용접 너트, 1.5 ±0.2 N·m (01-01 생산기술; 끝이 송풍기 하우징 앞) + 톱니 와셔·도장 뚫는 톱니 나사 (접지, 맨 금속 자리 마스킹)", (x, 648.6, 30), (0, -1, 0), 4, 4.8, 28, thread_into="base_pan", clamps=["rear_panel_stiffener", "rear_panel"])
 
 # ---------------- M2 드럼·구동
 module("M2")
@@ -192,7 +192,7 @@ TH_SCR = [(12, 700), (125, 760)]   # 10 kg: (107,723) 은 앞 펠트 띠 (r258~2
 for (x, z) in TH_SCR:
     joint(f"scr_tankh_{x}", "M4x8 나사", (x, FB_Y, z), (0, 1, 0), 4, 8, 19, thread_into="tank_housing", clamps=["front_bulkhead"])
 for (x, y) in [(106, 326), (144, 354)]:
-    joint(f"scr_pump_{x}", "PT 3x8", (x, y, 84.0), (0, 0, -1), 3, 8, 11, thread_into="hp_module_lower", clamps=["condensate_pump"], pilot=2.5)
+    joint(f"scr_pump_{x}", "PT 3x8", (x, y, 84.0), (0, 0, -1), 3, 8, 11, thread_into="sump_cover", clamps=["condensate_pump"], pilot=2.5)   # 12-28 생산기술: 받이 덮개가 따로 사출되며 모듈 쪽 핀이 떠 있었음 -> 덮개 쪽 핀
 
 # ---------------- M6 도어·조작부
 module("M6")

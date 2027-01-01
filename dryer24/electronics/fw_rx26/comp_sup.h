@@ -13,9 +13,10 @@ typedef struct {
   float rpm_est, emf_v;            // 추정기의 회전수, 역기전력 상 꼭지 V
   float rms[3], inst_sum, i_peak;  // 앞 전기각 한 바퀴의 상전류 실효, 세 상 순간 합, 앞 1 ms 의 꼭지
   float v_in, v15_comp, v_bus;     // 입력 반주기 실효, 압축기 15 V, 버스
+  float t_hs;                      // 압축기 IPM 안 NTC, °C (NaN = 모름)
   uint8_t oc, sd_pin, dc;          // oc: PWM 의 과전류 입력이 걸림, sd_pin: 차단 핀 (1 높음), dc: 권선 예열 중
 } CompIn;
-typedef struct { AxisMon mon; CompProt prot; CompGuard g; CompSnap snap; SdSense sd; uint8_t pwm, hold; } CompSup;   // 칩이 켜질 때 0
+typedef struct { AxisMon mon; CompProt prot; CompGuard g; CompSnap snap; SdSense sd; uint8_t pwm, hold; IpmHot hot; } CompSup;   // 칩이 켜질 때 0
 uint8_t comp_sup_1ms(CompSup* s, const AxisCfg* ax, const CompIn* in);      // 1 = PWM 을 내도 됨
 uint8_t comp_sup_flag(const CompSup* s, float cmd_hz);                      // rx_status_make_sd 의 comp_stop
 uint8_t comp_sup_stop_frame(CompSup* s, uint8_t f[LINK_LEN]);               // 1 = 멈춤 기록 묶음을 만들었음 (상태 묶음과 번갈아 보냄)

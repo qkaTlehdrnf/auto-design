@@ -1,39 +1,1638 @@
 {
- "scr_mod_141_25": 1.25,
- "scr_mod_464_250": 1.5,
- "scr_mod_464_500": 2.0,
- "scr_lid_158_120": 2.25,
- "scr_lid_158_330": 1.25,
- "scr_lid_158_430": 1.0,
- "scr_lid_158_535": 0.75,
- "scr_lid_447_120": 2.25,
- "scr_lid_447_330": 1.25,
- "scr_lid_447_430": 0.75,
- "scr_lid_447_535": 0.5,
- "scr_lid_220_537": 0.5,
- "scr_lid_420_537": 0.5,
- "scr_fanc_0": 0.5,
- "scr_fanc_2": 0.5,
- "scr_duct_0": 1.25,
- "scr_duct_1": 1.25,
- "scr_duct_2": 1.25,
- "scr_duct_3": 1.5,
- "scr_duct_4": 1.5,
- "scr_duct_5": 1.25,
- "scr_lint_459": 3.25,
- "scr_tankh_107": 0.5,
- "scr_door_1": 0.25,
- "scr_door_2": 0.75,
- "scr_door_3": 1.0,
- "scr_door_4": 1.25,
- "scr_door_5": 1.0,
- "scr_door_6": 0.75,
- "scr_door_7": 0.25,
- "scr_fascia_500": 0.75,
- "scr_pcb_560_780": 1.0,
- "scr_pcb_560_812": 1.0,
- "scr_lift_90_470": 2.5,
- "scr_lift_210_470": 2.5,
- "scr_lift_330_470": 2.5,
- "scr_mod_464_60": 2.0
+"floating": [
+{
+"part": "ipm_fan",
+"solid": 1,
+"vol": 1539.4
+},
+{
+"part": "motor_swing_spring_legs",
+"solid": 0,
+"vol": 680.3
+},
+{
+"part": "rear_duct_foam",
+"solid": 1,
+"vol": 403251.1
+},
+{
+"part": "serial_sleeve",
+"solid": 0,
+"vol": 2809.8
+},
+{
+"part": "drum_hall_sensor",
+"solid": 0,
+"vol": null
+},
+{
+"part": "harness_sensor",
+"solid": 0,
+"vol": null
+},
+{
+"part": "harness_ui",
+"solid": 0,
+"vol": null
+},
+{
+"part": "knob",
+"solid": 0,
+"vol": null
+},
+{
+"part": "motor_swing_spring",
+"solid": 0,
+"vol": null
+},
+{
+"part": "motor_swing_wire_guard",
+"solid": 0,
+"vol": null
+}
+],
+"pipe_hung": [
+"lp_switch",
+"ntc_discharge",
+"ntc_suction"
+],
+"metal_not_to_base": [
+"aux_condenser",
+"condenser",
+"door_lens",
+"drum_front_ring",
+"drum_rear_head",
+"drum_shell",
+"drum_spider",
+"evaporator",
+"front_felt_foam",
+"front_lip_ring",
+"home_lip",
+"lint_bridge_spring",
+"lint_filter",
+"moisture_bars",
+"rear_felt_foam"
+],
+"adj": {
+"aux_bracket": [
+"aux_condenser",
+"base_pan",
+"hp_pallet",
+"motor_swing_post"
+],
+"aux_condenser": [
+"aux_bracket",
+"aux_duct_foam",
+"pipe_aux_out",
+"pipe_discharge"
+],
+"aux_duct_foam": [
+"aux_condenser",
+"aux_fan_duct_box"
+],
+"aux_fan_120": [
+"aux_fan_shroud"
+],
+"aux_fan_duct_box": [
+"aux_duct_foam",
+"aux_fan_shroud"
+],
+"aux_fan_shroud": [
+"aux_fan_120",
+"aux_fan_duct_box"
+],
+"band_control_homelip": [
+"front_panel",
+"home_lip",
+"knob_seat",
+"top_panel",
+"ui_carrier_fr"
+],
+"band_drawer": [
+"front_panel",
+"top_panel",
+"water_tank"
+],
+"base_doubler_cmp": [
+"base_pan",
+"pal_weldnut_462_44",
+"pal_weldnut_490_184",
+"pal_weldnut_572_178",
+"pal_weldnut_590_46"
+],
+"base_doubler_drv": [
+"base_pan"
+],
+"base_pan": [
+"aux_bracket",
+"base_doubler_cmp",
+"base_doubler_drv",
+"base_weldnut_141_25",
+"base_weldnut_145_270",
+"base_weldnut_464_500",
+"compressor_R290",
+"drive_bracket",
+"ebox",
+"fan_housing_rear",
+"front_panel",
+"harness_drive_cover",
+"hose_clip_1",
+"hose_clip_2",
+"hp_module_lower",
+"hp_pallet",
+"hvc_weldnut_200",
+"hvc_weldnut_400",
+"label_rating",
+"motor_swing_post",
+"pal_weldnut_cap_476_276",
+"pal_weldnut_cap_476_334",
+"pal_weldnut_cap_540_276",
+"rear_bulkhead_leg",
+"rear_panel",
+"side_panel_L",
+"side_panel_R",
+"weldnut_M10_1",
+"weldnut_M10_2",
+"weldnut_M10_3",
+"weldnut_M10_4"
+],
+"base_weldnut_141_25": [
+"base_pan"
+],
+"base_weldnut_145_270": [
+"base_pan"
+],
+"base_weldnut_464_500": [
+"base_pan"
+],
+"bearing_6204": [
+"bearing_housing",
+"drum_hub"
+],
+"bearing_doubler": [
+"rear_bulkhead"
+],
+"bearing_doubler_rear": [
+"rear_bulkhead",
+"rear_duct"
+],
+"bearing_housing": [
+"bearing_6204",
+"rear_bulkhead"
+],
+"blank_cover": [
+"door_gasket",
+"door_hall",
+"front_panel"
+],
+"bulkhead_grommet_fs": [
+"front_bulkhead"
+],
+"bus_test_points": [
+"main_pcb",
+"pcb_components"
+],
+"button_opt_1": [
+"key_mat"
+],
+"button_opt_2": [
+"key_mat"
+],
+"button_opt_3": [
+"key_mat"
+],
+"button_power": [
+"key_mat"
+],
+"button_start": [
+"key_mat"
+],
+"cap_clip_bar": [
+"cap_clip_post",
+"capillary_tube"
+],
+"cap_clip_post": [
+"cap_clip_bar",
+"hp_pallet"
+],
+"cap_hat": [
+"cap_hat_weldnut",
+"capillary_cap",
+"hp_pallet"
+],
+"cap_hat_weldnut": [
+"cap_hat"
+],
+"capillary_cap": [
+"cap_hat",
+"capillary_tube"
+],
+"capillary_clip_corner": [
+"capillary_foam",
+"capillary_tube"
+],
+"capillary_foam": [
+"capillary_clip_corner",
+"capillary_tube",
+"ntc_evap_in"
+],
+"capillary_tube": [
+"cap_clip_bar",
+"capillary_cap",
+"capillary_clip_corner",
+"capillary_foam",
+"filter_drier"
+],
+"circlip_DIN471_20": [
+"drum_hub"
+],
+"cmp_clinch_m8_1": [
+"hp_pallet"
+],
+"cmp_clinch_m8_2": [
+"hp_pallet"
+],
+"cmp_clinch_m8_3": [
+"hp_pallet"
+],
+"cmp_grommet_1": [
+"cmp_sleeve_1",
+"compressor_R290",
+"hp_pallet"
+],
+"cmp_grommet_2": [
+"cmp_sleeve_2",
+"compressor_R290",
+"hp_pallet"
+],
+"cmp_grommet_3": [
+"cmp_sleeve_3",
+"compressor_R290",
+"hp_pallet"
+],
+"cmp_sleeve_1": [
+"cmp_grommet_1",
+"hp_pallet"
+],
+"cmp_sleeve_2": [
+"cmp_grommet_2",
+"hp_pallet"
+],
+"cmp_sleeve_3": [
+"cmp_grommet_3",
+"hp_pallet"
+],
+"cmp_terminal_cover": [
+"hold_cmp_terminal_cover_compressor_R290_1"
+],
+"comp_ntc_band": [
+"comp_ntc_cap",
+"comp_ntc_clip",
+"compressor_R290"
+],
+"comp_ntc_cap": [
+"comp_ntc_band"
+],
+"comp_ntc_clip": [
+"comp_ntc_band",
+"comp_shell_ntc"
+],
+"comp_shell_ntc": [
+"comp_ntc_clip",
+"compressor_R290"
+],
+"compressor_R290": [
+"base_pan",
+"cmp_grommet_1",
+"cmp_grommet_2",
+"cmp_grommet_3",
+"comp_ntc_band",
+"comp_shell_ntc",
+"hold_cmp_terminal_cover_compressor_R290_1",
+"pipe_discharge",
+"pipe_suction"
+],
+"cond_rear_divider": [
+"cond_top_foam",
+"condenser",
+"hp_module_lower",
+"module_seal_gasket",
+"ts_R_gasket"
+],
+"cond_top_foam": [
+"cond_rear_divider",
+"condenser",
+"hp_module_upper",
+"ts_R_gasket"
+],
+"condensate_pump": [
+"hose_pump_out",
+"sump_cover"
+],
+"condenser": [
+"cond_rear_divider",
+"cond_top_foam",
+"hp_module_lower",
+"pipe_aux_out",
+"pipe_liquid",
+"ts_R_gasket"
+],
+"control_skin": [
+"e50_spk_tub",
+"front_panel",
+"skin_tape"
+],
+"controller_pcb": [
+"fire_buzzer",
+"ui_carrier_fr"
+],
+"cord_drip_hood": [
+"rear_panel"
+],
+"defl_pulley": [
+"defl_pulley_bracket",
+"drum_belt"
+],
+"defl_pulley_bracket": [
+"defl_pulley",
+"drive_bracket"
+],
+"dis_pclip_1": [
+"pipe_discharge"
+],
+"dis_pclip_2": [
+"drive_bracket",
+"pipe_discharge"
+],
+"door_bowl": [
+"door_ring",
+"door_seal_soft"
+],
+"door_catch": [
+"front_panel",
+"hinge_tap_2",
+"hold_door_switch_door_catch_1"
+],
+"door_gasket": [
+"blank_cover",
+"door_seal_soft",
+"front_panel"
+],
+"door_hall": [
+"blank_cover"
+],
+"door_lens": [
+"glass_foam",
+"glass_pads",
+"glass_tape"
+],
+"door_magnet": [
+"door_ring"
+],
+"door_ring": [
+"door_bowl",
+"door_magnet",
+"door_seal_soft",
+"door_trim",
+"glass_foam",
+"hinge_barrel_1",
+"hinge_barrel_2",
+"hinge_door",
+"latch_hook"
+],
+"door_seal_soft": [
+"door_bowl",
+"door_gasket",
+"door_ring",
+"front_panel",
+"latch_plug",
+"sensor_plug"
+],
+"door_switch": [
+"hold_door_switch_door_catch_1"
+],
+"door_trim": [
+"door_ring",
+"glass_pads",
+"glass_tape",
+"hinge_barrel_2"
+],
+"drain_loop_hose": [
+"drain_port_P",
+"drain_port_T"
+],
+"drain_port_P": [
+"drain_loop_hose",
+"rear_panel"
+],
+"drain_port_T": [
+"drain_loop_hose",
+"hose_fill",
+"rear_panel"
+],
+"drier_clip_1": [
+"filter_drier",
+"hp_pallet"
+],
+"drier_clip_2": [
+"filter_drier",
+"hp_pallet"
+],
+"drive_bracket": [
+"base_pan",
+"defl_pulley_bracket",
+"dis_pclip_2",
+"hp_switch",
+"hp_switch_clip",
+"motor_post_link",
+"motor_swing_collar_1",
+"motor_swing_collar_2",
+"motor_swing_collar_3",
+"motor_swing_collar_4",
+"motor_swing_damper"
+],
+"drum_belt": [
+"defl_pulley",
+"drum_motor_pulley",
+"drum_shell"
+],
+"drum_front_ring": [
+"drum_shell"
+],
+"drum_hall_carrier": [
+"drum_hall_conn",
+"rear_bulkhead"
+],
+"drum_hall_conn": [
+"drum_hall_carrier"
+],
+"drum_hall_mag_holder_1": [
+"drum_hall_magnet_1",
+"drum_shell"
+],
+"drum_hall_mag_holder_2": [
+"drum_hall_magnet_2",
+"drum_shell"
+],
+"drum_hall_magnet_1": [
+"drum_hall_mag_holder_1",
+"drum_shell"
+],
+"drum_hall_magnet_2": [
+"drum_hall_mag_holder_2",
+"drum_shell"
+],
+"drum_hall_sensor": [],
+"drum_hub": [
+"bearing_6204",
+"circlip_DIN471_20",
+"drum_spider"
+],
+"drum_lifters_x3": [
+"drum_shell"
+],
+"drum_motor": [
+"drum_motor_cradle",
+"drum_motor_pulley",
+"motor_earth_bracket",
+"motor_earth_spring"
+],
+"drum_motor_cradle": [
+"drum_motor",
+"motor_earth_bracket",
+"motor_swing_pin_rear",
+"motor_swing_spring_legs",
+"motor_swing_washer"
+],
+"drum_motor_pulley": [
+"drum_belt",
+"drum_motor"
+],
+"drum_rear_head": [
+"drum_shell",
+"drum_spider"
+],
+"drum_roller_1": [
+"drum_shell",
+"roller_spacer_f_1",
+"roller_spacer_r_1"
+],
+"drum_roller_2": [
+"drum_shell",
+"roller_spacer_f_2",
+"roller_spacer_r_2"
+],
+"drum_shell": [
+"drum_belt",
+"drum_front_ring",
+"drum_hall_mag_holder_1",
+"drum_hall_mag_holder_2",
+"drum_hall_magnet_1",
+"drum_hall_magnet_2",
+"drum_lifters_x3",
+"drum_rear_head",
+"drum_roller_1",
+"drum_roller_2"
+],
+"drum_spider": [
+"drum_hub",
+"drum_rear_head"
+],
+"e50_guide": [
+"e50_plunger",
+"ebox",
+"serial_sleeve"
+],
+"e50_hall_cup": [
+"e50_spring",
+"ebox"
+],
+"e50_plunger": [
+"e50_guide",
+"e50_spring"
+],
+"e50_speaker": [
+"e50_spk_tub"
+],
+"e50_spk_bushing": [
+"e50_spk_lid"
+],
+"e50_spk_gasket": [
+"e50_spk_tub",
+"ui_carrier_fr"
+],
+"e50_spk_lid": [
+"e50_spk_bushing",
+"e50_spk_tub"
+],
+"e50_spk_tub": [
+"control_skin",
+"e50_speaker",
+"e50_spk_gasket",
+"e50_spk_lid",
+"ui_carrier_fr"
+],
+"e50_spring": [
+"e50_hall_cup",
+"e50_plunger"
+],
+"ebox": [
+"base_pan",
+"e50_guide",
+"e50_hall_cup",
+"ebox_drip_lip",
+"ebox_grommet_hv",
+"ebox_grommet_lv",
+"ebox_hood",
+"ebox_lid",
+"ebox_strain_clamp",
+"hold_power_cord_ebox_1",
+"hp_module_lower",
+"pcb_standoffs",
+"serial_port"
+],
+"ebox_drip_lip": [
+"ebox"
+],
+"ebox_grommet_hv": [
+"ebox",
+"ebox_strain_clamp"
+],
+"ebox_grommet_lv": [
+"ebox",
+"ebox_strain_clamp"
+],
+"ebox_hood": [
+"ebox"
+],
+"ebox_lid": [
+"ebox"
+],
+"ebox_strain_clamp": [
+"ebox",
+"ebox_grommet_hv",
+"ebox_grommet_lv"
+],
+"evap_drain_wick": [
+"hp_module_lower"
+],
+"evap_guard": [
+"hp_module_lower",
+"hp_module_upper",
+"plinth_sponge",
+"ts_R_gasket"
+],
+"evap_side_foam_1": [
+"evaporator",
+"hp_module_lower",
+"module_seal_gasket"
+],
+"evap_top_foam": [
+"evaporator",
+"hp_module_upper",
+"ts_R_gasket"
+],
+"evaporator": [
+"evap_side_foam_1",
+"evap_top_foam",
+"hp_module_lower",
+"ts_R_gasket"
+],
+"evg_nut_203_229": [
+"hp_module_upper"
+],
+"evg_nut_203_64": [
+"hp_module_lower"
+],
+"evg_nut_401_229": [
+"hp_module_upper"
+],
+"evg_nut_401_64": [
+"hp_module_lower"
+],
+"fan_housing_front": [
+"fan_housing_rear",
+"fan_inlet_gasket"
+],
+"fan_housing_rear": [
+"base_pan",
+"fan_housing_front",
+"fan_motor_inner",
+"rear_duct"
+],
+"fan_impeller_FC170x80": [
+"fan_motor_inner"
+],
+"fan_inlet_gasket": [
+"fan_housing_front",
+"hp_module_lower"
+],
+"fan_motor_inner": [
+"fan_housing_rear",
+"fan_impeller_FC170x80"
+],
+"fill_channel_cover": [
+"rear_bulkhead",
+"tank_housing"
+],
+"filter2_lip_front": [
+"hp_module_lower",
+"hp_module_upper",
+"plinth_filter_cassette"
+],
+"filter2_lip_rear": [
+"hp_module_lower",
+"hp_module_upper",
+"plinth_filter_cassette"
+],
+"filter2_strike_1": [
+"flap_magnet_1",
+"plinth_filter_cassette"
+],
+"filter2_strike_2": [
+"flap_magnet_2",
+"plinth_filter_cassette"
+],
+"filter_drier": [
+"capillary_tube",
+"drier_clip_1",
+"drier_clip_2",
+"pipe_liquid"
+],
+"finger_guard": [
+"front_panel",
+"hinge_fixed",
+"hinge_tap_1"
+],
+"fire_buzzer": [
+"controller_pcb"
+],
+"fire_sense_conn": [
+"hold_fire_sense_conn_front_bulkhead_1"
+],
+"flap_magnet_1": [
+"filter2_strike_1",
+"kick_flap"
+],
+"flap_magnet_2": [
+"filter2_strike_2",
+"kick_flap"
+],
+"front_bulkhead": [
+"bulkhead_grommet_fs",
+"front_felt_foam",
+"front_lip_ring",
+"hold_fire_sense_conn_front_bulkhead_1",
+"lint_housing",
+"roller_bracket_1",
+"roller_bracket_2",
+"tank_housing"
+],
+"front_felt_foam": [
+"front_bulkhead",
+"front_felt_seal"
+],
+"front_felt_seal": [
+"front_felt_foam",
+"lint_felt_bridge",
+"lint_housing"
+],
+"front_lip_ring": [
+"front_bulkhead"
+],
+"front_panel": [
+"band_control_homelip",
+"band_drawer",
+"base_pan",
+"blank_cover",
+"control_skin",
+"door_catch",
+"door_gasket",
+"door_seal_soft",
+"finger_guard",
+"hinge_fixed",
+"hinge_tap_1",
+"hinge_tap_2",
+"hold_door_switch_door_catch_1",
+"home_lip",
+"kick_flap",
+"label_copy",
+"label_manual",
+"latch_plug",
+"sensor_plug",
+"service_cap",
+"side_panel_L",
+"side_panel_R",
+"skin_tape",
+"top_panel"
+],
+"gap_check_cover": [
+"side_panel_R"
+],
+"gap_cover_weldnut": [
+"side_panel_R"
+],
+"glass_foam": [
+"door_lens",
+"door_ring",
+"hinge_door"
+],
+"glass_pads": [
+"door_lens",
+"door_trim"
+],
+"glass_tape": [
+"door_lens",
+"door_trim"
+],
+"harness_drive": [
+"harness_drive_clip_1",
+"harness_drive_clip_2",
+"harness_drive_cover",
+"harness_drive_sleeve2",
+"harness_drive_sleeve3",
+"harness_hv_sleeve"
+],
+"harness_drive_clip_1": [
+"harness_drive",
+"harness_drive_sleeve2"
+],
+"harness_drive_clip_2": [
+"harness_drive",
+"harness_drive_sleeve2"
+],
+"harness_drive_cover": [
+"base_pan",
+"harness_drive"
+],
+"harness_drive_pclip": [
+"harness_drive_sleeve3",
+"motor_swing_post"
+],
+"harness_drive_sleeve2": [
+"harness_drive",
+"harness_drive_clip_1",
+"harness_drive_clip_2"
+],
+"harness_drive_sleeve3": [
+"harness_drive",
+"harness_drive_pclip"
+],
+"harness_hv_sleeve": [
+"harness_drive"
+],
+"harness_sensor": [],
+"harness_ui": [],
+"hinge_barrel_1": [
+"door_ring",
+"hinge_door",
+"pin_plug_1"
+],
+"hinge_barrel_2": [
+"door_ring",
+"door_trim",
+"hinge_door",
+"hinge_pin",
+"pin_plug_2"
+],
+"hinge_bush_1": [
+"hinge_door",
+"hinge_fixed",
+"hinge_pin"
+],
+"hinge_bush_2": [
+"hinge_door",
+"hinge_fixed",
+"hinge_pin"
+],
+"hinge_door": [
+"door_ring",
+"glass_foam",
+"hinge_barrel_1",
+"hinge_barrel_2",
+"hinge_bush_1",
+"hinge_bush_2",
+"hinge_pin"
+],
+"hinge_fixed": [
+"finger_guard",
+"front_panel",
+"hinge_bush_1",
+"hinge_bush_2",
+"latch_plug"
+],
+"hinge_pin": [
+"hinge_barrel_2",
+"hinge_bush_1",
+"hinge_bush_2",
+"hinge_door"
+],
+"hinge_tap_1": [
+"finger_guard",
+"front_panel",
+"side_panel_R"
+],
+"hinge_tap_2": [
+"door_catch",
+"front_panel",
+"side_panel_L"
+],
+"hold_cmp_terminal_cover_compressor_R290_1": [
+"cmp_terminal_cover",
+"compressor_R290"
+],
+"hold_door_switch_door_catch_1": [
+"door_catch",
+"door_switch",
+"front_panel"
+],
+"hold_fire_sense_conn_front_bulkhead_1": [
+"fire_sense_conn",
+"front_bulkhead"
+],
+"hold_moisture_bars_lint_housing_1": [
+"lint_housing",
+"moisture_bars"
+],
+"hold_moisture_bars_lint_housing_2": [
+"lint_housing",
+"moisture_bars"
+],
+"hold_overflow_probe_hp_module_lower_1": [
+"hp_module_lower",
+"overflow_probe"
+],
+"hold_power_cord_ebox_1": [
+"ebox",
+"power_cord"
+],
+"hold_power_cord_rear_panel_1": [
+"power_cord",
+"rear_panel"
+],
+"home_lip": [
+"band_control_homelip",
+"front_panel"
+],
+"hose_clip_1": [
+"base_pan",
+"hose_pump_out"
+],
+"hose_clip_2": [
+"base_pan",
+"hose_pump_out"
+],
+"hose_clip_3": [
+"hose_pump_out",
+"rear_bulkhead"
+],
+"hose_clip_4": [
+"hose_pump_out",
+"rear_bulkhead"
+],
+"hose_clip_5": [
+"hose_pump_out",
+"rear_bulkhead"
+],
+"hose_clip_6": [
+"hose_pump_out",
+"rear_bulkhead"
+],
+"hose_fill": [
+"drain_port_T",
+"rb_grommet_T",
+"rear_bulkhead"
+],
+"hose_overflow": [
+"hose_overflow_clip_1",
+"hose_overflow_clip_2",
+"hose_overflow_clip_3",
+"tank_housing"
+],
+"hose_overflow_clip_1": [
+"hose_overflow",
+"side_panel_L"
+],
+"hose_overflow_clip_2": [
+"hose_overflow",
+"side_panel_L"
+],
+"hose_overflow_clip_3": [
+"hose_overflow",
+"side_panel_L"
+],
+"hose_pump_out": [
+"condensate_pump",
+"hose_clip_1",
+"hose_clip_2",
+"hose_clip_3",
+"hose_clip_4",
+"hose_clip_5",
+"hose_clip_6",
+"siphon_vent"
+],
+"hp_module_lower": [
+"base_pan",
+"cond_rear_divider",
+"condenser",
+"ebox",
+"evap_drain_wick",
+"evap_guard",
+"evap_side_foam_1",
+"evaporator",
+"evg_nut_203_64",
+"evg_nut_401_64",
+"fan_inlet_gasket",
+"filter2_lip_front",
+"filter2_lip_rear",
+"hold_overflow_probe_hp_module_lower_1",
+"hp_module_upper",
+"hp_pallet",
+"module_seal_gasket",
+"plinth_filter_cassette",
+"sump_cover",
+"ts_R_gasket"
+],
+"hp_module_upper": [
+"cond_top_foam",
+"evap_guard",
+"evap_top_foam",
+"evg_nut_203_229",
+"evg_nut_401_229",
+"filter2_lip_front",
+"filter2_lip_rear",
+"hp_module_lower",
+"module_seal_gasket",
+"ts_R_gasket"
+],
+"hp_pallet": [
+"aux_bracket",
+"base_pan",
+"cap_clip_post",
+"cap_hat",
+"cmp_clinch_m8_1",
+"cmp_clinch_m8_2",
+"cmp_clinch_m8_3",
+"cmp_grommet_1",
+"cmp_grommet_2",
+"cmp_grommet_3",
+"cmp_sleeve_1",
+"cmp_sleeve_2",
+"cmp_sleeve_3",
+"drier_clip_1",
+"drier_clip_2",
+"hp_module_lower",
+"motor_swing_post",
+"pal_clinch_m4_464_250",
+"pal_clinch_m4_464_60",
+"spine_edge_rubber"
+],
+"hp_switch": [
+"drive_bracket",
+"hp_switch_clip",
+"pipe_discharge"
+],
+"hp_switch_clip": [
+"drive_bracket",
+"hp_switch"
+],
+"hvc_weldnut_200": [
+"base_pan"
+],
+"hvc_weldnut_400": [
+"base_pan"
+],
+"ipm_duct_foam": [
+"ipm_fan_duct",
+"ipm_heatsink"
+],
+"ipm_fan": [
+"ipm_fan_duct"
+],
+"ipm_fan_duct": [
+"ipm_duct_foam",
+"ipm_fan",
+"ipm_heatsink"
+],
+"ipm_heatsink": [
+"ipm_duct_foam",
+"ipm_fan_duct",
+"pcb_components"
+],
+"key_mat": [
+"button_opt_1",
+"button_opt_2",
+"button_opt_3",
+"button_power",
+"button_start"
+],
+"kick_flap": [
+"flap_magnet_1",
+"flap_magnet_2",
+"front_panel",
+"label_manual"
+],
+"knob": [],
+"knob_seat": [
+"band_control_homelip"
+],
+"label_copy": [
+"front_panel"
+],
+"label_manual": [
+"front_panel",
+"kick_flap"
+],
+"label_rating": [
+"base_pan"
+],
+"label_w021_rear": [
+"rear_panel"
+],
+"latch_hook": [
+"door_ring"
+],
+"latch_plug": [
+"door_seal_soft",
+"front_panel",
+"hinge_fixed"
+],
+"leveling_foot_1": [
+"weldnut_M10_1"
+],
+"leveling_foot_2": [
+"weldnut_M10_2"
+],
+"leveling_foot_3": [
+"weldnut_M10_3"
+],
+"leveling_foot_4": [
+"weldnut_M10_4"
+],
+"lint_bridge_spring": [
+"lint_felt_bridge"
+],
+"lint_felt_bridge": [
+"front_felt_seal",
+"lint_bridge_spring"
+],
+"lint_filter": [
+"lint_filter_magnet",
+"lint_housing"
+],
+"lint_filter_magnet": [
+"lint_filter"
+],
+"lint_hall_sensor": [
+"lint_housing"
+],
+"lint_housing": [
+"front_bulkhead",
+"front_felt_seal",
+"hold_moisture_bars_lint_housing_1",
+"hold_moisture_bars_lint_housing_2",
+"lint_filter",
+"lint_hall_sensor",
+"ntc_air_out",
+"ntc_fire",
+"thermal_fuse"
+],
+"lp_switch": [
+"pipe_suction"
+],
+"main_pcb": [
+"bus_test_points",
+"pcb_components",
+"pcb_standoffs"
+],
+"module_seal_gasket": [
+"cond_rear_divider",
+"evap_side_foam_1",
+"hp_module_lower",
+"hp_module_upper"
+],
+"moisture_bars": [
+"hold_moisture_bars_lint_housing_1",
+"hold_moisture_bars_lint_housing_2"
+],
+"motor_earth_bracket": [
+"drum_motor",
+"drum_motor_cradle",
+"motor_earth_spring"
+],
+"motor_earth_spring": [
+"drum_motor",
+"motor_earth_bracket"
+],
+"motor_post_link": [
+"drive_bracket",
+"motor_swing_post",
+"post_weldnut_577_505"
+],
+"motor_swing_collar_1": [
+"drive_bracket",
+"motor_swing_plate"
+],
+"motor_swing_collar_2": [
+"drive_bracket",
+"motor_swing_plate"
+],
+"motor_swing_collar_3": [
+"drive_bracket",
+"motor_swing_plate"
+],
+"motor_swing_collar_4": [
+"drive_bracket",
+"motor_swing_plate"
+],
+"motor_swing_damper": [
+"drive_bracket",
+"motor_swing_plate"
+],
+"motor_swing_pin_rear": [
+"drum_motor_cradle",
+"motor_swing_post",
+"motor_swing_washer"
+],
+"motor_swing_plate": [
+"motor_swing_collar_1",
+"motor_swing_collar_2",
+"motor_swing_collar_3",
+"motor_swing_collar_4",
+"motor_swing_damper",
+"motor_swing_stop_ring"
+],
+"motor_swing_post": [
+"aux_bracket",
+"base_pan",
+"harness_drive_pclip",
+"hp_pallet",
+"motor_post_link",
+"motor_swing_pin_rear",
+"motor_swing_washer",
+"post_weldnut_527_540",
+"post_weldnut_527_572",
+"post_weldnut_578_550"
+],
+"motor_swing_spring": [],
+"motor_swing_spring_legs": [
+"drum_motor_cradle"
+],
+"motor_swing_stop_ring": [
+"motor_swing_plate"
+],
+"motor_swing_washer": [
+"drum_motor_cradle",
+"motor_swing_pin_rear",
+"motor_swing_post"
+],
+"motor_swing_wire_guard": [],
+"ntc_air_in": [
+"ntc_grommet",
+"rear_duct_foam"
+],
+"ntc_air_out": [
+"lint_housing"
+],
+"ntc_amb": [
+"ntc_amb_pocket"
+],
+"ntc_amb_pocket": [
+"ntc_amb"
+],
+"ntc_cond_out": [
+"ntc_cond_out_wire"
+],
+"ntc_cond_out_tie": [
+"ntc_cond_out_wire"
+],
+"ntc_cond_out_wire": [
+"ntc_cond_out",
+"ntc_cond_out_tie"
+],
+"ntc_discharge": [
+"pipe_discharge"
+],
+"ntc_evap_in": [
+"capillary_foam"
+],
+"ntc_fire": [
+"lint_housing"
+],
+"ntc_grommet": [
+"ntc_air_in",
+"rear_duct",
+"rear_duct_foam"
+],
+"ntc_suction": [
+"pipe_suction"
+],
+"overflow_probe": [
+"hold_overflow_probe_hp_module_lower_1"
+],
+"pal_clinch_m4_464_250": [
+"hp_pallet"
+],
+"pal_clinch_m4_464_60": [
+"hp_pallet"
+],
+"pal_weldnut_462_44": [
+"base_doubler_cmp"
+],
+"pal_weldnut_490_184": [
+"base_doubler_cmp"
+],
+"pal_weldnut_572_178": [
+"base_doubler_cmp"
+],
+"pal_weldnut_590_46": [
+"base_doubler_cmp"
+],
+"pal_weldnut_cap_476_276": [
+"base_pan"
+],
+"pal_weldnut_cap_476_334": [
+"base_pan"
+],
+"pal_weldnut_cap_540_276": [
+"base_pan"
+],
+"pcb_components": [
+"bus_test_points",
+"ipm_heatsink",
+"main_pcb"
+],
+"pcb_standoffs": [
+"ebox",
+"main_pcb"
+],
+"pin_plug_1": [
+"hinge_barrel_1",
+"plug_lock_screw_bot"
+],
+"pin_plug_2": [
+"hinge_barrel_2",
+"plug_lock_screw_top"
+],
+"pipe_aux_out": [
+"aux_condenser",
+"condenser"
+],
+"pipe_discharge": [
+"aux_condenser",
+"compressor_R290",
+"dis_pclip_1",
+"dis_pclip_2",
+"hp_switch",
+"ntc_discharge"
+],
+"pipe_liquid": [
+"condenser",
+"filter_drier"
+],
+"pipe_suction": [
+"compressor_R290",
+"lp_switch",
+"ntc_suction"
+],
+"plinth_filter_cassette": [
+"filter2_lip_front",
+"filter2_lip_rear",
+"filter2_strike_1",
+"filter2_strike_2",
+"hp_module_lower",
+"plinth_sponge"
+],
+"plinth_sponge": [
+"evap_guard",
+"plinth_filter_cassette"
+],
+"plug_lock_screw_bot": [
+"pin_plug_1"
+],
+"plug_lock_screw_top": [
+"pin_plug_2"
+],
+"post_weldnut_527_540": [
+"motor_swing_post"
+],
+"post_weldnut_527_572": [
+"motor_swing_post"
+],
+"post_weldnut_577_505": [
+"motor_post_link"
+],
+"post_weldnut_578_550": [
+"motor_swing_post"
+],
+"power_cord": [
+"hold_power_cord_ebox_1",
+"hold_power_cord_rear_panel_1"
+],
+"rb_corner_doubler": [
+"rear_bulkhead"
+],
+"rb_grommet_T": [
+"hose_fill",
+"rear_bulkhead"
+],
+"rb_standoff_1": [
+"rear_bulkhead",
+"rear_panel"
+],
+"rb_standoff_2": [
+"rear_bulkhead",
+"rear_panel"
+],
+"rb_standoff_3": [
+"rear_bulkhead",
+"rear_panel"
+],
+"rbr_gus_weldnut_1_285": [
+"roller_bracket_1"
+],
+"rbr_gus_weldnut_1_318": [
+"roller_bracket_1"
+],
+"rbr_gus_weldnut_2_285": [
+"roller_bracket_2"
+],
+"rbr_gus_weldnut_2_318": [
+"roller_bracket_2"
+],
+"rear_bulkhead": [
+"bearing_doubler",
+"bearing_doubler_rear",
+"bearing_housing",
+"drum_hall_carrier",
+"fill_channel_cover",
+"hose_clip_3",
+"hose_clip_4",
+"hose_clip_5",
+"hose_clip_6",
+"hose_fill",
+"rb_corner_doubler",
+"rb_grommet_T",
+"rb_standoff_1",
+"rb_standoff_2",
+"rb_standoff_3",
+"rear_bulkhead_leg",
+"rear_duct",
+"rear_felt_foam",
+"tank_housing"
+],
+"rear_bulkhead_leg": [
+"base_pan",
+"rear_bulkhead"
+],
+"rear_duct": [
+"bearing_doubler_rear",
+"fan_housing_rear",
+"ntc_grommet",
+"rear_bulkhead",
+"rear_duct_foam"
+],
+"rear_duct_foam": [
+"ntc_air_in",
+"ntc_grommet",
+"rear_duct",
+"rear_panel"
+],
+"rear_felt_foam": [
+"rear_bulkhead",
+"rear_felt_seal"
+],
+"rear_felt_seal": [
+"rear_felt_foam"
+],
+"rear_panel": [
+"base_pan",
+"cord_drip_hood",
+"drain_port_P",
+"drain_port_T",
+"hold_power_cord_rear_panel_1",
+"label_w021_rear",
+"rb_standoff_1",
+"rb_standoff_2",
+"rb_standoff_3",
+"rear_duct_foam",
+"rear_panel_stiffener",
+"side_panel_L",
+"side_panel_R"
+],
+"rear_panel_stiffener": [
+"rear_panel",
+"top_panel"
+],
+"roller_bracket_1": [
+"front_bulkhead",
+"rbr_gus_weldnut_1_285",
+"rbr_gus_weldnut_1_318",
+"roller_spacer_f_1",
+"roller_spacer_r_1"
+],
+"roller_bracket_2": [
+"front_bulkhead",
+"rbr_gus_weldnut_2_285",
+"rbr_gus_weldnut_2_318",
+"roller_spacer_f_2",
+"roller_spacer_r_2"
+],
+"roller_spacer_f_1": [
+"drum_roller_1",
+"roller_bracket_1"
+],
+"roller_spacer_f_2": [
+"drum_roller_2",
+"roller_bracket_2"
+],
+"roller_spacer_r_1": [
+"drum_roller_1",
+"roller_bracket_1"
+],
+"roller_spacer_r_2": [
+"drum_roller_2",
+"roller_bracket_2"
+],
+"sensor_plug": [
+"door_seal_soft",
+"front_panel"
+],
+"serial_port": [
+"ebox"
+],
+"serial_sleeve": [
+"e50_guide"
+],
+"service_cap": [
+"front_panel"
+],
+"side_panel_L": [
+"base_pan",
+"front_panel",
+"hinge_tap_2",
+"hose_overflow_clip_1",
+"hose_overflow_clip_2",
+"hose_overflow_clip_3",
+"rear_panel",
+"top_corner_foam_L",
+"top_lock_bracket",
+"top_panel"
+],
+"side_panel_R": [
+"base_pan",
+"front_panel",
+"gap_check_cover",
+"gap_cover_weldnut",
+"hinge_tap_1",
+"rear_panel",
+"top_corner_foam_R",
+"top_hook_felt",
+"top_panel"
+],
+"siphon_return": [
+"siphon_vent"
+],
+"siphon_vent": [
+"hose_pump_out",
+"siphon_return"
+],
+"skin_tape": [
+"control_skin",
+"front_panel"
+],
+"spine_edge_rubber": [
+"hp_pallet"
+],
+"sump_cover": [
+"condensate_pump",
+"hp_module_lower"
+],
+"tank_full_hall": [
+"tank_housing"
+],
+"tank_housing": [
+"fill_channel_cover",
+"front_bulkhead",
+"hose_overflow",
+"rear_bulkhead",
+"tank_full_hall",
+"water_tank"
+],
+"thermal_fuse": [
+"lint_housing"
+],
+"top_corner_foam_L": [
+"side_panel_L",
+"top_panel"
+],
+"top_corner_foam_R": [
+"side_panel_R",
+"top_panel"
+],
+"top_hook_felt": [
+"side_panel_R",
+"top_slide_hook"
+],
+"top_lock_bracket": [
+"side_panel_L",
+"top_lock_clipnut"
+],
+"top_lock_clipnut": [
+"top_lock_bracket",
+"top_panel"
+],
+"top_panel": [
+"band_control_homelip",
+"band_drawer",
+"front_panel",
+"rear_panel_stiffener",
+"side_panel_L",
+"side_panel_R",
+"top_corner_foam_L",
+"top_corner_foam_R",
+"top_lock_clipnut",
+"top_slide_hook"
+],
+"top_slide_hook": [
+"top_hook_felt",
+"top_panel"
+],
+"ts_R_gasket": [
+"cond_rear_divider",
+"cond_top_foam",
+"condenser",
+"evap_guard",
+"evap_top_foam",
+"evaporator",
+"hp_module_lower",
+"hp_module_upper"
+],
+"ui_carrier_fr": [
+"band_control_homelip",
+"controller_pcb",
+"e50_spk_gasket",
+"e50_spk_tub"
+],
+"water_tank": [
+"band_drawer",
+"tank_housing"
+],
+"weldnut_M10_1": [
+"base_pan",
+"leveling_foot_1"
+],
+"weldnut_M10_2": [
+"base_pan",
+"leveling_foot_2"
+],
+"weldnut_M10_3": [
+"base_pan",
+"leveling_foot_3"
+],
+"weldnut_M10_4": [
+"base_pan",
+"leveling_foot_4"
+]
+}
 }

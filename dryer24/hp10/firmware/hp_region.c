@@ -9,6 +9,7 @@ const RegionSpec region_spec[RG_N] = {
   { { "Eco Cotton", "Iron Dry", "Delicates", "Shirts & Synthetics", "Towels", "Bedding", "Quick" }, 0, 0, MIN15, H24, "Timed Dry" },
   { { "Eco Cotton", "Iron Dry", "Delicates", "Shirts & Synthetics", "Towels", "Bedding", "Quick" }, 0, 0, MIN15, H24, "Timed Dry" },
   { { "Normal", "Iron Dry", "Delicates", "Shirts & Synthetics", "Towels", "Bedding", "Quick" }, 0, 0, MIN15, H24, "Timed Dry" },   /* 인증 12-26: 북미 기본 코스 이름 Normal (DOE 시험 코스) */
+  { { "Cotton", "Iron Dry", "Delicates", "Shirts & Synthetics", "Towels", "Bedding", "Quick" }, 0, 0, MIN15, H24, "Timed Dry" },   /* 호주 (35판): 140 g, 영어 이름, eco 글자 없음. 기본 코스 이름 Cotton 은 마케팅 권고·인증 잠정 수용 (AS/NZS 2442.1 본문 미확인). 이 칸만 고치면 바뀜. 켜면 나오는 코스 = 등급 시험 코스 */
 };
 uint8_t hp_region_eco(uint8_t region, uint8_t program, uint8_t timed) { return (region == RG_EU || region == RG_UK) && program == region_spec[region].default_program && !timed; }
 static const char* BAN[] = { "standard", "normal", "daily", "regular" };
@@ -64,3 +65,5 @@ int hp_power_step(HpPower* p, uint8_t region, uint32_t t, uint8_t running) {
   if (!running && !p->delay_on && !waiting_remote && !p->fault_hold && !fire && t - p->t_last_input >= region_spec[region].auto_off_ms) p->powered = 0;
   return fire;
 }
+// 출고 지역의 냉매량 (서비스 확인 12-28). 자가 점검의 누설 문턱을 고름. 냉매량이 바뀌면 여기만 고침. 0 = 지역을 모름: 누설 판정 안 함
+uint8_t hp_charge_g(uint8_t region) { return region == RG_NA ? 114u : region < RG_N ? 140u : 0u; }

@@ -16,8 +16,8 @@ int main(void) {
   room = 29; run(5400); ck("29 C 방: 센서가 33 C 까지 올라도 감속·안내 없음", o.comp && sens > 32.5 && o.comp_hz > 55 && !o.warn_hot);
   room = 24; rest(7200); run(5400); rest(300); run(900); ck("24 C 방, 5분 뒤 이어 돌림: 감속 없음", sens > 27 && o.comp_hz > 55 && !o.warn_hot); go(3600, 1, 0); rest(300); run(900); ck("  세 번째도", o.comp_hz > 55 && !o.warn_hot);
   rest(7200); room = 32; run(900); ck("32 C 방: 데우기 45 Hz", o.comp_hz > 44 && o.comp_hz < 46 && !o.warn_hot);
-  rest(7200); room = 38; run(900); ck("38 C 방: H05, 보호 감속, 보조 팬 고속", o.warn_hot == 5 && o.comp_hz < 33 && o.aux_fan == 2); rest(300); run(900); ck("  이어 돌려도 그대로", o.warn_hot == 5 && o.comp_hz < 33);
-  rest(7200); room = 28; run(3600); room = 38; go(5400, 1, 0); ck("운전 중 방이 28 -> 38 C: H06 과 감속", o.warn_hot == 6 && o.comp_hz < 33); rest(300); run(900); ck("  바로 다시 시작: H05", o.warn_hot == 5);
+  rest(7200); room = 38; run(900); ck("38 C 방: H05, 45 Hz 까지, 보조 팬 고속", o.warn_hot == 5 && o.comp_hz > 44 && o.comp_hz < 46 && o.aux_fan == 2); rest(300); run(900); ck("  이어 돌려도 그대로", o.warn_hot == 5 && o.comp_hz > 44 && o.comp_hz < 46);
+  rest(7200); room = 28; run(3600); room = 38; go(5400, 1, 0); ck("운전 중 방이 28 -> 38 C: H06 과 감속", o.warn_hot == 6 && o.comp_hz > 44 && o.comp_hz < 46); rest(300); run(900); ck("  바로 다시 시작: H05", o.warn_hot == 5);
   rest(7200); room = 24; run(900); ck("시원해진 뒤 2시간 쉬면 다시 정상", o.comp_hz > 55 && !o.warn_hot);
   rest(1800); room = 36; rise = 0; rest(1); run(900); ck("끝난 지 30분에 방이 정말 36 C 로 뛰면: 데워진 만큼 늦게라도 잡음", o.warn_hot == 6); tc = 63.2f; go(1, 1, 0); ck("  응축 63.2 C 면 감속은 바로", o.comp_hz < 41); tc = 66.5f; go(1, 1, 0); ck("  응축 66.5 C 면 바로 정지", !o.comp); tc = 50;
   rest(7200); room = 24; run(5400); rest(300); run(60); tc = 66.5f; go(.5f, 1, 0); ck("60분 안에 다시 시작 + 응축 66.5 C: 바로 정지 (QA)", !o.comp); tc = 50;

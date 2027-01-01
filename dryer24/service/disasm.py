@@ -21,29 +21,34 @@ for g, dd in B["block"].items():
 for g, o in B2.items():
     if g in ("HP모듈", "모듈덮개", "보조팬", "베어링"): continue
     for b in o.values(): O[g].add(fx(b, g))
-for b in HP.values(): O["HP모듈"].add(fx(b, "HP모듈") - {"보조팬"})
+for b in HP.values(): O["HP모듈"].add(fx({h for h, v in b.items() if not (h == "바닥" and "harness_drive_cover" in v)}, "HP모듈") - {"보조팬"})   # 12-28 19:0x CAD: 고압선 덮개가 바닥판 라벨 턱 (x445~458) 에 0.3 mm 걸림 -> 고친 것으로 계산
 for r in PL:
     if r[2] == "나옴" and r[0] in ("드럼모터", "아이들러", "펌프", "주기판"): O[r[0]].add(frozenset(r[1]))
 O["스냅링"].add(frozenset({"뒤판"})); O["보조팬"].add(frozenset({"오른옆판"}))
-if "홀센서" in O: O["홀센서"].add(frozenset({"뒤판"}))   # 뒤에서 빼는 설계. 12-26 16:35 CAD 는 센서가 받침 Ø20 밖으로 1.75 mm 나와 구멍 Ø21 에 걸림 (설계에 고침 요청) -> 고친 것으로 계산
-if OUT != "out": O["주기판"] |= {frozenset({w, "전기함덮개", "방열팬"}) for w in ("앞판+문", "왼옆판")}   # 격자 탐색이 놓친 길: 6 mm 들고 뒤로 3 mm 민 뒤 위로 (물받이 턱을 피함, 여유 약 1.2 mm, 12-26 확인)
+if "홀센서" in O: O["홀센서"].add(frozenset({"뒤판"}))   # 뒤에서 빼는 설계. 12-26 16:35 CAD 는 센서가 받침 Ø20 밖으로 1.75 mm 나와 구멍 Ø21 에 걸림 (설계에 고침 요청) -> 고친 것으로 계산. 물통은 STEP 으로 빠짐 (메시 오차로 걸림이 나옴, 설계 확인)
+if OUT != "out": O["주기판"] |= {frozenset({w, "전기함덮개"}) for w in ("앞판+문", "왼옆판")}   # 격자 탐색이 놓친 길: 6 mm 들고 뒤로 3 mm 민 뒤 위로 (물받이 턱을 피함, 여유 약 1.2 mm, 12-26 확인)
 if OUT != "out": O["앞칸막이"].add(frozenset({"물통", "윗판", "앞판+문"}))   # 앞으로 100 mm 당기고 오른쪽 9 mm 민 뒤 앞으로 (96 mm 전에는 롤러 받침이 오른옆판 턱에 걸림) (곧게 빼면 300 mm 에서 물통 가득 스위치가 왼옆판 앞 턱에 걸림. 12-27 02:22 CAD 에서 경로 확인)
+if "hinge_tap_1" in of and os.path.exists(f"{S}/parts/kick_flap.stl"): O["앞판+문"] = {frozenset({"윗판", "물통", "카세트", "아래덮개"})}; O["물통"].add(frozenset()); O["윗판"].add(frozenset({"물통"})); O["전기함덮개"].add(frozenset({"앞판+문", "아래덮개", "물통"}))   # 12-28 20:4x CAD: 덮개+방열팬 묶음은 곧게 90 mm 들고 앞으로 (60 은 시리얼 관, 75 는 아래 덮개 자석에 걸림, 105 에서 앞 칸막이)   # 12-28 19:0x CAD: 앞판을 10 mm 올려야 혀가 풀리는데 윗판 앞 턱이 0.2 mm 위에 있어 윗판을 먼저 떼야 함. 실내 NTC 주머니 (바닥판 턱에 1 mm) 와 조작 받침 (오른옆판 턱에 0.3 mm) 걸림은 고친 것으로 계산
 if MOD: G["송풍카트리지"] = []; O["송풍카트리지"] = {frozenset({"뒤판"})}
 for g in O:
     o = [b for b in O[g] if "바닥" not in b]; O[g] = [b for b in o if not any(c < b for c in o)]
 # 떼고 붙이는 시간 (s). 체결은 풀기+다시 조이기, 묶음은 들기+내려놓기+다시 맞추기, 전선·호스 분리·연결
 T_F = lambda f: 45 if f["name"].startswith("bolt_roller") else 30 if f["d"] >= 6 else 20
-HAND = {"윗판": 40, "뒤판": 60, "왼옆판": 80, "오른옆판": 80, "앞판+문": 120, "물통": 10, "린트필터": 10, "카세트": 15, "앞칸막이": 240, "드럼": 300, "뒤칸막이": 240, "뒤덕트": 90, "송풍기": 120,
+HAND = {"윗판": 40, "뒤판": 60, "왼옆판": 80, "오른옆판": 80, "앞판+문": 120, "물통": 10, "아래덮개": 5, "린트필터": 10, "카세트": 15, "앞칸막이": 240, "드럼": 300, "뒤칸막이": 240, "뒤덕트": 90, "송풍기": 120,
         "HP모듈": 420, "드럼모터": 90, "모터받침": 60, "물통하우징": 60, "전기함": 90, "주기판": 120, "베어링": 420, "스냅링": 40, "송풍카트리지": 60, "홀센서": 30}
-CONN = {"앞판+문": 2, "앞칸막이": 5, "뒤덕트": 1, "송풍기": 1, "송풍카트리지": 1, "HP모듈": 8,  "드럼모터": 1, "주기판": 10, "전기함": 2, "방열팬": 1, "보조팬": 1, "펌프": 2, "물통하우징": 2, "뒤판": 1, "홀센서": 1}
+CONN = {"앞판+문": 2, "앞칸막이": 5, "뒤덕트": 1, "송풍기": 1, "송풍카트리지": 1, "HP모듈": 8,  "드럼모터": 1, "주기판": 10, "전기함": 2, "전기함덮개": 1, "보조팬": 1, "펌프": 2, "물통하우징": 2, "뒤판": 1, "홀센서": 1}
 if os.path.exists(f"{S}/parts/drain_port_P.stl"): CONN["뒤판"] = 2; CONN["앞판+문"] = 3   # 12-27 14:3x CAD: 뒤판에 배수 이음 안쪽 호스 2, 실내 NTC 는 앞판으로
 if os.path.exists(f"{S}/parts/hose_clip_3.stl"): CONN["왼옆판"] = 3   # 1727 CAD: 펌프 호스 걸이 4개가 왼옆판에 꽂힘 (걸이 4개를 뽑고 다시 꽂음 약 45 초로 어림)
 fl = json.load(open(f"{S}/fasteners.json")); sn = json.load(open(f"{S}/snaps.json"))
+if os.path.exists(f"{S}/parts/kick_flap.stl"):   # 12-28 D2 앞면: 체결 목록이 옛 이름 규칙으로 낸 것을 바로잡음. x540 탭은 CAD 에 없음, L/R_100 은 실제로 M4 T20 (설계 README)
+    fl += [dict(next(s for s in sn if s["name"] == n), clamps=["front_panel"], thread_into=p, d=4) for n, p in (("scr_fp_L_100", "side_panel_L"), ("scr_fp_R_100", "side_panel_R"))]
+    sn = [s for s in sn if s["name"] not in ("scr_fp_L_100", "scr_fp_R_100", "scr_fp_base_540") and not (os.environ.get("SVC_TOPTAB") == "0" and s["name"].startswith("scr_top_"))]   # 윗판 옆 탭 6개가 남는지는 설계 확인 대기 (SVC_TOPTAB=0 이면 없음)
 FS = []
 for f in fl:
     if f["kind"] == "nut": continue
     j = {of[p] for p in f["clamps"] + ([f["thread_into"]] if f["thread_into"] else []) if p in of}
-    a = B["fast"][f["name"]]
+    a = B["fast"].get(f["name"], dict(tool={}, arm={"-y": {}}))
+    if f["name"] == "scr_top_lock" and f["axis"][1] > .5: a = dict(tool={"물통": 99}, arm={"-y": {}})   # 12-31 CAD: 앞판 Ø7 구멍으로 곧게 (날 Ø5 이하). 계산용 공구 Ø7 은 구멍과 같아 걸린 것으로 나옴
     reach = [a] + a.get("alt", [])   # 공구 길이별 (70, 40, 170 mm). 공통으로 막는 것만 tool, 길이마다 다른 것은 팔 통로 조건에 더함
     ex = set.intersection(*[set(fx(q["tool"], "")) for q in reach])
     arms = [fx([h for h, v in b.items() if v >= ARM_MIN], "") | (fx(q["tool"], "") - ex) for q in reach for b in q["arm"].values()]
@@ -92,11 +97,13 @@ def solve(target):
     if r.x is None: return None
     x = r.x; rm = sorted([g for g in gs if x[ix["x", g]] > .5], key=lambda g: x[ix["u", g]]); zf = [FS[i] for i in range(len(FS)) if x[ix["z", i]] > .5]
     return dict(order=rm, groups=len(rm), fasteners=len(zf), minutes=round(r.fun / 60, 1), below=sum(f["below"] for f in zf), arm_blocked_by_own=[f["n"] for f in zf if f["tool"] & f["j"]])
-T = {"응축수 펌프": ["펌프"], "주 기판": ["주기판"], "방열판 팬": ["방열팬"], "조작부 기판·문 스위치": ["앞판+문"], "드럼 벨트": ["앞칸막이"], "드럼 롤러 (2개)": ["앞칸막이"], "드럼 모터": ["드럼모터"], "아이들러": ["아이들러"],
+T = {"응축수 펌프": ["펌프"], "주 기판": ["주기판"], "방열판 팬": ["전기함덮개"], "조작부 기판·문 스위치": ["앞판+문"], "드럼 벨트": ["앞칸막이"], "드럼 롤러 (2개)": ["앞칸막이"], "드럼 모터": ["드럼모터"], "아이들러": ["아이들러"],
      "드럼 뒤 베어링": ["뒤판", "스냅링"], "송풍기 모터·임펠러": ["송풍카트리지"] if MOD else ["송풍기"], "보조 팬": ["보조팬"], "린트하우징·수분 전극·드럼 출구 NTC": ["앞칸막이"], "드럼 입구 NTC": ["뒤판"], "앞 펠트 실": ["앞칸막이"], "뒤 펠트 실": ["드럼"], "밀봉 히트펌프 모듈": ["HP모듈"], "물통 하우징": ["앞칸막이"]}
 if "홀센서" in O and OUT != "out": T["드럼 회전 센서"] = ["홀센서"]; T["온도 퓨즈·화재 NTC 한 벌"] = ["앞칸막이"]   # 오른쪽에서는 앞 펠트 실이 막음 (12-27 확인)
 EXTRA = {"드럼 뒤 베어링": 420, "드럼 롤러 (2개)": 240, "린트하우징·수분 전극·드럼 출구 NTC": 90, "물통 하우징": 60, "드럼 벨트": 150, "앞 펠트 실": 240, "뒤 펠트 실": 240, "송풍기 모터·임펠러": 0 if MOD else 180, "드럼 모터": 90, "아이들러": 60, "밀봉 히트펌프 모듈": 300,
          **({} if OUT == "out" else {"주 기판": 60, "방열판 팬": 60})}   # 10 kg: 버스 표시등 꺼짐 + 전압 60 V 미만 확인 (QA 12-26)   # 벨트 걸기, 실 붙이기, 하우징 분해
+if OUT != "out":   # 12-31 인증 108절: 오른 옆판을 떼거나 롤러·모듈을 바꾸면 옆판 구멍으로 흡입관 틈 확인 (덮개 풀기, 막대 네 번, 조이기, 접지. 약 3분 어림)
+    for k in ("보조 팬", "드럼 모터", "아이들러", "드럼 롤러 (2개)", "밀봉 히트펌프 모듈"): EXTRA[k] = EXTRA.get(k, 0) + 180
 if __name__ == "__main__":
     from multiprocessing import Pool
     with Pool(4) as po: res = dict(zip(T, po.map(solve, T.values(), chunksize=1)))

@@ -401,248 +401,594 @@
  ],
  "refrigerant": [
   {
+   "g": "140",
    "case": "정상",
    "air": "실내 23",
-   "result": "계산 안 풀림"
-  },
-  {
-   "case": "정상",
-   "air": "실내 35",
    "want": 0,
    "nominal": [],
-   "corners_hit": 32,
+   "corners_hit": 64,
    "corners_wrong": 0,
-   "corners": 32,
-   "SH": 7.4,
-   "X": 10.5,
-   "dT": 3.9
-  },
-  {
-   "case": "정상 충전 +4%",
-   "air": "실내 23",
-   "result": "계산 안 풀림"
-  },
-  {
-   "case": "정상 충전 +4%",
-   "air": "실내 35",
-   "want": 0,
-   "nominal": [],
-   "corners_hit": 32,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 7.1,
-   "X": 10.5,
-   "dT": 3.9
-  },
-  {
-   "case": "정상 풍량 -10%",
-   "air": "실내 23",
-   "want": 0,
-   "nominal": [],
-   "corners_hit": 32,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 5.4,
-   "X": 9.4,
-   "dT": 3.8
-  },
-  {
-   "case": "정상 풍량 -10%",
-   "air": "실내 35",
-   "want": 0,
-   "nominal": [],
-   "corners_hit": 32,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 7.3,
-   "X": 11.1,
-   "dT": 4.8
-  },
-  {
-   "case": "냉매 -15%",
-   "air": "실내 23",
-   "want": 31,
-   "nominal": [],
-   "corners_hit": 0,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 8.4,
-   "X": 8.8,
-   "dT": 3.0
-  },
-  {
-   "case": "냉매 -15%",
-   "air": "실내 35",
-   "want": 31,
-   "nominal": [],
-   "corners_hit": 0,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 11.1,
-   "X": 10.3,
-   "dT": 3.8
-  },
-  {
-   "case": "냉매 -30%",
-   "air": "실내 23",
-   "want": 31,
-   "nominal": [],
-   "corners_hit": 8,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 12.1,
-   "X": 8.4,
-   "dT": 2.7
-  },
-  {
-   "case": "냉매 -30%",
-   "air": "실내 35",
-   "want": 31,
-   "nominal": [
-    31
-   ],
-   "corners_hit": 32,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 16.1,
+   "corners": 64,
+   "SH": 3.5,
+   "S": 17.4,
    "X": 9.8,
-   "dT": 3.7
+   "dT": 3.9
   },
   {
-   "case": "냉매 -45%",
-   "air": "실내 23",
-   "want": 31,
-   "nominal": [
-    31
-   ],
-   "corners_hit": 32,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 18.7,
-   "X": 8.1,
-   "dT": 2.8
-  },
-  {
-   "case": "냉매 -45%",
+   "g": "140",
+   "case": "정상",
    "air": "실내 35",
-   "want": 31,
-   "nominal": [
-    31
-   ],
-   "corners_hit": 32,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 23.6,
-   "X": 9.3,
-   "dT": 4.0
-  },
-  {
-   "case": "모세관 막힘 (안지름 -10%)",
-   "air": "실내 23",
-   "want": 32,
+   "want": 0,
    "nominal": [],
-   "corners_hit": 0,
+   "corners_hit": 64,
    "corners_wrong": 0,
-   "corners": 32,
-   "SH": 6.7,
-   "X": 9.9,
-   "dT": 3.5
-  },
-  {
-   "case": "모세관 막힘 (안지름 -10%)",
-   "air": "실내 35",
-   "want": 32,
-   "nominal": [],
-   "corners_hit": 8,
-   "corners_wrong": 0,
-   "corners": 32,
-   "SH": 8.6,
-   "X": 12.0,
+   "corners": 64,
+   "SH": 5.5,
+   "S": 20.4,
+   "X": 11.3,
    "dT": 4.7
   },
   {
-   "case": "모세관 막힘 (안지름 -20%)",
+   "g": "140",
+   "case": "정상 충전 +4%",
    "air": "실내 23",
-   "want": 32,
-   "nominal": [
-    32
-   ],
-   "corners_hit": 24,
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
    "corners_wrong": 0,
-   "corners": 32,
-   "SH": 8.9,
-   "X": 13.2,
-   "dT": 4.0
+   "corners": 64,
+   "SH": 3.4,
+   "S": 17.0,
+   "X": 9.8,
+   "dT": 3.9
   },
   {
-   "case": "모세관 막힘 (안지름 -20%)",
+   "g": "140",
+   "case": "정상 충전 +4%",
    "air": "실내 35",
-   "want": 32,
-   "nominal": [
-    32
-   ],
-   "corners_hit": 18,
-   "corners_wrong": 14,
-   "corners": 32,
-   "SH": 12.5,
-   "X": 16.3,
-   "dT": 5.4
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 4.8,
+   "S": 19.3,
+   "X": 11.3,
+   "dT": 4.7
   },
   {
-   "case": "풍량 -35%",
+   "g": "140",
+   "case": "정상 풍량 -10%",
    "air": "실내 23",
-   "want": 1,
-   "nominal": [
-    1
-   ],
-   "corners_hit": 24,
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
    "corners_wrong": 0,
-   "corners": 32,
-   "SH": 4.5,
+   "corners": 64,
+   "SH": 3.4,
+   "S": 17.3,
+   "X": 10.3,
+   "dT": 4.5
+  },
+  {
+   "g": "140",
+   "case": "정상 풍량 -10%",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 5.0,
+   "S": 19.8,
+   "X": 12.0,
+   "dT": 5.6
+  },
+  {
+   "g": "140",
+   "case": "냉매 -15%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [],
+   "corners_hit": 20,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 6.1,
+   "S": 22.0,
+   "X": 9.7,
+   "dT": 3.8
+  },
+  {
+   "g": "140",
+   "case": "냉매 -15%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [],
+   "corners_hit": 20,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 8.5,
+   "S": 26.0,
    "X": 11.2,
-   "dT": 6.0
+   "dT": 4.7
   },
   {
+   "g": "140",
+   "case": "냉매 -30%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 9.2,
+   "S": 28.3,
+   "X": 9.6,
+   "dT": 3.8
+  },
+  {
+   "g": "140",
+   "case": "냉매 -30%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 13.2,
+   "S": 35.2,
+   "X": 10.7,
+   "dT": 4.6
+  },
+  {
+   "g": "140",
+   "case": "냉매 -45%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 15.3,
+   "S": 40.7,
+   "X": 8.9,
+   "dT": 3.6
+  },
+  {
+   "g": "140",
+   "case": "냉매 -45%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 20.8,
+   "S": 50.4,
+   "X": 10.1,
+   "dT": 5.0
+  },
+  {
+   "g": "140",
+   "case": "모세관 막힘 (안지름 -10%)",
+   "air": "실내 23",
+   "want": 32,
+   "nominal": [],
+   "corners_hit": 16,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 3.7,
+   "S": 18.0,
+   "X": 10.8,
+   "dT": 4.3
+  },
+  {
+   "g": "140",
+   "case": "모세관 막힘 (안지름 -10%)",
+   "air": "실내 35",
+   "want": 32,
+   "nominal": [],
+   "corners_hit": 16,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 5.8,
+   "S": 21.4,
+   "X": 12.8,
+   "dT": 5.5
+  },
+  {
+   "g": "140",
+   "case": "모세관 막힘 (안지름 -20%)",
+   "air": "실내 23",
+   "want": 32,
+   "nominal": [
+    32
+   ],
+   "corners_hit": 48,
+   "corners_wrong": 2,
+   "corners": 64,
+   "SH": 4.7,
+   "S": 20.6,
+   "X": 13.8,
+   "dT": 5.0
+  },
+  {
+   "g": "140",
+   "case": "모세관 막힘 (안지름 -20%)",
+   "air": "실내 35",
+   "want": 32,
+   "nominal": [
+    32
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 8.2,
+   "S": 26.5,
+   "X": 17.4,
+   "dT": 6.5
+  },
+  {
+   "g": "140",
+   "case": "풍량 -35%",
+   "air": "실내 23",
+   "want": 1,
+   "nominal": [
+    1
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 2.3,
+   "S": 16.0,
+   "X": 12.3,
+   "dT": 7.0
+  },
+  {
+   "g": "140",
    "case": "풍량 -35%",
    "air": "실내 35",
    "want": 1,
    "nominal": [
     1
    ],
-   "corners_hit": 24,
+   "corners_hit": 64,
    "corners_wrong": 0,
-   "corners": 32,
-   "SH": 6.9,
-   "X": 13.5,
-   "dT": 7.7
+   "corners": 64,
+   "SH": 4.6,
+   "S": 19.6,
+   "X": 14.5,
+   "dT": 8.7
   },
   {
+   "g": "140",
    "case": "풍량 -55%",
+   "air": "실내 23",
+   "result": "계산 안 풀림"
+  },
+  {
+   "g": "140",
+   "case": "풍량 -55%",
+   "air": "실내 35",
+   "result": "계산 안 풀림"
+  },
+  {
+   "g": "140",
+   "case": "증발기 한 회로 막힘",
+   "air": "실내 23",
+   "result": "계산 안 풀림"
+  },
+  {
+   "g": "140",
+   "case": "증발기 한 회로 막힘",
+   "air": "실내 35",
+   "result": "계산 안 풀림"
+  },
+  {
+   "g": "114",
+   "case": "정상",
+   "air": "실내 23",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 6.6,
+   "S": 23.1,
+   "X": 9.7,
+   "dT": 3.8
+  },
+  {
+   "g": "114",
+   "case": "정상",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 7.9,
+   "S": 25.4,
+   "X": 11.7,
+   "dT": 5.9
+  },
+  {
+   "g": "114",
+   "case": "정상 충전 +4%",
+   "air": "실내 23",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 6.1,
+   "S": 22.0,
+   "X": 9.8,
+   "dT": 3.8
+  },
+  {
+   "g": "114",
+   "case": "정상 충전 +4%",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 8.3,
+   "S": 25.9,
+   "X": 11.2,
+   "dT": 4.8
+  },
+  {
+   "g": "114",
+   "case": "정상 풍량 -10%",
+   "air": "실내 23",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 6.1,
+   "S": 22.5,
+   "X": 10.3,
+   "dT": 4.5
+  },
+  {
+   "g": "114",
+   "case": "정상 풍량 -10%",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 7.5,
+   "S": 25.0,
+   "X": 12.3,
+   "dT": 6.7
+  },
+  {
+   "g": "114",
+   "case": "냉매 -15%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [],
+   "corners_hit": 20,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 9.5,
+   "S": 28.9,
+   "X": 9.5,
+   "dT": 3.7
+  },
+  {
+   "g": "114",
+   "case": "냉매 -15%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [],
+   "corners_hit": 20,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 12.2,
+   "S": 33.5,
+   "X": 11.4,
+   "dT": 5.9
+  },
+  {
+   "g": "114",
+   "case": "냉매 -30%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 12.1,
+   "S": 35.0,
+   "X": 9.7,
+   "dT": 4.5
+  },
+  {
+   "g": "114",
+   "case": "냉매 -30%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 19.7,
+   "S": 48.0,
+   "X": 10.2,
+   "dT": 4.9
+  },
+  {
+   "g": "114",
+   "case": "냉매 -45%",
+   "air": "실내 23",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 21.2,
+   "S": 52.9,
+   "X": 8.4,
+   "dT": 3.7
+  },
+  {
+   "g": "114",
+   "case": "냉매 -45%",
+   "air": "실내 35",
+   "want": 31,
+   "nominal": [
+    31
+   ],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 25.8,
+   "S": 61.3,
+   "X": 8.6,
+   "dT": 4.8
+  },
+  {
+   "g": "114",
+   "case": "모세관 막힘 (안지름 -10%)",
+   "air": "실내 23",
+   "want": 32,
+   "nominal": [],
+   "corners_hit": 16,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 4.6,
+   "S": 20.9,
+   "X": 10.7,
+   "dT": 5.0
+  },
+  {
+   "g": "114",
+   "case": "모세관 막힘 (안지름 -10%)",
+   "air": "실내 35",
+   "want": 32,
+   "nominal": [],
+   "corners_hit": 16,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 8.4,
+   "S": 27.0,
+   "X": 12.8,
+   "dT": 6.5
+  },
+  {
+   "g": "114",
+   "case": "모세관 막힘 (안지름 -20%)",
+   "air": "실내 23",
+   "want": 32,
+   "nominal": [],
+   "corners_hit": 8,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 6.2,
+   "S": 24.3,
+   "X": 12.5,
+   "dT": 5.5
+  },
+  {
+   "g": "114",
+   "case": "모세관 막힘 (안지름 -20%)",
+   "air": "실내 35",
+   "want": 32,
+   "nominal": [
+    32
+   ],
+   "corners_hit": 48,
+   "corners_wrong": 16,
+   "corners": 64,
+   "SH": 14.5,
+   "S": 38.4,
+   "X": 16.0,
+   "dT": 6.2
+  },
+  {
+   "g": "114",
+   "case": "풍량 -35%",
    "air": "실내 23",
    "want": 1,
    "nominal": [
     1
    ],
-   "corners_hit": 32,
+   "corners_hit": 64,
    "corners_wrong": 0,
-   "corners": 32,
-   "SH": 3.8,
-   "X": 13.5,
-   "dT": 9.0
+   "corners": 64,
+   "SH": 3.4,
+   "S": 19.0,
+   "X": 12.2,
+   "dT": 7.5
   },
   {
-   "case": "풍량 -55%",
+   "g": "114",
+   "case": "풍량 -35%",
    "air": "실내 35",
    "want": 1,
    "nominal": [
     1
    ],
-   "corners_hit": 32,
+   "corners_hit": 64,
    "corners_wrong": 0,
-   "corners": 32,
-   "SH": 6.5,
-   "X": 16.5,
-   "dT": 11.6
+   "corners": 64,
+   "SH": 6.7,
+   "S": 24.2,
+   "X": 14.5,
+   "dT": 9.5
+  },
+  {
+   "g": "114",
+   "case": "풍량 -55%",
+   "air": "실내 23",
+   "result": "계산 안 풀림"
+  },
+  {
+   "g": "114",
+   "case": "풍량 -55%",
+   "air": "실내 35",
+   "result": "계산 안 풀림"
+  },
+  {
+   "g": "114",
+   "case": "증발기 한 회로 막힘",
+   "air": "실내 23",
+   "result": "계산 안 풀림"
+  },
+  {
+   "g": "114",
+   "case": "증발기 한 회로 막힘",
+   "air": "실내 35",
+   "want": 0,
+   "nominal": [],
+   "corners_hit": 64,
+   "corners_wrong": 0,
+   "corners": 64,
+   "SH": 7.6,
+   "S": 25.3,
+   "X": 11.7,
+   "dT": 5.9
   }
  ]
 }

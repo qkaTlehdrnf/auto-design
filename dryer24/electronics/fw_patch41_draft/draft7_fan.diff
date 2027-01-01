@@ -1,0 +1,73 @@
+--- ../n41_d6/hp_ctrl.c	2027-01-01 06:15:36.224263637 +0000
++++ hp_ctrl.c	2027-01-01 06:26:16.017691479 +0000
+@@ -456,6 +456,12 @@
+ // 화면에 처음 보일 남은 시간 (분). 고정 값 둘 가운데 하나를 시작할 때 한 번 고름. 표시에만 씀: 끝 판정, 압축기·팬·드럼 속도, 필터 판정, 안내가 읽지 말 것. 실제 걸린 시간으로 고치지 말 것 (법률 12-28)
+ static float res_heat(uint32_t t) { const float h = s_run_res ? s_run_rk * expf(-(float)(t - s_res_t0) / RUN_RES_TAU) - RUN_RES_OFF : 0.0f; return h > 0.0f ? h : 0.0f; }
+ static int fan_wait(uint32_t t) { return s_run_res && s_run_cap && !s_run_hot && t - s_res_t0 < RUN_RES_MAX; }   // 40판: 방이 더워 보조 팬이 곧 켜질 것인데 앞 운전의 남은 열일까 봐 기다리는 중. 그동안 입구 한도로 멈춘 횟수로 젖은 채 끝내지 않음 (H05·H67). 팬을 켜는 조건은 안 바뀜 (방 온도와 시간뿐)
++// 죽은 보조 팬 찾기 (법률 54절, 41판 초안 7): 그 운전의 압축기가 처음 켜진 뒤 정한 시간에 최소 단 20초, 한 번. 모든 코스 같게. 온도·습기·빨래 양·전류를 조건에 넣지 말 것.
++// 압축기보다 먼저 돌리거나, 식힘에서 돌리거나, 압축기가 다시 켜질 때 되풀이하지 말 것. 이미 팬이 도는 운전은 그 회전 신호를 씀. 판정은 RL78 이 회전 신호로만 (aux_mon)
++#define AUX_CHK_AT 60000u
++#define AUX_CHK_MS 20000u   // 판정은 켠 뒤 15초
++static uint32_t s_ac_t = 0;
++uint8_t hp_aux_used(void) { return s_aux_sum > 0u; }   // 이번 운전에 팬이 필요해서 지령됨 (점검 20초는 안 셈)
+ uint8_t hp_run_hot(void) { return s_run_hot; }
+ uint8_t hp_del_slow(const HpCtrl* c) { return c->program == PRG_DELICATE && s_run_hot && (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL || c->state == ST_PAUSE_DOOR || c->state == ST_PAUSE_TANK); }
+ uint8_t hp_del_wait(const HpCtrl* c) { return c->program == PRG_DELICATE && c->state == ST_RUN && !s_del_set; }
+@@ -661,7 +667,7 @@
+       const float am0 = hp_log.amb_start;   // 저장된 앞 운전의 시작 방 온도. 시계가 없어 언제인지는 모르지만, 기계가 아직 따뜻하면 얼마 안 된 것 (인증 74절: 건조 직후 전원을 뽑았다 꽂음)
+       s_amb_fan = s_amb_set = 0;   // 앞 운전의 방 온도로 켜 둔 것을 이어받지 않음
+       // 앞 운전의 남은 열로 서늘한 방에서 헛걸리지 않게 (법률 12-28): 앞 운전의 시작 값이 없는데 (정전, 60분 뒤) 응축기나 토출관이 아직 따뜻하면 센서도 데워졌을 수 있으므로 안 걺. 이때도 45 °C 감속과 정지는 그대로
+-      s_del_cap = s_del_set = 0; s_del_rm = s_room; s_run_hot = s_run_cap = s_run_res = s_run_late = 0; s_run_t = 0; s_prev_hot = am0 > AMB_FAN_ON; s_del_ok = rm_known || !(in->t_cond > in->t_amb + 2.0f || in->t_dis > in->t_amb + 3.0f) || am0 > AMB_FAN_ON;   // 판단은 아래 보조 팬과 같은 자리 (바람이 약 30초 돈 뒤 압축기가 켜질 때) 에서 한 번. 여기서는 판단해도 되는지만 봄
++      s_ac_t = 0; s_del_cap = s_del_set = 0; s_del_rm = s_room; s_run_hot = s_run_cap = s_run_res = s_run_late = 0; s_run_t = 0; s_prev_hot = am0 > AMB_FAN_ON; s_del_ok = rm_known || !(in->t_cond > in->t_amb + 2.0f || in->t_dis > in->t_amb + 3.0f) || am0 > AMB_FAN_ON;   // 판단은 아래 보조 팬과 같은 자리 (바람이 약 30초 돈 뒤 압축기가 켜질 때) 에서 한 번. 여기서는 판단해도 되는지만 봄
+       hp_log.amb_start = isnan(in->t_amb) ? in->t_amb : s_room; hp_log.amb_max = in->t_amb;   
+       s_hot = (!isnan(in->t_amb) && s_room > 35.0f) ? 5 : 0; if (s_hot) hp_log.hot5_n++;
+       if (fin == 255) c->warn_lint = hp_log.reed_fault ? 1 : 0;
+@@ -977,13 +983,15 @@
+   //  모든 코스에서 같음: 코스, 회전수 상한, 입구 한도, 빨래 양, 함수율을 조건에 넣지 말 것 (EP2920356B1, US10100460B2). 방 온도 (room_c: 시작 직전 값, 60분 규칙) 로만. 켜짐과 꺼짐 사이 1 K
+   // 섬세 40 Hz 상한 (37판)과 화면 1:45·온도계 (38판): 방 온도만으로 (시작을 누를 때와 바람이 돈 뒤 가운데 낮은 쪽; 데워진 센서가 기다리는 동안 올린 값은 안 씀) 한 번 정하고 끝까지 안 바꿈. 빨래 양·풍량·함수율·팬 상태를 섞지 말 것 (법률)
+   //  39판: 보조 팬도 같은 판단 값을 씀 (법률 12-28). 안 켜기만 하고 문턱은 안 바꿈. 응축 64 °C 팬과 운전 중 방 온도 팬은 이와 상관없음
+-  if (c->comp && !s_del_set) { s_del_set = 1; s_del_cap = s_del_ok && !isnan(in->t_amb) && fminf(s_del_rm, room_c(in)) > AMB_FAN_ON; if (EARLY_FAN && !s_del_cap && !s_svc_test && s_early_ref >= EARLY_PREV_C && in->t_amb > AMB_FAN_ON) s_del_cap = 1;   /* 시작 때 한 번, 모든 코스 같게. 섬세 40 Hz 도 여기서 함께 */
++  if (c->comp && !s_del_set) { s_ac_t = t ? t : 1; s_del_set = 1; s_del_cap = s_del_ok && !isnan(in->t_amb) && fminf(s_del_rm, room_c(in)) > AMB_FAN_ON; if (EARLY_FAN && !s_del_cap && !s_svc_test && s_early_ref >= EARLY_PREV_C && in->t_amb > AMB_FAN_ON) s_del_cap = 1;   /* 시작 때 한 번, 모든 코스 같게. 섬세 40 Hz 도 여기서 함께 */
+     s_run_res = !s_del_cap && !s_prev_hot && !hp_log.fan_held && !isnan(in->t_cond) && !isnan(in->t_dis) /* 못 읽으면 기다리지 않음 (인증 113절) */ && ((!room_rested(t) || (RUN_RES_REST && s_act)) || in->t_cond > in->t_amb + 2.0f || in->t_dis > in->t_amb + 3.0f);
+     s_run_rk = RUN_RES_K * (RUN_RES_REST && s_act ? expf(-(float)(t - s_act_t) / RUN_RES_TAU) : 1.0f); s_res_t0 = t; if (AMB_FAN_ONCE) { s_amb_fan = s_del_cap; s_amb_set = 1; } }
+   if (!isnan(in->t_amb)) { const float rm = room_c(in);
+     if (!AMB_FAN_ONCE) { if (rm > AMB_FAN_ON) s_amb_fan = 1; else if (rm < AMB_FAN_OFF) s_amb_fan = 0; }
+     if (s_run_hot) s_amb_fan = 1; }   // 운전 중 방 센서 RUN_HOT_C, 5분 (39판). 앞 판의 "보정한 방 온도 35 °C 를 넘으면 바로" 는 뺌: 문턱이 둘이 되고, 정전 뒤 데워진 센서로 바로 켜졌음
+   if (ptm && c->comp && s_amb_fan && s_svc_test != 2) c->aux = 2;
++  // 법률 54절 (일렉트로룩스 EP2920354): 건조가 끝날 때 팬 설정을 바꾸지 않음. 돌던 팬은 까닭과 상관없이 식힘이 끝날 때까지 같은 세기로, 꺼져 있던 팬은 식힘에서 켜지 않음. 문을 열거나 고장으로 바로 멈추면 (ST_FAULT) 끔. 고장 뒤 식힘으로 가는 경우는 같은 규칙으로 이어 돎
++  if (c->state == ST_COOL && !c->comp && aux_was) c->aux = aux_was;
+   { const uint32_t d = t - s_aux_p; s_aux_p = t; if (c->aux && c->state != ST_IDLE && c->state != ST_DONE && d < 5000u) s_aux_sum += d; }   // 이번 운전에 보조 팬이 돈 시간 (인증: 등급 시험에서 0 인지 확인)
+   if (c->aux && !aux_was) s_aux_ms = t;   // 점 표에서는 한 번 켜면 3 분 이상
+   // ---- 건조 종료 판단
+@@ -1079,6 +1087,7 @@
+   if (c->comp) s_aux_hold = 1;
+   else if (c->state != ST_COOL || !(in->t_cond > AUX_MIN_OFF_C)) s_aux_hold = 0;
+   if (s_aux_min && !o->aux_fan && s_aux_hold) o->aux_fan = 1;
++  if (s_ac_t) { const uint32_t d = t - s_ac_t; if (!c->comp || d >= AUX_CHK_AT + AUX_CHK_MS) s_ac_t = 0; else if (d >= AUX_CHK_AT && !o->aux_fan && !s_svc_test) o->aux_fan = 1; }
+   if (s_pb && c->state == ST_RUN) o->aux_fan = 0;   // 법률: 섞는 30 s 동안 보조 팬 끔 (E31 의 최대 환기는 운전 상태가 아니라 그대로)
+   if (s_gap_t && (c->comp || c->state != ST_RUN)) s_gap_t = 0;
+   if (s_gap_t && t - s_gap_t >= GAP_AT_MS) { const float g = in->t_amb - in->t_drum_in; s_gap_t = 0;
+--- ../n41_d6/hp_ctrl.h	2027-01-01 06:15:36.222708857 +0000
++++ hp_ctrl.h	2027-01-01 06:15:36.293326725 +0000
+@@ -14,6 +14,7 @@
+ typedef struct { float target, t_in, hz_max; uint16_t max_min, full_min, min_min; float more_k; uint16_t cls_min[2]; } HpCourse;   // min_min: 이보다 일찍 안 끝냄, more_k: 0 % 까지 걸린 시간의 이만큼 더 말림. 앞 다섯:   // 끝 함수율 %, 드럼 입구 상한 °C, 압축기 상한 Hz (0 = 보통), 최대 시간 (분, 10 kg 점 표), 가장 많은 양의 시간 (남은 시간 표시의 시작 값)
+ extern const HpCourse hp_course[PRG_N];
+ uint8_t hp_h57(void);   // 1 = H57 을 보일 때 (인증 100절)
++uint8_t hp_aux_used(void);   // 이번 운전에 보조 팬이 필요했음 (초안 7)
+ void hp_aux_running(uint8_t ok);   // 41판: 보조 팬이 정말 돎 (회전 신호로 확인). 켠 뒤 10초부터. 신호 선이 없는 판이면 늘 0
+ void hp_aux_fan_test(uint8_t lv);   // 서비스 "보조 팬" 항목: 0 끔, 1 느린 단, 2 최대
+ void hp_ipm_fan_test(uint8_t on);   // 서비스 메뉴에서 방열팬을 전속으로 (팬 확인)
+--- ../n41_d6/rl78_app.c	2027-01-01 06:15:36.224510993 +0000
++++ rl78_app.c	2027-01-01 06:16:30.685775119 +0000
+@@ -261,8 +261,9 @@
+     // 보조 팬 고장 (E27) 인 채 끝남 (디자인·법률·서비스 12-31). 덜 마름: 방 (H05·H06) 이나 필터 (H07) 를 까닭으로 말하지 않고 E27 만. 다 마름: 5초 뒤부터 0:00 과 번갈아 한 번
+     { const uint8_t cs = a->m.o.state, act = cs == ST_RUN || cs == ST_CONFIRM || cs == ST_COOL || cs == ST_PREHEAT || cs == ST_PAUSE_DOOR || cs == ST_PAUSE_TANK, done = cs == ST_DONE || cs == ST_CREASE;
+       const uint8_t wet = out->hot_end || ((cs == ST_COOL || cs == ST_DONE) && out->hp.error == ERR_TIMEOUT && (out->hp.err_detail == ERRD_NONE || out->hp.err_detail == C_SHORT_CYCLE || out->hp.err_detail == ERRD_SOFT_HP_END)) || (a->ae_wet && done);
+-      out->aux_end = hp_log.aux_bad && wet && (!act || cs == ST_COOL); out->aux_beep = out->aux_alt = 0;
+-      if (done && a->ae_run && hp_log.aux_bad) { if (wet) { a->ae_wet = 1; out->aux_beep = 1; } else if (out->hp.error == ERR_NONE) a->ae_t = t ? t : 1; }
++      const uint8_t a27 = hp_log.aux_bad && (hp_aux_used() || out->hot_end || a->ae_wet);   /* 초안 7: 이번 운전에 팬이 필요하지 않았으면 덜 마른 까닭은 팬이 아님 → H05·H06·H07 을 그대로 보임. E27 은 다음에 켤 때 5초 */
++      out->aux_end = a27 && wet && (!act || cs == ST_COOL); out->aux_beep = out->aux_alt = 0;
++      if (done && a->ae_run && hp_log.aux_bad) { if (wet) { if (a27) { a->ae_wet = 1; out->aux_beep = 1; } } else if (out->hp.error == ERR_NONE) a->ae_t = t ? t : 1; }
+       a->ae_run = act; if (!done) a->ae_t = 0; if (!done) a->ae_wet = 0;   /* ae_wet 1: 덜 마른 끝을 보이는 중, 2: 사람이 문을 열거나 시작을 눌러 봄, 3: 화면이 꺼짐 (다시 켜면 aux_on 5초) */
+       if (a->ae_t && (!(h.door_closed && h.door2) || in->start_btn || !out->powered || !hp_log.aux_bad || t - a->ae_t >= 900000u)) a->ae_t = 0;
+       if (a->ae_t) { const uint32_t e = t - a->ae_t; out->aux_alt = e < 5000u || ((e - 5000u) / 3000u) & 1u ? 1 : 2; }

@@ -27,7 +27,7 @@ out=out.cut(Y(RB,354,Y1+1,538)); inn=inn.cut(Y(RB+S,354-S,Y1+1,538))
 # 끝막이 홈: 하우징 앞 턱 (x 33~41, y 58~64, 높이 2.5) 이 여기 걸려 190 mm 뺀 자리에서 섬. 3 mm 들면 빠짐
 out=out.cut(B(32,42,52,254,ZB-1,ZB+3)); inn=inn.cut(B(30.2,43.8,50.2,255.8,ZB-1,ZB+4.8))
 # 홀 센서 돌기가 지나가는 홈: 왼벽, y 296 부터 뒤끝까지 (옆 슬라이드로 빠짐)
-SG=(ZT-24,ZT-10.5); out=out.cut(B(0,24.0,296,600,*SG)); inn=inn.cut(B(0,24.0+1.5,296-S,600,SG[0]-S,ZT+1)); out=out.cut(B(0,24.0,335,600,SG[0],ZT+1))      # 안쪽은 지붕까지 채움 (코어가 아래로 빠짐), y 335 뒤는 바깥 홈을 위까지 틈
+SG=(ZT-32,ZT-10.5); out=out.cut(B(0,24.0,296,600,*SG)); inn=inn.cut(B(0,24.0+1.5,296-S,600,SG[0]-S,ZT+1)); out=out.cut(B(0,24.0,335,600,SG[0],ZT+1))      # 안쪽은 지붕까지 채움 (코어가 아래로 빠짐), y 335 뒤는 바깥 홈을 위까지 틈
 gr=B(30,136.5,-1,41,800,900); gr=cq.Workplane().add(gr).edges('|Z and >Y').fillet(6).edges('|Y and <Z').fillet(4).val(); RV=6.; inn=inn.cut(cq.Workplane().add(B(28.2,138.3,0,42.8,798.2,900)).edges('|Z and >Y').fillet(RV+1.8).val())
 thk=lambda z:cq.Workplane('XY',origin=(0,0,z)).add(cq.Workplane('XY',origin=(0,0,z)).add(B(28.2-.8,138.3+.8,16,42.8+.8,z,z+1)).edges('|Z and >Y').fillet(RV+2.6).faces('<Z').wires().val()).toPending()
 inn=inn.cut(thk(826).extrude(74).val()).cut(thk(826).extrude(-3,taper=math.degrees(math.atan(.8/3))).val())      # 6c: 홈 뒤 두 모서리 둥글게 (위에서 본 R)
@@ -51,6 +51,10 @@ out=out.cut(B(0,23.3,297.5,333.5,833.6,837.6))      # 6b: 플로트 테 옆 두�
 gas=cq.Workplane().add(B(24,141.5,3.5,BY-3.5,BZ+3.5,ZT-3.5)).edges('|X').fillet(3).edges().fillet(1.2).val(); out=out.cut(gas) if os.environ.get('GAS','1')=='1' else out      # 가스 사출로 비는 속 (살 3.5, 어림 모양)
 RG=B(42,122,538,561,806,ZT-2.5); inn=inn.cut(B(40.2,123.8,536.2,561,804.2,ZT+1)); out=out.cut(RG)      # 뒤 손자리
 LX,LY=101,390; FX,FY=42,308; T=ZT
+# 끝까지 끼우면 하우징 뒤벽에 닿아 "톡" 멈추는 두 자리: Ø10, 면 y 561.5 (접합선 띠보다 1.0 뒤), 안쪽 덧살 1.2
+SP=[(31,801),(134,801)]
+Yc=lambda r,x,z,y0,y1: cq.Solid.makeCylinder(r,y1-y0,V(x,y0,z),V(0,1,0))
+for x,z in SP: out=out.fuse(cq.Solid.makeCone(6.5,5,2.0,V(x,559.5,z),V(0,1,0))); inn=inn.cut(cq.Solid.makeCone(6.5,8,1.6,V(x,558.6,z),V(0,-1,0)))
 # 벽 물결 리브: 안팎이 같이 들어가는 넓은 골 (구석이 없어 솔로 닦임)
 DR=.5
 def bead(x0,y0,z0,z1,d,w=26):
@@ -104,10 +108,12 @@ ins=ins.cut(C(15,FX,FY,T-1.1,T+1).cut(C(8,FX,FY,T-9,T+2)))      # 손가락 자�
 ins=ins.fuse(B(FX-3,FX+3,FY-14.5,FY+14.5,T-1.8,T+2.6))
 ins=ins.fuse(B(FX-3,FX+3,FY-23,FY+23,T+.3,T+2.6).intersect(C(22.5,FX,FY,T-9,T+9)))      # 6f: 날개 끝을 r 22.5 까지. 잠기면 통 윗면의 작은 턱 두 개에 닿아 멈춤
 # 6f: 물 구멍은 통 윗면 (x 80, y 308) 에 따로 (생산기술 안, QA 12-28). 집 천장의 고정 갈비가 접시 마개 축을 2.7 눌러 엶
-M_='/mnt/project-files/dryer24/mfg/check/tank/dock/'; cage,val,rib_h=[i(M_+n) for n in('v2_cage.step','v2_valve_closed.step','v2_rib.step')]
+M_='/mnt/project-files/dryer24/mfg/check/tank/dock/'; cage,val,rib_h=[i(M_+n) for n in('v3_cage.step','v3_valve.step','v3_rib_front1.5.step')]
 t=t.fuse(cq.Solid.makeCone(13.8,15.3,1.5,V(80,308,T-3))).cut(C(11.2,80,308,T-9,T+1))      # 테 밑 덧살 (z 839.0 까지)
 t=t.cut(C(13.1,80,308,T-1.2,T+1))
-rib_h=cq.Workplane('YZ',origin=(78.5,0,0)).polyline([(302.8,845.7),(305.5,843),(310.5,843),(313.7,845.7)]).close().extrude(3).val()      # 하우징 부품: 앞 비탈 45도, 뒤 40도
+# 플로트가 앞뒤 (y) 로 노는 폭을 ±0.8 → ±0.4 로 줄이는 가는 세로 줄 두 개 (폭 1.2, 높이 0.4). 나머지 둘레 틈 0.8 은 그대로
+GY=lambda z0,z1: B(FX-.6,FX+.6,FY+14.2,FY+15,z0,z1).fuse(B(FX-.6,FX+.6,FY-15,FY-14.2,z0,z1))
+ins=ins.fuse(GY(CB+3.2,T-2.3))
 # 손잡이 날개: 잠기면 앞뒤 방향, 덜 돌리면 가로로 서서 하우징 턱에 걸림
 for a in((22,78),(-78,-22)): ins=ins.cut(sct(13,30,*a,CB,T-4.2))
 ins=ins.fuse(B(FX+10.9,FX+15,FY-1,FY+1,CB+1.5,T-4).intersect(C(15,FX,FY,0,900)))      # 방향 키: 플로트의 평평한 면을 잡음
@@ -117,12 +123,12 @@ oring=C(19.0,FX,FY,T-2.7,T-1.2).cut(C(17.4,FX,FY,T-4,T)).fuse(C(17.4,FX,FY,T-2.0
 bot=ins.intersect(B(0,200,200,400,700,CB+1.5)); ins=ins.cut(B(0,200,200,400,700,CB+1.5))
 bot=bot.fuse(C(14.5,FX,FY,CB,CB+3).cut(C(13.9,FX,FY,CB-1,CB+4)).cut(B(FX,FX+16,FY-15,FY+15,CB+1.5,CB+9)))      # 초음파로 녹여 붙임 (못 엶)
 mag=B(FX-11.6,FX-3.6,FY-5,FY+5,FB+1.9,FB+6.9)      # 자석 10x8x5, 위아래 자화. 발포 PP 로 사방 1.1 이상 덮음
-capb=B(FX-12.4,FX-2.8,FY-5.8,FY+5.8,FB+1.1,FB+7.7).cut(mag)      # 단단한 PP 껍질 0.8, 두 쪽을 초음파로 녹여 붙임
-capo=B(FX-12.4,FX-2.8,FY-5.8,FY+5.8,FB+1.1,FB+7.7)
+capb=B(FX-12.5,FX-1.7,FY-5.9,FY+5.9,FB+1.0,FB+7.8).cut(mag)      # 단단한 PP 껍질 0.8, 두 쪽을 초음파로 녹여 붙임
+capo=B(FX-12.5,FX-1.7,FY-5.9,FY+5.9,FB+1.0,FB+7.8)
 NT=lambda z0,z1: B(FX+10.2,FX+15,FY-1.7,FY+1.7,z0,z1)      # 6f: 방향 홈. 평평한 면을 없애 넓이 +17 %
 disc=C(13.8,FX,FY,FB+1.2,FB+18.3).cut(NT(FB,T))      # 6f: 높이 17.1, 밀도 0.39 ±0.03 (QA 확정)
 for a in(60,180,300): disc=disc.fuse(C(1.2,FX+11.5*math.cos(math.radians(a)),FY+11.5*math.sin(math.radians(a)),FB+.1,FB+1.3) if a!=180 else C(1.2,FX-.5,FY-10,FB+.1,FB+1.3))
-CH=cq.Workplane('XY',origin=(FX-12.4,FY-5.8,FB)).polyline([(0,0),(1.4,0),(0,1.4)]).close().extrude(9).val(); capb=capb.cut(CH); capo=capo.cut(CH)      # 껍질 한 모서리를 깎아 뒤집어 못 넣음
+CH=cq.Workplane('XY',origin=(FX-1.7,FY-5.9,FB)).polyline([(0,0),(-1.4,0),(0,1.4)]).close().extrude(9).val(); capb=capb.cut(CH); capo=capo.cut(CH)      # 껍질 한 모서리를 깎아 뒤집어 못 넣음
 disc=disc.cut(capo)
 # --- "3 L" 긴 플로트 통 (쌓기 키트): 윗부분은 같고 물에 뜨는 몸을 DL 아래로. 막대가 자석을 같은 자리로 올림
 DL=float(os.environ.get('DL','57.7')); HB=26.5; DR3=14.6
@@ -133,12 +139,17 @@ for a in((22,78),(-78,-22)):
     ex=ex.cut(sct(13,30,*a,CL,FL+26)).cut(sct(13,30,*a,FL+30,FB+3))      # 창 사이 가로 살 4 mm
 ex=ex.fuse(B(FX+10.9,FX+15,FY-1,FY+1,CL+1.5,FB+2).intersect(C(15,FX,FY,0,900)))
 ins3=ins.fuse(ex).cut(C(14.6,FX,FY,CL,FB+2).cut(B(FX+8.2,FX+15,FY-5,FY+5,0,900)))      # 바닥은 본 통처럼 접합 (한 덩어리로 그림)
+ins3=ins3.fuse(GY(CL+2,T-2.3))
 for a in((22,78),(-78,-22)): ins3=ins3.cut(sct(13,30,*a,FL+30,FB+3))
 ins3=ins3.cut(cq.Workplane(cq.Plane((FX-16.2,FY,FL+38),(0,-1,0),(-1,0,0))).text('3 L',12,-.7,fontPath=os.path.expanduser('~/work/KR.otf')).val())      # 새김 0.5
 foam3=D_(FL+.1,FL+.1+HB)
 pl=D_(FB+8.7,FB+10.7)
 stem=C(2.5,FX+1.5,FY,FL+.1+HB,FB+10.7).fuse(pl).fuse(capo).fuse(B(FX-9,FX+1.5,FY-1,FY+1,FB+7,FB+10)).fuse(B(FX-4,FX+1.5,FY-1,FY+1,FB+2,FB+8)).cut(mag)
 
+# 12-29: 뒤 멈춤 면 y 561.5 보다 나온 살 (z 795.7~797) 을 깎음
+t=t.cut(B(-5,160,561.5,600,600,900))
+# 12-29: 주황 줄 자리. 서랍 띠 옆면 (x 147) 보다 0.7 들어간 x 146.3, y 1.05~4.05, 접합선 (z 792) 위아래로 이음, 빼기 비탈, 아래 끝 45도. 인쇄는 z 797~827
+t=t.fuse(cq.Workplane('XZ',origin=(0,4.05,0)).polyline([(143.6,784.4),(146.2,787),(146.3,792),(146.05,828),(143.6,828)]).close().extrude(3).val().cut(inn))
 lid=C(38.6,LX,LY,T-3.8,T-.2).fuse(C(30.6,LX,LY,T-12.8,T-3).cut(C(28.6,LX,LY,T-16,T-3.5)))
 lid=lid.fuse(B(LX-5.5,LX+5.5,LY-33,LY+33,T-12.8,T-10.2).intersect(C(33,LX,LY,0,900).cut(C(29.5,LX,LY,0,900))))        # 90도 돌림 걸림
 lid=lid.cut(C(37.4,LX,LY,T-4,T-2.6).cut(C(34.4,LX,LY,T-5,T-2))); gas=C(37.3,LX,LY,T-4.4,T-2.6).cut(C(34.5,LX,LY,T-5,T-2))

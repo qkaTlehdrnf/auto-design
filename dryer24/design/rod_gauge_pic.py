@@ -1,0 +1,46 @@
+"""82행 측정 막대 그림. python rod_gauge_pic.py → img_d2/rod_gauge.png. 값: mfg/check/drum/rod_gauge/README.md"""
+import matplotlib;matplotlib.use('Agg')
+import matplotlib.pyplot as p,matplotlib.patches as m,math,os
+from matplotlib.font_manager import FontProperties as FP
+D=os.path.dirname(os.path.abspath(__file__))+'/';fp=lambda s:FP(fname=D+'KR.otf',size=s)
+K,G,R,B='#1b1c1e','#1E7A46','#B3261E','#2B5FA8'
+f,(a,b)=p.subplots(1,2,figsize=(15,7.6),gridspec_kw=dict(width_ratios=[1,1.75],left=.02,right=.985,top=.9,bottom=.05,wspace=.03));f.patch.set_facecolor('white')
+f.text(.02,.945,'드럼과 냉매 관 틈 재기: 막대를 넣는 구멍과 방향',fontproperties=fp(25),color=K)
+# 왼쪽: 옆판을 밖에서 봄 (덮개를 뗀 뒤)
+a.set_title('1. 위의 큰 구멍에 넣습니다 (덮개를 뗀 뒤, 오른쪽 옆에서 봄)',fontproperties=fp(13.5),color=K,loc='left')
+cap=lambda w,l,c,e,lw:a.add_patch(m.FancyBboxPatch((-w/2,373-l/2),w,l,boxstyle=f'round,pad=0,rounding_size={w/2-.01}',fc=c,ec=e,lw=lw))
+cap(26,46,'#E3E3DF','#77777a',1.5);cap(20,40,'#F1F1EE','#9a9a9d',1)
+a.add_patch(m.Circle((0,383),5,fc='#222',ec=G,lw=5));a.add_patch(m.Circle((0,363),2.25,fc='#555',ec=R,lw=2))
+a.plot([-4.2,4.2],[358.8,367.2],color=R,lw=4);a.plot([-4.2,4.2],[367.2,358.8],color=R,lw=4)
+a.annotate('측정 구멍 Ø10\n여기에 막대',(6,383.5),(17.5,386),fontproperties=fp(16),color=G,va='center',arrowprops=dict(arrowstyle='-',color=G,lw=2))
+a.annotate('덮개 나사 구멍\n(작은 구멍)\n넣지 않음',(6,362.5),(17.5,361),fontproperties=fp(16),color=R,va='center',arrowprops=dict(arrowstyle='-',color=R,lw=2))
+a.annotate('',(-18,363),(-18,383),arrowprops=dict(arrowstyle='<->',color=K,lw=1.4));a.text(-19.5,373,'20',ha='right',va='center',fontproperties=fp(15),color=K)
+a.set_xlim(-26,48);a.set_ylim(338,412)
+# 오른쪽: 앞에서 본 단면. x 는 안쪽 (왼쪽) 이 작음
+b.set_title('2. 아래로 약 29도, 고리가 옆판에 닿을 때까지 (앞에서 본 단면)',fontproperties=fp(13.5),color=K,loc='left')
+A=math.radians(29.7);u=(-math.cos(A),-math.sin(A));n=(-u[1],u[0]);H=(597,383);s=3.7;o=(H[0]-u[0]*s,H[1]-u[1]*s)
+def rod(t0,t1,d,**k):
+    q=[(o[0]+u[0]*t+n[0]*e,o[1]+u[1]*t+n[1]*e) for t,e in((t0,d/2),(t1,d/2),(t1,-d/2),(t0,-d/2))];b.add_patch(m.Polygon(q,closed=True,**k))
+for z0,z1 in((288,360.75),(365.25,378),(388,440)):
+    lo,hi=max(z0,353),min(z1,393)
+    if z0<353:b.add_patch(m.Rectangle((599.2,z0),.8,353-z0,fc=K,ec=K))
+    if z1>393:b.add_patch(m.Rectangle((599.2,393),.8,z1-393,fc=K,ec=K))
+    if hi>lo:b.add_patch(m.Rectangle((596.2,lo),.8,hi-lo,fc=K,ec=K))
+b.plot([596.6,599.6],[353,350],color=K,lw=3);b.plot([596.6,599.6],[393,396],color=K,lw=3)
+# 막대 끝의 좁은 곳: 드럼 (위) 과 관 (아래)
+T=(436,291);up=(-n[0],-n[1]) if n[1]<0 else n
+c=(T[0]+up[0]*(3.93+150),T[1]+up[1]*(3.93+150));b.add_patch(m.Arc(c,300,300,theta1=255,theta2=345,ec='#77777a',lw=5))
+q=(T[0]-up[0]*(3.93+6),T[1]-up[1]*(3.93+6));b.add_patch(m.Circle(q,6,fc='#D98B4A',ec='#8A4E1C',lw=1.5))
+rod(0,169,6,fc='#C9CDD2',ec=K,lw=1);rod(169,194,6,fc='#FFFFFF',ec=K,lw=1.2);rod(-4,0,14,fc='#8FB59E',ec=G,lw=1.5);rod(-64,-4,12,fc='#5b5f66',ec=K,lw=1)
+b.plot([597,520],[383,383],color='#999',lw=1,ls=(0,(5,4)));b.add_patch(m.Arc(H,110,110,theta1=180,theta2=209.7,ec=B,lw=2));b.text(536,371,'약 29도',ha='right',va='center',fontproperties=fp(16),color=B)
+e=lambda t,k:(o[0]+u[0]*t+up[0]*k,o[1]+u[1]*t+up[1]*k)
+b.annotate('',e(0,-20),e(194,-20),arrowprops=dict(arrowstyle='<->',color=K,lw=1.4));x,y=e(95,-31);b.text(x,y,'고리 앞면에서 끝까지 194 mm',rotation=29.7,ha='center',va='center',fontproperties=fp(15),color=K)
+b.annotate('드럼',(470,324),(455,352),fontproperties=fp(15),color='#55555a',ha='center',arrowprops=dict(arrowstyle='-',color='#77777a'))
+b.annotate('냉매 관',(q[0]-4,q[1]-3),(418,262),fontproperties=fp(15),color='#8A4E1C',ha='center',arrowprops=dict(arrowstyle='-',color='#8A4E1C'))
+b.annotate('고리는 한쪽이 먼저 닿습니다.\n이것이 맞습니다.\n억지로 맞추지 마세요.',(606,381),(623,375),fontproperties=fp(13.5),color=G,va='center',arrowprops=dict(arrowstyle='-',color=G,lw=1.5))
+b.text(601.5,430,'옆판',fontproperties=fp(14),color=K)
+b.annotate('나사 구멍',(600.5,363),(608,350),fontproperties=fp(13.5),color=R,va='center',arrowprops=dict(arrowstyle='-',color=R,lw=1.5))
+b.text(408,425,'손가락 두 개로 가볍게 (2 N 이하)\n걸리면 한 번만 다시 넣습니다',fontproperties=fp(15),color=K,va='center')
+b.set_xlim(400,712);b.set_ylim(248,440)
+for q_ in(a,b): q_.set_aspect('equal');q_.axis('off')
+f.savefig(D+'img_d2/rod_gauge.png',dpi=110)

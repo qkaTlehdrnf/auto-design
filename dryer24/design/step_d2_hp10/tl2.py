@@ -1,0 +1,16 @@
+import cadquery as cq
+exec(open('tl.py').read().split("print(sorted")[0])
+t=i('top_panel');w=i('water_tank');f=i('front_panel');bc=i('band_control_homelip');L=i('side_panel_L');rR=i('side_panel_R');br=i('top_lock_bracket')
+hd=cq.Solid.makeCylinder(3.75,2.6,V(17.6,30,843.5),V(1,0,0))
+F=lambda d:cq.Location(V(0,-d,0))
+print('실제 머리 (Ø7.5, 끝 x20.2) 와 물통',round(hd.distance(w),2),'빼는 동안',round(min(hd.distance(w.moved(F(d))) for d in range(0,520,20)),2))
+m=cq.Location(V(-2,0,0));h2=hd.moved(m)
+print('2 mm 왼쪽: 물통',round(h2.distance(w),2),'빼는 동안',round(min(h2.distance(w.moved(F(d))) for d in range(0,520,20)),2))
+bracket=br.cut(box(0,3,0,60,830,850)).moved(m); print('받침 옮김과 옆판',round(bracket.intersect(L).Volume(),2),'너트 뒤 x10.6, 나사 끝 x7.6')
+print('윗판-앞판',round(t.distance(f),2),'윗판-띠',round(t.distance(bc),2),'윗판-옆판',round(t.distance(L),2),round(t.distance(rR),2))
+for d in(5,): 
+  for n,s in(('앞판',f),('띠',bc),('옆L',L),('옆R',rR),('받침',br)): print('앞으로 5:',n,round(t.moved(F(d)).intersect(s).Volume(),1))
+for d in (0,3,5): print('5 앞, 위로',d,round(t.moved(cq.Location(V(0,-5,d))).intersect(br).Volume(),1))
+R=box(580,601,-6,60,836,852)
+for n,s in(('top',t),('띠',bc),('옆R',rR),('앞판',f)): print(n,[bb(q) for q in s.intersect(R).Solids()])
+x=300;print('x300',[ (n,[bb(q)[2:] for q in s.intersect(box(300,301,-6,20,836,852)).Solids()]) for n,s in(('top',t),('띠',bc),('앞판',f))])

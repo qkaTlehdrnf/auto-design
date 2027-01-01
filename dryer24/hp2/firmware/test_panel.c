@@ -3,7 +3,7 @@
 #include <stdio.h>
 static int bad, n; static void ck(const char* s, int ok) { n++; if (!ok) { bad++; printf("불합격 %s\n", s); } }
 int main(void) { uint8_t d[64] = {1}; PanelCtx idle = {1, 0, 0, STL_NONE, 8}, all = {1, 1, 1, STL_REFRIG, 8}, run = {0, 1, 0, STL_NONE, 8};
-  int leak = 0; for (int c = 0; c < 256; c++) for (int l = 0; l < 64; l++) if ((c == 0 || c >= PC_END) && panel_cmd_ok(&all, (uint8_t)c, d, (uint8_t)l)) leak++; ck("목록 밖 명령은 어떤 길이든 거절", !leak);
+  int refc = 0; for (int c = 0; c < 256; c++) for (int l = 0; l < 64; l++) if ((c == 0 || c >= PC_END) && panel_cmd_ok(&all, (uint8_t)c, d, (uint8_t)l)) refc++; ck("목록 밖 명령은 어떤 길이든 거절", !refc);
   ck("원격 시작: 사람이 켠 때만", !panel_cmd_ok(&idle, PC_REMOTE_START, 0, 0) && !panel_cmd_ok(&run, PC_REMOTE_START, 0, 0)); PanelCtx a = idle; a.remote_armed = 1; a.sched_armed = 1; ck("원격 시작 허용", panel_cmd_ok(&a, PC_REMOTE_START, 0, 0)); ck("정지는 늘", panel_cmd_ok(&run, PC_STOP, 0, 0));
   ck("사본은 달라고 한 때만", !panel_cmd_ok(&idle, PC_CAL_COPY, d, 36) && panel_cmd_ok(&all, PC_CAL_COPY, d, 36) && !panel_cmd_ok(&all, PC_CAL_COPY, d, 32)); ck("코스 범위", panel_cmd_ok(&idle, PC_COURSE, d, 1) && (d[0] = 8, !panel_cmd_ok(&idle, PC_COURSE, d, 1)) && !panel_cmd_ok(&run, PC_COURSE, d, 1));
   int e = 0; for (int i = 0; i < 256; i++) { d[0] = (uint8_t)i; PanelCtx g = idle; g.st_level = STL_GENERAL; e += panel_cmd_ok(&idle, PC_SERVICE_ITEM, d, 1); e += panel_cmd_ok(&g, PC_SERVICE_ITEM, d, 1) != (i >= 1 && i <= SI_LAST_FREE && !stg_moves((uint8_t)i)); e += panel_cmd_ok(&all, PC_SERVICE_ITEM, d, 1) != (i >= 1 && i < SI_END && !stg_moves((uint8_t)i)); e += panel_cmd_ok(&run, PC_SERVICE_ITEM, d, 1); } ck("서비스 항목: 값 바꾸기는 서비스 버튼까지", !e);

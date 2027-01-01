@@ -1,8 +1,19 @@
 {
- "static_clash": [],
+ "static_clash": [
+  {
+   "a": "ts_R_gasket",
+   "b": "hp_module_upper",
+   "mm3": 48.0
+  },
+  {
+   "a": "cond_top_foam",
+   "b": "hp_module_upper",
+   "mm3": 54.0
+  }
+ ],
  "fasteners": {
-  "ok": 139,
-  "total": 139,
+  "ok": 154,
+  "total": 154,
   "problems": []
  },
  "rotation": {
@@ -12,17 +23,18 @@
    "lint_housing": 4.0,
    "lint_felt_bridge": 4.4,
    "pipe_suction": 5.3,
+   "capillary_tube": 5.3,
    "hose_overflow": 5.5,
    "roller_bracket_1": 6.0,
    "roller_bracket_2": 6.0,
    "lint_bridge_spring": 6.3,
-   "drum_hall_carrier": 6.6,
-   "drum_hall_sensor": 6.9
+   "drum_hall_carrier": 6.6
   },
   "impeller_gaps": {
    "fan_housing_front": 2.5,
    "fan_housing_rear": 4.0,
    "fan_inlet_gasket": 7.5,
+   "base_pan": 24.2,
    "harness_drive": 282.5
   }
  },
@@ -221,14 +233,13 @@
  "use": {
   "hinge": {
    "x": 525.0,
-   "y": -12.0,
+   "y": -22.0,
    "side": "right"
   },
   "body_block": {
    "water_tank": {
     "at_mm": 4,
     "parts": [
-     "harness_ui",
      "tank_housing"
     ]
    },
@@ -242,19 +253,35 @@
   },
   "angles": {
    "0": {
-    "door_hits_body": [],
+    "door_hits_body": [
+     "ui_carrier_fr"
+    ],
     "water_tank": null,
     "plinth_filter_cassette": null,
     "lint_filter": 232
    },
    "10": {
-    "door_hits_body": [],
+    "door_hits_body": [
+     "band_control_homelip",
+     "control_skin",
+     "controller_pcb",
+     "fire_buzzer",
+     "front_panel",
+     "key_mat",
+     "ui_carrier_fr"
+    ],
     "water_tank": null,
     "plinth_filter_cassette": null,
     "lint_filter": 244
    },
    "20": {
-    "door_hits_body": [],
+    "door_hits_body": [
+     "band_control_homelip",
+     "controller_pcb",
+     "front_panel",
+     "key_mat",
+     "ui_carrier_fr"
+    ],
     "water_tank": null,
     "plinth_filter_cassette": null,
     "lint_filter": 256
@@ -353,6 +380,89 @@
     105
    ]
   },
-  "door_stop_deg": null
+  "door_stop_deg": 0
+ },
+ "moving_clear": {
+  "min_mm": 15.0,
+  "pairs": [
+   {
+    "moving": "drum_shell",
+    "pipe": "pipe_suction",
+    "mm": 7.9,
+    "ok": false
+   },
+   {
+    "moving": "drum_shell",
+    "pipe": "capillary_tube",
+    "mm": 12.1,
+    "ok": false
+   },
+   {
+    "moving": "drum_belt",
+    "pipe": "capillary_cap",
+    "mm": 15.5,
+    "ok": true
+   },
+   {
+    "moving": "idler_pulley",
+    "pipe": "capillary_cap",
+    "mm": 15.5,
+    "ok": true
+   },
+   {
+    "moving": "drum_shell",
+    "pipe": "pipe_liquid",
+    "mm": 17.3,
+    "ok": true
+   },
+   {
+    "moving": "drum_shell",
+    "pipe": "capillary_cap",
+    "mm": 19.0,
+    "ok": true
+   },
+   {
+    "moving": "drum_belt",
+    "pipe": "capillary_tube",
+    "mm": 20.0,
+    "ok": true
+   },
+   {
+    "moving": "idler_pulley",
+    "pipe": "capillary_tube",
+    "mm": 20.5,
+    "ok": true
+   },
+   {
+    "moving": "drum_belt",
+    "pipe": "filter_drier",
+    "mm": 23.0,
+    "ok": true
+   },
+   {
+    "moving": "drum_shell",
+    "pipe": "pipe_aux_out",
+    "mm": 23.2,
+    "ok": true
+   },
+   {
+    "moving": "drum_belt",
+    "pipe": "pipe_discharge",
+    "mm": 23.6,
+    "ok": true
+   },
+   {
+    "moving": "drum_belt",
+    "pipe": "pipe_aux_out",
+    "mm": 30.0,
+    "ok": true
+   },
+   {
+    "moving": "idler_pulley",
+    "pipe": "filter_drier",
+    "mm": 31.6,
+    "ok": true
+   }
+  ]
  }
 }

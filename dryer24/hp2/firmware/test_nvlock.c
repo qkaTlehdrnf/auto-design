@@ -18,22 +18,22 @@ static uint8_t permit(void) { lk_challenge(&m, t, ++rnd); answer(rnd, LK_CMD_PER
 static uint8_t factory(void) { lk_challenge(&m, t, ++rnd); answer(rnd, LK_CMD_FACTORY, 5, A); return lk_factory_write(&m, &IO, t, 5, A, mac); }
 static uint8_t st2(NvLockM* a, const NvIo* b, uint32_t c, HpLog* d, SafeLog* e) { return lk_step(a, b, c, d, e) || lk_step(a, b, c, d, e); }   // 판정한 주기와 다음 주기
 #define lk_step st2
-static int locked_any(void) { return h.fire_lock || h.comp_lock || h.leak || s.lock; }
+static int locked_any(void) { return h.fire_lock || h.comp_lock || h.refc || s.lock; }
 int main(void) {
   blank(); ck("빈 기판은 가열 금지", !lk_heat_ok(&m) && m.st == NV_BLANK); lk_step(&m, &IO, t, &h, &s); ck("  아무것도 안 씀", F[NV_PLACE[NV_LOCK].off] == 0xFF);
   /* 공장 쓰기: 바이트마다 끊음 */
   long cuts = 0; int wrong = 0, open_part = 0, again = 0, svc = 0;
   for (long c = 0; ; c++) { blank(); left = c; uint8_t r = factory(); int done = left > 0; boot(); cuts++;
-    if (lk_heat_ok(&m) && !(m.slot[0] == NV_OK && m.slot[1] == NV_OK && !m.flag)) open_part++; if (r == LK_OK && !lk_heat_ok(&m)) wrong++; if ((h.comp_lock || h.leak || s.lock || (h.fire_lock && m.st != NV_LOST)) && 1) wrong++;
+    if (lk_heat_ok(&m) && !(m.slot[0] == NV_OK && m.slot[1] == NV_OK && !m.flag)) open_part++; if (r == LK_OK && !lk_heat_ok(&m)) wrong++; if ((h.comp_lock || h.refc || s.lock || (h.fire_lock && m.st != NV_LOST)) && 1) wrong++;
     if (m.st == NV_BLANK) again++; else if (m.st == NV_LOST) { svc++; if (!h.fire_lock || s.fire_why != FW_RECORD) wrong++; } if (done) break; }
   printf("공장 쓰기 끊김 %ld 자리: 덜 쓰고 풀림 %d, 틀림 %d, 다시 쓰면 됨 %d, 서비스 절차로 감 %d\n", cuts, open_part, wrong, again, svc); ck("공장 쓰기 끊김", !open_part && !wrong);
   /* 잠금 쓰기: 지우기는 8 바이트, 쓰기는 1 바이트마다 끊음. 첫 바이트 전 (c = 0) 은 전원 유지 시간의 몫이라 따로 셈 */
   static const char* KN[] = {"빈 기판", "출하 뒤", "이미 다른 잠금", "잠겼다 풀린 기판", "한 벌이 깨진 기판", "표시가 남은 기판"}; int gap = 0;
   for (int kase = 0; kase < 6; kase++) { cuts = 0; int un = 0, seen = 0, lost = 0, nolock = 0; wrong = 0;
-    for (long c = 0; ; c++) { blank(); if (kase) factory(); if (kase == 2 || kase == 3) { h.leak = 1; lk_step(&m, &IO, t, &h, &s); } if (kase == 3) { h.leak = 0; lk_step(&m, &IO, t, &h, &s); if (!lk_heat_ok(&m)) wrong++; }
+    for (long c = 0; ; c++) { blank(); if (kase) factory(); if (kase == 2 || kase == 3) { h.refc = 1; lk_step(&m, &IO, t, &h, &s); } if (kase == 3) { h.refc = 0; lk_step(&m, &IO, t, &h, &s); if (!lk_heat_ok(&m)) wrong++; }
       if (kase == 4) { F[NV_PLACE[NV_LOCK].off + 20] ^= 1; boot(); } if (kase == 5) { F[NV_FLAG_OFF] = 0; boot(); }
       h.fire_lock = 1; left = c; uint8_t w = lk_step(&m, &IO, t, &h, &s); int done = left > 0; if (!h.fire_lock) wrong++; if (w && lk_heat_ok(&m) && 0) wrong++;
-      boot(); cuts++; if (h.fire_lock) seen++; else if (lk_heat_ok(&m)) { if (c == 0) gap++; else un++; } else { nolock++; if (lk_code(&m) == 53) lost++; } if (kase == 2 && !h.leak) wrong++; if (done) { if (!h.fire_lock) wrong++; break; } }
+      boot(); cuts++; if (h.fire_lock) seen++; else if (lk_heat_ok(&m)) { if (c == 0) gap++; else un++; } else { nolock++; if (lk_code(&m) == 53) lost++; } if (kase == 2 && !h.refc) wrong++; if (done) { if (!h.fire_lock) wrong++; break; } }
     printf("잠금 쓰기 끊김 (%s) %ld 자리: 잠금 읽힘 %d, 가열 금지 E53 %d, 풀림 %d, 틀림 %d\n", KN[kase], cuts, seen, nolock, un, wrong); ck("잠금 쓰기 끊김: 풀림 0", !un && !wrong && lost == nolock); }
   printf("첫 바이트가 들어가기 전에 꺼진 경우만 앞의 안 잠김이 남음: %d (출하 뒤, 다른 잠금, 잠겼다 풀린 기판에 하나씩. 전원 유지 시간이 막음)\n", gap); ck("  그 자리는 셋뿐", gap == 3);
   /* 두 잠금을 이어서: 앞 잠금을 풀 때 끊겨도, 깨진 기록에서 잠금만 풀어도 가열이 안 열림 */
@@ -63,8 +63,8 @@ int main(void) {
   boot(); for (int i = 0; i < 5; i++) { lk_challenge(&m, t, ++rnd); memset(A, i, 8); lk_permit(&m, t, 5, A, mac); } ck("5번 틀리면 맞는 답도 거부", permit() == LK_NO_AUTH); t += LK_FAIL_MS; ck("  10분 뒤에는 받음", permit() == LK_OK);
   /* 고장: RAM 한 비트, 명령 한 비트, 같은 명령 두 번 (인증 12-27) */
   { int w = 0, w2 = 0, k = 0; blank(); lk_step(&m, &IO, t, &h, &s); NvLockM g0 = m; for (unsigned i = 0; i < sizeof m * 8; i++) { m = g0; ((uint8_t*)&m)[i / 8] ^= (uint8_t)(1u << (i % 8)); w += lk_heat_ok(&m); k++; }
-    memset(F, 0xFF, sizeof F); boot(); h.leak = 1; lk_step(&m, &IO, t, &h, &s); g0 = m; for (unsigned i = 0; i < sizeof m * 8; i++) { m = g0; ((uint8_t*)&m)[i / 8] ^= (uint8_t)(1u << (i % 8)); w += lk_heat_ok(&m); k++; }
-    blank(); permit(); g0 = m; uint32_t t0 = t; for (unsigned i = 0; i < sizeof m * 8; i++) { m = g0; ((uint8_t*)&m)[i / 8] ^= (uint8_t)(1u << (i % 8)); h.leak = 0; lk_step(&m, &IO, t0 + LK_PERMIT_MS, &h, &s); w2 += lk_heat_ok(&m); } m = g0;
+    memset(F, 0xFF, sizeof F); boot(); h.refc = 1; lk_step(&m, &IO, t, &h, &s); g0 = m; for (unsigned i = 0; i < sizeof m * 8; i++) { m = g0; ((uint8_t*)&m)[i / 8] ^= (uint8_t)(1u << (i % 8)); w += lk_heat_ok(&m); k++; }
+    blank(); permit(); g0 = m; uint32_t t0 = t; for (unsigned i = 0; i < sizeof m * 8; i++) { m = g0; ((uint8_t*)&m)[i / 8] ^= (uint8_t)(1u << (i % 8)); h.refc = 0; lk_step(&m, &IO, t0 + LK_PERMIT_MS, &h, &s); w2 += lk_heat_ok(&m); } m = g0;
     printf("RAM 비트 뒤집기 %d 자리: 비었거나 잠겼는데 풀림 %d, 허가가 30분을 넘김 %d\n", k, w, w2); ck("RAM 비트 뒤집기", !w && !w2);
     int c = 0, all = 0; for (int cmd = 1; cmd <= 2; cmd++) for (int i = 0; i < 64 + 32; i++) { blank(); lk_challenge(&m, t, ++rnd); answer(rnd, cmd, 5, A); uint32_t un = 5; if (i < 64) A[i / 8] ^= (uint8_t)(1u << (i % 8)); else un ^= 1u << (i - 64); all++; c += (cmd == 1 ? lk_permit(&m, t, un, A, mac) : lk_factory_write(&m, &IO, t, un, A, mac)) == LK_OK || lk_heat_ok(&m); } ck("명령 한 비트 깨짐: 모두 거부", !c && all == 192);
     blank(); lk_challenge(&m, t, ++rnd); answer(rnd, LK_CMD_FACTORY, 5, A); uint8_t a = lk_factory_write(&m, &IO, t, 5, A, mac), b = lk_factory_write(&m, &IO, t, 5, A, mac); ck("같은 명령이 두 번 와도 한 번만", a == LK_OK && b == LK_NO_AUTH && lk_heat_ok(&m)); ck("출하 뒤 새 허가 요청 거절", permit() == LK_NOT_BLANK && !lk_factory_mark(&m)); boot(); ck("  껐다 켜도 거절", permit() == LK_NOT_BLANK && lk_heat_ok(&m)); }
@@ -84,7 +84,7 @@ int main(void) {
   BLOWN DB(590000, 1, 0, 0, 30) PRESS ck("9분 50초 뒤에는 됨", go == 2); BLOWN DB(600500, 1, 0, 0, 30) PRESS ck("10분 지나면 거부", go != 2 && lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_NO_AUTH);
   BLOWN DB(1000, 1, 0, 0, 30) memset(&v, 0, sizeof v); boot(); PRESS ck("전원 재투입 뒤 거부", go != 2 && lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_NO_AUTH && !lk_heat_ok(&m));
   OPEN r.old = 0; ck("답을 안 고르면 거부", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_CHECK); PRESS r.old = LK_OLD_YES; ck("있음: 원인 점검 전 거부", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_CHECK); PRESS r.old = LK_OLD_UNKNOWN; ck("모름도 거부", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_CHECK); ck("  아직 E53", lk_code(&m) == 53);
-  PRESS h.leak = 1; r.old = LK_OLD_NO; ck("잠금이 켜져 있으면 거부, 잠금 그대로", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_LOCKED && h.leak); h.leak = 0; PRESS ck("없음이면 씀 (도구 번호·날짜 없어도)", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_OK && lk_heat_ok(&m) && !lk_code(&m));
+  PRESS h.refc = 1; r.old = LK_OLD_NO; ck("잠금이 켜져 있으면 거부, 잠금 그대로", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_LOCKED && h.refc); h.refc = 0; PRESS ck("없음이면 씀 (도구 번호·날짜 없어도)", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_OK && lk_heat_ok(&m) && !lk_code(&m));
   ck("  기록 남음", nv_load(&IO, NV_FACTORY, LK_VER, &g, sizeof g) == NV_OK && g.run_min == 1234 && g.boots == 56 && g.old == LK_OLD_NO && g.n == 1 && g.was == NV_BLANK); boot(); ck("  껐다 켜도 두 벌 맞음", lk_heat_ok(&m) && m.slot[0] == NV_OK && m.slot[1] == NV_OK);
   OPEN ck("이미 쓴 기록은 안 바꿈", lk_service_write(&m, &IO, &v, &r, &h, &s) == LK_NOT_BLANK);
   h.comp_lock = 1; lk_step(&m, &IO, t, &h, &s); { uint8_t C[512]; memcpy(C, F + NV_PLACE[NV_LOCK].off, 512); r.old = LK_OLD_YES; r.cause_ok = 1; OPEN uint8_t q = lk_service_write(&m, &IO, &v, &r, &h, &s); HpLog z = h; h.comp_lock = 0; PRESS uint8_t q2 = lk_service_write(&m, &IO, &v, &r, &h, &s); h = z; ck("잠긴 기록에는 거부, 플래시도 그대로", q == LK_LOCKED && q2 == LK_LOCKED && !memcmp(C, F + NV_PLACE[NV_LOCK].off, 512)); ck("  공장 명령도 거부", factory() == LK_LOCKED); } boot(); ck("  껐다 켜도 잠김", h.comp_lock);

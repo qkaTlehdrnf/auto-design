@@ -16,7 +16,8 @@ static float tw = 40; static int tcox, wfit = 1; static int n, bad; static void 
 static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static float tsh = 70; static int slow, slowq, dry, shf, shc, shbad, cmpdead, pf2, o2on, o2off, sdcut, sdfit, tdisr, aarm, adel, arem; static int rxfirst, loose, moved, resets; static int sdpin = 1; static float vsag = 230; static float ths = 55; static float tdis0 = 40; static int sump, pre, dlag, hps = 1, phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
 static void comp(int alive, int mains) { int r = 0; if (!alive) rx_reset(); else r = rx_50ms(o.hp.comp ? o.hp.comp_hz : 0, mains ? vsag : 0.f, vc, sqrtf(2 * E / 660e-6f), sdpin);
   if (r && !phys) { if (t_off && t - t_off < 180000u) early++; t_run = t; } if (!r && phys) { t_off = t ? t : 1; stops++; } phys = r; }
-static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
+static float tv1 = .63f, tv2 = .65f;   // 물통 홀 둘 (제품 빌드에서는 늘 봄): 빈 물통
+static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; in.tank_v1 = tv1; in.tank_v2 = tv2; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
   noff = mains ? 0 : noff + 50; int run = vf > 10 && (o.hp.fan_pct || o.hp.drum_dir); if (mains) E = Emax; else E -= (run && E > Em ? 700.f : 4.f) * .05f; if (E < 0) E = 0;
   if (E < Eo && !mains) { app_init(&a, PRG_COTTON); memset(&o, 0, sizeof o); q = 0; vf = vc = w = 0; resets++; comp(0, 0); t += 50; return; }   // 제어 전원도 꺼짐
   int mot = vf > 10 && E > Em && !(rxfirst && noff > 500); static int d1 = 1, d2 = 1; in.door_a = in.door_b = (uint8_t)(dlag ? d2 : door); d2 = d1; d1 = door;   // dlag: MCU 가 문 신호를 100 ms 늦게 읽음 (15 V 는 하드웨어가 바로 끊음)
@@ -41,6 +42,9 @@ static int stall(int m) { const int was = stops; mf = m == 1000 ? M_V15 : m == 1
 #define WHY (hp_log.comp_rec[(hp_log.comp_rec_i + 4u) % 5u].why)
 int main(void) { hp_heat_block(0);   /* 제품 빌드는 가열 금지에서 시작 */
 #ifdef HP_PRODUCT   // 인증: 설정이 0 이어도 점검을 건너뛰지 않아야 함
+  // 물통: 설정이 0 이어도 아날로그 홀을 봄. 기준값이 없으면 시작 안 함
+  tk_boot(0); begin(); ck("물통 기준값이 없음: 시작 안 함", 0, !phys && a.tk == TK_BAD);
+  tk_step(t, .5f, .5f, 0); { const int z = tk_cal('Z'); tk_step(t, .5f, .5f - .186f, 0); ck("물통 맞춤", 0, !z && !tk_cal('S')); }
   shf = sdfit = 0; ck("제품 빌드 표시", 0, app_product_build() == 1); begin(); ck("정상 시작", 0, phys); app_new_program(&a, PRG_COTTON); sdcut = 1; PRESS(5000); ck("설정 0, SD 길 끊김: 그래도 거부", 0, !phys && safe_log.last == SF_SD); sdcut = 0; app_new_program(&a, PRG_COTTON); shbad = 1; PRESS(5000); ck("설정 0, 몸통 센서 끊김: 그래도 E51", 0, !phys && SHOW == 51); printf("제품 빌드 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
 #endif
   t = 1000; begin(); TRIP(100); ck("0.1초: 까닭을 아직 모름, E39 아님", 0, SHOW != 39); go(1000, 1, 1, 0); ck("느린 차단: 바로 끝냄, 식힘", 0, o.hp.state == ST_COOL && SHOW == 39 && !phys && o.hp.fan_pct == 60 && hp_log.comp_trip && hp_log.comp_trip_n == 1 && !hp_log.comp_lost_n && !hp_log.comp_lock);

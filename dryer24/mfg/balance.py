@@ -6,7 +6,7 @@ vol=int(sys.argv[1]); shifts=int(sys.argv[2]) if len(sys.argv)>2 else 1
 DAYS,MIN,OEE=245,450,0.85
 takt=DAYS*MIN*shifts*60*OEE/vol
 S=10; tk=int(takt*S); 
-JIG=['M70','M71','M72','M73','M74','M75','M76','M85']; ALL=E; D={e[0]:e for e in E}
+JIG=['M70','M71','M72','M73','M74','M75','M76','M85','M77']; ALL=E; D={e[0]:e for e in E}
 PRE=[e for e in E if e[0]<'M70' ]; POST=[e for e in E if e[0] not in JIG and e not in PRE]
 def setE(sub):
     global E,n,t,idx
@@ -64,7 +64,7 @@ d={k:D[k][3] for k in JIG}
 tl=[]; T0=0
 def add(w,e,s0): tl.append((w,e,round(s0,1),round(s0+d[e],1))); return s0+d[e]
 a=add('A','M70',0); b=add('B','M71',a); 
-b2=add('B','M72',b); a=add('A','M73',b2); a4=add('A','M74',a); b5=add('B','M75',a); a=add('A','M76',max(a4,b5)); add('B','M85',b5)
+b2=add('B','M72',b); a=add('A','M73',b2); a4=add('A','M74',a); b5=add('B','M75',a); a=add('A','M76',max(a4,b5)); b6=add('B','M85',b5); add('B','M77',max(a,b6))
 cyc=max(x[3] for x in tl)
 jig=[dict(sec=round(cyc,1),el=[x[1] for x in tl if x[0]=='A'],zone=['F','L'],busy=round(sum(x[3]-x[2] for x in tl if x[0]=='A'),1)),
      dict(sec=round(cyc,1),el=[x[1] for x in tl if x[0]=='B'],zone=['G','K'],busy=round(sum(x[3]-x[2] for x in tl if x[0]=='B'),1))]

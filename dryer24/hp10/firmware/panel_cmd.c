@@ -15,6 +15,7 @@ uint8_t panel_cmd_ok(const PanelCtx* x, uint8_t cmd, const uint8_t* d, uint8_t l
       return d[0] <= SI_LAST_FREE ? x->st_level >= STL_GENERAL : x->st_level == STL_REFRIG;   // 값을 바꾸는 항목은 T20 안 서비스 버튼까지
     case PC_TIMED: return len == 2u && x->idle && !locked(x) && x->st_level == STL_NONE && (uint16_t)(d[0] | d[1] << 8) <= 360u;   // RL78 이 hp_set_timed 로 최대 시간과 E19 상한까지 다시 자름
     case PC_MORE_DRY: return len == 1u && d[0] <= 1u && x->idle && !locked(x) && x->st_level == STL_NONE;   // 더 마름 0/1 (hp_more_dry)
+    case PC_HOSE: return len == 1u && d[0] <= 1u && ((x->hose_ok && !locked(x) && x->st_level == STL_NONE) || (x->idle && x->st_level >= STL_GENERAL));   // 배수 호스 맞춤 0/1: 운전 중이 아니고 문이 닫혔을 때, 또는 서비스 모드
     case PC_CREASE: return len == 1u && x->st_level == STL_NONE && (d[0] == 0u || (d[0] == 1u && x->idle && !locked(x)));
     default: return 0;
   }

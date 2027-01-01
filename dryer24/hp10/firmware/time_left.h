@@ -14,8 +14,9 @@
 typedef struct {
   uint32_t t_prev, ms, cool_ms;   // ms: 말리는 시간만 (멈춤은 안 셈)
   float left, m, h[TL_WIN + 1u], tq_sum; uint16_t full, tq_n; uint8_t n, on, fixed, cls, was, slo; float dry_at;
-} TimeLeft;
-typedef struct { uint32_t t_ms; uint8_t state; float moist, target; uint16_t full_min, timed_min; float torque; uint16_t min_min, cls1, cls2; float more_k, more_add; } TlIn;   // min_min: 코스 표. more_k, more_add: 마른 뒤 더 말리는 시간 = more_add 분 + more_k x 마르기까지 걸린 시간. cls1, cls2: 양이 3 kg, 7 kg 까지일 때의 전체 시간. 0 이면 양 어림을 안 쓰고 "계산 중" 도 없음
+ uint8_t hot, hold; uint32_t hot_t; } TimeLeft;
+typedef struct { uint32_t t_ms; uint8_t state; float moist, target; uint16_t full_min, timed_min; float torque; uint16_t min_min, cls1, cls2; float more_k, more_add; uint16_t hot_min; uint8_t held_wait; uint16_t held_min; } TlIn;   // held_wait: 앞 운전의 남은 열일까 봐 보조 팬을 기다리는 중 (그동안 함수율로 안 고침). held_min: 그 뒤 팬이 켜진 섬세의 전체 시간 (고정 130). 한 번만 고치고 마를 때까지 그대로 셈 (마케팅 12-31)   // hot_min: 섬세가 더운 방으로 판단되면 새 시작 값 (고정), 아니면 0. 한 운전에 한 번만 씀
+     // min_min: 코스 표. more_k, more_add: 마른 뒤 더 말리는 시간 = more_add 분 + more_k x 마르기까지 걸린 시간. cls1, cls2: 양이 3 kg, 7 kg 까지일 때의 전체 시간. 0 이면 양 어림을 안 쓰고 "계산 중" 도 없음
 
 // state: hp_ctrl 의 ST_*. full_min: 그 코스 최대 양의 시간 (라벨 전부하 시간보다 짧지 않게, 인증). timed_min: 시간 건조면 고른 분, 아니면 0. torque: 드럼 토크 - 빈 드럼 토크 (N·m), 모르면 NAN
 typedef struct { uint16_t min; uint8_t show, calc; } TlOut;   // show 0 = 안 보임. calc 1 = "계산 중" (코스 그림 깜박임). min 0 은 운전이 끝난 상태에서만

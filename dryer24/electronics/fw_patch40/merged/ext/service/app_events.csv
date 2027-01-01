@@ -1,0 +1,10 @@
+예약_취소_이유,앱_한국어,앱_영어
+문 열림,문이 열려 예약이 취소되었습니다. 다시 예약하려면 기계에서 설정하세요.,"The door was opened, so the scheduled start was canceled. Set it again on the dryer."
+정전,정전으로 예약이 취소되었습니다. 다시 예약하려면 기계에서 설정하세요.,A power cut canceled the scheduled start. Set it again on the dryer.
+24시간 지남,24시간이 지나 예약이 취소되었습니다. 젖은 빨래가 있으면 꺼내 널어 주세요. 다시 예약하려면 기계에서 설정하세요.,The scheduled start was canceled after 24 hours. Take out any wet laundry. Set it again on the dryer.
+운전 중 정전 (드럼 출구 50 °C 이하. 넘으면 H63 문구),정전으로 건조가 멈췄습니다. 탄 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고하세요. 없으면 문을 열었다 닫고 기계에서 시작을 누르세요. 바로 다시 돌리지 않으면 빨래를 꺼내 펼쳐 식히세요. 건조기 주소: {설치주소}.,"A power cut stopped the dryer. If you smell burning or see smoke, keep the door closed, leave and call {EMERGENCY}. If not, open and close the door and press Start on the dryer. If you do not restart now, take the laundry out and spread it to cool. Dryer address: {ADDRESS}."
+E19 상태에서 시간 건조가 끝남 (펌웨어 timed_check = 1. 화면은 E19 유지),시간 건조가 끝났습니다. 빨래가 다 말랐는지 확인하세요. 덜 말랐으면 꺼내 펼치거나 기계에서 시간을 더하세요.,Timed Dry has ended. Check that the laundry is dry. If it is still damp take it out and spread it or add time on the dryer.
+E49 뒤 식기 전에 시작을 누름 (횟수에 넣지 않음),"압축기가 식는 중이라 아직 시작할 수 없습니다. 젖은 빨래는 꺼내 널어 주세요. 1시간쯤 뒤, 화면의 온도가 80 °C 아래면 기계에서 시작을 누르세요.","The compressor is still cooling, so the dryer cannot start yet. Take wet laundry out to dry. In about 1 hour, press Start on the dryer when the temperature shown is below 80 °C (176 °F)."
+운전 화면: 남은 시간 계산 중 (처음 20~30분),"처음 20~30분은 가장 많은 빨래 기준 시간이며, 그 뒤 실제 양에 맞춰 바뀝니다.","For the first 20 to 30 minutes, the time shown is for the largest load. It then changes to suit your actual load."
+E27 로 덜 마른 채 끝남 (다 말랐으면 codes.csv 의 앱 글),"빨래를 바로 꺼내 펼쳐 주세요. 건조가 덜 끝났고, 건조를 돕는 팬이 멈췄습니다. 서비스에 연락하세요.","Take the laundry out right away and spread it. It is still damp, and a fan that helps drying has stopped. Call service."
+"E34 로 막힌 채 시작·예약·원격을 거절함 (펌웨어 40판, 까닭을 적지 않음)",기사가 점검할 때까지 쓰지 마세요. 서비스에 연락하세요.,Do not use the dryer until a technician has checked it. Call service.

@@ -1,0 +1,7 @@
+exec(open('/root/mfg/check/d2_1228/probe.py').read().split("print(len(BD)")[0])
+fp=L('front_panel')
+s=fp.intersect(B(440,601,.3,.4,350,700))
+f=max((f for f in s.Faces() if abs(f.normalAt().y)>.99),key=lambda f:f.Area())
+f2=[f for f in fp.intersect(B(-1,601,.3,.4,0,850)).Faces() if abs(f.normalAt().y)>.99]; print(len(f2),[round(f.Area()) for f in f2],[ [ [round(v,1) for v in (w.BoundingBox().xmin,w.BoundingBox().xmax,w.BoundingBox().zmin,w.BoundingBox().zmax)] for w in f.Wires()] for f in f2[:1]])
+for z in(454,470,485,530,575,606,630): print(z,'앞판 단면',[bb(q)[:4] for q in fp.intersect(B(440,601,-1,20,z,z+.1)).Solids()],'고정경첩',[bb(q)[:4] for q in L('hinge_fixed').intersect(B(440,601,-40,20,z,z+.1)).Solids()])
+cq.exporters.export(cq.Workplane(f2[0]),'fpface.step')

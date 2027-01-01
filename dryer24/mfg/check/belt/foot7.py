@@ -1,0 +1,8 @@
+src=open('plate4.py').read().split("print('움직이는 것'")[0];exec(src)
+bx=lambda a,b,c,d,e,f:cq.Workplane('XY').box(b-a,d-c,f-e,centered=False).translate((a,c,e)).val()
+sk=('motor_swing_post',)
+b=S['drive_bracket'][0];print('받침판 발 z22.7',[[round(v,1) for v in(q.xmin,q.xmax,q.ymin,q.ymax)] for q in(a.BoundingBox() for a in b.intersect(bx(440,620,380,600,22.4,22.8)).Solids())])
+for nm,a in(('넓힌 발 x520~565 y515~580',(520,565,515,580,21.3,24.2)),('x520~565 y515~560',(520,565,515,560,21.3,24.2)),('받침판 발과 잇는 x540~584 y505~560',(540,584,505,560,21.3,24.2)),('뒤 벽 왼 살 x571~574 y570~588 z24~105',(571,574,570,588,24.5,105)),('뒤 벽 오른 살 x582~585 y570~588 z24~112',(582,585,570,588,24.5,112))): print(nm,near(bx(*a),sk,7))
+print('모터 묶음 가장 낮을 때와 발',[(t,round(min(R(S[n][0],t).distance(bx(520,565,515,580,21.3,24.2)) for n in('drum_motor','drum_motor_cradle')),1)) for t in(0,14.5)])
+for nm,w,I,c in(('지금 14x3',14,3*14**3/12,7),('양쪽 살 20',14,4406,7)): print(nm,'굽힘',round(28000*c/I),'MPa')
+for a in((520,580,400,515,21.3,24.2),(540,580,400,515,21.3,24.2)): print('이음 판',a,near(bx(*a),sk,6),'모터 +14.5',round(min(R(S[n][0],14.5).distance(bx(*a)) for n in('drum_motor','drum_motor_cradle')),1))

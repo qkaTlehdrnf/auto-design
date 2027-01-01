@@ -8,16 +8,22 @@ def bit(n):
     if f is None or n in {s["name"] for s in D.sn}: return "스퍼저"
     return "T20" if f["d"] < 4.9 else "T25" if f["d"] < 6 else f"육각 M{f['d']:g}"
 def steps(target):
-    r = D.solve(target); seq = []; cur = None; n = 0; done = set()
+    """묶음마다 필요한 공구의 순서는 기사가 고를 수 있으므로, 공구 바꿈이 가장 적은 순서를 셈 (마지막에 쥔 공구별 최소). 처음 쥐는 공구는 안 셈."""
+    r = D.solve(target); best = {None: (0, [])}; done = set()
     for g in r["order"]:
-        fs = [f for f in D.FS if g in f["j"] and f["n"] not in done and (len(f["j"] & set(r["order"])) == 1 or True)]
-        done |= {f["n"] for f in fs}
-        kinds = sorted({bit(f["n"]) for f in fs}, key=lambda k: k != cur)
-        for k in kinds:
-            if cur is not None and k != cur: n += 1; seq.append(k)
-            cur = k
-        n += 1; seq.append(f"[{g}]")
-    return n, seq
+        fs = [f for f in D.FS if g in f["j"] and f["n"] not in done]; done |= {f["n"] for f in fs}
+        kinds = sorted({bit(f["n"]) for f in fs}); new = {}
+        for cur, (n, seq) in best.items():
+            for last in kinds or [cur]:
+                ks = [k for k in kinds if k not in (cur, last)]; ks = ([cur] if cur in kinds and cur != last else []) + ks + ([last] if kinds else [])
+                c, m, q = cur, n, list(seq)
+                for k in ks:
+                    if c is not None and k != c: m += 1; q.append(k)
+                    c = k
+                m += 1; q.append(f"[{g}]")
+                if c not in new or m < new[c][0]: new[c] = (m, q)
+        best = new
+    return min(best.values(), key=lambda x: x[0])
 MDS = dict(펌프=(.14, 16.1), 베어링=(.09, 18.9), 벨트=(.25, 40.9), 문=(.08, 3), 모터=(.05, 49.4), 주기판=(.28, 13.7), 팬=(.05, 7.7))
 pt = lambda n, m: next((s for f, s in ((.7, 10), (.9, 7), (1.1, 4), (1.3, 1)) if n <= f*m + 1e-9), 0)
 def index(st, bad_tool=("베어링",), bad_fast=(), info=10):

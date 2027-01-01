@@ -19,7 +19,7 @@ from lib import PARTS, FASTENERS, V, ytube
 
 OUT = B.OUT
 TOL = 1.0   # mm3 이하 겹침은 접촉으로 봄
-STAGES = [a for a in sys.argv[1:]] or ["static", "fast", "rot", "sweep", "tool", "use"]
+STAGES = [a for a in sys.argv[1:]] or ["static", "fast", "rot", "sweep", "tool", "use", "moving"]
 RES = os.path.join(OUT, "checks.json")
 res = json.load(open(RES)) if os.path.exists(RES) else {}
 t0 = time.time()
@@ -252,7 +252,7 @@ def stage_use():
     dfast = [f["name"] for f in FASTENERS if any(c in door for c in f.get("clamps", [])) or f.get("thread_into") in door]
     dgrp = door + dfast + [n for n in PARTS if n.startswith("hinge_pin")]
     DEPTH = 0.5   # mm: 레일·실 접촉 (미끄럼, 압축 실) 은 걸림으로 안 봄
-    carry = {"plinth_filter_cassette": {"plinth_sponge", "plinth_cassette_seal"}}   # 카세트와 같이 빠지거나 눌리는 것
+    carry = {"plinth_filter_cassette": {"plinth_sponge", "plinth_cassette_seal", "filter2_lip_front", "filter2_lip_rear", "filter2_strike_1", "filter2_strike_2", "kick_flap", "flap_magnet_1", "flap_magnet_2"}, "water_tank": {"band_drawer"}}   # 12-28 D2: 카세트는 킥 덮개를 열고 뺌, 서랍 띠는 통과 같이 움직임   # 카세트와 같이 빠지거나 눌리는 것
     CM = trimesh.collision.CollisionManager
     body = CM()
     for n in mesh:
@@ -334,6 +334,50 @@ def stage_tool():
     log("tool", len(tool))
 
 
+MOVING = ("drum_belt", "drum_motor_pulley", "idler_pulley", "defl_pulley", "idler_arm", "fan_impeller_FC170x80", "drum_shell", "drum_rear_head", "aux_fan_120", "ipm_fan")
+REFRIG_PRE = ("pipe_", "capillary_tube", "filter_drier", "hp_switch", "service_port", "lp_switch", "capillary_tube", "capillary_cap", "capillary_spool")
+MOVE_MIN = 15.0   # 12-31 서비스 제안 (근거 시험 없음, 인증 답 대기): 벨트·회전체와 냉매 관 사이
+def stage_moving():
+    """12-31: 벨트·회전체와 냉매 관 (가는 관이 닳거나 꺾이면 R290 샘) 사이 최소 거리. 정적 간섭 0 으로는 안 보이는 가까움."""
+    out = []
+    ref = [n for n in PARTS if n.startswith(REFRIG_PRE)]
+    for m in MOVING:
+        if m not in PARTS: continue
+        for n in ref:
+            try: d = PARTS[m]["shape"].distance(PARTS[n]["shape"])
+            except Exception: continue
+            if d < 40.0: out.append(dict(moving=m, pipe=n, mm=round(d, 1), ok=d >= MOVE_MIN))
+    out.sort(key=lambda r: r["mm"])
+    res["moving_clear"] = dict(min_mm=MOVE_MIN, pairs=out); save()
+    log("moving", [(r["moving"], r["pipe"], r["mm"]) for r in out if not r["ok"]])
+
+def stage_float():
+    """01-01 법률 65·인증 225-5: 떠 있는 조각. 부품마다 솔리드 (1 mm3 넘는 것) 하나하나가 다른 부품·나사·같은 부품의 다른 솔리드 가운데 하나에 0.3 mm 안으로 닿는지.
+    안 닿으면 힘이 안 가는 조각 (공중에 뜬 혀, 잘린 부스러기, 어긋난 덧판)."""
+    allsh = dict(shapes); allsh.update({"FAST__" + k: v for k, v in fshape.items()})
+    bbs = {n: _bb(s) for n, s in allsh.items()}
+    out, multi = [], []
+    for n, s in shapes.items():
+        try: sols = [q for q in s.Solids() if q.Volume() > 1.0]
+        except Exception: continue
+        if len(sols) > 1: multi.append(dict(part=n, solids=len(sols)))
+        for i, q in enumerate(sols):
+            b = q.BoundingBox(); best = 1e9
+            cand = [sols[j] for j in range(len(sols)) if j != i]
+            for m, bm in bbs.items():
+                if m == n: continue
+                if bm.xmin > b.xmax + 0.5 or bm.xmax < b.xmin - 0.5 or bm.ymin > b.ymax + 0.5 or bm.ymax < b.ymin - 0.5 or bm.zmin > b.zmax + 0.5 or bm.zmax < b.zmin - 0.5: continue
+                cand.append(allsh[m])
+            for c in cand:
+                try: best = min(best, q.distance(c))
+                except Exception: pass
+                if best <= 0.3: break
+            if best > 0.3:
+                out.append(dict(part=n, solid=i, vol=round(q.Volume(), 1), gap=(round(best, 1) if best < 1e8 else None),
+                                bb=[round(v, 1) for v in (b.xmin, b.xmax, b.ymin, b.ymax, b.zmin, b.zmax)]))
+    res["float"] = dict(floating=out, multi_solid=multi); save()
+    log("float", len(out), [(r["part"], r["vol"], r["gap"]) for r in out][:30])
+
 if __name__ != '__main__':
     STAGES = []
 for st in STAGES:
@@ -348,6 +392,9 @@ if __name__ == "__main__":
         if "fasteners" in r:
             fo.write(f"나사 {r['fasteners']['ok']}/{r['fasteners']['total']} 통과\n")
             for p in r["fasteners"]["problems"]: fo.write(f"  {p['name']}: {'; '.join(p['problems'])}\n")
+        if "float" in r:
+            fo.write(f"떠 있는 조각 {len(r['float']['floating'])}건, 솔리드 여럿 {len(r['float']['multi_solid'])}부품\n")
+            for c in r["float"]["floating"]: fo.write(f"  {c}\n")
         if "rotation" in r:
             fo.write(f"회전 간섭 {r['rotation']['clashes']}\n  드럼 틈 {r['rotation']['drum_gaps']}\n  임펠러 틈 {r['rotation']['impeller_gaps']}\n")
         if "sweep" in r:
@@ -359,6 +406,10 @@ if __name__ == "__main__":
             fo.write(f"사용 검사 (문 각도별 빼기), 경첩 {u['hinge']['side']}, 문이 몸체에 처음 닿는 각도 {u['door_stop_deg']}\n")
             for n, h in u["body_block"].items(): fo.write(f"  {n} 몸체 걸림: {h}\n")
             for n, a in u["free_angles"].items(): fo.write(f"  {n} 빠지는 문 각도: {a}\n")
+        if "moving_clear" in r:
+            bad = [x for x in r["moving_clear"]["pairs"] if not x["ok"]]
+            fo.write(f"회전체·벨트와 냉매 관 {r['moving_clear']['min_mm']} mm 미만 {len(bad)}건\n")
+            for x in r["moving_clear"]["pairs"][:8]: fo.write(f"  {x}\n")
         if "tool_access" in r:
             fo.write(f"공구 접근 막힘 {len(r['tool_access']['blocked'])}건\n")
             for t in r["tool_access"]["blocked"]: fo.write(f"  {t}\n")

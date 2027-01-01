@@ -1,0 +1,339 @@
+diff -ruN a/README_fw38.md b/README_fw38.md
+--- a/README_fw38.md	1970-01-01 00:00:00.000000000 +0000
++++ b/README_fw38.md	2026-12-28 21:32:16.825227073 +0000
+@@ -0,0 +1,21 @@
++# fw_patch38 (전장, 12-28 UTC)
++기준: hp10/firmware_37.zip (firmware_2045.zip 과 코드가 같음). `patch --binary -p1 < sw.diff` 한 번. 묶음 전체는 hp10/firmware_38.zip. 계산·모의 시험이며 실물 측정은 없음. 부서 안이고 사용자 승인 전.
++
++## 바뀐 것
++1. **더운 방 섬세의 화면 (디자인 LCD_REQ, 법률).** 시작하면 1:30. 바람이 약 30초 돌고 압축기가 켜질 때 방이 30.5 °C 를 넘으면 1:45 로 한 번만 바뀜.
++   - `out.room_wait` 1: 판단 전. 섬세 그림을 2초 주기로 깜박임.
++   - `out.left_blink` 1: 1:45 로 바뀐 뒤 3초. 숫자를 깜박임.
++   - `out.hot_slow` 1: 온도계를 깜박임 없이 켬. 번호·소리 없음. 빼려면 `-DDEL_HOT_ICON=0`.
++   - 이 셋은 표시에만 씀. 이 판단으로 필터 그림이나 청소 안내를 켜지 말 것 (법률). 다른 코스와 시간 건조는 그대로.
++2. **40 Hz 상한이 앞 운전의 남은 열로 걸리지 않게 (법률).** 자리와 문턱은 37판 그대로 (압축기가 켜질 때, 30.5 °C, 한 번).
++   - 견주는 값은 "시작을 누를 때 값" 과 "바람이 돈 뒤 값" 가운데 낮은 쪽. 60분 안에 이어 돌리면 앞 운전의 시작 값과도 견줘 낮은 쪽.
++   - 앞 값이 없는데 (정전, 60분 뒤) 응축 센서가 방 센서보다 2 K, 또는 토출 센서가 3 K 넘게 높으면 기계가 아직 따뜻한 것으로 보고 상한을 안 걺. 45 °C 감속과 정지는 그대로 남음.
++   - 보조 팬 판단은 안 바꿈. 앞 운전의 열로 팬이 켜지는 경우는 남아 있음 (sims.md).
++3. **E26 일 때 예약·원격이 거절되면 그 뒤의 시작 누름 한 번을 버림 (인증 68절).** 다시 누르면 시작함. 방열팬 잠금 때도 같음.
++4. **기록 판 번호 2 (인증 68절).** 기록에 HpLog 와 SafeLog 의 길이를 함께 저장. 37판까지의 기록 (판 1) 도 읽어 옮김. HpLog 가 길어져도 SafeLog 가 밀리지 않음.
++   - 칸은 구조체 끝에만 더할 것. app_nv.c 의 `SAFE_V1` (52) 은 37판까지의 SafeLog 길이라 바꾸지 말 것.
++   - 38판에서 37판 이하로 되돌리면 옛 판은 새 기록을 못 읽음 (잠금 사본 NV_LOCK 은 따로라 그대로).
++5. 서비스 글 표 (codes.csv, manual_text.csv) 를 최신으로.
++
++## 시험
++`sh test_all.sh`: 묶음 93개, 불합격 0. test_appnv.c 160개, test_fw34.c 36개, test_fw35.c 224개. 앞 판 기록은 35·36·37판의 실제 길이로 시험.
+diff -ruN a/app_nv.c b/app_nv.c
+--- a/app_nv.c	2026-12-28 21:32:16.772675547 +0000
++++ b/app_nv.c	2026-12-28 21:32:16.802443441 +0000
+@@ -1,3 +1,4 @@
++#include <stddef.h>
+ #include "app_nv.h"
+ #include "pump_test.h"
+ #include "tank_sense.h"
+@@ -5,9 +6,18 @@
+ #include "hp_region.h"
+ #include <string.h>
+ #include <stdio.h>
+-#define LOG_VER 1u
++#define LOG_VER 2u
+ static const AppNv* s_a;   // 열쇠를 읽는 mac() 용. 한 기판에 하나
+-static void save_log(AppNv* a, uint32_t t) { NvLogRec r; memset(&r, 0, sizeof r); r.hp = hp_log; r.safe = safe_log; a->t_log = t; nv_save(a->io, NV_LOG, LOG_VER, &r, sizeof r); }
++// 앞 판 기록 읽기. 판 2: 저장된 두 길이대로. 판 1 (37판까지): 길이 = HpLog + SafeLog 이고 SafeLog 는 그동안 안 바뀌었으므로 뒤에서부터 셈. 모자라는 칸은 0, 남는 칸은 버림. 다음 저장 때 판 2 로 바뀜
++#define SAFE_V1 52u   // 37판까지의 SafeLog 길이. 바꾸지 말 것
++static uint8_t load_log(const NvIo* io) {
++  static uint8_t b[512]; uint8_t v = 0; const uint16_t n = nv_len(io, NV_LOG, &v); uint16_t h, s, o;
++  if (!n || n > sizeof b || nv_load(io, NV_LOG, v, b, sizeof b) != NV_OK) return 0;
++  if (v == 2u && n >= 4u) { memcpy(&h, b, 2); memcpy(&s, b + 2, 2); o = offsetof(NvLogRec, hp); } else if (v == 1u && n > SAFE_V1) { s = SAFE_V1; h = (uint16_t)(n - s); o = 0; } else return 0;
++  if ((uint32_t)o + h + s > n) return 0;
++  memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log);
++  memcpy(&hp_log, b + o, h < sizeof hp_log ? h : sizeof hp_log); memcpy(&safe_log, b + o + h, s < sizeof safe_log ? s : sizeof safe_log); return 1; }
++static void save_log(AppNv* a, uint32_t t) { NvLogRec r; memset(&r, 0, sizeof r); r.n_hp = sizeof(HpLog); r.n_safe = sizeof(SafeLog); r.hp = hp_log; r.safe = safe_log; a->t_log = t; nv_save(a->io, NV_LOG, LOG_VER, &r, sizeof r); }
+ // ---- 되풀이 고장 횟수 (E37 연속 3, E39·E49 연속 2): 운전 기록은 모터가 선 뒤에야 쓰이므로, 식히는 동안 플러그를 뽑아도 남게 바뀌는 주기에 1 바이트를 덧붙임
+ // 한 기록 = 2 바이트: 값 (E37 0~3, E39 0~3, E49 0~3 각 2 비트, 의심 1 비트, 물통 까닭 c02 1 비트), 값 ^ 0x55. 둘 다 0xFF 는 나오지 않음. 맨 끝 기록이 지금 값. 쓰다 끊겨 짝이 안 맞으면 앞 값의 세 횟수에 1 씩 더해 큰 쪽으로 읽음
+ static uint8_t r3(uint8_t x) { return x > 3u ? 3u : x; }
+@@ -36,8 +46,8 @@
+ uint8_t anv_need_set(const NvIo* io, uint8_t on) { NvBoard b; if (anv_need(io) == (on ? 1u : 0u)) return 1; nv_load(io, NV_BOARD, 1, &b, sizeof b); b.need = on ? 1 : 0; b.need_inv = b.need ^ 0xFFu; return nv_save(io, NV_BOARD, 1, &b, sizeof b); }
+ uint8_t anv_region(const NvIo* io) { NvBoard b; return nv_load(io, NV_BOARD, 1, &b, sizeof b) == NV_OK && b.region < RG_N && (b.region ^ 0xFFu) == b.inv ? b.region : 0xFFu; }
+ void anv_boot(AppNv* a, const NvIo* io, uint32_t unit) {
+-  memset(a, 0, sizeof *a); a->io = io; a->unit = unit; NvLogRec r;
+-  if (nv_load(io, NV_LOG, LOG_VER, &r, sizeof r) == NV_OK) { hp_log = r.hp; safe_log = r.safe; }
++  memset(a, 0, sizeof *a); a->io = io; a->unit = unit;
++  load_log(io);
+   tk_boot(io); run_boot(a); lk_boot(&a->lk, io, &hp_log, &safe_log);
+ a->ntc_prev = hp_log.ntc_ok; a->ipm_prev = hp_log.ipm_lock; hp_heat_block(!lk_heat_ok(&a->lk)); }
+ void anv_step(AppNv* a, uint32_t t, uint8_t st, float t_out, float t_fire) {
+diff -ruN a/app_nv.h b/app_nv.h
+--- a/app_nv.h	2026-12-28 21:32:16.772742356 +0000
++++ b/app_nv.h	2026-12-28 21:32:16.802523568 +0000
+@@ -5,7 +5,7 @@
+ #include "nv_lock.h"
+ // 운전 기록은 잠금을 쓴 뒤와 운전이 끝난 뒤, 모터가 선 상태에서만. 운전 도중 정전이면 그 운전의 횟수는 남지 않음 (잠금은 남음)
+ #define ANV_DET_MS  1000u      // 시리얼 감지 핀이 이만큼 이어져야 답함
+-typedef struct { HpLog hp; SafeLog safe; } NvLogRec;
++typedef struct { uint16_t n_hp, n_safe; HpLog hp; SafeLog safe; } NvLogRec;   // 판 2 (38판): 두 묶음의 길이를 함께 저장 -> HpLog 끝에 칸을 더해도 SafeLog 가 밀리지 않음 (인증 68절). 칸은 여전히 끝에만 더할 것
+ #define SN_LEN 16u   // 제품 일련번호 15 글자까지 (A~Z, 0~9, -) 와 끝의 0
+ typedef struct { uint8_t region, inv; char sn[SN_LEN]; uint8_t need, need_inv; } NvBoard;   // sn: 35판. 34판 기록 (2 byte) 을 읽으면 sn 은 비어 있음
+ uint8_t anv_sn(const NvIo* io, char out[SN_LEN]);   // 1 = 있음. 서비스 메뉴와 앱이 읽는 자리. 기판 번호는 AppNv.unit
+diff -ruN a/ext/service/codes.csv b/ext/service/codes.csv
+--- a/ext/service/codes.csv	2026-12-28 21:32:16.775862020 +0000
++++ b/ext/service/codes.csv	2026-12-28 21:32:16.808344359 +0000
+@@ -26,7 +26,7 @@
+ 23,E23,C_DRUM_JAM,펌웨어·자가점검,드럼이 걸림 (운전 중이면 드럼 회전이 3초 넘게 안 보이고 모터가 걸림),멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요,"Stopped. If no smell or smoke, take laundry out",타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고하세요. 없으면 빨래를 바로 꺼내 펼쳐 식히세요. 서비스에 연락하세요.,"If you smell burning or see smoke, keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out now and spread it to cool. Then call service.",사용을 멈추고 서비스 연락,롤러와 펠트와 낀 물건 확인,멈춤,,건조기가 운전 중에 멈췄습니다. 집에 있는 사람이나 이웃에게 확인을 부탁하세요. 타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고해야 합니다. 없으면 빨래를 꺼내 펼쳐 식히세요. 건조기 주소: {설치주소}. 앱으로는 다시 시작할 수 없습니다.,"The dryer stopped during a cycle. Ask someone at home or a neighbor to check. If they smell burning or see smoke, they must keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out and spread it to cool. Dryer address: {ADDRESS}. You cannot restart from the app."
+ 24,E24,C_DRUM_MOTOR,펌웨어·자가점검,드럼 모터가 돌지 않음,멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요,"Stopped. If no smell or smoke, take laundry out",타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고하세요. 없으면 빨래를 바로 꺼내 펼쳐 식히세요. 서비스에 연락하세요.,"If you smell burning or see smoke, keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out now and spread it to cool. Then call service.",사용을 멈추고 서비스 연락,"배선 확인 뒤 드럼 모터 교체. 드럼 모터나 주 기판을 바꾼 뒤에는 서비스 모드에서 빈 드럼 가속 전류를 다시 재어 저장 (정역 두 번 차이 10 % 이내, 70~250 mA 일 때만 저장)",멈춤,,건조기가 운전 중에 멈췄습니다. 집에 있는 사람이나 이웃에게 확인을 부탁하세요. 타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고해야 합니다. 없으면 빨래를 꺼내 펼쳐 식히세요. 건조기 주소: {설치주소}. 앱으로는 다시 시작할 수 없습니다.,"The dryer stopped during a cycle. Ask someone at home or a neighbor to check. If they smell burning or see smoke, they must keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out and spread it to cool. Dryer address: {ADDRESS}. You cannot restart from the app."
+ 25,E25,C_BLOWER,펌웨어·자가점검,송풍기가 돌지 않음 (운전 중이면 식힐 바람이 없어 모두 바로 끔). 권선 온도 140 °C 초과로 끊긴 것도 포함,멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요,"Stopped. If no smell or smoke, take laundry out",타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고하세요. 없으면 빨래를 바로 꺼내 펼쳐 식히세요. 서비스에 연락하세요.,"If you smell burning or see smoke, keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out now and spread it to cool. Then call service.",사용을 멈추고 서비스 연락,"서비스 모드에서 E25 뒤 까닭을 봄: c01 과열 (펌웨어 130 °C 2초, 비교기 약 140 °C), c02 센서 끊김, c03 센서 단락, 번호가 없으면 회전 문제 (fw_patch24). c01 이면 (H65 로 30분을 기다려도 안 식은 것 포함) 모터가 손으로 만져 차가운데도 뜨겁다고 읽는지 센서 저항부터 재고, 정말 뜨거우면 임펠러에 걸린 것, 보풀, 필터 막힘을 치우고 식힌 뒤 손으로 돌려 봄. c02·c03 이면 센서 커넥터를 뽑아 ntc_values.csv 의 값과 맞는지 재고, 끊김이나 단락이면 모터째 교체 (센서는 권선 속이라 따로 안 바꿈). 배선 확인 뒤 송풍기 모터 교체. 두 회전수 기준(운전 끝 식힘 구간, 드럼 정지 송풍)을 서비스 모드에서 모두 다시 재어 저장. 이때 필터 두 곳을 먼저 깨끗이 함",멈춤,,건조기가 운전 중에 멈췄습니다. 집에 있는 사람이나 이웃에게 확인을 부탁하세요. 타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고해야 합니다. 없으면 빨래를 꺼내 펼쳐 식히세요. 건조기 주소: {설치주소}. 앱으로는 다시 시작할 수 없습니다.,"The dryer stopped during a cycle. Ask someone at home or a neighbor to check. If they smell burning or see smoke, they must keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out and spread it to cool. Dryer address: {ADDRESS}. You cannot restart from the app."
+-26,E26,C_IPM_FAN,펌웨어·자가점검,"방열판 팬이 돌지 않음 (운전 중 회전 신호 없음 또는 400 rpm 미만, 팬 품번 뒤 다시 정함, 전장 36판). 다른 번호가 없을 때만 보이고, 다시 돌면 지워짐. 방열판이 105 °C 를 넘으면 E42 로 멈춤",안쪽 식힘 팬이 멈췄습니다. 서비스에 연락하세요,An inner cooling fan has stopped. Call service,"건조기 안의 작은 식힘 팬이 멈췄습니다. 지금 건조는 이어지지만 뜨거워지면 멈출 수 있습니다. 건조가 끝나면 빨래를 꺼내고, 다음 빨래를 돌리기 전에 서비스에 연락하세요. 고칠 때까지 예약과 앱 시작은 되지 않습니다. 타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고하세요.","A small cooling fan inside the dryer has stopped. This load will keep drying, but the dryer may stop if it gets too hot. When the cycle ends, take the laundry out and call service before you dry another load. Delayed start and starting from the app do not work until it is repaired. If you smell burning or see smoke, keep the door closed, leave and call {EMERGENCY}.",이번 건조는 마침. 다음 건조 전에 서비스 연락,"플러그를 뽑고 1분 뒤 잔류 전압 60 V 미만을 잰 뒤 전기함 덮개를 엶. 1. 팬 커넥터가 끝까지 꽂혔는지, 날개에 보풀이나 전선이 걸렸는지 봄. 2. 손으로 돌려 뻑뻑하면 팬 교체. 3. 잘 돌면 새 팬을 꽂아 보고, 그래도 E26 이면 주 기판 (팬 구동과 회전 신호는 조작 쪽 제어 칩이 맡음). 4. E42 기록이 함께 있으면 방열판 핀의 보풀을 치우고, 덕트가 방열판에 붙어 있는지 봄. {덮개에 팬을 붙인 설계면 덮개를 들기 전에 커넥터부터 빼고, 난연 폼 띠를 새것으로.} 5. E26 인 채 E42 로 한 번 멈췄으면 새 시작이 막혀 있음. 고친 뒤 서비스 메뉴에서 팬을 돌려 도는 것이 확인되면 풀림 (37판). 6. 한 번 돌려 E26 이 사라지는지 봄. 팬이 멈춘 채 건조를 이어도 되는지는 형식 시험 합격 뒤 확정 (인증 67절)","이어 돎 (예약·원격 시작 막음, E42 로 한 번 멈추면 새 시작 막음. 37판)",,,
++26,E26,C_IPM_FAN,펌웨어·자가점검,"방열판 팬이 돌지 않음 (운전 중 회전 신호 없음 또는 400 rpm 미만, 팬 품번 뒤 다시 정함, 전장 36판). 다른 번호가 없을 때만 보이고, 다시 돌면 지워짐. 방열판이 105 °C 를 넘으면 E42 로 멈춤",안쪽 식힘 팬이 멈췄습니다. 서비스에 연락하세요,An inner cooling fan has stopped. Call service,"건조기 안의 작은 식힘 팬이 멈췄습니다. 지금 건조는 이어지지만 뜨거워지면 멈출 수 있습니다. 건조가 끝나면 빨래를 꺼내고, 다음 빨래를 돌리기 전에 서비스에 연락하세요. 고칠 때까지 예약과 앱 시작은 되지 않습니다. 타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고하세요.","A small cooling fan inside the dryer has stopped. This load will keep drying, but the dryer may stop if it gets too hot. When the cycle ends, take the laundry out and call service before you dry another load. Delayed start and starting from the app do not work until it is repaired. If you smell burning or see smoke, keep the door closed, leave and call {EMERGENCY}.",이번 건조는 마침. 다음 건조 전에 서비스 연락,"플러그를 뽑고 1분 뒤 잔류 전압 60 V 미만을 잰 뒤 전기함 덮개를 엶. 플러그를 뽑기 전에 r42 (멈춘 횟수, 그 뒤 끝난 운전 횟수) 를 적음: E26 이 지금 안 보여도 최근에 멈췄으면 아래를 그대로 함. 1. 팬 커넥터가 끝까지 꽂혔는지, 날개에 보풀이나 전선이 걸렸는지 봄. 2. 손으로 돌려 뻑뻑하면 팬 교체. 3. 잘 돌면 새 팬을 꽂아 보고, 그래도 E26 이면 주 기판 (팬 구동과 회전 신호는 조작 쪽 제어 칩이 맡음). 4. E42 기록이 함께 있으면 방열판 핀의 보풀을 치우고, 덕트가 방열판에 붙어 있는지 봄. {덮개에 팬을 붙인 설계면 덮개를 들기 전에 커넥터부터 빼고, 난연 폼 띠를 새것으로.} 5. E26 인 채 E42 로 한 번 멈췄으면 새 시작이 막혀 있음. 고친 뒤 서비스 메뉴에서 팬을 돌려 도는 것이 확인되면 풀림 (37판). 6. 한 번 돌려 E26 이 사라지는지 봄. 팬이 멈춘 채 건조를 이어도 되는지는 형식 시험 합격 뒤 확정 (인증 67절)","이어 돎 (예약·원격 시작 막음, E42 로 한 번 멈추면 새 시작 막음. 37판)",,,
+ 27,E27,C_AUX_FAN,펌웨어·자가점검,보조 팬 고장,,,,,서비스 연락,보조 팬 교체,점검,,,
+ 28,E28,C_FLOAT,자가점검,물 높이 플로트 걸림,,,,,서비스 연락,플로트와 통 청소,점검,,,
+ 29,E29,C_DOOR_SENSOR,펌웨어,"운전 중 ""걸쇠 닫힘·홀 열림"" 이 2초 넘음, 또는 한 채널이 여닫음 3번 동안 열림을 못 봄 (첫 번째는 H60). 걸쇠 열림·홀 닫힘은 문이 살짝 열린 것이라 H03",멈췄습니다. 냄새·연기 없으면 빨래를 꺼내세요,"Stopped. If no smell or smoke, take laundry out",타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고하세요. 없으면 빨래를 바로 꺼내 펼쳐 식히세요. 서비스에 연락하세요.,"If you smell burning or see smoke, keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out now and spread it to cool. Then call service.",사용을 멈추고 서비스 연락,"걸쇠가 닫힘인데 홀이 열림이면 문 쪽 자석, 홀 센서, 배선 순서로 봄. 열림을 못 본 채널은 그 스위치나 센서가 닫힘에 붙었는지 봄. 걸쇠 스위치를 손으로 눌렀다 떼며 바뀌는지 봄 (예비안인 밀봉 리드면 자석이 빠졌는지도 봄). 붙이거나 묶어 닫힘으로 속이지 않음. 한쪽을 우회하지 않음 걸쇠 스위치는 R290 점화원 평가를 받은 같은 사양만 씀",멈춤,,건조기가 운전 중에 멈췄습니다. 집에 있는 사람이나 이웃에게 확인을 부탁하세요. 타는 냄새나 연기가 있으면 문을 열지 말고 밖으로 나가 {신고번호}에 신고해야 합니다. 없으면 빨래를 꺼내 펼쳐 식히세요. 건조기 주소: {설치주소}. 앱으로는 다시 시작할 수 없습니다.,"The dryer stopped during a cycle. Ask someone at home or a neighbor to check. If they smell burning or see smoke, they must keep the door closed, leave and call {EMERGENCY}. If not, take the laundry out and spread it to cool. Dryer address: {ADDRESS}. You cannot restart from the app."
+diff -ruN a/ext/service/manual_text.csv b/ext/service/manual_text.csv
+--- a/ext/service/manual_text.csv	2026-12-28 21:32:16.776744399 +0000
++++ b/ext/service/manual_text.csv	2026-12-28 21:32:16.808936309 +0000
+@@ -15,7 +15,7 @@
+ 상담 문구 E53,"문을 열지 마세요. 다시 켜지 마세요. 불꽃을 쓰지 말고 플러그와 스위치를 만지지 마세요. 방에서 나와 기사를 기다리세요. 냉매 가스는 냄새가 없으니 냄새로 판단하지 마세요. 불의 징조 (타는 냄새, 연기) 가 있으면 밖으로 나가 {신고번호}에 신고하세요. 최근에 제어 기판을 바꾼 적이 있나요? (기록용. 답에 따라 안내를 바꾸지 않음)","Do not open the door. Do not restart the dryer. Do not use flames, and do not touch plugs or switches. Leave the room and wait for the technician. Refrigerant gas has no smell, so do not judge by smell. If there are signs of fire (a burning smell or smoke), get out and call {EMERGENCY}. Was the control board replaced recently? (For the record only. The advice does not change.)",조건 없이 한 가지로 안내 (QA 12-27). 바꾼 적이 없으면 기사는 검지기와 E31 순서부터
+ 코스 표,"{기본 코스: 한국 표준, 북미 Normal, 유럽·영국 eco, 호주 Cotton (잠정)}: 최대 10 kg, {시간}, {에너지}. 셔츠·합성: 3 kg. 수건: 6 kg. 이불: 2.5 kg, 퀸 크기까지. 도중에 뒤집으라는 알림이 나옵니다. 소량: 1 kg. 섬세: 2 kg. 시간 건조: 최대 240분. 양은 마른 빨래 무게입니다. 전원을 켤 때마다 기본 코스로 시작하고 건조 정도는 가운데로 돌아옵니다.","{Main cycle: Normal in North America, eco in the EU and UK, Cotton in Australia}: up to 10 kg, {TIME}, {ENERGY}. Shirts/Synthetics: 3 kg. Towels: 6 kg. Bedding: 2.5 kg, up to queen size. The dryer tells you when to turn the bedding over. Quick: 1 kg. Delicates: 2 kg. Timed Dry: up to 240 minutes. Weights are for dry laundry. Each time you turn the dryer on, it starts with the main cycle and the middle dryness level.","마케팅 확정 12-27 (코스 7개, 여섯 시장 같음). 시간과 에너지는 성능 값 대기. 북미는 lb 도 함께. 시간은 ""시간:분"" 으로. eco 와 면 다림질·더 마름은 전부하·반부하, 합성과 섬세는 전부하 값을 적고 나머지는 참고 값 (인증 12-27, 인쇄 전 최신 본문 대조). 소음은 eco 전부하. 화면의 eco 글자는 유럽·영국 기본 코스에서만 켜짐. 호주 이름은 잠정 Cotton (인증 56절). 더 마름 값은 10 kg 과 5 kg 에서 실제로 잰 시간, 에너지, 끝 함수율만 적음 (인증 27절). 계산값 (10 kg 약 274분 2.50 kWh, 5 kg 약 156분 1.39 kWh) 은 인쇄하지 않음. 표 밑에 ""참고 값이며 빨래 양과 옷감에 따라 다릅니다"""
+ 사용 온도,"실내 5~35 °C, 해발 2,000 m 이하에서 쓰세요. 표시된 건조 시간과 전력은 방 온도 23 °C 기준입니다. 방이 35 °C를 넘으면 건조가 오래 걸리거나 덜 마른 채 끝날 수 있습니다. 섬세 코스는 더운 방에서 35 °C 이하라도 덜 마른 채 끝날 수 있습니다. 더운 방에서는 보조 팬이 켜져 소리와 전기 사용이 늘 수 있습니다. 방을 환기하거나 시원할 때 쓰세요.","Use the dryer in a room between 5 °C and 35 °C (41 °F and 95 °F), up to 2,000 m (6,500 ft) above sea level. The stated drying times and energy use are for a room at 23 °C (73 °F). If the room is above 35 °C (95 °F), drying may take longer or finish with damp laundry. In a hot room, the Delicates cycle may finish with damp laundry even at 35 °C (95 °F) or below. In a hot room, an extra fan runs, so the dryer may be louder and use more electricity. Ventilate the room or use the dryer when it is cooler.","법률 12-27: 섬세 막음의 근거라 설명서와 판매 사양에 꼭 넣음. ""고객 잘못"", ""보증 제외"" 로 적지 않음. 43 °C 에서도 된다고 광고하지 않음. 섬세 문장은 임시 (법률 12-28): 펌웨어가 35 °C 방 섬세 2 kg 을 끝까지 말리면 빼고, 안 되면 섬세의 방 온도 한도를 따로 적음. 보조 팬 문장과 23 °C 기준은 마케팅 12-28 (인증 47절 요구 포함). 켜는 온도 (30 또는 33 °C) 는 미정이라 숫자를 안 적음. 채택되고 QA 가 확인하면 섬세 임시 문장을 뺌. 성능 계산: 전력 약 +11 %, 시간 -5~+6.5분, 35 °C 방 섬세 2 kg 79분. 34판 모의: 35 °C 방 섬세 2 kg 97분에 마름 (전장 12-28, QA 확인 전)"
+-섬세·저온 시간 건조와 더운 방,섬세 코스와 저온 시간 건조는 방 온도가 35 °C를 넘으면 시작되지 않을 수 있습니다. 화면에 H66이 나오면 방이 38 °C를 넘은 것이며 고장이 아닙니다. 방을 환기하거나 온도가 내려간 뒤 다시 시작하세요. 다른 코스는 옷의 취급 표시를 확인한 뒤 쓰세요.,"The Delicates cycle and low-temperature Timed Dry may not start if the room is above 35 °C (95 °F). H66 means the room is above 38 °C (100 °F). It is not a fault. Ventilate the room, or start again when it is cooler. Before you choose another cycle, check the care label.","시작 막음은 38 °C 초과 (QA·마케팅). 판매 화면의 ""섬세 코스는 35 °C 이하 방에서"" 는 확인 때까지 보류 (12-28). 저온 시간 건조를 권하지 않음 (법률). 온도 문장은 코스 표 바로 옆. 시간 건조까지 법률 확인"
++섬세·저온 시간 건조와 더운 방,방이 더우면 섬세 코스는 시작하고 조금 뒤에 화면의 시간이 약 15분 늘 수 있습니다. 번호 없이 온도계 그림만 켜지면 방이 더워 시간이 더 걸린다는 뜻이며 고장이 아닙니다. 섬세 코스와 저온 시간 건조는 방 온도가 35 °C를 넘으면 시작되지 않을 수 있습니다. 화면에 H66이 나오면 방이 38 °C를 넘은 것이며 고장이 아닙니다. 방을 환기하거나 온도가 내려간 뒤 다시 시작하세요. 다른 코스는 옷의 취급 표시를 확인한 뒤 쓰세요.,"In a hot room, the time shown for the Delicates cycle may increase by about 15 minutes shortly after the start. If the thermometer symbol appears without a code, drying is taking longer because the room is hot. It is not a fault. The Delicates cycle and low-temperature Timed Dry may not start if the room is above 35 °C (95 °F). H66 means the room is above 38 °C (100 °F). It is not a fault. Ventilate the room, or start again when it is cooler. Before you choose another cycle, check the care label.","시작 막음은 38 °C 초과 (QA·마케팅). 판매 화면의 ""섬세 코스는 35 °C 이하 방에서"" 는 확인 때까지 보류 (12-28). 저온 시간 건조를 권하지 않음 (법률). 온도 문장은 코스 표 바로 옆. 시간 건조까지 법률 확인. 더 걸린다는 문장은 마케팅·법률 12-28 (37판: 시작 때 방 30.5 °C 초과면 처음 시간 1:45, 보통 1:30. 디자인 12-28: 1:30 을 보이다 약 30초 뒤 1:45 로 한 번 바뀜. 방 온도 숫자는 고객 글에 안 적음. 온도계 그림은 법률 확인 12-28: 켜도 됨, H66 은 번호가 함께 나옴. ""방이 30 °C 를 넘었습니다"" 처럼 온도를 단정하지 않음). 프랑스어 초안 (검수 전): Dans une pièce chaude, la durée affichée du programme Délicat peut augmenter d'environ 15 minutes peu après le départ. Si le symbole de thermomètre s'affiche sans code, le séchage prend plus de temps parce que la pièce est chaude. Ce n'est pas une panne."
+ 상담 문구 더운 방과 가열이 자꾸 꺼질 때,"H66은 섬세 코스와 저온 시간 건조에서 나옴. H66, 또는 섬세 코스가 덜 마른 채 끝나고 H05·H06이 나왔다는 문의. 방 온도와 놓인 곳, 문과 환기, 시원할 때도 같은지 묻고 고장이 아니라고 알림. ""방이 시원할 때 섬세 코스를 써 주세요. 젖은 옷은 꺼내 펼쳐 말리세요."" 다른 코스를 권하지 않고 옷의 취급 표시를 보게 함. 시원한 방 (30 °C 아래) 에서도 2번 이어지면 방문 접수. 더운 방을 이유로 보증을 거절하지 않음 H67: 까닭을 단정하지 않고 차례로 묻고 권함: 방 환기, 보풀 필터와 바닥 필터 청소, 틈. ""필터가 막혀서""라고 말하지 않음. 다음 운전에서도 나와 E55가 되면 방문 접수하고 방 온도, 코스, 빨래 양을 적음",,"서비스 12-27. H67 은 법률 12-27 (EP2333149) 에 따라 중립 안내. H67 접수 때 그때 방 온도를 묻고 적음 (기사가 r29, r20~r22 와 견줌). 35 °C 숫자는 섬세 2 kg 계산이 젖은 채 끝나 뺌 (법률 12-28). 30 °C 는 서비스 내부 접수 기준 (가정), 고객에게 약속으로 말하지 않음"
+ 더 마름과 물통 그림,10 kg 가까이 넣고 더 마름 (d 3) 을 고르거나 탈수가 약하면 끝나기 전에 물통이 찰 수 있습니다. 비우면 남은 건조를 이어 합니다. 자주 쓰시면 배수 호스를 연결하세요. 호스가 없으면 시작하기 전에 물통을 비우세요. 건조 중에 물통 그림이 번호 없이 깜박이지 않고 켜져 있으면 끝나기 전에 물통이 찰 수 있다는 뜻입니다. 건조는 계속되며 고장이 아닙니다. 물통 그림이 깜박이고 H02와 소리가 나오면 물통이 가득 찬 것입니다. 물통을 비우고 끝까지 끼운 뒤 시작을 누르면 이어서 건조합니다. 빈 물통으로 시작해도 끝날 무렵 가득 찰 수 있습니다.,"With a load near 10 kg (22 lb) on extra dry (d 3), or with laundry that has not been spun well, the tank may fill before the cycle ends. Empty it and the dryer finishes the remaining drying. If you do this often, connect the drain hose. If you do not use the hose, empty the tank before you start. If the tank symbol stays on without a code and without flashing during drying, the tank may fill before the cycle ends. Drying continues and this is not a fault. If the tank symbol flashes with H02 and a sound, the tank is full. Empty it, push it all the way in and press Start to continue. The tank may fill near the end even if you start with an empty tank.","인증 27절 12-27: 나쁜 쪽 물 약 6.23 L 가 가장 작은 물통 6.14 L 를 넘음 (빈 물통으로 시작해도). 미리 알림은 디자인 LCD_REQ: 기본 코스 + 3단계 + 양 판정 ""큼"" 이면 물통 그림을 켠 채 둠 (양 판정은 시작 뒤에 나오므로 그림도 시작 뒤에 켜짐), H02 는 깜박임 + 번호 + 소리. 호스 쓰는 설정은 확인되지 않아 호스 때 켜져도 되는 문장을 넣음. 화면 시작 값은 더 마름 약 4:55 (펌웨어). 에너지 시험 때 호스를 쓰라는 뜻으로 읽히는 말은 더하지 않음 성능 12-27: 10 kg 더 마름의 물은 약 6.26 L (1 kg 에 더 마름 0.63, 기본 0.59, 수건 0.60, 다림질 0.46 L), 가장 작은 물통은 끝 15분 전에 참. 호스 권장과 탈수 문장은 인증 33절 수용. 물통 신호 6.11~6.21 L 로 바뀐 뒤 (성능 12-27): 기본 5.84 L 남음 0.27~0.37, 시작 함수율 65 % 기본 6.22 L 와 더 마름 6.26 L 는 끝 6~22분 전에 참. 첫 세 문장은 성능 권고. 배수 호스 맞춤 (P 1) 이면 미리 알림 그림이 안 켜짐 (전장 33판) 이라 호스 문장을 뺌"
+ 울,울은 말리지 마세요. 줄어들거나 상할 수 있습니다.,Do not dry wool in this dryer. It may shrink or be damaged.,"마케팅 확정 12-27, 첫 출시에 울 코스 없음. 문구 인증 확인 대기"
+@@ -68,7 +68,7 @@
+ 상담·판매 대본 보증을 늘리는 일,"늘리기로 정해져 알리는 날 전에는 ""곧 10년"", ""10년 예정"", ""나중에 늘어날 수 있다"" 라고 말하지 않음 (판매원, 상담원, 기사 모두). 고객이 물으면: ""지금 보증서에 적힌 기간만 약속드릴 수 있습니다."" 퀘벡에서는 ""압축기 부품 5년"" 을 장점으로 말하지 않고 5년 법정 보증 (부품·공임·운송) 을 안내. 한국은 압축기 3년 무상 수리를 출시 때부터 안내. 늘린 뒤: 전에 산 고객에게도 같은 내용을 적용하고 등록을 조건으로 붙이지 않음. 받은 날의 증빙과 제품 번호만 확인. 배송 기록이 없으면 영수증 날짜, 그것도 없으면 제조일 + 6개월로 봄. 되판 제품: 일련번호로 확인하고 똑같이 적용. 기간은 첫 구매자가 제품을 받은 날부터 세고 다시 시작하지 않음. 미국·캐나다·한국·호주·영국은 처음 판 나라 안에서만, 유럽은 EU 전체에서 적용 (서비스망이 없는 나라에는 부품만 보냄)",,"법률·마케팅 12-27. 미국은 전에 산 고객 몫을 새 보증서가 아니라 ""coverage extension"" 문서로 따로 냄 (16 CFR 700.11), 주별 서비스 계약 규정은 미확인. 시행일, 대상 번호, 빼는 고장을 같은 날 알림. 되판 제품에도 줌 (마케팅 찬성 12-27, 부서 안), 광고 제목으로 쓰지 않고 보증서에만 적음"
+ 상담 절차 유럽·호주·영국 보증 접수,"보증서에 우리 이름이 있으므로 고객 처리가 먼저이고 유통사와의 돈 계산은 나중임. 1. 고객이 유통사, 판매점, 우리 가운데 어디에 연락해도 접수함. 다른 곳에 연락하라고 돌려보내지 않음. 2. 제품을 받은 날 (없으면 산 날), 일련번호, 증상을 적고 법정 권리인지 10년 부품 보증인지 나눔. 못 나누면 법정 권리로 보고 진행. 3. 수리나 교환을 끝냄. 고객이 돈을 먼저 내게 하지 않음 (10년 부품 보증의 공임·출장비는 미리 값을 알리고 동의를 받음). 4. 유통사와의 정산은 수리 기록, 부품 번호, 사진으로 뒤에서 함. 정산을 다퉈도 고객 수리를 멈추지 않음",,"안 12-27, 법률: 유통사 계약은 회사 사이 비용만 나누고 소비자 책임은 못 넘김. 먼저 낸 돈의 회수 기한은 계약에 적을 것"
+ 기사 절차 압축기 보증 판정,"모듈 고장이 압축기 때문인지 나눔. 1. 자가 점검으로 E31 (냉매 부족), E32 (관 막힘), 보풀 막힘을 먼저 봄. 2. 주 기판과 배선이 정상인지 봄 (E41, 커넥터). 3. 압축기 측정. 먼저 검지기로 새는 가스가 없음을 확인하고 환기. 냉매가 빠졌거나 진공이면 절연을 재지 않음 (방전으로 압축기가 상함), 전원을 뽑고 버스 방전을 확인한 뒤 압축기 커넥터를 인버터에서 뺌 (꽂은 채 500 V 를 걸면 인버터가 망가짐). 순서는 고장 기록 (E39, E49, E51, E52), 커넥터, 상 저항, 절연. 상 저항: 같은 온도에서 세 값의 (최대 - 최소) / 평균이 5 % 이하면 정상, 5~10 % 는 단자를 닦고 다시, 10 % 넘으면 불량. 네 선식 저항계가 없으면 끊김인지만 봄. 절연 (세 단자를 묶어 몸통과 사이, 500 V DC 1분): 50 MΩ 이상 정상, 2~50 MΩ 은 판정하지 않고 식히거나 말린 뒤 다시, 2 MΩ 아래가 두 번이면 불량. 다시 재도 2~50 MΩ 이면 가열 잠금을 풀지 않고 모듈을 교체하며, 보증은 압축기 고장으로 봄. 불량이 하나라도 있거나 정상 기판으로도 E30·E37·E39 가 되풀이되면 압축기 고장. 측정이 정상이라고 압축기 고장이 아니라고 하거나 보증을 거절하지 않음 (권선끼리 붙은 것은 절연으로 안 보임). 잰 값은 부품을 바꾸기 전에 기록. 4. 둘 다 의심되거나 못 나누면 압축기 고장으로 보고 고객에게 모듈을 무상으로 줌. 5. 모듈은 회수해 공급사 분석을 받음",,"안 12-27. 측정 기준은 전장 판단 값 (잠정, 공급사 값이 오면 바꿈). 앞의 ""50 MΩ 이하면 고장"" 은 지움"
+-기사 절차 앞판 떼기 (내려 거는 앞판),"{1. R290 공통 순서를 지킴: 검지기로 바닥 쪽부터 0 확인, 플러그를 뽑고 1분 뒤 잔류 전압 60 V 미만. 2. 물통, 바닥 카세트를 빼고 아래 덮개 (자석) 를 뗌. 제품을 당겨 뒤에서 윗판 나사 2개를 풀고, 양옆 걸림 6곳을 눌러 윗판을 위로 들어 뗌 (윗판 앞 턱이 앞판 바로 위에 있어, 떼지 않으면 앞판이 올라가지 않음). 문은 닫아 걸어 둠 (앞판이 보강판 때문에 약 0.25 kg 무거워졌으니 문을 단 채 올릴 때는 두 사람). 3. 아래 M4 나사 2개와 접지 나사 1개를 풂. 4. 앞판을 두 손으로 잡고 곧게 10 mm 올린 뒤 앞으로 당김. 올리지 않고 당기면 혀와 옆판 홈이 휨. 5. 조작부 선을 꽂은 채 옆에 세우거나, 커넥터 3개를 뽑고 천 위에 눕힘. 6. 끼울 때는 10 mm 높게 대고 밀어 넣은 뒤 끝까지 내림. 양쪽 위아래 네 자리를 하나씩 앞으로 당겨 모두 걸렸는지 봄. 7. 나사 2개와 접지 나사를 조이고 접지가 이어지는지 잼. 문 틈, 문 두 입력, 버튼을 확인.}",,"기사용. 초안 12-28 (생산기술 제안 기준). CAD 확정 전 사용 금지. 약 6.7분 (윗판 떼기 포함, 12-28 19시 CAD 계산. 제품을 당기는 시간은 빼고). 나사 자리와 순서는 새 CAD 로 다시 봄"
+-기사 절차 문 방향 바꾸기,"{앞판을 떼야 하므로 배송 기사나 고객이 하지 않고 서비스 기사만 함. 시작 전에 전환 묶음 (새 문 밀봉 띠, 문 라벨, 문 방향 라벨, 새 빈 자리 덮개, 여분 마개) 이 있는지 봄. 환기하고, E31 이력이 있으면 검지기 확인부터. 냉매 회로는 열지 않음. 1. ""앞판 떼기"" 1~2번을 따름. 2. 문을 받친 채 경첩 핀을 빼 문을 떼고, 유리가 아래로 가지 않게 천 위에 눕힘. 3. 경첩 나사는 아직 풀지 않음 (앞판이 걸린 채 풀면 앞판을 거는 혀가 헐거워짐. 상자의 작은 걸이는 떨어짐만 막음). 앞판을 떼어 천 위에 놓은 뒤, 뒤의 경첩 상자를 손으로 받치고 앞에서 경첩 나사 M5 4개를 풀어 고정 경첩, 경첩 원통, 손끼임 막이를 뗌. 빈 자리 덮개는 문 쪽 안 모서리 가운데에 플라스틱 도구를 넣어 떼고, 못 다리가 갈라질 수 있어 다시 쓰지 않음. 부러진 다리가 구멍이나 제품 안에 남지 않았는지 봄. 문 밀봉 띠는 접착식이라 떼어 버리고 다시 쓰지 않음. 띠가 있던 자리의 테이프 자국 (빈 자리 덮개 밖으로 약 4 mm 보임) 을 물기 적은 천과 중성 세제로 닦아 냄. 경첩 상자와 반대쪽 작은 혀 조각 (M5 2개) 을 서로 자리를 바꿔 놓음 (좌우 같은 부품, 상자는 180도 돌림. 작은 걸이가 앞판에 걸렸는지 봄). 4. 뒤에서 걸쇠, 문 스위치, 문 홀 센서를 반대쪽으로 옮김. 마개 2개 (걸쇠 자리, 센서 자리) 는 비게 된 자리에 끼움. 문 스위치와 문 홀의 전선 가지는 위 가운데 이음에서 빼어 반대쪽 클립으로 옮기고, 남는 길이는 고리 클립에 감음. 전선이 당기거나 날 선 곳에 닿지 않는지 봄. 왼쪽 고압선의 절연 관이 제자리에 있고 눌리지 않았는지 봄. 5. 앞판을 아직 걸지 않고 6번을 먼저 함. 6. 3번에서 뗀 부품을 반대쪽에 달되, 손끼임 막이가 경첩 쪽에 있는지 꼭 봄. 새 문 밀봉 띠는 붙일 자리를 닦고 완전히 말린 뒤 당기지 않고 붙이고, 끝에서 끝까지 손으로 눌러 뜬 곳이 없는지 봄. 새 빈 자리 덮개를 반대쪽에 끝까지 눌러 끼우고 당겨 봄. 경첩 상자, 혀 조각, 경첩 나사가 모두 4.5 N·m 로 조여졌는지 세어 본 뒤 앞판을 걸고 나사와 접지를 조임. 접지 별 와셔는 새것을 씀. 7. 문을 한가운데를 축으로 180도 돌려 반대쪽에 검. 문 높이 맞추기: 경첩 M5 를 손으로만 조인 채 문을 받치고, 묶음의 높이 게이지 2개를 문과 띠 사이 좌우에 대어 틈을 맞춘 뒤 위 나사부터 조임. 게이지를 빼고 손을 놓았을 때 문이 내려온 양이 0.9 mm 이하인지, 문이 끌리지 않고 걸리는지 봄. 넘으면 다시 맞춤. 테, 유리, 안쪽 볼, 밀봉재, 문 쪽 경첩, 핀, 자석은 문과 함께 돌아가므로 풀지 않음. 8. 문 안쪽 라벨은 거꾸로 서므로 떼고 같은 언어의 새 라벨을 바로 붙임. 라벨 없이 두고 가지 않음. 9. 플러그를 꽂기 전에 (1) 을 재어 적고, 합격한 뒤에만 켬. 아래 7가지가 모두 합격해야 고객에게 넘김. (1) 고정 경첩 팔에서 저저항계로 재어 제품 접지까지 0.1 Ω 이하, 플러그 접지핀까지는 0.2 Ω 이하 (전원선 포함). (2) 도는 중 문을 열면 드럼과 압축기가 멈추고, 닫기만 해서는 다시 돌지 않음. (3) 걸쇠 스위치와 문 홀이 각각 바뀌는지 서비스 화면에서 따로 봄. (4) 빈 구멍의 마개와 덮개가 모두 있음. (5) 고압선 절연 관을 앞판을 걸기 직전에 다시 봤음. (6) 안에서 밀어 문이 열림 (70 N 이하). (7) 짧게 돌려 새는 바람과 번호가 없음. 10. 일련번호, 날짜, 기사, 바꾼 방향, 접지 값, (2)와 (3)의 결과를 적고 ""문 방향"" 라벨을 붙임.}",,"기사용. 초안 12-28 (부품 목록은 디자인 CAD 확인, 설계 확정 전). 약 35분 어림 (확인 7가지 포함, 경첩 자리잡이가 있을 때. 없어서 게이지로 맞추면 약 40분, 이동 빼고, 실측 아님). 확인 항목은 인증 56절, 70 N 은 미확인. 문 라벨은 언어별 공통 경고문만 (북미는 UL 969 인정 라벨), 정격·일련번호·가연성 기호는 본체. 거울상 부품 없음. 그대로 두는 것: 물통, 띠, 고무 턱, 아래 덮개, 경첩 탭 판. 밀봉 띠는 이 자리 공기를 막는 유일한 띠 (디자인 12-28). 닦는 약제와 누르는 시간은 테이프 품번 뒤에 정함. 배선 가지는 620 mm 하나로 양쪽에 닿음 (설계 어림). 경첩 M5 는 풀림 방지 나사이고 경첩 상자의 3 mm 탭 판에 조임 (생산기술 권고 12-28 19:3x, 설계 확정 전): 4.5 N·m, 다시 조임 20번까지 (생산기술 제안 값, 시험 전). 마개 M4x4 는 1.2 N·m, 10번. 공장 좌·우가 먼저이고 이 절차는 예외용"
++기사 절차 앞판 떼기 (내려 거는 앞판),"{1. R290 공통 순서를 지킴: 검지기로 바닥 쪽부터 0 확인, 플러그를 뽑고 1분 뒤 잔류 전압 60 V 미만. 2. 물통, 바닥 카세트를 빼고 아래 덮개 (자석) 를 뗌. 유리 띠 윗변에 보호 테이프를 붙임. 물통 자리 위쪽의 T20 잠금 나사 1개를 풀고 (전체 길이 120 mm 이하인 짧은 T20 드라이버. 다시 조일 때는 같은 낮은 머리 나사만 씀), 오른쪽 앞 클립을 풀고 (푸는 방법은 설계 확정 뒤에 적음), 두 손으로 윗판 앞을 약 135 mm (12도) 들어 기울인 뒤 앞과 위로 뺌. 들지 않고 당기면 걸리고 유리 띠를 긁음 (윗판 앞 턱이 앞판 바로 위에 있어, 떼지 않으면 앞판이 올라가지 않음). 끼울 때는 뒤 걸이를 먼저 넣고 앞을 내린 뒤 나사를 조이고, 앞 모서리를 들어 보아 걸렸는지 봄. 문은 닫아 걸어 둠 (앞판이 보강판 때문에 약 0.25 kg 무거워졌으니 문을 단 채 올릴 때는 두 사람). 3. 아래 M4 나사 2개와 접지 나사 1개를 풂. 4. 앞판을 두 손으로 잡고 곧게 10 mm 올린 뒤 앞으로 당김. 올리지 않고 당기면 혀와 옆판 홈이 휨. 5. 조작부 선을 꽂은 채 옆에 세우거나, 커넥터 3개를 뽑고 천 위에 눕힘. 6. 끼울 때는 10 mm 높게 대고 밀어 넣은 뒤 끝까지 내림. 양쪽 위아래 네 자리를 하나씩 앞으로 당겨 모두 걸렸는지 봄. 7. 나사 2개와 접지 나사를 조이고 접지가 이어지는지 잼. 문 틈, 문 두 입력, 버튼을 확인.}",,"기사용. 초안 12-28 (생산기술 제안 기준). CAD 확정 전 사용 금지. 약 5.3분 (윗판 떼기 포함, 12-28 20:4x CAD 계산. 윗판 떼는 길을 설계가 고치는 중이라 그것을 고친 것으로 봄. 제품을 당기지 않아도 됨). 나사 자리와 순서는 새 CAD 로 다시 봄"
++기사 절차 문 방향 바꾸기,"{앞판을 떼야 하므로 배송 기사나 고객이 하지 않고 서비스 기사만 함. 시작 전에 전환 묶음 (새 문 밀봉 띠, 문 라벨, 문 방향 라벨, 새 빈 자리 덮개, 여분 마개) 이 있는지 봄. 환기하고, E31 이력이 있으면 검지기 확인부터. 냉매 회로는 열지 않음. 1. ""앞판 떼기"" 1~2번을 따름. 2. 문을 받친 채 경첩 핀을 빼 문을 떼고, 유리가 아래로 가지 않게 천 위에 눕힘. 3. 경첩 나사는 아직 풀지 않음 (앞판이 걸린 채 풀면 앞판을 거는 혀가 헐거워짐. 상자의 작은 걸이는 떨어짐만 막음). 앞판을 떼어 천 위에 놓은 뒤, 뒤의 경첩 상자를 손으로 받치고 앞에서 경첩 나사 M5 4개를 풀어 고정 경첩, 경첩 원통, 손끼임 막이를 뗌. 빈 자리 덮개는 문 쪽 안 모서리 가운데에 플라스틱 도구를 넣어 떼고, 못 다리가 갈라질 수 있어 다시 쓰지 않음. 부러진 다리가 구멍이나 제품 안에 남지 않았는지 봄. 문 밀봉 띠는 접착식이라 떼어 버리고 다시 쓰지 않음. 띠가 있던 자리의 테이프 자국 (빈 자리 덮개 밖으로 약 4 mm 보임) 을 물기 적은 천과 중성 세제로 닦아 냄. 경첩 상자와 반대쪽 작은 혀 조각 (M5 2개) 을 서로 자리를 바꿔 놓음 (좌우 같은 부품, 상자는 180도 돌림. 작은 걸이가 앞판에 걸렸는지 봄). 4. 뒤에서 걸쇠, 문 스위치, 문 홀 센서를 반대쪽으로 옮김. 마개 2개 (걸쇠 자리, 센서 자리) 는 비게 된 자리에 끼움. 문 스위치와 문 홀의 전선 가지는 위 가운데 이음에서 빼어 반대쪽 클립으로 옮기고, 남는 길이는 고리 클립에 감음. 전선이 당기거나 날 선 곳에 닿지 않는지 봄. 왼쪽 고압선의 절연 관이 제자리에 있고 눌리지 않았는지 봄. 5. 앞판을 아직 걸지 않고 6번을 먼저 함. 6. 3번에서 뗀 부품을 반대쪽에 달되, 손끼임 막이가 경첩 쪽에 있는지 꼭 봄. 새 문 밀봉 띠는 붙일 자리를 닦고 완전히 말린 뒤 당기지 않고 붙이고, 끝에서 끝까지 손으로 눌러 뜬 곳이 없는지 봄. 새 빈 자리 덮개를 반대쪽에 끝까지 눌러 끼우고 당겨 봄. 경첩 상자, 혀 조각, 경첩 나사가 모두 4.5 N·m 로 조여졌는지 세어 본 뒤 앞판을 걸고 나사와 접지를 조임. 접지 별 와셔는 새것을 씀. 7. 문을 한가운데를 축으로 180도 돌려 반대쪽에 검. 문 높이 맞추기: 경첩 M5 를 손으로만 조인 채 문을 받치고, 묶음의 높이 게이지 2개를 문과 띠 사이 좌우에 대어 틈을 맞춘 뒤 위 나사부터 조임. 게이지를 빼고 손을 놓았을 때 문이 내려온 양이 0.9 mm 이하인지, 문이 끌리지 않고 걸리는지 봄. 넘으면 다시 맞춤. 테, 유리, 안쪽 볼, 밀봉재, 문 쪽 경첩, 핀, 자석은 문과 함께 돌아가므로 풀지 않음. 8. 문 안쪽 라벨은 거꾸로 서므로 떼고 같은 언어의 새 라벨을 바로 붙임. 라벨 없이 두고 가지 않음. 9. 플러그를 꽂기 전에 (1) 을 재어 적고, 합격한 뒤에만 켬. 아래 7가지가 모두 합격해야 고객에게 넘김. (1) 고정 경첩 팔에서 저저항계로 재어 제품 접지까지 0.1 Ω 이하, 플러그 접지핀까지는 0.2 Ω 이하 (전원선 포함). (2) 도는 중 문을 열면 드럼과 압축기가 멈추고, 닫기만 해서는 다시 돌지 않음. (3) 걸쇠 스위치와 문 홀이 각각 바뀌는지 서비스 화면에서 따로 봄. (4) 빈 구멍의 마개와 덮개가 모두 있음. (5) 고압선 절연 관을 앞판을 걸기 직전에 다시 봤음. (6) 안에서 밀어 문이 열림 (70 N 이하). (7) 짧게 돌려 새는 바람과 번호가 없음. 10. 일련번호, 날짜, 기사, 바꾼 방향, 접지 값, (2)와 (3)의 결과를 적고 ""문 방향"" 라벨을 붙임.}",,"기사용. 초안 12-28 (부품 목록은 디자인 CAD 확인, 설계 확정 전). 약 34분 어림 (12-28 20:4x CAD, 확인 7가지 포함, 경첩 자리잡이가 있을 때. 없어서 게이지로 맞추면 약 39분, 이동 빼고, 실측 아님). 확인 항목은 인증 56절, 70 N 은 미확인. 문 라벨은 언어별 공통 경고문만 (북미는 UL 969 인정 라벨), 정격·일련번호·가연성 기호는 본체. 거울상 부품 없음. 그대로 두는 것: 물통, 띠, 고무 턱, 아래 덮개, 경첩 탭 판. 밀봉 띠는 이 자리 공기를 막는 유일한 띠 (디자인 12-28). 닦는 약제와 누르는 시간은 테이프 품번 뒤에 정함. 배선 가지는 620 mm 하나로 양쪽에 닿음 (설계 어림). 경첩 M5 는 풀림 방지 나사이고 경첩 상자의 3 mm 탭 판에 조임 (생산기술 권고 12-28 19:3x, 설계 확정 전): 4.5 N·m, 다시 조임 20번까지 (생산기술 제안 값, 시험 전). 마개 M4x4 는 1.2 N·m, 10번. 공장 좌·우가 먼저이고 이 절차는 예외용"
+ 기사 절차 앞판 교체와 일련번호 사본 라벨,"{1. 주문할 때 아래 덮개를 열어 바닥판의 원본 라벨 사진과 일련번호를 보냄. 문 둘레의 사본만 보고 주문하지 않음. 보수 앞판은 같은 일련번호로 다시 만든 사본 라벨 (미국·캐나다는 두 언어, 나머지는 공통) 과 함께 옴. 2. 현장에서 원본 라벨, 새 사본, (시리얼 도구가 있으면) SERIAL? 로 읽은 번호가 모두 같은지 봄. 하나라도 다르면 붙이지 않고 본사에 알림. 3. ""앞판 떼기"" 순서로 앞판을 바꿈. 4. 문 둘레 위쪽을 닦아 말린 뒤 새 사본을 붙이고 번호와 QR 이 읽히는지 봄. 5. 옛 사본은 떼어 옮기지 않고 잘라 못 쓰게 함. 6. 아래 덮개를 열어 원본이 앞판 창으로 다 보이는지, 방 온도 센서 구멍을 가리지 않는지 봄. 7. 일련번호, 날짜, 기사, 새 사본 사진을 기록. 원본 라벨은 어떤 경우에도 현장에서 떼거나 새로 붙이지 않음. 원본이 없거나 읽히지 않으면 본사에 알리고 답을 받기 전에는 냉매량을 짐작하지 않음.}",,"기사용. 초안 12-28 (인증 57절). 원본 4종 (한국, 유럽·영국, 미국·캐나다, 호주), 사본 2종 (공통, 북미 두 언어), 디자인 초안 design/labels_rating/. 원본 = 바닥판 (정격, 일련번호, 인증 마크, 가연성 기호). 사본 = 상표, 모델명, 일련번호, QR, 제조국만. 덮개 뒤 원본이 북미에서 되는지와 자리는 확인 중. 주 기판의 일련번호는 시리얼 SERIAL? 로 읽음 (전장 35판)"
+ 기사 절차 서비스 마개 나사산 고치기,"{나사가 헛돌 때만. 1. ""앞판 떼기"" 로 앞판을 떼어 천 위에 놓음. 앞판을 단 채 드릴을 쓰지 않음 (쇳가루가 전기함에 들어감, 불꽃). 2. 가연성 가스가 없는지 보고, 제품에서 떨어진 곳에서 버링을 드릴로 없애고 가장자리를 다듬음. 3. 맨 금속에 녹막이를 바르고 납작한 M4 사각 너트 (두께 약 2.2) 를 뒤에 붙임. 4. 굳은 뒤 마개와 M4x4 를 1.2 N·m 로 조이고, 나사 끝과 너트가 시리얼 관에 닿지 않는지 봄. 5. 쇳가루를 모두 닦고 앞판을 다시 걺.}",,"기사용. 초안 12-28 (생산기술 안, DIN 562 치수는 기억한 값). 접착제와 너트 품번 뒤에 확정"
+diff -ruN a/hp_ctrl.c b/hp_ctrl.c
+--- a/hp_ctrl.c	2026-12-28 21:32:16.793774830 +0000
++++ b/hp_ctrl.c	2026-12-28 21:32:16.824997228 +0000
+@@ -168,6 +168,7 @@
+ #define DEL_ROOM_MAX  38.0f       // 섬세 코스를 시작할 수 있는 방 온도
+ #define IPM_COOL_MS 600000u
+ #define DEL_HOT_HZ    40.0f
++#define DEL_HOT_SHOW_MIN 105u    // 화면만 (마케팅 12-28)
+ #ifndef DEL_CTL_DN
+ #define DEL_CTL_DN    0.0f       // 35판: 1 → 0 K (성능 요청). 35 °C 방 섬세 2 kg 97 → 86분, 입구 최고 43.3 °C (모의). 한도 45 °C 는 그대로
+ #endif
+@@ -177,7 +178,7 @@
+ #define AMB_FAN_ONCE  1          // 1 = 30.5 °C 규칙은 시작 때 한 번만 정함 (법률 12-28). 0 = 운전 중 더워져도 켬 (인증이 걱정하는 "29 °C 에서 시작해 더워지는 방" 용, 법률 확인 전)
+ #endif
+ static float s_room0 = NAN;   // 시작할 때 읽은 방 온도. 60분 안에 이어 돌리면 앞 값과 견준 낮은 쪽. H66 에만 씀
+-static uint8_t s_amb_fan = 0, s_amb_set = 0, s_del_cap = 0; static uint32_t s_aux_sum = 0, s_aux_p = 0;
++static uint8_t s_amb_fan = 0, s_amb_set = 0, s_del_cap = 0, s_del_set = 0, s_del_ok = 0; static float s_del_rm = NAN; static uint32_t s_aux_sum = 0, s_aux_p = 0;
+ #define DEL_ROOM_OK   36.0f       // 막은 뒤 이 아래로 내려가면 안내를 지우고 시작을 받음 (디자인)
+ #define HOT_END_ROOM  35.0f       // 섬세를 식힘으로 끝내는 조건: 방 센서 10분 평균
+ #define HOT_END_N     3u          //   그리고 드럼 입구 한도로 압축기가 이만큼 꺼짐
+@@ -406,6 +407,9 @@
+ void hp_moist_link(uint8_t open) { s_moist_open = open == 1u; }
+ uint8_t hp_timed_check(void) { return s_timed_chk; }
+ static uint8_t s_ipm_test = 0; void hp_ipm_fan_test(uint8_t on) { s_ipm_test = on ? 1 : 0; }
++// 화면에 처음 보일 남은 시간 (분). 고정 값 둘 가운데 하나를 시작할 때 한 번 고름. 표시에만 씀: 끝 판정, 압축기·팬·드럼 속도, 필터 판정, 안내가 읽지 말 것. 실제 걸린 시간으로 고치지 말 것 (법률 12-28)
++uint8_t hp_del_wait(const HpCtrl* c) { return c->program == PRG_DELICATE && c->state == ST_RUN && !s_del_set; }
++uint16_t hp_del_hot(const HpCtrl* c) { return c->program == PRG_DELICATE && s_del_cap && (c->state == ST_RUN || c->state == ST_CONFIRM || c->state == ST_COOL || c->state == ST_PAUSE_DOOR || c->state == ST_PAUSE_TANK) ? DEL_HOT_SHOW_MIN : 0u; }
+ uint8_t hp_oil_run(void) { return s_oil_run != 0; }
+ uint8_t hp_oil_stops(void) { return s_oil_n; }
+ uint8_t hp_more_dry(HpCtrl* c, uint8_t on) {   // hp_set_timed 처럼 코스를 고른 뒤 대기에서만. 기본 코스에만. 반환 = 지금 값
+@@ -589,13 +593,16 @@
+       s_hot_blk = c->program == PRG_DELICATE && !s_svc_test && r > (s_hot_blk ? DEL_ROOM_OK : DEL_ROOM_MAX);
+       // 35 °C 이하 방에서 앞 운전의 열 때문에 막히면 안 됨 (법률): 60분 안이면 앞 운전의 시작 값과 견준 낮은 쪽 (r). 그 값이 없으면 (정전, 60분 뒤) 기계가 식어 있을 때만 막음. 못 믿을 때는 시작시키고 아래의 더운 방 끝내기에 맡김
+       const uint8_t known = !room_rested(t) && !hp_log.aux_bad && !isnan(s_room0);
+-      if (s_hot_blk && !known && (in->t_cond > in->t_amb + 3.0f || in->t_dis > in->t_amb + 5.0f)) s_hot_blk = 0;
++      if (s_hot_blk && !known && (in->t_cond > in->t_amb + 2.0f || in->t_dis > in->t_amb + 3.0f)) s_hot_blk = 0;
+       if (s_hot_blk) { start_edge = 0; c->err_detail = C_DELICATE_HOT; }
+     }
++    const uint8_t rm_known = !room_rested(t) && !hp_log.aux_bad && !isnan(s_room0);   // 60분 안이고 앞 운전의 시작 값이 있음: 아래에서 낮은 쪽을 씀
+     if (start_edge) { s_cst_n = s_cst_i = s_starts = s_ctl_stop = 0;   /* 시간당 횟수는 한 운전 안에서 셈 (문·물통·정전 뒤 이어 돌기 포함). 사람이 새로 시작한 것은 최소 정지 3분만 */ s_in_trip = 0; s_hot_end = s_cyc_end = 0; hp_log.hot_note = 0; s_rm_n = s_rm_i = s_rm_k = 0; s_rm_s = 0; s_rm_t = t; sus_take(); s_timed_chk = 0; s_alt = in->high_alt == 1; /* 255 = 모름 -> 평지 */ s_door_seen_open = 0; c->err_detail = ERRD_NONE; s_damp = 0; s_dry_ms = 0; s_lost = s_lost_n = s_lost_pwr_n = s_lost_ret = s_trip_on = 0; hp_log.shell_max = 0; hp_log.shell_ratio = 0; if (hp_body_only()) { hp_log.comp_trip = hp_log.shell_hot = 0; if (c->error == ERR_TIMEOUT) c->error = ERR_NONE; }   /* 예약·원격은 rl78_app 이 앞에서 막으므로 여기는 본체 누름만 */
+       if (room_rested(t) || hp_log.aux_bad || isnan(s_room0) || in->t_amb < s_room0) s_room0 = in->t_amb;
+       if (room_rested(t) || hp_log.aux_bad /* E27: 팬이 안 돌면 낮은 쪽을 쓰지 않음 (QA) */ || isnan(s_room) || in->t_amb < s_room) s_room = in->t_amb;
+-      s_amb_fan = s_amb_set = s_del_cap = 0;   // 앞 운전의 방 온도로 켜 둔 것을 이어받지 않음
++      s_amb_fan = s_amb_set = 0;   // 앞 운전의 방 온도로 켜 둔 것을 이어받지 않음
++      // 앞 운전의 남은 열로 서늘한 방에서 헛걸리지 않게 (법률 12-28): 앞 운전의 시작 값이 없는데 (정전, 60분 뒤) 응축기나 토출관이 아직 따뜻하면 센서도 데워졌을 수 있으므로 안 걺. 이때도 45 °C 감속과 정지는 그대로
++      s_del_cap = s_del_set = 0; s_del_rm = s_room; s_del_ok = rm_known || !(in->t_cond > in->t_amb + 2.0f || in->t_dis > in->t_amb + 3.0f);   // 판단은 아래 보조 팬과 같은 자리 (바람이 약 30초 돈 뒤 압축기가 켜질 때) 에서 한 번. 여기서는 판단해도 되는지만 봄
+       hp_log.amb_start = isnan(in->t_amb) ? in->t_amb : s_room; hp_log.amb_max = in->t_amb;   
+       s_hot = (!isnan(in->t_amb) && s_room > 35.0f) ? 5 : 0; if (s_hot) hp_log.hot5_n++;
+       if (fin == 255) c->warn_lint = hp_log.reed_fault ? 1 : 0;
+@@ -899,8 +906,9 @@
+   else if (!c->comp || in->t_cond <= AUX_OFF_C) c->aux = 0;
+   // 34판 (인증·법률·마케팅 12-28): 방이 AMB_FAN_ON 을 넘으면 압축기가 도는 동안 보조 팬 고속. 앞 판은 35 °C. 30~35 °C 방에서 섬세가 28.2 Hz 로도 입구 한도를 넘어 젖은 채 끝나던 것을 막음 (모의)
+   //  모든 코스에서 같음: 코스, 회전수 상한, 입구 한도, 빨래 양, 함수율을 조건에 넣지 말 것 (EP2920356B1, US10100460B2). 방 온도 (room_c: 시작 직전 값, 60분 규칙) 로만. 켜짐과 꺼짐 사이 1 K
++  // 섬세 40 Hz 상한 (37판)과 화면 1:45·온도계 (38판): 방 온도만으로 (시작을 누를 때와 바람이 돈 뒤 가운데 낮은 쪽; 데워진 센서가 기다리는 동안 올린 값은 안 씀) 한 번 정하고 끝까지 안 바꿈. 빨래 양·풍량·함수율·팬 상태를 섞지 말 것 (법률)
++  if (c->comp && !s_del_set) { s_del_set = 1; s_del_cap = s_del_ok && !isnan(in->t_amb) && fminf(s_del_rm, room_c(in)) > AMB_FAN_ON; }
+   if (!isnan(in->t_amb)) { const float rm = room_c(in);
+-    if (c->comp && !s_amb_set) s_del_cap = rm > AMB_FAN_ON;   // 섬세 40 Hz 상한 (37판). 시작 때 한 번만 정하고 끝까지 안 풂. 팬 조건과는 따로 (법률)
+     if (!AMB_FAN_ONCE || !s_amb_set) { if (rm > AMB_FAN_ON) s_amb_fan = 1; else if (rm < AMB_FAN_OFF) s_amb_fan = 0; if (c->comp) s_amb_set = 1; }
+     if (s_amb_lv == 2) s_amb_fan = 1; }   // 운전 중 35 °C 를 넘으면 켬: 앞 판부터 있던 규칙 그대로
+   if (ptm && c->comp && s_amb_fan && s_svc_test != 2) c->aux = 2;
+diff -ruN a/hp_ctrl.h b/hp_ctrl.h
+--- a/hp_ctrl.h	2026-12-28 21:32:16.778722255 +0000
++++ b/hp_ctrl.h	2026-12-28 21:32:16.811478354 +0000
+@@ -172,4 +172,6 @@
+ 
+ #ifdef __cplusplus
+ }
++uint8_t hp_del_wait(const HpCtrl* c);   // 섬세: 방 온도 판단을 기다리는 중 (표시 전용)
++uint16_t hp_del_hot(const HpCtrl* c);   // 섬세: 더운 방으로 판단했으면 화면 시작 값 (분), 아니면 0 (표시 전용)
+ #endif
+diff -ruN a/nv_map.c b/nv_map.c
+--- a/nv_map.c	2026-12-28 21:32:16.780639034 +0000
++++ b/nv_map.c	2026-12-28 21:32:16.813069133 +0000
+@@ -38,6 +38,7 @@
+   io->read(NV_PLACE[id].off + k * NV_PLACE[id].slot + NV_HEAD, p, h[k].len);
+   return NV_OK;
+ }
++uint16_t nv_len(const NvIo* io, uint8_t id, uint8_t* ver) { Head h[2]; int s[2], k = id < NV_N ? newest(io, id, h, s) : -1; if (k < 0) return 0; *ver = h[k].ver; return h[k].len; }
+ static uint8_t all_ff(const NvIo* io, uint16_t a, uint16_t n) { uint8_t b[32]; for (uint16_t i = 0; i < n; i += sizeof b) { io->read(a + i, b, sizeof b); for (unsigned j = 0; j < sizeof b; j++) if (b[j] != 0xFF) return 0; } return 1; }
+ uint8_t nv_slot(const NvIo* io, uint8_t id, uint8_t ver, uint8_t k, void* p, uint16_t n) {
+   Head h; memset(p, 0, n); if (id >= NV_N || k > 1) return NV_LOST;
+diff -ruN a/nv_map.h b/nv_map.h
+--- a/nv_map.h	2026-12-28 21:32:16.780781859 +0000
++++ b/nv_map.h	2026-12-28 21:32:16.813134375 +0000
+@@ -18,6 +18,7 @@
+ // 안전 잠금 사본: 큰 기록이 깨져도 잠금은 남게 따로 둔다. 내용은 HpLog·SafeLog 에서 베낌. 읽을 때는 둘 중 하나라도 잠겨 있으면 잠김
+ typedef struct { uint8_t prov, fire_lock, comp_lock, comp_sw, hps_lock, comp_trip, shell_hot, safe_lock, fire_latch_bad, leak, lost; } NvLock;   // lost: 기록이 한 번이라도 깨졌음 -> 기사의 원인 점검 전에는 가열 금지   // prov 1 = 출하 시험이나 기사 확인을 마치고 쓴 기록. 0 이면 잠긴 것이 없어도 가열 금지
+ uint8_t nv_load(const NvIo* io, uint8_t id, uint8_t ver, void* p, uint16_t n);         // 판이 다르거나 길이가 넘으면 LOST. 저장된 길이가 짧으면 (칸을 끝에 더한 새 프로그램) 나머지는 0
++uint16_t nv_len(const NvIo* io, uint8_t id, uint8_t* ver);   // 맞는 새것의 길이와 판 번호. 없으면 0
+ uint8_t nv_slot(const NvIo* io, uint8_t id, uint8_t ver, uint8_t k, void* p, uint16_t n);   // 두 벌을 따로 읽기 (k 0 = A, 1 = B): NV_OK, NV_BLANK (256 바이트가 모두 0xFF), NV_LOST
+ uint8_t nv_save2(const NvIo* io, uint8_t id, uint8_t ver, const void* p, uint16_t n);       // 두 벌 모두 같은 값으로 씀 (값이 같아도 씀). 1 = 둘 다 되읽어 확인
+ uint8_t nv_save(const NvIo* io, uint8_t id, uint8_t ver, const void* p, uint16_t n);   // 1 = 쓰고 되읽어 확인함. 값이 같으면 쓰지 않음 (수명)
+diff -ruN a/rl78_app.c b/rl78_app.c
+--- a/rl78_app.c	2026-12-28 21:32:16.789913955 +0000
++++ b/rl78_app.c	2026-12-28 21:32:16.822514386 +0000
+@@ -109,7 +109,8 @@
+     if (hp_log.ipm_lock && !in->st_level) { if (in->start_btn) a->ipm_ms = t ? t : 1; h.start_pressed = 0; }   /* 막힌 채 시작을 누르면 5초 동안 E42 (서비스 12-28) */
+     if (hp_body_only()) s.go = s.hold = 0; }   /* 인증·QA 12-27 (60335-1 22.10): 본체 누름만 E39·E49 를 풂 */
+   // E39 가 남은 채 예약·원격을 누르고 시작을 누르면, 예약이 거절됐으므로 바로 돌지 않게 그 누름 한 번을 버림 (다음 누름은 운전)
+-  if (!hp_body_only()) a->trip_deny = 0;
++  // 인증 68절: E26 일 때도 같음. 예약만 거절되고 곧바로 도는 일이 없게
++  if (!hp_body_only() && !hp_log.ipm_bad && !hp_log.ipm_lock) a->trip_deny = 0;
+   else if (in->arm_remote_btn || in->arm_sched_btn || in->delay_min) a->trip_deny = 1;
+   if (a->trip_deny) { h.start_pressed = 0; if (in->start_btn) a->trip_deny = 2; else if (a->trip_deny == 2) a->trip_deny = 0; }
+   if (h.start_pressed && hp_start_refuse(&a->m.c)) { if (!a->prev_ref && a->m.c.err_detail == ERRD_SHELL_HOT) a->ref_ms = t ? t : 1; a->prev_ref = 1; h.start_pressed = 0; } else if (!in->start_btn) a->prev_ref = 0;   // E51·E49: 자체 점검에 넘기지 않음
+@@ -191,7 +192,8 @@
+   { const uint8_t pg = a->m.c.program < PRG_N ? a->m.c.program : 0; const HpCourse* k = &hp_course[pg];
+     TlIn q = { t, a->m.o.state, h.moist_pct, k->target, k->full_min, hp_timed_min(), in->drum_nm > 0.0f ? in->drum_nm : NAN, k->min_min, k->cls_min[0], k->cls_min[1], 0, 0 };
+     if (!hp_timed_min()) { q.more_add = hp_more_min(pg, 0); q.more_k = (hp_more_min(pg, 100) - q.more_add) / 100.0f; if (hp_is_more_dry()) { q.full_min = 295; q.cls1 = 115; q.cls2 = 220; } }   // 더 마름 시작 값 (디자인 LCD_REQ)
+-    out->left = tl_step(&a->tl, &q);
++    q.hot_min = hp_timed_min() ? 0u : hp_del_hot(&a->m.c); out->left = tl_step(&a->tl, &q);
++    out->room_wait = !hp_timed_min() && hp_del_wait(&a->m.c); out->hot_slow = DEL_HOT_ICON && q.hot_min; out->left_blink = q.hot_min && a->tl.hot && t - a->tl.hot_t < 3000u;
+     out->dry_lv = hp_timed_min() ? 0 : pg == PRG_IRON ? 1 : pg == PRG_COTTON ? (hp_is_more_dry() ? 3 : 2) : 0;
+     if (!out->powered) { a->pw_prev = 0; a->pw_seen = 0; } else { if (!a->pw_prev) { a->pw_prev = 1; a->pw_t = t; } if (t - a->pw_t >= 2000u) a->pw_seen = 1; }
+     { const uint8_t dn = h.door_closed && h.door2; if (a->pw_seen && ((a->door_was && !dn) || in->start_btn) && (a->m.o.state == ST_DONE || a->m.o.state == ST_IDLE)) hp_hot_ack(); a->door_was = dn; }   // 켜진 지 2초 넘은 화면에서 문을 열거나 시작을 누름. 꺼져 있다가 문으로 켜진 때는 한 번 보임
+diff -ruN a/rl78_app.h b/rl78_app.h
+--- a/rl78_app.h	2026-12-28 21:32:16.789291683 +0000
++++ b/rl78_app.h	2026-12-28 21:32:16.825203385 +0000
+@@ -8,6 +8,9 @@
+ #include "hp_safety.h"
+ #include "hp_main.h"
+ #include "time_left.h"
++#ifndef DEL_HOT_ICON
++#define DEL_HOT_ICON 1   // 더운 방 섬세의 온도계 그림 (법률 확인됨 12-28). 0 이면 뺌
++#endif
+ #include "ntc_mix.h"
+ #include "press.h"
+ #include "hp_region.h"
+@@ -72,6 +75,7 @@
+ #endif
+ typedef struct { HpOut hp; SafeOut safe; uint8_t ipm_fault;   /* E26 방열판 팬 멈춤: 다른 번호가 없을 때만 보임. 건조는 이어 돎 (95 °C 감속, 105 °C 정지가 맡음) */
+   uint8_t code_alt;    /* 1 = app_code 를 남은 시간과 번갈아 보일 것 (건조가 이어지는 동안의 E26). 소리 없음 */
++  uint8_t room_wait, hot_slow, left_blink;   /* 섬세 (디자인·법률 12-28, LCD_REQ): room_wait 1 = 방 온도 판단 전, 섬세 그림을 2초 주기로 깜박임. hot_slow 1 = 더운 방이라 천천히 말림, 온도계를 깜박임 없이 켬 (번호·소리 없음, 필터 그림과 안내는 이 때문에 켜지 말 것, 다른 제어에 쓰지 말 것). left_blink 1 = 1:45 로 바뀐 뒤 3초, 숫자를 깜박임 */
+   uint8_t charge_g;   /* r38: 자가 점검이 쓰는 냉매량 (114, 140). 0 = 지역 값이 없음, 화면 "---" */
+   uint8_t tank_chk, hose, hose_ok, hose_beep, tank_cal_r;   /* tank_cal_r: 서비스 맞춤 결과, 이번 주기만 (0 없음, 1 됨, 2~6 까닭, tk_cal) */   /* tank_chk: H68 물통 확인. hose: 배수 호스 맞춤 (P 1). hose_ok: 지금 바꿀 수 있음 (panel_cmd 의 hose_ok 로). hose_beep: 이번 주기에 바뀜 -> 소리와 "P 1/P 0" 3초 */ uint8_t mot_fault, link_ok, hall_half, press_fault, moist_test, timed_check; uint8_t powered, wifi_on, delay_on, remote_armed, sched_armed;   uint8_t aux_fault, aux_note;   /* aux_fault: 보조 팬이 안 돎 (E27, 멈추지 않음). aux_note: 1 = 더운 방 시작이라 H05 와 번갈아 E27 을 보일 것 (QA 12-27) */ uint8_t shell_wait, shell_c;   // 서비스 12-27: E49 로 시작을 거절한 뒤 3초 동안 1 = 거절음, 온도계 그림과 몸통 온도 (shell_c, °C). 그 뒤 다시 E49
+  uint8_t ntc_mix; float ntc_t[3]; uint8_t ntc_odd;   /* 다른 센서들과 3 K 넘게 달라 기준에서 뺀 센서 비트: 1 응축, 2 실내, 4 화재, 8 토출, 16 몸통 */   /* 서비스 화면: E54 까닭 (NM_*), 드럼 입구·출구·권선이 읽은 온도 */ uint8_t alarm_leak;   /* E31 부저 (서비스·QA·인증 12-27): 0.2초씩 세 번, 1.4초 쉼, 되풀이. 이 칸 그대로 부저에 낼 것. 소리 끄기 설정과 무관. E50 은 hp.alarm_fire 로 계속 울림 */ uint8_t hall_short; /* 1 = 필터나 플로트의 신호선이 접지에 붙음. 서비스 기록용 */ uint8_t tank;   /* 1 = 화면의 물통 (H02): 센서가 가득이거나 물통 멈춤 상태. 물이 안 들어가 멈춘 때는 센서가 가득이 아님 (서비스 12-27) */ uint8_t eco;   /* 화면의 "eco" 칸을 그대로 이 값으로 (인증 12-27): EU·UK 기본 코스를 고른 때부터 운전 끝까지 */ TlOut left; uint8_t flip, flip_beep;   /* 이불 뒤집기 알림: time_left.h */ uint8_t dry_lv, tank_soon; uint8_t hot_block, hot_end;   /* 32판: 섬세를 더운 방이라 안 시작함 / 덜 말리고 끝냄 (1 거의 마름, 2 조금 젖음, 3 젖음). 문구와 표시는 디자인·서비스가 정함, E 표시 금지. hot_end 일 때 끝 소리는 짧게 한 번 */    /* dry_lv: 건조 정도 1 다림질, 2 기본, 3 더 마름 (0 = 정도가 없는 코스). tank_soon 1 = 물통 그림을 깜박임 없이 켬: 더 마름 + 양 "큼" 이면 끝나기 전에 찰 수 있음 (디자인·인증). 소리·번호 없음 */   /* 남은 시간 (time_left.h): show, calc, 분. 화면과 앱에만 */ } AppOut;   /* 설계 12-26: powered 0 = 15분 자동 끔 (부르는 쪽이 대기 0.3 W 로), wifi_on 0 = ESP32 무선 끔 */   // moist_test: 1 = 전극 연결 시험을 한 번 할 것. timed_check: 끊긴 채 시간 건조를 상한까지 돎 -> "다 말랐는지 확인하세요"
+diff -ruN a/test_appnv.c b/test_appnv.c
+--- a/test_appnv.c	2026-12-28 21:32:16.771394249 +0000
++++ b/test_appnv.c	2026-12-28 21:32:16.824969385 +0000
+@@ -105,12 +105,20 @@
+   hsT = 55; fresh(1); FREE(-1); START; go(60000, 1, 1, 0); { const int on = su.pwm; rx_hot = 110; go(1000, 1, 1, 0); const int off = !su.pwm; rx_hot = 50; go(3000, 1, 1, 0); ck("RX26T: RL78 이 정상 온도로 알아도 105 °C 를 넘으면 스스로 압축기를 끊음, 3분 안에 다시 안 켬", 0, on && off && !su.pwm); }
+   // 37판 (인증 67절): E26 동안 예약·원격 막기, E26 인 채 E42 면 새 시작 막기 (전원을 꺼도), 서비스 메뉴에서 팬이 돌면 풀림
+   fresh(1); FREE(-1); START; go(60000, 1, 1, 0); hsT = 65; istuck = 1; go(20000, 1, 1, 0); ck("E26: 건조 중에는 남은 시간과 번갈아 (code_alt), 소리 없음", 0, o.code_alt && !o.hp.buzzer && app_code(&o) == C_IPM_FAN); ck("  멈춘 횟수 1", 0, hp_log.ipm_stop_n == 1 && !hp_log.ipm_ago);
+-  go(3000, 1, 0, 0); remote = 1; go(2000, 1, 1, 0); ck("  예약·원격 허용을 받지 않음", 0, !o.remote_armed && !o.sched_armed && !o.delay_on); remote = 0; go(3000, 1, 1, 1); go(120000, 1, 1, 0); ck("  본체 시작은 됨 (과열 전)", 0, o.hp.fan_pct != 0);
++  go(3000, 1, 0, 0); remote = 1; go(2000, 1, 1, 0); ck("  예약·원격 허용을 받지 않음", 0, !o.remote_armed && !o.sched_armed && !o.delay_on); remote = 0; { int mv = go(3000, 1, 1, 1); mv |= go(60000, 1, 1, 0); ck("  예약이 거절된 뒤의 첫 누름은 버림 (인증 68절)", 0, !mv); } go(3000, 1, 1, 1); go(120000, 1, 1, 0); ck("  다음 누름은 됨 (과열 전)", 0, o.hp.fan_pct != 0);
+   hsT = 107; go(2000, 1, 1, 0); ck("  105 °C 를 넘으면 E42, 잠김", 0, app_code(&o) == C_IPM_HOT && hp_log.ipm_lock && !o.hp.comp); go(3000, 1, 1, 0); hsT = 40; istuck = 0;
+   memset(&hp_log, 0, sizeof hp_log); memset(&a, 0, sizeof a); memset(&nv, 0, sizeof nv); anv_boot(&nv, &IO, 5); app_set_nv(&nv); app_init(&a, PRG_COTTON); go(5000, 1, 0, 0); go(3000, 1, 1, 0); ck("  전원을 꺼도 남음, 화면 E26", 0, hp_log.ipm_lock && app_code(&o) == C_IPM_FAN && !o.code_alt && hp_log.ipm_stop_n == 1);
+   { int mv = go(300, 1, 1, 1); const int e42 = app_code(&o) == C_IPM_HOT; mv |= go(60000, 1, 1, 0); ck("  시작을 눌러도 안 돌고 E42 를 5초 보인 뒤 E26", 0, !mv && e42 && app_code(&o) == C_IPM_FAN); }
+   istuck = 1; lv = 1; go(20000, 1, 0, 0); ck("  서비스 메뉴에서도 팬이 안 돌면 그대로", 0, hp_log.ipm_lock && o.hp.ipm_fan_pct == 100); lv = 0; go(2000, 1, 0, 0); istuck = 0; lv = 1; go(16000, 1, 0, 0); ck("  서비스 메뉴에서 돌면 풀림", 0, !hp_log.ipm_lock && !hp_log.ipm_bad); lv = 0; go(2000, 1, 0, 0); ck("  메뉴를 나가면 팬도 멈춤", 0, !o.hp.ipm_fan_pct);
+   { const HpLog h = hp_log; memset(&hp_log, 0, sizeof hp_log); AppNv x; anv_boot(&x, &IO, 5); ck("  풀린 것도 저장됨", 0, !hp_log.ipm_lock && hp_log.ipm_stop_n == h.ipm_stop_n); hp_log = h; } hsT = 55;
++  // 앞 판 기록 읽기 (인증 68절): 35·36·37판의 실제 길이 (HpLog 212, 216, 220 + SafeLog 52) 와 판 2, 앞으로 HpLog 가 더 길어진 경우
++  { static const uint16_t H1[3] = {212, 216, 220}; for (int k = 0; k < 5; k++) { memset(F, 0xFF, sizeof F); uint8_t b[400] = {0}; HpLog h; SafeLog s; memset(&h, 0, sizeof h); memset(&s, 0, sizeof s); h.comp_lock = 1; h.fire_trips = 3; h.refrig_res = 2; h.leak_n = 9; s.lock = 0; s.fire_why = 5; s.outage_n = 77; s.wind_n = 31; s.fail_n[0] = 1234; s.hist = 0xA5u;
++      uint16_t n0, hl = k < 3 ? H1[k] : k == 3 ? (uint16_t)sizeof h : (uint16_t)(sizeof h + 8); if (k < 3) { memcpy(b, &h, hl); memcpy(b + hl, &s, sizeof s); n0 = (uint16_t)(hl + sizeof s); nv_save(&IO, NV_LOG, 1, b, n0); } else { const uint16_t sl = sizeof s; memcpy(b, &hl, 2); memcpy(b + 2, &sl, 2); memcpy(b + 4, &h, sizeof h); memcpy(b + 4 + hl, &s, sizeof s); n0 = (uint16_t)(4 + hl + sizeof s); nv_save(&IO, NV_LOG, 2, b, n0); }
++      memset(&hp_log, 0xEE, sizeof hp_log); memset(&safe_log, 0xEE, sizeof safe_log); AppNv x; anv_boot(&x, &IO, 5); char q2[120]; sprintf(q2, "기록 옮기기 %s (HpLog %u)", k < 3 ? "판 1" : k == 3 ? "판 2" : "판 2, 더 긴 앞 판", hl);
++      ck(q2, 0, hp_log.comp_lock == 1 && hp_log.fire_trips == 3 && hp_log.refrig_res == 2 && hp_log.leak_n == 9 && !hp_log.ipm_lock && !hp_log.ipm_stop_n && safe_log.fire_why == 5 && safe_log.outage_n == 77 && safe_log.wind_n == 31 && safe_log.fail_n[0] == 1234 && safe_log.hist == 0xA5u && !safe_log.lock); } }
++  // 섬세 화면 시작 값 1:45 (38판): 앱까지 이어서
++  { const float k0 = tamb; for (int h2 = 0; h2 < 2; h2++) { fresh(1); FREE(-1); tamb = uni = h2 ? 33 : 25; app_new_program(&a, PRG_DELICATE); go(3700000, 1, 0, 0); go(3000, 1, 1, 0); go(200, 1, 1, 1); int m = 0; for (int i = 0; i < 100 && !o.left.show; i++) go(50, 1, 1, 0); m = o.left.min; const int w0 = o.room_wait && !o.hot_slow; int bl = 0, ch = 0, lo = 0, pm = m; for (int i = 0; i < 4800; i++) { go(50, 1, 1, 0); bl += o.left_blink; if (o.left.min > pm) ch++; pm = o.left.min; lo |= o.room_wait && o.hot_slow; }
++      ck(h2 ? "섬세 33 °C 방: 1:30 으로 시작, 1:45 로 한 번만 바뀌고 3초 깜박임, 온도계 켬" : "섬세 25 °C 방: 1:30 그대로, 온도계 없음", (float)bl, m == 90 && w0 && !lo && !o.room_wait && o.left.show && (h2 ? ch == 1 && o.left.min == 105 && o.hot_slow && bl >= 55 && bl <= 62 : !ch && !o.hot_slow && !bl)); go(3000, 1, 0, 0); } tamb = k0; uni = NAN; }
+   // 온도 읽기 (생산기술 12-28)
+   fresh(1); go(200, 1, 1, 0); { float A, I2, O2, C, D, FF; const char* r = say("TEMP?"); printf("  %s", r); ck("TEMP?: 허가 없이 읽음, 없는 센서는 --", 0, strlen(r) < 63 && sscanf(r, "T A%f I%f O%f C%f D%f F%f", &A, &I2, &O2, &C, &D, &FF) == 6 && fabsf(A - 23) < .3f && strstr(r, "E--") != NULL); }
+   // 제품 일련번호 (서비스 12-28)
+diff -ruN a/test_fw34.c b/test_fw34.c
+--- a/test_fw34.c	2026-12-28 21:32:16.792391189 +0000
++++ b/test_fw34.c	2026-12-28 21:32:16.825126459 +0000
+@@ -10,7 +10,7 @@
+ static HpCtrl c; static HpIn in; static HpOut o; static uint32_t t = 1000; static int n, bad;
+ static float room = 23, tc = 50, ti = 40;
+ static void go(float sec, int door, int start) {
+-  for (int k = 0; k < (int)(sec * 10); k++) { t += 100; memset(&in, 0, sizeof in); in.t_ms = t; in.t_drum_in = ti; in.t_cond = tc; in.t_dis = 70; in.t_hs = 50; in.v_in = 230; in.t_amb = room; in.t_drum_out = 36; in.fan_rpm = 2800; in.filter_in = 255; in.hp_switch_ok = 1; in.moist_pct = 40;
++  for (int k = 0; k < (int)(sec * 10); k++) { t += 100; memset(&in, 0, sizeof in); in.t_ms = t; in.t_drum_in = ti; in.t_cond = tc; in.t_dis = tc > 45 ? 70 : tc; in.t_hs = 50; in.v_in = 230; in.t_amb = room; in.t_drum_out = 36; in.fan_rpm = 2800; in.filter_in = 255; in.hp_switch_ok = 1; in.moist_pct = 40;
+     in.door_closed = in.door2 = door; in.start_pressed = start && k < 10; hp_step(&c, &in, &o); } }
+ static void run(int prg, float sec) { tc = ti = room; go(7200, 0, 0); hp_init(&c, prg); go(5, 0, 0); go(5, 1, 0); go(1, 1, 1); tc = 50; ti = 40; go(sec, 1, 0); }
+ static void ck(const char* s, int ok) { n++; bad += !ok; printf("%s %s (%.1f Hz, 팬 %d, 상태 %d)\n", ok ? "합격" : "불합격", s, o.comp_hz, o.aux_fan, o.state); }
+@@ -29,7 +29,11 @@
+   { ti = 30; room = 30; run(PRG_DELICATE, 300); ti = 30; go(1500, 1, 0); ck("섬세 30 °C 방: 45 Hz 까지", o.comp_hz > 44); room = 31; run(PRG_DELICATE, 300); ti = 30; float mx = 0; for (int k = 0; k < 40; k++) { if (k == 20) room = 28; go(60, 1, 0); if (o.comp_hz > mx) mx = o.comp_hz; } ck("섬세 31 °C 방: 40 Hz 까지, 도중에 28 °C 로 식어도 그대로", mx > 39 && mx < 41 && o.comp_hz > 39);
+     room = 28; run(PRG_DELICATE, 300); ti = 30; room = 33; go(1500, 1, 0); ck("28 °C 로 시작했으면 도중에 33 °C 가 돼도 상한 없음", o.comp_hz > 44); room = 31; run(PRG_COTTON, 300); ti = 30; go(1500, 1, 0); ck("기본 코스 31 °C 방에는 안 씀", o.comp_hz > 44);
+     room = 31; run(PRG_DELICATE, 60); go(5, 0, 0); room = 25; run(PRG_DELICATE, 300); ti = 30; go(1500, 1, 0); ck("앞 운전의 상한을 이어받지 않음", o.comp_hz > 44); }
+-  // 데우기 잠금
++  // 화면 시작 값 (38판): 바람이 돈 뒤 압축기가 켜질 때 한 번 판단, 표시 전용
++  { room = 30; run(PRG_DELICATE, 2); int k = hp_del_wait(&c) && !hp_del_hot(&c); go(60, 1, 0); k &= !hp_del_wait(&c) && !hp_del_hot(&c); room = 36; go(600, 1, 0); k &= !hp_del_hot(&c); ck("섬세 30 °C 방: 판단을 기다렸다가 그대로 1:30, 도중에 더워져도 그대로", k);
++    room = 31; run(PRG_DELICATE, 2); k = hp_del_wait(&c) && !hp_del_hot(&c) && !o.comp; float w = 0; while (hp_del_wait(&c) && w < 400) { go(1, 1, 0); w++; } printf("  판단까지 %.0f초\n", w + 2); ck("  31 °C 방: 압축기가 켜질 때 1:45", k && o.comp && hp_del_hot(&c) == 105); go(600, 1, 0); room = 28; go(2400, 1, 0); ck("  도중에 식어도 그대로", hp_del_hot(&c) == 105 && o.comp_hz < 41); go(20, 0, 0); k = hp_del_hot(&c) == 105; go(2, 1, 0); go(1, 1, 1); go(200, 1, 0); ck("  문을 여닫아 이어 돌려도 다시 판단하지 않음", k && hp_del_hot(&c) == 105 && !hp_del_wait(&c)); go(5, 0, 0);
++    room = 34; run(PRG_DELICATE, 1); room = 29; go(120, 1, 0); ck("  바람이 돌며 센서가 29 °C 로 내려가면 안 걸림", o.comp && !hp_del_hot(&c)); go(5, 0, 0);
++    room = 31; run(PRG_COTTON, 60); ck("  다른 코스는 해당 없음", !hp_del_wait(&c) && !hp_del_hot(&c)); hp_init(&c, PRG_DELICATE); ck("  코스를 새로 고르면 지워짐", !hp_del_hot(&c)); }
+   room = 23; run(PRG_COTTON, 540); ck("데우기 (45 Hz 를 넘음)", o.comp_hz > 46); tc = 61.7f; go(30, 1, 0); tc = 50; go(200, 1, 0); ck("기동 10분 안의 61.7 °C 30초: 안 잠금", o.comp_hz > 55);
+   tc = 61.7f; go(3, 1, 0); tc = 50; go(200, 1, 0); ck("10분 뒤 61.7 °C 3초: 안 잠금 (한 번 튐)", o.comp_hz > 55);
+   tc = 61.7f; go(5, 1, 0); { const int f = o.aux_fan; tc = 50; go(900, 1, 0); ck("10분 뒤 61.7 °C 5초: 끝까지 45 Hz, 팬은 안 켬", o.comp_hz > 44 && o.comp_hz < 46 && !f && !o.aux_fan); }
+diff -ruN a/test_fw35.c b/test_fw35.c
+--- a/test_fw35.c	2026-12-28 21:32:16.793368481 +0000
++++ b/test_fw35.c	2026-12-28 21:32:16.823547465 +0000
+@@ -15,6 +15,12 @@
+     s_room = s_room0 = NAN; rise = hot = 0; go(7300, 0, 0); begin(p ? PRG_DELICATE : PRG_COTTON); ck("첫 운전 시작", q, c.state == ST_RUN); go(1800, 1, 0); rise = up; go(1800, 1, 0); hot = 25; go(2, 0, 0);
+     const float a = q > 60 ? expf(-q / 40) : 1; rise = up * a; hot = 25 * a; hp_init(&c, PRG_DELICATE); go(q * 60, 0, 0); begin(PRG_DELICATE); ck("이어 돌린 섬세가 시작함", q, c.state == ST_RUN && !hp_hot_block()); cases++;
+     go(600, 1, 0); go(2, 0, 0); hp_init(&c, PRG_DELICATE); go(120, 0, 0); begin(PRG_DELICATE); ck("세 번째도 시작함", q, c.state == ST_RUN && !hp_hot_block()); }
++  // 38판: 40 Hz 상한과 1:45 가 앞 운전의 남은 열로 헛걸리지 않는지. 방 20~30 °C, 센서에 남은 열 3~12 K, 쉰 시간 1~180분, 정전으로 앞 값을 잃은 경우까지
++  { int nn = 0, badc = 0, fan = 0, edge = 0;   /* edge: 30 °C 방은 문턱에서 0.5 K 라 센서 오차 폭 안 */
++    for (int rm = 20; rm <= 30; rm += 2) for (int w = 0; w < 5; w++) for (int k = 0; k < 8; k++) for (int cut = 0; cut < 2; cut++) { const float up = (float[]){3, 6, 8, 10, 12}[w], q = REST[k], a = expf(-q / 40); room = rm; s_room = s_room0 = NAN; s_act = 0; rise = hot = 0; go(7300, 0, 0); begin(PRG_COTTON); go(1800, 1, 0); rise = up; hot = 25; go(2, 0, 0);
++      rise = up * a; hot = 25 * a; hp_init(&c, PRG_DELICATE); go(q * 60, 0, 0); if (cut) { s_room = s_room0 = NAN; s_act = 0; } begin(PRG_DELICATE); if (c.state != ST_RUN) continue; nn++; go(300, 1, 0); if (hp_del_hot(&c) && rm > 28) edge++; else if (hp_del_hot(&c)) { badc++; if (badc < 8) printf("  헛걸림: 방 %d, 남은 열 %.0f K, %.0f분 뒤, 정전 %d, 센서 %.1f\n", rm, up, q, cut, in.t_amb); } go(120, 1, 0); fan += o.aux_fan == 2; go(2, 0, 0); }
++    printf("  이어 돌린 섬세 %d가지: 상한 헛걸림 28 °C 까지 %d, 30 °C 방 %d, (옛 규칙의) 보조 팬 헛켜짐 %d\n", nn, badc, edge, fan); ck("앞 운전의 열로 상한이 헛걸리지 않음", 0, !badc && edge <= 6); room = 25; }
++  { room = 33; rise = hot = 0; s_room = s_room0 = NAN; s_act = 0; go(7300, 0, 0); begin(PRG_DELICATE); go(1800, 1, 0); int k = hp_del_hot(&c) == 105; rise = 4; hot = 8; go(2, 0, 0); hp_init(&c, PRG_DELICATE); go(600, 0, 0); begin(PRG_DELICATE); go(600, 1, 0); k += hp_del_hot(&c) == 105; room = 28; rise = 0; go(20, 0, 0); go(3, 1, 0); go(3, 1, 1); go(300, 1, 0); ck("정말 33 °C 면 첫 운전과 이어 돌린 운전 모두 걸리고, 문을 여닫아 이어 돌려도 다시 판단하지 않음", (float)k, k == 2 && hp_del_hot(&c) == 105 && c.state == ST_RUN); room = 25; rise = 0; }
+   // 정전으로 앞 값을 잃음: 기계가 따뜻하면 막지 않음
+   s_room = s_room0 = NAN; rise = hot = 0; go(7300, 0, 0); begin(PRG_COTTON); go(1800, 1, 0); go(2, 0, 0); s_room = s_room0 = NAN; s_act = 0; rise = 15; hot = 20; begin(PRG_DELICATE); ck("정전 뒤 센서 40 °C, 응축기 45 °C: 시작함", 0, c.state == ST_RUN);
+   // 정말 더운 방은 그대로 막음
+diff -ruN a/time_left.c b/time_left.c
+--- a/time_left.c	2026-12-28 21:32:16.789042727 +0000
++++ b/time_left.c	2026-12-28 21:32:16.821827386 +0000
+@@ -50,6 +50,7 @@
+   if (in->state == ST_IDLE || in->state == ST_FAULT) { x->on = 0; return o; }
+   if (in->state == ST_DONE || in->state == ST_CREASE) { o.show = x->on || x->was; x->was = o.show; x->on = 0; return o; }   // 0:00 은 여기서만
+   if (!x->on) { if (!dry && !pause) return o; tl_init(x); x->t_prev = in->t_ms; x->on = 1; x->full = in->full_min; x->left = in->full_min; x->m = NAN; dt = 0; }
++  if (in->hot_min > x->full && !x->hot) { x->hot = 1; x->hot_t = in->t_ms; x->left += (float)(in->hot_min - x->full); x->full = in->hot_min; }   // 고정 값 둘 가운데 하나로 한 번에 (법률·디자인 12-28)
+   o.show = 1;
+   if (dry) {
+     const uint32_t m0 = x->ms / 60000u; x->ms += dt; x->cool_ms = 0;
+diff -ruN a/time_left.h b/time_left.h
+--- a/time_left.h	2026-12-28 21:32:16.788616355 +0000
++++ b/time_left.h	2026-12-28 21:32:16.821503532 +0000
+@@ -14,8 +14,9 @@
+ typedef struct {
+   uint32_t t_prev, ms, cool_ms;   // ms: 말리는 시간만 (멈춤은 안 셈)
+   float left, m, h[TL_WIN + 1u], tq_sum; uint16_t full, tq_n; uint8_t n, on, fixed, cls, was, slo; float dry_at;
+-} TimeLeft;
+-typedef struct { uint32_t t_ms; uint8_t state; float moist, target; uint16_t full_min, timed_min; float torque; uint16_t min_min, cls1, cls2; float more_k, more_add; } TlIn;   // min_min: 코스 표. more_k, more_add: 마른 뒤 더 말리는 시간 = more_add 분 + more_k x 마르기까지 걸린 시간. cls1, cls2: 양이 3 kg, 7 kg 까지일 때의 전체 시간. 0 이면 양 어림을 안 쓰고 "계산 중" 도 없음
++ uint8_t hot; uint32_t hot_t; } TimeLeft;
++typedef struct { uint32_t t_ms; uint8_t state; float moist, target; uint16_t full_min, timed_min; float torque; uint16_t min_min, cls1, cls2; float more_k, more_add; uint16_t hot_min; } TlIn;   // hot_min: 섬세가 더운 방으로 판단되면 새 시작 값 (고정), 아니면 0. 한 운전에 한 번만 씀
++     // min_min: 코스 표. more_k, more_add: 마른 뒤 더 말리는 시간 = more_add 분 + more_k x 마르기까지 걸린 시간. cls1, cls2: 양이 3 kg, 7 kg 까지일 때의 전체 시간. 0 이면 양 어림을 안 쓰고 "계산 중" 도 없음
+ 
+ // state: hp_ctrl 의 ST_*. full_min: 그 코스 최대 양의 시간 (라벨 전부하 시간보다 짧지 않게, 인증). timed_min: 시간 건조면 고른 분, 아니면 0. torque: 드럼 토크 - 빈 드럼 토크 (N·m), 모르면 NAN
+ typedef struct { uint16_t min; uint8_t show, calc; } TlOut;   // show 0 = 안 보임. calc 1 = "계산 중" (코스 그림 깜박임). min 0 은 운전이 끝난 상태에서만

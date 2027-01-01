@@ -7,7 +7,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-enum { RG_KR = 0, RG_EU = 1, RG_UK = 2, RG_NA = 3, RG_N };
+enum { RG_KR = 0, RG_EU = 1, RG_UK = 2, RG_NA = 3, RG_AU = 4, RG_N };
 typedef struct {
   const char* name[7];        // PRG_* 순서. 앱·설명서 이름 (화면은 그림)
   uint8_t default_program;    // 출고 기본 코스 (효율 시험 코스, 에코 제어)
@@ -17,6 +17,7 @@ typedef struct {
   const char* timed;          // 설계 12-26: 시간 건조 코스 이름 (전장 PC_TIMED 로 분을 고름). 캐나다 프랑스어는 REGION_TIMED_FR_CA
 } RegionSpec;
 extern const RegionSpec region_spec[RG_N];
+uint8_t hp_charge_g(uint8_t region);   // 냉매량 g. 0 = 모름
 #define REGION_TIMED_FR_CA "Séchage minuté"   /* 캐나다 (퀘벡 프랑스어 표시). 문구는 서비스·인증 확인 */
 uint8_t hp_region_eco(uint8_t region, uint8_t program, uint8_t timed);   // 1 = 화면과 앱에 "eco" 를 켬 (인증 12-27). EU·UK 의 기본 코스만
 int hp_region_name_ok(uint8_t region, const char* name, uint8_t is_eco);   // EU·UK: 금지 단어 없음, "eco" 는 에코 코스에만 (덧붙임은 cotton 만)

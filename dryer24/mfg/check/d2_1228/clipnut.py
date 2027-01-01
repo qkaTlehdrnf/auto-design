@@ -1,0 +1,6 @@
+exec(open('/root/mfg/check/d2_1228/lock.py').read().split("print('물통")[0])
+B2=lambda x0,x1,y0,y1,z0,z1:cq.Solid.makeBox(x1-x0,y1-y0,z1-z0,V(x0,y0,z0))
+o=('top_lock_bracket','top_panel','top_clip_R')
+NU_=B2(4.8,17.6,20.4,22.8,822,834).fuse(cq.Solid.makeCylinder(3.2,4.5,V(10.8,22.8,828),V(0,1,0)),cq.Solid.makeCylinder(2,17.5,V(10.8,14.1,828),V(0,1,0)),cq.Solid.makeCylinder(4.5,3.4,V(10.8,14.1,828),V(0,1,0)))
+print('제자리 (물통 포함)',hit(NU_,o))
+for d in(3,6,9,12,16,22): print('오른쪽으로 빼기',d,hit(NU_.translate(V(d,0,0)),o+sk),'위로 40',hit(NU_.translate(V(d,0,40)),o+sk) if d>11 else '')

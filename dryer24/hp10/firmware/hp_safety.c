@@ -65,6 +65,7 @@ static void wind_fault(HpCtrl* c, const SafeIn* s) {   // E25. 고객 화면은 
   if (c->state == ST_FAULT && c->error == ERR_SENSOR) return;
   safe_log.wind_why = !isnan(s->t_wind) ? WW_HOT : s->wind_open ? WW_OPEN : WW_SHORT; if (safe_log.wind_n < 65535u) safe_log.wind_n++;
   s_st = S_WAIT; s_open_ok = 0; hp_fault_ext(c, ERRD_BLOWER); }
+void safe_cancel(void) { if (s_st != S_WAIT) { s_st = S_WAIT; s_open_ok = 0; s_bad = 0; s_clr = 0; s_noise = 1; } }   // s_noise 1: 다음 주기에 지우는 래치를 잡음으로 세지 않음
 static uint8_t held(uint8_t cond, uint32_t* t0, uint32_t t, uint32_t ms) {   // cond 가 ms 동안 이어졌나
   if (!cond) { *t0 = 0; return 0; }
   if (*t0 == 0) *t0 = t ? t : 1;

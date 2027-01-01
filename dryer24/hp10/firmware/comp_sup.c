@@ -5,6 +5,7 @@ uint8_t comp_sup_1ms(CompSup* s, const AxisCfg* ax, const CompIn* in) {
   uint8_t b = sd_sense_1ms(&s->sd, in->sd_pin, on);
   const uint8_t p = comp_prot_1ms(&s->prot, in->rms, in->inst_sum, on, in->dc);
   if (p || !(in->v15_comp >= CSUP_V15_MIN) || !(in->v_bus >= CSUP_BUS_MIN)) b |= CG_F_FAULT;   // NaN 도 고장
+  if (ipm_hot_1ms(&s->hot, in->t_hs)) b |= CG_F_FAULT;
   if (in->oc) b |= CG_F_OC;
   if (!(in->v_in >= CG_IN_LOW_V)) b |= CG_F_IN_LOW;
   s->pwm = comp_guard_1ms(&s->g, in->cmd_hz, s->mon.turning, b);

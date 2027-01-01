@@ -17,9 +17,9 @@ uint8_t stg_code(const StGate* g, uint8_t code) { return code == 31u && g->level
 void stg_module_replaced(StGate* g) { if (g->level == STL_REFRIG) g->need_refrig = 1; }
 void stg_refrig_passed(StGate* g) { if (g->level == STL_REFRIG) g->need_refrig = 0; }
 uint8_t stg_start_ok(const StGate* g) { return !g->need_refrig; }
-static const uint8_t ORDER[7] = { SI_TEST_FAN, SI_TEST_PUMP, SI_TEST_DRUM, SI_TEST_HEATER, SI_TEST_COMP, SI_REF_MEASURE, SI_REFRIG_TEST };
-static uint8_t count(const StGate* g) { return g->level == STL_REFRIG ? 7u : g->level == STL_GENERAL ? 5u : 0u; }
-uint8_t stg_moves(uint8_t i) { for (int k = 0; k < 7; k++) if (ORDER[k] == i) return 1; return 0; }
+static const uint8_t ORDER[8] = { SI_TEST_FAN, SI_AUX_FAN, SI_TEST_PUMP, SI_TEST_DRUM, SI_TEST_HEATER, SI_TEST_COMP, SI_REF_MEASURE, SI_REFRIG_TEST };
+static uint8_t count(const StGate* g) { return g->level == STL_REFRIG ? 8u : g->level == STL_GENERAL ? 6u : 0u; }
+uint8_t stg_moves(uint8_t i) { for (int k = 0; k < 8; k++) if (ORDER[k] == i) return 1; return 0; }
 static uint8_t banned(const StGate* g, uint8_t i) { return (g->comp_ban && (i == SI_TEST_COMP || i == SI_REFRIG_TEST)) || (!g->heater_fit && i == SI_TEST_HEATER); }
 static uint8_t skip(const StGate* g, uint8_t c, uint8_t n) { if (c >= n) c = 0; while (banned(g, ORDER[c])) c = (uint8_t)((c + 1u) % n); return c; }   // 팬은 늘 되므로 끝남
 uint8_t stg_motion_next(const StGate* g) { const uint8_t n = count(g); return n ? ORDER[skip(g, g->cur, n)] : 0; }

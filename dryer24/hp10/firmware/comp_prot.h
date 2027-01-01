@@ -23,4 +23,11 @@ typedef struct { uint8_t seq, imb[3], heat; float a[3]; } CurStat;
 void cur_pack(uint8_t f[CUR_LEN], const CurStat* s);
 int  cur_unpack(const uint8_t f[CUR_LEN], CurStat* s);   // 1 = 합격
 uint8_t cp_imbalance(const float rms[3]);                // (가장 큰 상 - 가장 작은 상) / 가장 큰 상, %
+// 과열 정지 (36판, 인증 65절): 팬, RL78, 통신과 상관없이 이 칩이 스스로 끊음. 105 °C 가 0.5 초 이어지면 끊고 85 °C 아래에서 풂. 송풍기·드럼도 같은 방열판이라 부르는 쪽이 hot 이면 세 모터 PWM 을 모두 끌 것
+// 온도를 모르면 (NTC 끊김) 여기서는 안 끊음: RL78 이 E18 로 새 시작을 막고 팬을 전속으로 돌림
+#define IPM_HOT_C   105.0f
+#define IPM_COOL_C   85.0f
+#define IPM_HOT_MS  500u
+typedef struct { uint16_t n; uint8_t hot; } IpmHot;
+uint8_t ipm_hot_1ms(IpmHot* h, float t_hs);
 #endif

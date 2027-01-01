@@ -1,4 +1,2991 @@
 {
+ "hp_module_lower": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.8,
+  "volume_cm3": 1739.0,
+  "t_nom": 2.6,
+  "t_p50": 2.4,
+  "t_p95": 5.6,
+  "t_max": 7.36,
+  "thick_spots": [
+   {
+    "at": [
+     429.6,
+     399.4,
+     36.8
+    ],
+    "t_max": 7.36,
+    "ratio": 2.83,
+    "n": 131915,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     73.6,
+     307.4,
+     25.6
+    ],
+    "t_max": 7.2,
+    "ratio": 2.77,
+    "n": 5742,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     103.2,
+     381.0,
+     25.6
+    ],
+    "t_max": 7.2,
+    "ratio": 2.77,
+    "n": 20187,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     168.8,
+     127.4,
+     36.0
+    ],
+    "t_max": 5.6,
+    "ratio": 2.15,
+    "n": 1324,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     220.0,
+     539.4,
+     202.4
+    ],
+    "t_max": 4.97,
+    "ratio": 1.91,
+    "n": 41,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     320.0,
+     539.4,
+     202.4
+    ],
+    "t_max": 4.97,
+    "ratio": 1.91,
+    "n": 41,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     420.0,
+     539.4,
+     202.4
+    ],
+    "t_max": 4.97,
+    "ratio": 1.91,
+    "n": 41,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     152.8,
+     33.0,
+     35.2
+    ],
+    "t_max": 4.26,
+    "ratio": 1.64,
+    "n": 2042,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     152.0,
+     20.2,
+     229.6
+    ],
+    "t_max": 4.0,
+    "ratio": 1.54,
+    "n": 12,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     156.0,
+     119.4,
+     201.6
+    ],
+    "t_max": 4.0,
+    "ratio": 1.54,
+    "n": 237,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     156.0,
+     329.0,
+     201.6
+    ],
+    "t_max": 4.0,
+    "ratio": 1.54,
+    "n": 237,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     156.0,
+     429.0,
+     201.6
+    ],
+    "t_max": 4.0,
+    "ratio": 1.54,
+    "n": 293,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 30,
+  "n_void": 4,
+  "zero_draft_pct": 67.8,
+  "undercut_cm2": 112.5,
+  "depth_mm": 225.3,
+  "draft_1deg_change_mm": 3.93,
+  "holes_genus": 32,
+  "cooling_nom_s": 6.5,
+  "cooling_thick_s": 51.7,
+  "t_fill_s": 4.0,
+  "fill": {
+   "gates": [
+    [
+     150.0,
+     278.0,
+     24.2
+    ],
+    [
+     430.3,
+     149.5,
+     245.0
+    ],
+    [
+     400.9,
+     399.1,
+     33.0
+    ],
+    [
+     208.6,
+     152.4,
+     59.5
+    ],
+    [
+     174.5,
+     149.5,
+     245.0
+    ],
+    [
+     430.5,
+     294.8,
+     70.0
+    ],
+    [
+     445.0,
+     27.5,
+     234.0
+    ]
+   ],
+   "n_gates": 7,
+   "p_fill_MPa": 67.5,
+   "v_front_m_s": 0.178,
+   "unreached_pct": 0.0,
+   "inner_shells": 2
+  },
+  "welds": 38,
+  "diff_shrink_pct": 0.48,
+  "sec": 29.0
+ },
+ "hp_module_upper": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 554.3,
+  "t_nom": 2.8,
+  "t_p50": 2.8,
+  "t_p95": 2.8,
+  "t_max": 3.91,
+  "thick_spots": [
+   {
+    "at": [
+     165.8,
+     127.0,
+     247.3
+    ],
+    "t_max": 3.91,
+    "ratio": 1.4,
+    "n": 6,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     434.2,
+     127.0,
+     247.3
+    ],
+    "t_max": 3.91,
+    "ratio": 1.4,
+    "n": 6,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 2,
+  "n_void": 0,
+  "zero_draft_pct": 23.1,
+  "undercut_cm2": 4.2,
+  "depth_mm": 36.5,
+  "draft_1deg_change_mm": 0.64,
+  "holes_genus": 16,
+  "cooling_nom_s": 7.5,
+  "cooling_thick_s": 14.6,
+  "t_fill_s": 3.7,
+  "fill": {
+   "gates": [
+    [
+     199.1,
+     309.1,
+     256.0
+    ],
+    [
+     330.9,
+     169.1,
+     249.5
+    ],
+    [
+     394.1,
+     450.9,
+     249.5
+    ]
+   ],
+   "n_gates": 3,
+   "p_fill_MPa": 56.3,
+   "v_front_m_s": 0.176,
+   "unreached_pct": 0.0,
+   "inner_shells": 1
+  },
+  "welds": 18,
+  "diff_shrink_pct": 0.11,
+  "sec": 28.9
+ },
+ "rear_duct": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.8,
+  "volume_cm3": 967.0,
+  "t_nom": 2.6,
+  "t_p50": 2.4,
+  "t_p95": 2.4,
+  "t_max": 4.26,
+  "thick_spots": [
+   {
+    "at": [
+     395.6,
+     588.8,
+     277.4
+    ],
+    "t_max": 4.26,
+    "ratio": 1.64,
+    "n": 4004,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     46.8,
+     637.6,
+     483.0
+    ],
+    "t_max": 3.73,
+    "ratio": 1.43,
+    "n": 5,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     97.2,
+     636.8,
+     376.6
+    ],
+    "t_max": 3.73,
+    "ratio": 1.43,
+    "n": 6,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     302.0,
+     589.6,
+     255.0
+    ],
+    "t_max": 3.73,
+    "ratio": 1.43,
+    "n": 3,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     301.2,
+     590.4,
+     278.2
+    ],
+    "t_max": 3.73,
+    "ratio": 1.43,
+    "n": 94,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     553.2,
+     634.4,
+     593.4
+    ],
+    "t_max": 3.73,
+    "ratio": 1.43,
+    "n": 9,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     552.4,
+     637.6,
+     479.0
+    ],
+    "t_max": 3.73,
+    "ratio": 1.43,
+    "n": 5,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     558.8,
+     620.0,
+     554.2
+    ],
+    "t_max": 3.73,
+    "ratio": 1.43,
+    "n": 47,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 8,
+  "n_void": 0,
+  "zero_draft_pct": 24.5,
+  "undercut_cm2": 388.8,
+  "depth_mm": 57.0,
+  "draft_1deg_change_mm": 0.99,
+  "holes_genus": 11,
+  "cooling_nom_s": 6.5,
+  "cooling_thick_s": 17.3,
+  "t_fill_s": 4.0,
+  "fill": {
+   "gates": [
+    [
+     242.4,
+     643.0,
+     533.7
+    ],
+    [
+     556.1,
+     588.0,
+     651.3
+    ],
+    [
+     341.7,
+     586.0,
+     814.9
+    ]
+   ],
+   "n_gates": 3,
+   "p_fill_MPa": 68.4,
+   "v_front_m_s": 0.199,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 13,
+  "diff_shrink_pct": 0.17,
+  "sec": 10.2
+ },
+ "water_tank": {
+  "material": "PP",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 729.8,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.8,
+  "t_max": 14.0,
+  "thick_spots": [
+   {
+    "at": [
+     31.0,
+     547.8,
+     704.6
+    ],
+    "t_max": 14.0,
+    "ratio": 6.67,
+    "n": 6342,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     46.6,
+     302.6,
+     813.4
+    ],
+    "t_max": 12.62,
+    "ratio": 6.01,
+    "n": 22,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     47.0,
+     313.4,
+     813.4
+    ],
+    "t_max": 12.62,
+    "ratio": 6.01,
+    "n": 242,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     35.0,
+     307.4,
+     829.4
+    ],
+    "t_max": 10.8,
+    "ratio": 5.14,
+    "n": 52,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     135.8,
+     17.0,
+     837.4
+    ],
+    "t_max": 9.2,
+    "ratio": 4.38,
+    "n": 665,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     41.0,
+     317.4,
+     811.0
+    ],
+    "t_max": 8.4,
+    "ratio": 4.0,
+    "n": 98,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     134.2,
+     4.2,
+     823.8
+    ],
+    "t_max": 7.95,
+    "ratio": 3.79,
+    "n": 9454,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     38.2,
+     299.0,
+     810.6
+    ],
+    "t_max": 7.6,
+    "ratio": 3.62,
+    "n": 7,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     38.2,
+     317.0,
+     810.6
+    ],
+    "t_max": 7.6,
+    "ratio": 3.62,
+    "n": 5,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     29.4,
+     19.4,
+     838.2
+    ],
+    "t_max": 7.52,
+    "ratio": 3.58,
+    "n": 2163,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     38.2,
+     298.6,
+     813.8
+    ],
+    "t_max": 6.8,
+    "ratio": 3.24,
+    "n": 36,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     40.6,
+     315.4,
+     810.2
+    ],
+    "t_max": 6.8,
+    "ratio": 3.24,
+    "n": 3,
+    "risk": "기공"
+   }
+  ],
+  "n_spots": 83,
+  "n_void": 28,
+  "zero_draft_pct": 49.1,
+  "undercut_cm2": 1899.0,
+  "depth_mm": 150.6,
+  "draft_1deg_change_mm": 2.63,
+  "holes_genus": 9,
+  "cooling_nom_s": 5.4,
+  "cooling_thick_s": 240.6,
+  "t_fill_s": 4.0,
+  "fill": {
+   "gates": [
+    [
+     65.7,
+     303.6,
+     840.2
+    ],
+    [
+     76.5,
+     484.5,
+     730.2
+    ],
+    [
+     100.2,
+     184.1,
+     759.6
+    ],
+    [
+     98.7,
+     384.5,
+     759.6
+    ],
+    [
+     100.9,
+     304.5,
+     759.7
+    ],
+    [
+     100.2,
+     104.0,
+     759.6
+    ],
+    [
+     100.4,
+     244.5,
+     759.4
+    ],
+    [
+     98.7,
+     443.5,
+     759.6
+    ]
+   ],
+   "n_gates": 8,
+   "p_fill_MPa": 75.7,
+   "v_front_m_s": 0.149,
+   "unreached_pct": 0.0,
+   "inner_shells": 7
+  },
+  "welds": 16,
+  "diff_shrink_pct": 1.19,
+  "sec": 58.3
+ },
+ "tank_housing": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 565.7,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.0,
+  "t_max": 4.4,
+  "thick_spots": [
+   {
+    "at": [
+     52.2,
+     64.0,
+     845.4
+    ],
+    "t_max": 4.4,
+    "ratio": 2.1,
+    "n": 100,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     95.8,
+     563.6,
+     840.2
+    ],
+    "t_max": 4.4,
+    "ratio": 2.1,
+    "n": 225,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     31.8,
+     538.0,
+     693.0
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 44,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     84.6,
+     563.2,
+     839.8
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 52,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 4,
+  "n_void": 2,
+  "zero_draft_pct": 91.6,
+  "undercut_cm2": 72.9,
+  "depth_mm": 511.4,
+  "draft_1deg_change_mm": 8.93,
+  "holes_genus": 8,
+  "cooling_nom_s": 4.2,
+  "cooling_thick_s": 18.5,
+  "t_fill_s": 3.77,
+  "fill": {
+   "gates": [
+    [
+     83.0,
+     563.5,
+     847.8
+    ],
+    [
+     11.1,
+     67.8,
+     701.8
+    ],
+    [
+     78.5,
+     300.7,
+     846.3
+    ]
+   ],
+   "n_gates": 3,
+   "p_fill_MPa": 68.0,
+   "v_front_m_s": 0.15,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 10,
+  "diff_shrink_pct": 0.23,
+  "sec": 71.1
+ },
+ "door_bowl": {
+  "material": "PC",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 451.0,
+  "t_nom": 2.8,
+  "t_p50": 2.8,
+  "t_p95": 2.8,
+  "t_max": 2.8,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 25.8,
+  "undercut_cm2": 0.0,
+  "depth_mm": 44.0,
+  "draft_1deg_change_mm": 0.77,
+  "holes_genus": 7,
+  "cooling_nom_s": 9.0,
+  "cooling_thick_s": 9.0,
+  "t_fill_s": 3.01,
+  "fill": {
+   "gates": [
+    [
+     297.3,
+     -8.0,
+     347.2
+    ],
+    [
+     300.0,
+     33.0,
+     703.0
+    ],
+    [
+     470.6,
+     36.0,
+     568.9
+    ],
+    [
+     129.4,
+     36.0,
+     568.9
+    ]
+   ],
+   "n_gates": 4,
+   "p_fill_MPa": 55.3,
+   "v_front_m_s": 0.188,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 10,
+  "diff_shrink_pct": 0.0,
+  "sec": 32.8
+ },
+ "fan_housing_rear": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 366.3,
+  "t_nom": 2.8,
+  "t_p50": 2.8,
+  "t_p95": 2.9,
+  "t_max": 5.2,
+  "thick_spots": [
+   {
+    "at": [
+     315.5,
+     558.6,
+     185.4
+    ],
+    "t_max": 5.2,
+    "ratio": 1.86,
+    "n": 410,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     315.9,
+     640.2,
+     182.6
+    ],
+    "t_max": 4.47,
+    "ratio": 1.6,
+    "n": 615,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     316.3,
+     640.6,
+     179.4
+    ],
+    "t_max": 3.91,
+    "ratio": 1.4,
+    "n": 4,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     441.5,
+     558.2,
+     250.6
+    ],
+    "t_max": 3.91,
+    "ratio": 1.4,
+    "n": 79,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 4,
+  "n_void": 0,
+  "zero_draft_pct": 65.3,
+  "undercut_cm2": 11.0,
+  "depth_mm": 87.0,
+  "draft_1deg_change_mm": 1.52,
+  "holes_genus": 9,
+  "cooling_nom_s": 7.5,
+  "cooling_thick_s": 25.8,
+  "t_fill_s": 2.44,
+  "fill": {
+   "gates": [
+    [
+     270.0,
+     643.0,
+     122.0
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 35.7,
+   "v_front_m_s": 0.174,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 9,
+  "diff_shrink_pct": 0.24,
+  "sec": 40.8
+ },
+ "fan_housing_front": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 121.7,
+  "t_nom": 2.8,
+  "t_p50": 2.8,
+  "t_p95": 4.4,
+  "t_max": 4.4,
+  "thick_spots": [
+   {
+    "at": [
+     178.3,
+     555.2,
+     103.3
+    ],
+    "t_max": 4.4,
+    "ratio": 1.57,
+    "n": 17602,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 1,
+  "n_void": 0,
+  "zero_draft_pct": 6.9,
+  "undercut_cm2": 0.0,
+  "depth_mm": 5.0,
+  "draft_1deg_change_mm": 0.09,
+  "holes_genus": 4,
+  "cooling_nom_s": 7.5,
+  "cooling_thick_s": 18.5,
+  "t_fill_s": 0.81,
+  "fill": {
+   "gates": [
+    [
+     312.3,
+     553.0,
+     194.2
+    ],
+    [
+     446.2,
+     556.0,
+     253.0
+    ]
+   ],
+   "n_gates": 2,
+   "p_fill_MPa": 28.9,
+   "v_front_m_s": 0.512,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 5,
+  "diff_shrink_pct": 0.16,
+  "sec": 2.7
+ },
+ "fan_impeller_FC170x80": {
+  "material": "PP-G20",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 163.1,
+  "t_nom": 1.3,
+  "t_p50": 1.2,
+  "t_p95": 2.8,
+  "t_max": 6.0,
+  "thick_spots": [
+   {
+    "at": [
+     218.0,
+     594.1,
+     147.2
+    ],
+    "t_max": 6.0,
+    "ratio": 4.62,
+    "n": 114984,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     141.2,
+     560.5,
+     141.2
+    ],
+    "t_max": 2.0,
+    "ratio": 1.54,
+    "n": 62726,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     142.8,
+     634.1,
+     144.0
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 7,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     143.6,
+     634.1,
+     158.4
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 14,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     146.4,
+     634.1,
+     172.4
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 21,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     149.6,
+     634.1,
+     116.8
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 6,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     150.8,
+     634.1,
+     185.6
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 34,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     152.4,
+     634.1,
+     150.8
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 3,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     155.6,
+     634.1,
+     103.2
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 5,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     155.2,
+     634.1,
+     124.8
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 3,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     158.4,
+     634.1,
+     109.2
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 5,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     158.4,
+     634.1,
+     198.0
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 33,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 47,
+  "n_void": 1,
+  "zero_draft_pct": 65.3,
+  "undercut_cm2": 212.2,
+  "depth_mm": 75.5,
+  "draft_1deg_change_mm": 1.32,
+  "holes_genus": 37,
+  "cooling_nom_s": 1.8,
+  "cooling_thick_s": 37.6,
+  "t_fill_s": 1.09,
+  "fill": {
+   "gates": [
+    [
+     221.0,
+     591.0,
+     147.7
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 58.5,
+   "v_front_m_s": 0.231,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 37,
+  "diff_shrink_pct": 0.47,
+  "sec": 10.7
+ },
+ "drum_lifters_x3": {
+  "material": "PP",
+  "pull": [
+   -0.866,
+   0.0,
+   -0.5
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 109.2,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.48,
+  "t_max": 3.35,
+  "thick_spots": [
+   {
+    "at": [
+     77.5,
+     230.0,
+     394.3
+    ],
+    "t_max": 3.35,
+    "ratio": 1.6,
+    "n": 93,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     77.5,
+     430.0,
+     394.3
+    ],
+    "t_max": 3.35,
+    "ratio": 1.6,
+    "n": 93,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     63.9,
+     230.0,
+     417.1
+    ],
+    "t_max": 3.09,
+    "ratio": 1.47,
+    "n": 54,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     63.9,
+     430.0,
+     417.1
+    ],
+    "t_max": 3.09,
+    "ratio": 1.47,
+    "n": 54,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 4,
+  "n_void": 0,
+  "zero_draft_pct": 8.7,
+  "undercut_cm2": 0.4,
+  "depth_mm": 45.0,
+  "draft_1deg_change_mm": 0.79,
+  "holes_genus": 2,
+  "cooling_nom_s": 5.4,
+  "cooling_thick_s": 13.8,
+  "t_fill_s": 0.73,
+  "fill": {
+   "gates": [
+    [
+     51.3,
+     115.0,
+     415.0
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 62.8,
+   "v_front_m_s": 0.599,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 2,
+  "diff_shrink_pct": 0.12,
+  "sec": 4.9
+ },
+ "plinth_filter_cassette": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 341.0,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.0,
+  "t_max": 4.4,
+  "thick_spots": [
+   {
+    "at": [
+     198.4,
+     18.7,
+     46.6
+    ],
+    "t_max": 4.4,
+    "ratio": 2.1,
+    "n": 192,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     436.8,
+     20.3,
+     108.2
+    ],
+    "t_max": 4.4,
+    "ratio": 2.1,
+    "n": 32,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     436.8,
+     20.3,
+     174.2
+    ],
+    "t_max": 4.4,
+    "ratio": 2.1,
+    "n": 32,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     194.4,
+     2.7,
+     225.8
+    ],
+    "t_max": 3.68,
+    "ratio": 1.75,
+    "n": 5488,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     394.4,
+     2.7,
+     225.8
+    ],
+    "t_max": 3.68,
+    "ratio": 1.75,
+    "n": 5496,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     162.8,
+     19.9,
+     107.8
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 108,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     162.8,
+     19.9,
+     173.8
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 108,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     294.8,
+     21.5,
+     135.8
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 94,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     281.6,
+     23.5,
+     96.6
+    ],
+    "t_max": 3.09,
+    "ratio": 1.47,
+    "n": 51,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     398.0,
+     24.3,
+     45.8
+    ],
+    "t_max": 2.99,
+    "ratio": 1.43,
+    "n": 11,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     281.2,
+     23.5,
+     193.0
+    ],
+    "t_max": 2.9,
+    "ratio": 1.38,
+    "n": 3,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     318.0,
+     23.5,
+     96.2
+    ],
+    "t_max": 2.9,
+    "ratio": 1.38,
+    "n": 3,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 12,
+  "n_void": 3,
+  "zero_draft_pct": 59.7,
+  "undercut_cm2": 215.4,
+  "depth_mm": 138.2,
+  "draft_1deg_change_mm": 2.41,
+  "holes_genus": 108,
+  "cooling_nom_s": 4.2,
+  "cooling_thick_s": 18.5,
+  "t_fill_s": 2.27,
+  "fill": {
+   "gates": [
+    [
+     167.0,
+     122.0,
+     49.8
+    ],
+    [
+     438.5,
+     18.3,
+     83.0
+    ],
+    [
+     367.0,
+     136.8,
+     241.2
+    ]
+   ],
+   "n_gates": 3,
+   "p_fill_MPa": 60.3,
+   "v_front_m_s": 0.162,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 110,
+  "diff_shrink_pct": 0.23,
+  "sec": 51.2
+ },
+ "kick_flap": {
+  "material": "ABS",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 318.4,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.8,
+  "t_max": 2.8,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 1.8,
+  "undercut_cm2": 0.0,
+  "depth_mm": 6.0,
+  "draft_1deg_change_mm": 0.1,
+  "holes_genus": 6,
+  "cooling_nom_s": 5.5,
+  "cooling_thick_s": 9.7,
+  "t_fill_s": 2.12,
+  "fill": {
+   "gates": [
+    [
+     192.0,
+     0.0,
+     220.0
+    ],
+    [
+     599.7,
+     3.0,
+     252.0
+    ],
+    [
+     511.3,
+     -3.0,
+     67.7
+    ],
+    [
+     0.3,
+     3.0,
+     34.0
+    ],
+    [
+     0.3,
+     3.0,
+     252.0
+    ]
+   ],
+   "n_gates": 5,
+   "p_fill_MPa": 63.0,
+   "v_front_m_s": 0.301,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 10,
+  "diff_shrink_pct": 0.07,
+  "sec": 4.2
+ },
+ "door_ring": {
+  "material": "PC",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 201.0,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.9,
+  "t_max": 7.19,
+  "thick_spots": [
+   {
+    "at": [
+     77.9,
+     -23.9,
+     520.3
+    ],
+    "t_max": 7.19,
+    "ratio": 3.42,
+    "n": 3,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     77.9,
+     -23.9,
+     538.7
+    ],
+    "t_max": 7.19,
+    "ratio": 3.42,
+    "n": 3,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     101.1,
+     -11.5,
+     520.3
+    ],
+    "t_max": 6.05,
+    "ratio": 2.88,
+    "n": 229,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     101.1,
+     -11.5,
+     537.9
+    ],
+    "t_max": 6.05,
+    "ratio": 2.88,
+    "n": 229,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     84.3,
+     -23.5,
+     589.1
+    ],
+    "t_max": 5.42,
+    "ratio": 2.58,
+    "n": 830,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     122.7,
+     -23.5,
+     393.9
+    ],
+    "t_max": 5.42,
+    "ratio": 2.58,
+    "n": 445,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     163.9,
+     -23.5,
+     352.7
+    ],
+    "t_max": 5.42,
+    "ratio": 2.58,
+    "n": 289,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     436.3,
+     -23.5,
+     707.1
+    ],
+    "t_max": 5.42,
+    "ratio": 2.58,
+    "n": 856,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     359.1,
+     -23.1,
+     314.3
+    ],
+    "t_max": 5.42,
+    "ratio": 2.58,
+    "n": 454,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     76.7,
+     -23.5,
+     517.5
+    ],
+    "t_max": 5.37,
+    "ratio": 2.56,
+    "n": 117,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     83.9,
+     -23.5,
+     472.3
+    ],
+    "t_max": 5.37,
+    "ratio": 2.56,
+    "n": 5,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     240.3,
+     -23.5,
+     745.5
+    ],
+    "t_max": 5.37,
+    "ratio": 2.56,
+    "n": 5,
+    "risk": "기공"
+   }
+  ],
+  "n_spots": 108,
+  "n_void": 31,
+  "zero_draft_pct": 32.4,
+  "undercut_cm2": 31.3,
+  "depth_mm": 27.8,
+  "draft_1deg_change_mm": 0.49,
+  "holes_genus": 33,
+  "cooling_nom_s": 5.0,
+  "cooling_thick_s": 59.1,
+  "t_fill_s": 1.34,
+  "fill": {
+   "gates": [
+    [
+     70.9,
+     -24.8,
+     535.0
+    ],
+    [
+     513.3,
+     -27.6,
+     457.7
+    ],
+    [
+     510.8,
+     -27.6,
+     609.3
+    ],
+    [
+     403.7,
+     -29.3,
+     316.1
+    ],
+    [
+     403.7,
+     -29.3,
+     743.9
+    ],
+    [
+     471.0,
+     -23.8,
+     409.0
+    ],
+    [
+     502.9,
+     -29.3,
+     406.2
+    ],
+    [
+     483.2,
+     -29.3,
+     681.5
+    ]
+   ],
+   "n_gates": 8,
+   "p_fill_MPa": 176.6,
+   "v_front_m_s": 0.492,
+   "unreached_pct": 0.0,
+   "inner_shells": 1
+  },
+  "welds": 40,
+  "diff_shrink_pct": 0.51,
+  "sec": 29.0
+ },
+ "lint_housing": {
+  "material": "PP",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 175.3,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 3.6,
+  "t_max": 7.6,
+  "thick_spots": [
+   {
+    "at": [
+     153.6,
+     87.2,
+     264.6
+    ],
+    "t_max": 7.6,
+    "ratio": 3.62,
+    "n": 22098,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     153.2,
+     86.8,
+     328.6
+    ],
+    "t_max": 6.8,
+    "ratio": 3.24,
+    "n": 58,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     446.4,
+     86.8,
+     328.2
+    ],
+    "t_max": 6.05,
+    "ratio": 2.88,
+    "n": 44,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     281.6,
+     86.4,
+     282.6
+    ],
+    "t_max": 5.42,
+    "ratio": 2.58,
+    "n": 17149,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     152.4,
+     88.4,
+     259.0
+    ],
+    "t_max": 5.2,
+    "ratio": 2.48,
+    "n": 2959,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     152.4,
+     88.4,
+     338.6
+    ],
+    "t_max": 5.2,
+    "ratio": 2.48,
+    "n": 11326,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     244.8,
+     87.6,
+     287.8
+    ],
+    "t_max": 4.72,
+    "ratio": 2.25,
+    "n": 4,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     381.6,
+     87.6,
+     295.0
+    ],
+    "t_max": 4.53,
+    "ratio": 2.16,
+    "n": 4,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     455.6,
+     62.4,
+     343.8
+    ],
+    "t_max": 3.68,
+    "ratio": 1.75,
+    "n": 318,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     151.6,
+     84.8,
+     306.2
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 6,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     151.2,
+     63.2,
+     337.4
+    ],
+    "t_max": 3.18,
+    "ratio": 1.51,
+    "n": 33,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 11,
+  "n_void": 8,
+  "zero_draft_pct": 86.1,
+  "undercut_cm2": 73.9,
+  "depth_mm": 101.0,
+  "draft_1deg_change_mm": 1.76,
+  "holes_genus": 4,
+  "cooling_nom_s": 5.4,
+  "cooling_thick_s": 70.9,
+  "t_fill_s": 1.17,
+  "fill": {
+   "gates": [
+    [
+     189.7,
+     87.1,
+     308.8
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 23.2,
+   "v_front_m_s": 0.297,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 4,
+  "diff_shrink_pct": 0.55,
+  "sec": 3.8
+ },
+ "lint_filter": {
+  "material": "PP",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 94.6,
+  "t_nom": 1.3,
+  "t_p50": 1.2,
+  "t_p95": 2.0,
+  "t_max": 2.59,
+  "thick_spots": [
+   {
+    "at": [
+     281.3,
+     66.3,
+     344.6
+    ],
+    "t_max": 2.59,
+    "ratio": 1.99,
+    "n": 168087,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     154.5,
+     82.3,
+     263.0
+    ],
+    "t_max": 2.0,
+    "ratio": 1.54,
+    "n": 728,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 2,
+  "n_void": 0,
+  "zero_draft_pct": 88.4,
+  "undercut_cm2": 4.9,
+  "depth_mm": 88.0,
+  "draft_1deg_change_mm": 1.54,
+  "holes_genus": 1,
+  "cooling_nom_s": 2.1,
+  "cooling_thick_s": 8.2,
+  "t_fill_s": 0.63,
+  "fill": {
+   "gates": [
+    [
+     318.0,
+     66.5,
+     343.6
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 56.2,
+   "v_front_m_s": 0.486,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 1,
+  "diff_shrink_pct": 0.13,
+  "sec": 2.5
+ },
+ "door_trim": {
+  "material": "PC",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 95.4,
+  "t_nom": 2.7,
+  "t_p50": 2.8,
+  "t_p95": 2.8,
+  "t_max": 7.15,
+  "thick_spots": [
+   {
+    "at": [
+     534.1,
+     -27.3,
+     502.8
+    ],
+    "t_max": 7.15,
+    "ratio": 2.65,
+    "n": 1825,
+    "risk": "기공"
+   }
+  ],
+  "n_spots": 1,
+  "n_void": 1,
+  "zero_draft_pct": 20.4,
+  "undercut_cm2": 62.2,
+  "depth_mm": 14.1,
+  "draft_1deg_change_mm": 0.25,
+  "holes_genus": 4,
+  "cooling_nom_s": 8.3,
+  "cooling_thick_s": 58.4,
+  "t_fill_s": 0.64,
+  "fill": {
+   "gates": [
+    [
+     68.9,
+     -35.5,
+     477.8
+    ],
+    [
+     507.0,
+     -25.0,
+     634.0
+    ],
+    [
+     461.9,
+     -25.0,
+     364.3
+    ],
+    [
+     95.6,
+     -25.1,
+     634.7
+    ],
+    [
+     95.6,
+     -25.1,
+     425.3
+    ],
+    [
+     240.1,
+     -25.8,
+     755.4
+    ],
+    [
+     237.4,
+     -25.0,
+     307.0
+    ],
+    [
+     501.6,
+     -24.9,
+     425.5
+    ]
+   ],
+   "n_gates": 8,
+   "p_fill_MPa": 305.4,
+   "v_front_m_s": 1.065,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 11,
+  "diff_shrink_pct": 0.45,
+  "sec": 16.3
+ },
+ "evap_guard": {
+  "material": "PP",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 88.0,
+  "t_nom": 1.3,
+  "t_p50": 1.2,
+  "t_p95": 4.4,
+  "t_max": 6.05,
+  "thick_spots": [
+   {
+    "at": [
+     269.1,
+     143.9,
+     64.8
+    ],
+    "t_max": 6.05,
+    "ratio": 4.65,
+    "n": 17873,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     268.7,
+     143.5,
+     229.2
+    ],
+    "t_max": 6.0,
+    "ratio": 4.62,
+    "n": 33104,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     269.1,
+     145.9,
+     64.8
+    ],
+    "t_max": 5.2,
+    "ratio": 4.0,
+    "n": 8,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     335.1,
+     145.9,
+     64.8
+    ],
+    "t_max": 5.2,
+    "ratio": 4.0,
+    "n": 8,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     177.1,
+     142.7,
+     61.6
+    ],
+    "t_max": 4.4,
+    "ratio": 3.38,
+    "n": 2249,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     407.1,
+     142.7,
+     61.2
+    ],
+    "t_max": 4.4,
+    "ratio": 3.38,
+    "n": 1988,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     176.3,
+     141.9,
+     70.8
+    ],
+    "t_max": 2.8,
+    "ratio": 2.15,
+    "n": 2430,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     427.9,
+     141.9,
+     70.8
+    ],
+    "t_max": 2.8,
+    "ratio": 2.15,
+    "n": 2430,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     183.1,
+     141.9,
+     92.0
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 14,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     183.1,
+     141.9,
+     113.2
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 14,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     183.1,
+     141.9,
+     134.4
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 14,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     183.1,
+     141.9,
+     155.6
+    ],
+    "t_max": 1.86,
+    "ratio": 1.43,
+    "n": 14,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 248,
+  "n_void": 8,
+  "zero_draft_pct": 61.4,
+  "undercut_cm2": 0.0,
+  "depth_mm": 10.9,
+  "draft_1deg_change_mm": 0.19,
+  "holes_genus": 291,
+  "cooling_nom_s": 2.1,
+  "cooling_thick_s": 44.9,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     332.2,
+     145.5,
+     63.9
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 51.3,
+   "v_front_m_s": 0.529,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 291,
+  "diff_shrink_pct": 0.48,
+  "sec": 3.9
+ },
+ "band_control_homelip": {
+  "material": "PC",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 96.3,
+  "t_nom": 2.8,
+  "t_p50": 2.8,
+  "t_p95": 2.8,
+  "t_max": 2.8,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 9.5,
+  "undercut_cm2": 0.0,
+  "depth_mm": 18.5,
+  "draft_1deg_change_mm": 0.32,
+  "holes_genus": 6,
+  "cooling_nom_s": 9.0,
+  "cooling_thick_s": 9.0,
+  "t_fill_s": 0.64,
+  "fill": {
+   "gates": [
+    [
+     315.3,
+     -1.0,
+     832.5
+    ],
+    [
+     293.2,
+     0.0,
+     792.8
+    ],
+    [
+     600.0,
+     4.5,
+     777.1
+    ],
+    [
+     318.5,
+     0.0,
+     810.0
+    ],
+    [
+     286.4,
+     0.0,
+     822.6
+    ],
+    [
+     309.2,
+     0.0,
+     826.0
+    ],
+    [
+     149.0,
+     -0.8,
+     777.1
+    ],
+    [
+     309.2,
+     0.0,
+     794.0
+    ]
+   ],
+   "n_gates": 8,
+   "p_fill_MPa": 114.4,
+   "v_front_m_s": 0.712,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 13,
+  "diff_shrink_pct": 0.0,
+  "sec": 1.9
+ },
+ "ui_carrier_fr": {
+  "material": "PC",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 63.2,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 3.6,
+  "t_max": 6.8,
+  "thick_spots": [
+   {
+    "at": [
+     227.9,
+     7.7,
+     783.7
+    ],
+    "t_max": 6.8,
+    "ratio": 3.24,
+    "n": 1343,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     581.1,
+     7.7,
+     783.7
+    ],
+    "t_max": 6.48,
+    "ratio": 3.09,
+    "n": 361,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     234.7,
+     6.9,
+     782.9
+    ],
+    "t_max": 5.2,
+    "ratio": 2.48,
+    "n": 1320,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     460.3,
+     6.9,
+     782.9
+    ],
+    "t_max": 5.2,
+    "ratio": 2.48,
+    "n": 1490,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     234.3,
+     6.1,
+     833.7
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 564,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     237.9,
+     7.7,
+     808.9
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 1520,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     579.5,
+     6.1,
+     833.7
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 311,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     501.9,
+     7.7,
+     808.9
+    ],
+    "t_max": 3.6,
+    "ratio": 1.71,
+    "n": 1870,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     342.3,
+     13.3,
+     785.3
+    ],
+    "t_max": 2.99,
+    "ratio": 1.43,
+    "n": 11,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 9,
+  "n_void": 4,
+  "zero_draft_pct": 30.6,
+  "undercut_cm2": 0.0,
+  "depth_mm": 18.7,
+  "draft_1deg_change_mm": 0.33,
+  "holes_genus": 7,
+  "cooling_nom_s": 5.0,
+  "cooling_thick_s": 52.9,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     455.3,
+     13.0,
+     825.0
+    ],
+    [
+     350.4,
+     1.0,
+     777.9
+    ],
+    [
+     236.0,
+     6.1,
+     811.0
+    ],
+    [
+     343.5,
+     8.1,
+     791.3
+    ],
+    [
+     426.2,
+     19.0,
+     787.0
+    ],
+    [
+     372.2,
+     19.0,
+     831.0
+    ],
+    [
+     343.3,
+     8.1,
+     831.3
+    ],
+    [
+     578.4,
+     9.1,
+     785.5
+    ]
+   ],
+   "n_gates": 8,
+   "p_fill_MPa": 58.2,
+   "v_front_m_s": 0.608,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 14,
+  "diff_shrink_pct": 0.47,
+  "sec": 1.4
+ },
+ "cond_rear_divider": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 52.6,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.0,
+  "t_max": 2.0,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 93.1,
+  "undercut_cm2": 10.2,
+  "depth_mm": 210.5,
+  "draft_1deg_change_mm": 3.67,
+  "holes_genus": 1,
+  "cooling_nom_s": 4.2,
+  "cooling_thick_s": 3.8,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     203.0,
+     297.0,
+     42.0
+    ],
+    [
+     454.5,
+     299.0,
+     245.0
+    ]
+   ],
+   "n_gates": 2,
+   "p_fill_MPa": 50.1,
+   "v_front_m_s": 0.617,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 2,
+  "diff_shrink_pct": -0.01,
+  "sec": 4.4
+ },
+ "sump_cover": {
+  "material": "PP-T20",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 48.6,
+  "t_nom": 2.8,
+  "t_p50": 2.8,
+  "t_p95": 2.8,
+  "t_max": 3.6,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 38.2,
+  "undercut_cm2": 0.2,
+  "depth_mm": 39.0,
+  "draft_1deg_change_mm": 0.68,
+  "holes_genus": 5,
+  "cooling_nom_s": 7.5,
+  "cooling_thick_s": 7.5,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     117.2,
+     359.8,
+     79.0
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 44.4,
+   "v_front_m_s": 0.397,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 5,
+  "diff_shrink_pct": 0.0,
+  "sec": 2.3
+ },
+ "finger_guard": {
+  "material": "PA66",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 40.2,
+  "t_nom": 6.1,
+  "t_p50": 2.8,
+  "t_p95": 6.0,
+  "t_max": 10.74,
+  "thick_spots": [
+   {
+    "at": [
+     518.2,
+     -1.0,
+     438.6
+    ],
+    "t_max": 10.74,
+    "ratio": 1.76,
+    "n": 16,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     517.8,
+     -1.0,
+     623.0
+    ],
+    "t_max": 10.0,
+    "ratio": 1.64,
+    "n": 12,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     538.2,
+     -7.4,
+     498.6
+    ],
+    "t_max": 8.65,
+    "ratio": 1.42,
+    "n": 158,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 3,
+  "n_void": 0,
+  "zero_draft_pct": 33.6,
+  "undercut_cm2": 9.1,
+  "depth_mm": 26.7,
+  "draft_1deg_change_mm": 0.47,
+  "holes_genus": 4,
+  "cooling_nom_s": 27.9,
+  "cooling_thick_s": 86.5,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     539.9,
+     0.0,
+     565.7
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 47.8,
+   "v_front_m_s": 0.355,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 4,
+  "diff_shrink_pct": 0.46,
+  "sec": 0.8
+ },
+ "control_skin": {
+  "material": "PC",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 37.3,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.8,
+  "t_max": 2.8,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 6.4,
+  "undercut_cm2": 0.2,
+  "depth_mm": 6.0,
+  "draft_1deg_change_mm": 0.1,
+  "holes_genus": 0,
+  "cooling_nom_s": 5.0,
+  "cooling_thick_s": 9.0,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     302.9,
+     0.0,
+     774.0
+    ],
+    [
+     599.7,
+     3.0,
+     776.1
+    ],
+    [
+     422.6,
+     -1.0,
+     741.0
+    ],
+    [
+     447.5,
+     -1.0,
+     724.4
+    ],
+    [
+     469.3,
+     -1.0,
+     707.4
+    ],
+    [
+     177.4,
+     -1.0,
+     741.0
+    ],
+    [
+     151.0,
+     0.0,
+     723.2
+    ],
+    [
+     367.6,
+     -1.0,
+     764.4
+    ]
+   ],
+   "n_gates": 8,
+   "p_fill_MPa": 132.3,
+   "v_front_m_s": 0.763,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 7,
+  "diff_shrink_pct": 0.07,
+  "sec": 0.8
+ },
+ "cmp_terminal_cover": {
+  "material": "PP",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.2,
+  "volume_cm3": 36.2,
+  "t_nom": 11.85,
+  "t_p50": 11.8,
+  "t_p95": 12.6,
+  "t_max": 18.2,
+  "thick_spots": [
+   {
+    "at": [
+     585.7,
+     102.3,
+     175.7
+    ],
+    "t_max": 18.2,
+    "ratio": 1.54,
+    "n": 18,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     585.7,
+     127.7,
+     175.7
+    ],
+    "t_max": 18.2,
+    "ratio": 1.54,
+    "n": 8,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     586.1,
+     103.3,
+     176.1
+    ],
+    "t_max": 17.8,
+    "ratio": 1.5,
+    "n": 3,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     584.1,
+     126.9,
+     176.3
+    ],
+    "t_max": 17.4,
+    "ratio": 1.47,
+    "n": 11,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     586.5,
+     105.9,
+     176.7
+    ],
+    "t_max": 16.6,
+    "ratio": 1.4,
+    "n": 3,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     586.5,
+     124.1,
+     176.7
+    ],
+    "t_max": 16.6,
+    "ratio": 1.4,
+    "n": 6,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     586.7,
+     106.9,
+     176.9
+    ],
+    "t_max": 16.2,
+    "ratio": 1.37,
+    "n": 3,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 7,
+  "n_void": 0,
+  "zero_draft_pct": 71.6,
+  "undercut_cm2": 5.4,
+  "depth_mm": 45.0,
+  "draft_1deg_change_mm": 0.79,
+  "holes_genus": 0,
+  "cooling_nom_s": 172.4,
+  "cooling_thick_s": 406.6,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     575.4,
+     117.6,
+     171.2
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 0.6,
+   "v_front_m_s": 0.11,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 0,
+  "diff_shrink_pct": 0.63,
+  "sec": 0.8
+ },
+ "blank_cover": {
+  "material": "ABS",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.2,
+  "volume_cm3": 34.6,
+  "t_nom": 2.25,
+  "t_p50": 2.2,
+  "t_p95": 2.2,
+  "t_max": 3.22,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 27.1,
+  "undercut_cm2": 0.3,
+  "depth_mm": 8.5,
+  "draft_1deg_change_mm": 0.15,
+  "holes_genus": 1,
+  "cooling_nom_s": 6.3,
+  "cooling_thick_s": 6.0,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     62.9,
+     5.0,
+     580.1
+    ],
+    [
+     125.0,
+     0.1,
+     362.4
+    ],
+    [
+     92.9,
+     8.6,
+     438.8
+    ],
+    [
+     125.0,
+     0.1,
+     697.6
+    ],
+    [
+     73.8,
+     8.6,
+     485.9
+    ]
+   ],
+   "n_gates": 5,
+   "p_fill_MPa": 62.1,
+   "v_front_m_s": 0.57,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 5,
+  "diff_shrink_pct": -0.0,
+  "sec": 7.5
+ },
+ "aux_fan_shroud": {
+  "material": "PP",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 29.9,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.0,
+  "t_max": 2.0,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 14.0,
+  "undercut_cm2": 0.4,
+  "depth_mm": 31.2,
+  "draft_1deg_change_mm": 0.54,
+  "holes_genus": 5,
+  "cooling_nom_s": 5.4,
+  "cooling_thick_s": 4.9,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     470.4,
+     590.0,
+     147.5
+    ],
+    [
+     579.2,
+     563.0,
+     81.5
+    ],
+    [
+     470.6,
+     563.0,
+     80.5
+    ],
+    [
+     580.1,
+     563.0,
+     188.5
+    ]
+   ],
+   "n_gates": 4,
+   "p_fill_MPa": 68.9,
+   "v_front_m_s": 0.401,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 8,
+  "diff_shrink_pct": -0.01,
+  "sec": 2.6
+ },
+ "e50_spk_tub": {
+  "material": "PC",
+  "pull": [
+   0,
+   1,
+   0
+  ],
+  "voxel_mm": 0.4,
+  "volume_cm3": 26.4,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.0,
+  "t_max": 4.4,
+  "thick_spots": [
+   {
+    "at": [
+     453.0,
+     18.0,
+     786.5
+    ],
+    "t_max": 4.4,
+    "ratio": 2.1,
+    "n": 5,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     453.0,
+     18.0,
+     826.5
+    ],
+    "t_max": 4.4,
+    "ratio": 2.1,
+    "n": 5,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     453.0,
+     18.0,
+     789.3
+    ],
+    "t_max": 4.26,
+    "ratio": 2.03,
+    "n": 5,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     453.0,
+     18.0,
+     829.3
+    ],
+    "t_max": 4.26,
+    "ratio": 2.03,
+    "n": 5,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     346.6,
+     18.0,
+     786.5
+    ],
+    "t_max": 3.91,
+    "ratio": 1.86,
+    "n": 52,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     346.6,
+     18.0,
+     826.5
+    ],
+    "t_max": 3.91,
+    "ratio": 1.86,
+    "n": 52,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 6,
+  "n_void": 4,
+  "zero_draft_pct": 49.7,
+  "undercut_cm2": 0.0,
+  "depth_mm": 38.8,
+  "draft_1deg_change_mm": 0.68,
+  "holes_genus": 5,
+  "cooling_nom_s": 5.0,
+  "cooling_thick_s": 22.1,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     396.6,
+     21.1,
+     785.3
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 39.7,
+   "v_front_m_s": 0.235,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 5,
+  "diff_shrink_pct": 0.23,
+  "sec": 1.1
+ },
  "door_catch": {
   "material": "PA66",
   "pull": [
@@ -26,19 +3013,123 @@
   "fill": {
    "gates": [
     [
-     535.7,
-     0.8,
-     549.0
+     65.0,
+     5.9,
+     511.2
     ]
    ],
    "n_gates": 1,
-   "p_fill_MPa": 3.3,
+   "p_fill_MPa": 3.2,
    "v_front_m_s": 0.152,
-   "unreached_pct": 0.0
+   "unreached_pct": 0.0,
+   "inner_shells": 0
   },
   "welds": 3,
   "diff_shrink_pct": -0.0,
-  "sec": 1.6
+  "sec": 2.3
+ },
+ "harness_drive_cover": {
+  "material": "PP",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.2,
+  "volume_cm3": 20.8,
+  "t_nom": 1.4,
+  "t_p50": 1.4,
+  "t_p95": 1.4,
+  "t_max": 3.0,
+  "thick_spots": [
+   {
+    "at": [
+     195.6,
+     7.3,
+     22.7
+    ],
+    "t_max": 3.0,
+    "ratio": 2.14,
+    "n": 462,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     395.6,
+     7.3,
+     22.7
+    ],
+    "t_max": 3.0,
+    "ratio": 2.14,
+    "n": 462,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     299.8,
+     28.3,
+     37.3
+    ],
+    "t_max": 2.1,
+    "ratio": 1.5,
+    "n": 98,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     399.8,
+     28.3,
+     37.3
+    ],
+    "t_max": 2.1,
+    "ratio": 1.5,
+    "n": 98,
+    "risk": "싱크"
+   },
+   {
+    "at": [
+     199.8,
+     28.3,
+     27.9
+    ],
+    "t_max": 1.95,
+    "ratio": 1.4,
+    "n": 92,
+    "risk": "싱크"
+   }
+  ],
+  "n_spots": 5,
+  "n_void": 2,
+  "zero_draft_pct": 43.3,
+  "undercut_cm2": 0.0,
+  "depth_mm": 17.3,
+  "draft_1deg_change_mm": 0.3,
+  "holes_genus": 4,
+  "cooling_nom_s": 2.4,
+  "cooling_thick_s": 11.0,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     200.6,
+     15.6,
+     37.0
+    ],
+    [
+     458.0,
+     28.0,
+     26.0
+    ]
+   ],
+   "n_gates": 2,
+   "p_fill_MPa": 35.9,
+   "v_front_m_s": 0.544,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 5,
+  "diff_shrink_pct": 0.16,
+  "sec": 5.7
  },
  "knob": {
   "material": "ABS",
@@ -48,1316 +3139,362 @@
    0
   ],
   "voxel_mm": 0.2,
-  "volume_cm3": 7.3,
-  "t_nom": 1.8,
-  "t_p50": 1.8,
-  "t_p95": 1.84,
-  "t_max": 2.36,
+  "volume_cm3": 14.9,
+  "t_nom": 3.35,
+  "t_p50": 3.1,
+  "t_p95": 3.4,
+  "t_max": 4.46,
   "thick_spots": [],
   "n_spots": 0,
   "n_void": 0,
-  "zero_draft_pct": 9.6,
-  "undercut_cm2": 13.9,
-  "depth_mm": 18.0,
-  "draft_1deg_change_mm": 0.31,
+  "zero_draft_pct": 39.7,
+  "undercut_cm2": 0.6,
+  "depth_mm": 20.5,
+  "draft_1deg_change_mm": 0.36,
   "holes_genus": 0,
-  "cooling_nom_s": 4.0,
-  "cooling_thick_s": 4.2,
+  "cooling_nom_s": 13.9,
+  "cooling_thick_s": 14.4,
   "t_fill_s": 0.6,
   "fill": {
    "gates": [
     [
-     297.3,
-     -27.9,
-     793.0
+     290.7,
+     -17.8,
+     790.6
     ]
    ],
    "n_gates": 1,
-   "p_fill_MPa": 16.7,
-   "v_front_m_s": 0.103,
+   "p_fill_MPa": 12.8,
+   "v_front_m_s": 0.122,
    "unreached_pct": 0.0,
    "inner_shells": 0
   },
   "welds": 0,
   "diff_shrink_pct": 0.0,
-  "sec": 1.2
+  "sec": 1.7
  },
- "hp_module_lower": {
-  "material": "PP-T20",
-  "pull": [
-   0,
-   0,
-   1
-  ],
-  "voxel_mm": 0.5,
-  "volume_cm3": 1613.5,
-  "t_nom": 2.62,
-  "t_p50": 2.5,
-  "t_p95": 2.5,
-  "t_max": 4.5,
-  "thick_spots": [
-   {
-    "at": [
-     155.8,
-     119.8,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     155.8,
-     329.8,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     155.8,
-     534.8,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     319.8,
-     539.2,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     419.8,
-     539.2,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     449.2,
-     119.8,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     449.2,
-     329.8,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     449.2,
-     534.8,
-     202.4
-    ],
-    "t_max": 4.5,
-    "ratio": 1.71,
-    "n": 266,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     176.2,
-     296.8,
-     35.5
-    ],
-    "t_max": 3.97,
-    "ratio": 1.51,
-    "n": 68,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     412.2,
-     296.8,
-     35.5
-    ],
-    "t_max": 3.97,
-    "ratio": 1.51,
-    "n": 68,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     151.2,
-     301.2,
-     34.0
-    ],
-    "t_max": 3.74,
-    "ratio": 1.43,
-    "n": 10,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     151.2,
-     378.8,
-     34.0
-    ],
-    "t_max": 3.74,
-    "ratio": 1.43,
-    "n": 10,
-    "risk": "싱크"
-   }
-  ],
-  "n_spots": 12,
-  "n_void": 0,
-  "zero_draft_pct": 70.0,
-  "undercut_cm2": 84.8,
-  "depth_mm": 223.8,
-  "draft_1deg_change_mm": 3.91,
-  "holes_genus": 22,
-  "cooling_nom_s": 6.6,
-  "cooling_thick_s": 19.3,
-  "t_fill_s": 4.0,
-  "fill": {
-   "gates": [
-    [
-     143.6,
-     22.6,
-     21.2
-    ],
-    [
-     452.0,
-     297.0,
-     245.0
-    ],
-    [
-     432.3,
-     140.5,
-     245.0
-    ],
-    [
-     299.1,
-     542.0,
-     33.0
-    ]
-   ],
-   "n_gates": 4,
-   "p_fill_MPa": 68.9,
-   "v_front_m_s": 0.172,
-   "unreached_pct": 0.0
-  },
-  "welds": 25,
-  "diff_shrink_pct": 0.19,
-  "sec": 101.3
- },
- "hp_module_upper": {
-  "material": "PP-T20",
+ "capillary_cap": {
+  "material": "PP",
   "pull": [
    0,
    0,
    1
   ],
   "voxel_mm": 0.4,
-  "volume_cm3": 529.3,
-  "t_nom": 2.8,
-  "t_p50": 2.8,
-  "t_p95": 2.8,
-  "t_max": 3.6,
+  "volume_cm3": 21.0,
+  "t_nom": 2.1,
+  "t_p50": 2.0,
+  "t_p95": 2.0,
+  "t_max": 2.8,
   "thick_spots": [],
   "n_spots": 0,
   "n_void": 0,
-  "zero_draft_pct": 12.6,
+  "zero_draft_pct": 75.1,
   "undercut_cm2": 0.0,
-  "depth_mm": 32.5,
-  "draft_1deg_change_mm": 0.57,
-  "holes_genus": 13,
-  "cooling_nom_s": 7.5,
-  "cooling_thick_s": 7.5,
-  "t_fill_s": 3.53,
+  "depth_mm": 49.0,
+  "draft_1deg_change_mm": 0.86,
+  "holes_genus": 1,
+  "cooling_nom_s": 5.4,
+  "cooling_thick_s": 4.9,
+  "t_fill_s": 0.6,
   "fill": {
    "gates": [
     [
-     443.5,
-     294.2,
-     246.5
+     521.1,
+     339.0,
+     257.0
     ]
    ],
    "n_gates": 1,
-   "p_fill_MPa": 43.9,
-   "v_front_m_s": 0.174,
-   "unreached_pct": 0.0
+   "p_fill_MPa": 12.8,
+   "v_front_m_s": 0.161,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
   },
-  "welds": 13,
-  "diff_shrink_pct": 0.0,
-  "sec": 19.7
+  "welds": 1,
+  "diff_shrink_pct": -0.01,
+  "sec": 0.5
  },
- "fan_housing_rear": {
-  "material": "PP-T20",
+ "idler_pulley": {
+  "material": "PA66",
   "pull": [
    0,
    1,
    0
   ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 389.0,
-  "t_nom": 2.8,
-  "t_p50": 2.8,
-  "t_p95": 2.9,
-  "t_max": 5.2,
+  "voxel_mm": 0.2,
+  "volume_cm3": 20.3,
+  "t_nom": 11.05,
+  "t_p50": 11.0,
+  "t_p95": 11.0,
+  "t_max": 11.0,
+  "thick_spots": [],
+  "n_spots": 0,
+  "n_void": 0,
+  "zero_draft_pct": 36.7,
+  "undercut_cm2": 0.0,
+  "depth_mm": 11.0,
+  "draft_1deg_change_mm": 0.19,
+  "holes_genus": 1,
+  "cooling_nom_s": 91.6,
+  "cooling_thick_s": 90.8,
+  "t_fill_s": 0.6,
+  "fill": {
+   "gates": [
+    [
+     500.3,
+     376.0,
+     288.0
+    ]
+   ],
+   "n_gates": 1,
+   "p_fill_MPa": 0.2,
+   "v_front_m_s": 0.119,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
+  },
+  "welds": 1,
+  "diff_shrink_pct": -0.01,
+  "sec": 0.7
+ },
+ "hinge_barrel_1": {
+  "material": "PA66",
+  "pull": [
+   0,
+   0,
+   1
+  ],
+  "voxel_mm": 0.2,
+  "volume_cm3": 20.0,
+  "t_nom": 2.35,
+  "t_p50": 2.36,
+  "t_p95": 4.27,
+  "t_max": 10.23,
   "thick_spots": [
    {
     "at": [
-     315.5,
-     551.6,
-     185.4
+     531.3,
+     -28.5,
+     436.9
     ],
-    "t_max": 5.2,
-    "ratio": 1.86,
-    "n": 410,
-    "risk": "싱크"
+    "t_max": 10.23,
+    "ratio": 4.35,
+    "n": 82,
+    "risk": "기공"
    },
    {
     "at": [
-     315.9,
-     633.2,
-     182.6
+     531.5,
+     -28.3,
+     447.1
     ],
-    "t_max": 4.47,
-    "ratio": 1.6,
-    "n": 615,
-    "risk": "싱크"
+    "t_max": 10.12,
+    "ratio": 4.31,
+    "n": 793,
+    "risk": "기공"
    },
    {
     "at": [
-     316.3,
-     633.6,
-     179.4
+     533.7,
+     -25.7,
+     457.3
     ],
-    "t_max": 3.91,
-    "ratio": 1.4,
+    "t_max": 9.28,
+    "ratio": 3.95,
     "n": 4,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     441.5,
-     551.2,
-     250.6
-    ],
-    "t_max": 3.91,
-    "ratio": 1.4,
-    "n": 72,
-    "risk": "싱크"
-   }
-  ],
-  "n_spots": 4,
-  "n_void": 0,
-  "zero_draft_pct": 61.0,
-  "undercut_cm2": 9.8,
-  "depth_mm": 87.0,
-  "draft_1deg_change_mm": 1.52,
-  "holes_genus": 8,
-  "cooling_nom_s": 7.5,
-  "cooling_thick_s": 25.8,
-  "t_fill_s": 2.59,
-  "fill": {
-   "gates": [
-    [
-     253.7,
-     633.0,
-     130.0
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 33.8,
-   "v_front_m_s": 0.163,
-   "unreached_pct": 0.0
-  },
-  "welds": 8,
-  "diff_shrink_pct": 0.24,
-  "sec": 39.5
- },
- "fan_housing_front": {
-  "material": "PP-T20",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 121.9,
-  "t_nom": 2.8,
-  "t_p50": 2.8,
-  "t_p95": 4.4,
-  "t_max": 4.4,
-  "thick_spots": [
-   {
-    "at": [
-     179.5,
-     548.2,
-     102.0
-    ],
-    "t_max": 4.4,
-    "ratio": 1.57,
-    "n": 17594,
-    "risk": "싱크"
-   }
-  ],
-  "n_spots": 1,
-  "n_void": 0,
-  "zero_draft_pct": 6.9,
-  "undercut_cm2": 0.0,
-  "depth_mm": 5.0,
-  "draft_1deg_change_mm": 0.09,
-  "holes_genus": 4,
-  "cooling_nom_s": 7.5,
-  "cooling_thick_s": 18.5,
-  "t_fill_s": 0.81,
-  "fill": {
-   "gates": [
-    [
-     310.8,
-     549.0,
-     197.3
-    ],
-    [
-     446.2,
-     546.0,
-     253.0
-    ]
-   ],
-   "n_gates": 2,
-   "p_fill_MPa": 28.8,
-   "v_front_m_s": 0.513,
-   "unreached_pct": 0.0
-  },
-  "welds": 5,
-  "diff_shrink_pct": 0.16,
-  "sec": 2.1
- },
- "fan_impeller_FC170x80": {
-  "material": "PP-G20",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 132.4,
-  "t_nom": 1.3,
-  "t_p50": 1.2,
-  "t_p95": 2.8,
-  "t_max": 2.99,
-  "thick_spots": [
-   {
-    "at": [
-     193.6,
-     597.7,
-     173.6
-    ],
-    "t_max": 2.99,
-    "ratio": 2.3,
-    "n": 24871,
     "risk": "기공"
    },
    {
     "at": [
-     193.6,
-     597.7,
-     122.4
+     534.1,
+     -25.5,
+     459.7
     ],
-    "t_max": 2.99,
-    "ratio": 2.3,
-    "n": 9847,
+    "t_max": 8.74,
+    "ratio": 3.72,
+    "n": 3,
     "risk": "기공"
    },
    {
     "at": [
-     141.2,
-     554.5,
-     141.2
+     536.1,
+     -23.9,
+     471.3
     ],
-    "t_max": 2.0,
-    "ratio": 1.54,
-    "n": 62726,
+    "t_max": 5.75,
+    "ratio": 2.45,
+    "n": 5,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     536.3,
+     -23.7,
+     473.1
+    ],
+    "t_max": 5.4,
+    "ratio": 2.3,
+    "n": 4,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     536.5,
+     -23.9,
+     475.1
+    ],
+    "t_max": 5.0,
+    "ratio": 2.13,
+    "n": 12,
+    "risk": "기공"
+   },
+   {
+    "at": [
+     536.7,
+     -23.5,
+     476.9
+    ],
+    "t_max": 4.62,
+    "ratio": 1.96,
+    "n": 57,
     "risk": "싱크"
    },
    {
     "at": [
-     142.8,
-     628.1,
-     144.0
+     531.3,
+     -21.9,
+     430.5
     ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 7,
+    "t_max": 4.6,
+    "ratio": 1.96,
+    "n": 8686,
     "risk": "싱크"
    },
    {
     "at": [
-     143.6,
-     628.1,
-     158.4
+     531.7,
+     -22.3,
+     460.9
     ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 14,
+    "t_max": 4.33,
+    "ratio": 1.84,
+    "n": 3,
     "risk": "싱크"
    },
    {
     "at": [
-     146.4,
-     628.1,
-     172.4
+     537.3,
+     -22.7,
+     484.9
     ],
-    "t_max": 1.86,
-    "ratio": 1.43,
+    "t_max": 3.49,
+    "ratio": 1.48,
     "n": 21,
     "risk": "싱크"
    },
    {
     "at": [
-     149.6,
-     628.1,
-     116.8
+     537.5,
+     -22.5,
+     488.5
     ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 6,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     150.8,
-     628.1,
-     185.6
-    ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 34,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     152.4,
-     628.1,
-     150.8
-    ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 3,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     155.6,
-     628.1,
-     103.2
-    ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 5,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     155.2,
-     628.1,
-     124.8
-    ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 3,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     158.4,
-     628.1,
-     109.2
-    ],
-    "t_max": 1.86,
-    "ratio": 1.43,
-    "n": 5,
+    "t_max": 3.24,
+    "ratio": 1.38,
+    "n": 17,
     "risk": "싱크"
    }
   ],
-  "n_spots": 48,
-  "n_void": 2,
-  "zero_draft_pct": 64.4,
-  "undercut_cm2": 170.9,
-  "depth_mm": 75.5,
-  "draft_1deg_change_mm": 1.32,
-  "holes_genus": 37,
-  "cooling_nom_s": 1.8,
-  "cooling_thick_s": 9.3,
-  "t_fill_s": 0.88,
+  "n_spots": 12,
+  "n_void": 7,
+  "zero_draft_pct": 83.6,
+  "undercut_cm2": 1.9,
+  "depth_mm": 70.7,
+  "draft_1deg_change_mm": 1.23,
+  "holes_genus": 1,
+  "cooling_nom_s": 4.1,
+  "cooling_thick_s": 78.5,
+  "t_fill_s": 0.6,
   "fill": {
    "gates": [
     [
-     263.0,
-     596.0,
-     139.3
-    ],
-    [
-     158.5,
-     555.5,
-     128.5
+     528.5,
+     -23.8,
+     457.1
     ]
    ],
-   "n_gates": 2,
-   "p_fill_MPa": 52.0,
-   "v_front_m_s": 0.285,
-   "unreached_pct": 0.0
+   "n_gates": 1,
+   "p_fill_MPa": 21.5,
+   "v_front_m_s": 0.136,
+   "unreached_pct": 0.0,
+   "inner_shells": 1
   },
-  "welds": 38,
-  "diff_shrink_pct": 0.17,
-  "sec": 9.3
+  "welds": 1,
+  "diff_shrink_pct": 0.79,
+  "sec": 1.6
  },
- "rear_duct": {
-  "material": "PP-T20",
+ "latch_hook": {
+  "material": "PA66",
   "pull": [
    0,
    1,
    0
   ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 977.0,
-  "t_nom": 2.8,
-  "t_p50": 2.8,
-  "t_p95": 2.8,
-  "t_max": 4.66,
+  "voxel_mm": 0.2,
+  "volume_cm3": 2.3,
+  "t_nom": 3.35,
+  "t_p50": 2.06,
+  "t_p95": 3.4,
+  "t_max": 4.92,
   "thick_spots": [
    {
     "at": [
-     302.2,
-     578.6,
-     277.6
+     89.6,
+     -11.5,
+     527.9
     ],
-    "t_max": 4.66,
-    "ratio": 1.66,
-    "n": 30877,
-    "risk": "싱크"
-   }
-  ],
-  "n_spots": 1,
-  "n_void": 0,
-  "zero_draft_pct": 29.6,
-  "undercut_cm2": 269.7,
-  "depth_mm": 60.0,
-  "draft_1deg_change_mm": 1.05,
-  "holes_genus": 11,
-  "cooling_nom_s": 7.5,
-  "cooling_thick_s": 20.7,
-  "t_fill_s": 4.0,
-  "fill": {
-   "gates": [
-    [
-     416.6,
-     636.0,
-     415.0
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 57.4,
-   "v_front_m_s": 0.194,
-   "unreached_pct": 0.0
-  },
-  "welds": 11,
-  "diff_shrink_pct": 0.19,
-  "sec": 77.4
- },
- "lint_housing": {
-  "material": "PP",
-  "pull": [
-   0,
-   0,
-   1
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 100.3,
-  "t_nom": 2.1,
-  "t_p50": 2.0,
-  "t_p95": 2.8,
-  "t_max": 3.18,
-  "thick_spots": [
-   {
-    "at": [
-     151.2,
-     63.3,
-     337.4
-    ],
-    "t_max": 3.18,
-    "ratio": 1.51,
-    "n": 33,
+    "t_max": 4.92,
+    "ratio": 1.47,
+    "n": 42,
     "risk": "싱크"
    },
    {
     "at": [
-     151.6,
-     89.3,
-     253.8
+     89.0,
+     -9.7,
+     528.5
     ],
-    "t_max": 2.99,
-    "ratio": 1.43,
-    "n": 242,
+    "t_max": 4.68,
+    "ratio": 1.4,
+    "n": 34,
     "risk": "싱크"
    }
   ],
   "n_spots": 2,
   "n_void": 0,
-  "zero_draft_pct": 94.4,
-  "undercut_cm2": 14.8,
-  "depth_mm": 101.0,
-  "draft_1deg_change_mm": 1.76,
-  "holes_genus": 4,
-  "cooling_nom_s": 5.4,
-  "cooling_thick_s": 12.4,
-  "t_fill_s": 0.67,
-  "fill": {
-   "gates": [
-    [
-     157.0,
-     91.0,
-     345.0
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 47.8,
-   "v_front_m_s": 0.518,
-   "unreached_pct": 0.0
-  },
-  "welds": 4,
-  "diff_shrink_pct": 0.11,
-  "sec": 2.6
- },
- "lint_filter": {
-  "material": "PP",
-  "pull": [
-   0,
-   0,
-   1
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 111.0,
-  "t_nom": 2.1,
-  "t_p50": 2.0,
-  "t_p95": 2.0,
-  "t_max": 2.99,
-  "thick_spots": [
-   {
-    "at": [
-     281.7,
-     66.3,
-     348.2
-    ],
-    "t_max": 2.99,
-    "ratio": 1.43,
-    "n": 274,
-    "risk": "싱크"
-   }
-  ],
-  "n_spots": 1,
-  "n_void": 0,
-  "zero_draft_pct": 86.3,
-  "undercut_cm2": 7.8,
-  "depth_mm": 88.0,
-  "draft_1deg_change_mm": 1.54,
-  "holes_genus": 1,
-  "cooling_nom_s": 5.4,
-  "cooling_thick_s": 11.0,
-  "t_fill_s": 0.74,
-  "fill": {
-   "gates": [
-    [
-     320.0,
-     88.0,
-     350.0
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 31.5,
-   "v_front_m_s": 0.415,
-   "unreached_pct": 0.0
-  },
-  "welds": 1,
-  "diff_shrink_pct": 0.09,
-  "sec": 2.2
- },
- "plinth_filter_cassette": {
-  "material": "PP-T20",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 314.9,
-  "t_nom": 2.1,
-  "t_p50": 2.0,
-  "t_p95": 2.0,
-  "t_max": 2.8,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 56.7,
-  "undercut_cm2": 202.5,
-  "depth_mm": 138.5,
-  "draft_1deg_change_mm": 2.42,
-  "holes_genus": 96,
-  "cooling_nom_s": 4.2,
-  "cooling_thick_s": 3.8,
-  "t_fill_s": 2.1,
-  "fill": {
-   "gates": [
-    [
-     352.0,
-     122.0,
-     205.0
-    ],
-    [
-     161.0,
-     1.5,
-     45.0
-    ]
-   ],
-   "n_gates": 2,
-   "p_fill_MPa": 67.7,
-   "v_front_m_s": 0.175,
-   "unreached_pct": 0.0,
-   "inner_shells": 0
-  },
-  "welds": 97,
-  "diff_shrink_pct": -0.01,
-  "sec": 37.1
- },
- "tank_housing": {
-  "material": "PP",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 715.9,
-  "t_nom": 2.8,
-  "t_p50": 2.8,
-  "t_p95": 2.9,
-  "t_max": 3.68,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 90.4,
-  "undercut_cm2": 10.3,
-  "depth_mm": 423.0,
-  "draft_1deg_change_mm": 7.38,
-  "holes_genus": 2,
-  "cooling_nom_s": 9.6,
-  "cooling_thick_s": 10.3,
-  "t_fill_s": 4.0,
-  "fill": {
-   "gates": [
-    [
-     18.0,
-     63.0,
-     830.0
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 57.1,
-   "v_front_m_s": 0.124,
-   "unreached_pct": 0.0
-  },
-  "welds": 2,
-  "diff_shrink_pct": 0.01,
-  "sec": 61.4
- },
- "door_outer": {
-  "material": "ABS",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 467.5,
-  "t_nom": 2.8,
-  "t_p50": 2.8,
-  "t_p95": 2.8,
-  "t_max": 3.6,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 10.3,
-  "undercut_cm2": 29.5,
-  "depth_mm": 42.0,
-  "draft_1deg_change_mm": 0.73,
-  "holes_genus": 2,
-  "cooling_nom_s": 9.7,
-  "cooling_thick_s": 9.7,
-  "t_fill_s": 3.12,
-  "fill": {
-   "gates": [
-    [
-     509.4,
-     -30.0,
-     514.3
-    ],
-    [
-     171.9,
-     -27.2,
-     658.7
-    ],
-    [
-     115.9,
-     -27.2,
-     529.1
-    ]
-   ],
-   "n_gates": 3,
-   "p_fill_MPa": 90.6,
-   "v_front_m_s": 0.191,
-   "unreached_pct": 0.0,
-   "inner_shells": 0
-  },
-  "welds": 4,
-  "diff_shrink_pct": 0.0,
-  "sec": 39.6
- },
- "door_inner_bowl": {
-  "material": "PC",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 464.7,
-  "t_nom": 2.8,
-  "t_p50": 2.8,
-  "t_p95": 2.8,
-  "t_max": 2.8,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 25.9,
-  "undercut_cm2": 0.0,
-  "depth_mm": 44.0,
-  "draft_1deg_change_mm": 0.77,
-  "holes_genus": 8,
-  "cooling_nom_s": 9.0,
-  "cooling_thick_s": 9.0,
-  "t_fill_s": 3.1,
-  "fill": {
-   "gates": [
-    [
-     "디스크 게이트 (창 구멍 안쪽 테두리 전체)",
-     173.0
-    ]
-   ],
-   "n_gates": 1,
-   "disc": true,
-   "p_fill_MPa": 32.5,
-   "v_front_m_s": 0.189,
-   "unreached_pct": 0.0,
-   "inner_shells": 0
-  },
-  "welds": 7,
-  "diff_shrink_pct": 0.0,
-  "sec": 35.7
- },
- "control_fascia": {
-  "material": "ABS",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 54.5,
-  "t_nom": 2.1,
-  "t_p50": 2.0,
-  "t_p95": 2.0,
-  "t_max": 2.8,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 35.9,
-  "undercut_cm2": 1.0,
-  "depth_mm": 14.0,
-  "draft_1deg_change_mm": 0.24,
-  "holes_genus": 6,
-  "cooling_nom_s": 5.5,
-  "cooling_thick_s": 5.0,
-  "t_fill_s": 0.6,
-  "fill": {
-   "gates": [
-    [
-     387.0,
-     -9.9,
-     780.0
-    ],
-    [
-     249.2,
-     -10.9,
-     812.6
-    ],
-    [
-     584.0,
-     0.0,
-     826.0
-    ]
-   ],
-   "n_gates": 3,
-   "p_fill_MPa": 77.5,
-   "v_front_m_s": 0.605,
-   "unreached_pct": 0.0,
-   "inner_shells": 0
-  },
-  "welds": 8,
-  "diff_shrink_pct": -0.01,
-  "sec": 1.3
- },
- "aux_fan_shroud": {
-  "material": "PP",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.2,
-  "volume_cm3": 29.2,
-  "t_nom": 1.8,
-  "t_p50": 1.8,
-  "t_p95": 1.8,
-  "t_max": 1.8,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 6.7,
-  "undercut_cm2": 0.0,
-  "depth_mm": 2.0,
-  "draft_1deg_change_mm": 0.03,
-  "holes_genus": 5,
-  "cooling_nom_s": 4.0,
-  "cooling_thick_s": 4.0,
-  "t_fill_s": 0.6,
-  "fill": {
-   "gates": [
-    [
-     580.8,
-     590.0,
-     139.2
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 33.5,
-   "v_front_m_s": 0.398,
-   "unreached_pct": 0.0
-  },
-  "welds": 5,
-  "diff_shrink_pct": 0.0,
-  "sec": 1.6
- },
- "drum_lifters_x3": {
-  "material": "PP",
-  "pull": [
-   0.866,
-   0.0,
-   -0.5
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 108.3,
-  "t_nom": 2.1,
-  "t_p50": 2.0,
-  "t_p95": 2.48,
-  "t_max": 3.35,
-  "thick_spots": [
-   {
-    "at": [
-     505.2,
-     230.0,
-     400.3
-    ],
-    "t_max": 3.35,
-    "ratio": 1.6,
-    "n": 107,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     505.2,
-     430.0,
-     400.3
-    ],
-    "t_max": 3.35,
-    "ratio": 1.6,
-    "n": 107,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     520.4,
-     230.0,
-     415.5
-    ],
-    "t_max": 3.09,
-    "ratio": 1.47,
-    "n": 55,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     520.4,
-     430.0,
-     415.5
-    ],
-    "t_max": 3.09,
-    "ratio": 1.47,
-    "n": 55,
-    "risk": "싱크"
-   }
-  ],
-  "n_spots": 4,
-  "n_void": 0,
-  "zero_draft_pct": 8.9,
+  "zero_draft_pct": 57.4,
   "undercut_cm2": 0.4,
-  "depth_mm": 45.0,
-  "draft_1deg_change_mm": 0.79,
+  "depth_mm": 36.0,
+  "draft_1deg_change_mm": 0.63,
   "holes_genus": 2,
-  "cooling_nom_s": 5.4,
-  "cooling_thick_s": 13.8,
-  "t_fill_s": 0.72,
+  "cooling_nom_s": 8.4,
+  "cooling_thick_s": 18.2,
+  "t_fill_s": 0.6,
   "fill": {
    "gates": [
     [
-     540.5,
-     532.5,
-     408.5
+     91.5,
+     -7.4,
+     528.0
     ]
    ],
    "n_gates": 1,
-   "p_fill_MPa": 67.1,
-   "v_front_m_s": 0.59,
-   "unreached_pct": 0.0
+   "p_fill_MPa": 4.2,
+   "v_front_m_s": 0.086,
+   "unreached_pct": 0.0,
+   "inner_shells": 0
   },
   "welds": 2,
-  "diff_shrink_pct": 0.12,
-  "sec": 4.4
- },
- "bearing_housing": {
-  "material": "ADC12",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.4,
-  "volume_cm3": 137.9,
-  "t_nom": 3.5,
-  "t_p50": 3.6,
-  "t_p95": 4.4,
-  "t_max": 6.98,
-  "thick_spots": [
-   {
-    "at": [
-     261.8,
-     582.6,
-     492.8
-    ],
-    "t_max": 6.98,
-    "ratio": 1.99,
-    "n": 7,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     261.8,
-     582.6,
-     567.2
-    ],
-    "t_max": 6.98,
-    "ratio": 1.99,
-    "n": 7,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     338.6,
-     582.6,
-     493.2
-    ],
-    "t_max": 6.76,
-    "ratio": 1.93,
-    "n": 12,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     338.6,
-     582.6,
-     566.8
-    ],
-    "t_max": 6.76,
-    "ratio": 1.93,
-    "n": 12,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     273.0,
-     629.0,
-     483.6
-    ],
-    "t_max": 6.05,
-    "ratio": 1.73,
-    "n": 30,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     273.0,
-     629.0,
-     576.4
-    ],
-    "t_max": 6.05,
-    "ratio": 1.73,
-    "n": 30,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     299.8,
-     582.2,
-     503.6
-    ],
-    "t_max": 6.0,
-    "ratio": 1.71,
-    "n": 10186,
-    "risk": "싱크"
-   },
-   {
-    "at": [
-     353.8,
-     629.0,
-     529.6
-    ],
-    "t_max": 6.0,
-    "ratio": 1.71,
-    "n": 51,
-    "risk": "싱크"
-   }
-  ],
-  "n_spots": 8,
-  "n_void": 0,
-  "zero_draft_pct": 73.5,
-  "undercut_cm2": 6.2,
-  "depth_mm": 62.4,
-  "draft_1deg_change_mm": 1.09,
-  "holes_genus": 5,
-  "sec": 2.1
- },
- "button_cap_1": {
-  "material": "PC",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.2,
-  "volume_cm3": 0.4,
-  "t_nom": 1.4,
-  "t_p50": 1.4,
-  "t_p95": 1.4,
-  "t_max": 1.8,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 58.7,
-  "undercut_cm2": 0.0,
-  "depth_mm": 5.0,
-  "draft_1deg_change_mm": 0.09,
-  "holes_genus": 0,
-  "cooling_nom_s": 2.2,
-  "cooling_thick_s": 2.2,
-  "t_fill_s": 0.6,
-  "fill": {
-   "gates": [
-    [
-     385.0,
-     -8.0,
-     802.0
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 3.2,
-   "v_front_m_s": 0.028,
-   "unreached_pct": 0.0
-  },
-  "welds": 0,
-  "diff_shrink_pct": 0.0,
-  "sec": 0.0
- },
- "display_lens": {
-  "material": "PMMA",
-  "pull": [
-   0,
-   1,
-   0
-  ],
-  "voxel_mm": 0.2,
-  "volume_cm3": 10.7,
-  "t_nom": 3.4,
-  "t_p50": 3.4,
-  "t_p95": 3.4,
-  "t_max": 3.4,
-  "thick_spots": [],
-  "n_spots": 0,
-  "n_void": 0,
-  "zero_draft_pct": 12.0,
-  "undercut_cm2": 0.0,
-  "depth_mm": 3.5,
-  "draft_1deg_change_mm": 0.06,
-  "holes_genus": 0,
-  "cooling_nom_s": 18.8,
-  "cooling_thick_s": 18.8,
-  "t_fill_s": 0.6,
-  "fill": {
-   "gates": [
-    [
-     548.0,
-     -9.0,
-     816.0
-    ]
-   ],
-   "n_gates": 1,
-   "p_fill_MPa": 13.3,
-   "v_front_m_s": 0.145,
-   "unreached_pct": 0.0
-  },
-  "welds": 0,
-  "diff_shrink_pct": 0.0,
-  "sec": 0.3
+  "diff_shrink_pct": 0.16,
+  "sec": 0.5
  }
 }

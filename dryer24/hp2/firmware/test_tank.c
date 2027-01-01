@@ -5,13 +5,13 @@
 #include <string.h>
 static HpCtrl c; static HpIn in; static HpOut o; static uint32_t T = 1000; static int bad = 0, n = 0;
 #define CK(m, x) do { n++; if (!(x)) { bad++; printf("  불합격 %s (상태 %d, %d/%d, %.0f분)\n", m, o.state, o.error, o.err_detail, T / 60000.0); } } while (0)
-static float sump, house, tank, hmax, flow = 20, back = 12, HI = 50, LO = 30; static float dead = 0, hose = 0, inq = .6f, leakq = 0; static int fl = -1, smax, npump; static int blocked, taken, pumped, moved, aux;   // mL (펌프가 못 빼는 물을 뺀 값), mL/s. 높음까지 50 mL 는 QA·설계가 고치는 목표 (12-27). 낮음과 유량은 가정
+static float sump, house, tank, hmax, flow = 20, back = 12, HI = 50, LO = 30; static float dead = 0, hose = 0, inq = .6f, refcq = 0; static int fl = -1, smax, npump; static int blocked, taken, pumped, moved, aux;   // mL (펌프가 못 빼는 물을 뺀 값), mL/s. 높음까지 50 mL 는 QA·설계가 고치는 목표 (12-27). 낮음과 유량은 가정
 static int hi;
 static void go(float sec) {
   for (int k = 0; k < sec * 5; k++, T += 200) {
     if (o.comp) sump += inq * .2f;
     if (o.pump) { pumped = 1; float q = sump < flow * .2f ? sump : flow * .2f; sump -= q; if (blocked || taken) house += q; else { hose += q; if (hose > dead) { tank += hose - dead; hose = dead; } } }
-    else { float q = leakq > 0 && leakq * .2f < hose ? leakq * .2f : hose; sump += q; hose -= q; }   // 체크 밸브가 없으면 펌프가 멈출 때 호스의 물이 되돌아옴 (dead mL)
+    else { float q = refcq > 0 && refcq * .2f < hose ? refcq * .2f : hose; sump += q; hose -= q; }   // 체크 밸브가 없으면 펌프가 멈출 때 호스의 물이 되돌아옴 (dead mL)
     float r = house < back * .2f ? house : back * .2f; house -= r; sump += r; if (house > hmax) hmax = house;
     hi = sump > HI ? 1 : sump < LO ? 0 : hi;
     in.sump_hi = (uint8_t)(fl >= 0 ? fl : hi); if (sump > smax) smax = (int)sump; { static uint8_t pw; npump += o.pump && !pw; pw = o.pump; } in.tank_full = taken || tank > 6100; in.t_ms = T; hp_step(&c, &in, &o); moved |= o.drum_dir || o.comp; aux |= o.aux_fan && !o.comp && o.state == ST_RUN;
@@ -54,7 +54,7 @@ int main(void) {
   puts("넘침 쪽 2차 감지 (1차 플로트가 아래에 걸린 채 펌프 고장)"); fl = 0; fresh(); hp_sump2(0); press(); go(600); hp_sump2(1); go(3); CK("젖으면 바로 E21: 압축기 정지, 펌프, 송풍", !o.comp && o.pump && o.fan_pct && o.error == ERR_SENSOR && o.err_detail == C_PUMP_JAM); go(70); CK("  펌프는 60초까지", !o.pump); hp_sump2(255); fl = -1;
   puts("작은 물받이 (펌프 멈춤 수위에서 높음까지), 호스 물 24 mL, 펌프 14 mL/s, 물 나옴 초당 0.38 (평균) / 0.83 mL (가장 많을 때)");
   { const float V[5] = {14, 30, 50, 70, 120}, Q[2] = {.38f, .83f}, B[3] = {.1f, .7f, 0}; const char* bn[3] = {"구멍 4분", "구멍 34초", "막이 없음"};
-    for (int v = 0; v < 5; v++) for (int q = 0; q < 2; q++) { printf("  %3.0f mL, 물 %.2f:", V[v], Q[q]); for (int b = 0; b < 3; b++) { HI = V[v]; LO = HI * .6f; fresh(); hose = 0; dead = 24; flow = 14; inq = Q[q]; leakq = B[b]; press(); int on = 0, n2 = 0, w = 0; int nk = 0; for (int k = 0; k < 7200 && o.state == ST_RUN && tank < 5900; k++, nk++) { go(1); on += o.comp || k < 200; n2 += hi && !w; w = hi; } const int stop = o.state != ST_RUN; printf("  [%s] %s, 높음 %d번", bn[b], stop ? "멈춤" : "계속", n2);
-      if (V[v] >= 50 && b < 2) CK("  50 mL 이상, 역류 막이 있음: 압축기가 한 번도 안 멈춤", !stop && on == nk); } puts(""); } HI = 50; LO = 30; dead = hose = leakq = 0; inq = .6f; }
+    for (int v = 0; v < 5; v++) for (int q = 0; q < 2; q++) { printf("  %3.0f mL, 물 %.2f:", V[v], Q[q]); for (int b = 0; b < 3; b++) { HI = V[v]; LO = HI * .6f; fresh(); hose = 0; dead = 24; flow = 14; inq = Q[q]; refcq = B[b]; press(); int on = 0, n2 = 0, w = 0; int nk = 0; for (int k = 0; k < 7200 && o.state == ST_RUN && tank < 5900; k++, nk++) { go(1); on += o.comp || k < 200; n2 += hi && !w; w = hi; } const int stop = o.state != ST_RUN; printf("  [%s] %s, 높음 %d번", bn[b], stop ? "멈춤" : "계속", n2);
+      if (V[v] >= 50 && b < 2) CK("  50 mL 이상, 역류 막이 있음: 압축기가 한 번도 안 멈춤", !stop && on == nk); } puts(""); } HI = 50; LO = 30; dead = hose = refcq = 0; inq = .6f; }
   printf("물통·송풍 먼저 %d, 불합격 %d\n", n, bad); return bad != 0;
 }

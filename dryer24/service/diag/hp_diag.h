@@ -20,9 +20,10 @@ typedef struct {
   float ipm_fan_pct, aux_fan_mA;
   float comp_rpm_pct, comp_W;
   float t[NTC_N];          // 압축기 45 Hz 고정 6분 뒤
+  float charge_g;          // 이 제품의 냉매량 (지역 설정). 0 이나 범위 밖이면 누설 판정을 하지 않고 leak_skipped = 1. 바람이 적거나 온도 차가 커서 냉매 판정을 안 하면 2
   float moist_ohm_open, moist_ohm_short;   // 전극 열림, 젖은 천으로 이음
 } DiagIn;
-typedef struct { uint8_t code[8]; uint8_t n; float sh, x_liq, dt_air; } DiagOut;
+typedef struct { uint8_t code[8]; uint8_t n; float sh, x_liq, dt_air, s_leak; uint8_t leak_skipped; } DiagOut;
 void hp_diag(const DiagIn* in, DiagOut* o);
 #ifdef __cplusplus
 }

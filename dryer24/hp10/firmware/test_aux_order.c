@@ -37,5 +37,5 @@ int main(void) {
   // 느린 기동 (QA·법률): 켜기 직전 응축 35 °C 이상이면 45 Hz 까지 5분, 올리는 도중의 온도로는 안 바뀜
   for (int w = 0; w < 4; w++) { const float a0 = w == 1 || w == 2 ? 36 : 25, a1 = w == 2 ? 25 : w == 3 ? 50 : a0; float t0 = -1, t45 = -1; room = 23; tc = a0; go(5, 0, 0); hp_init(&c, PRG_COTTON); go(5, 0, 0); go(5, 1, 0); for (int k = 0; k < 900; k++) { tc = t0 < 0 ? a0 : a1; go(1, 1, k < 2); if (o.comp_hz > 0 && t0 < 0) t0 = t; if (o.comp_hz > 44.9f && t45 < 0) t45 = t; } const float m = (t45 - t0) / 60000;
     printf("  켤 때 응축 %.0f, 올리는 동안 %.0f C: 45 Hz 까지 %.1f분\n", a0, a1, m); ck("느린 기동 표는 켜기 직전에 한 번만 고름", w == 1 || w == 2 ? m > 4.9f && m < 5.1f : m > 1.4f && m < 1.6f); }
-  room = 40; run(1); for (int k = 0; k < 300; k++) { tc = 57; go(20, 1, 0); } ck("40 C 방: 처음부터 팬 고속, 32.6 Hz", o.aux_fan == 2 && fabsf(o.comp_hz - 32.6f) < .1f && !hp_oil_run());
+  room = 40; run(1); for (int k = 0; k < 300; k++) { tc = 57; go(20, 1, 0); } ck("40 C 방: 처음부터 팬 고속, 45 Hz 까지 (32판)", o.aux_fan == 2 && fabsf(o.comp_hz - 45.0f) < .1f && !hp_oil_run());
   printf("전체 %d, 불합격 %d\n", n, bad); return bad != 0; }

@@ -3,7 +3,7 @@ import csv, json, os, sys
 sys.dont_write_bytecode = True
 import warranty as W
 H = os.path.dirname(os.path.abspath(__file__)); r = W.R["유럽"]
-S = {x["부품"]: x for x in csv.DictReader(open(os.path.join(H, "spare_parts.csv"), encoding="utf-8-sig"))}; out = {}
+S = {x["부품"].split(" (")[0]: x for x in csv.DictReader(open(os.path.join(H, "spare_parts.csv"), encoding="utf-8-sig"))}; out = {}
 for n in ("응축수 펌프", "드럼 벨트·아이들러", "주 기판", "조작부 기판", "드럼 모터", "송풍기 모터·임펠러", "히트펌프 모듈"):
     t = W.T0[W.P[n][1]]["minutes"]; cost = float(S[n]["원가_USD"]); cap = float(S[n]["권장_상한가_USD"]); visits = 2 if n == "히트펌프 모듈" else 1
     f = lambda part: (r["visit"]*visits + r["lab"]*(W.A["diag"] + W.A["field"]*t) + part)*1.2/1.16

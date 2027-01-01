@@ -7,9 +7,9 @@ import world_target as w, waterfall as wf
 v, s, t = w.v, w.s, w.t
 Q0 = t.Q['보통']; BASE = w.FIGHT; CUT = 56; CUTS = (0, 15, 56, 75); N = wf.N
 UP = dict(US=1499, CA=1299, KR=949000, AU=1249, EU=779, UK=749)
-WAR10 = dict(CA=33.1, KR=29.6)   # 10 kg 보증 충당 (서비스 12-28). 구매 volume_scn.WARRANTY 의 7 kg 값 대신. 미국은 42 유지
-DUE = dict(AU=4.2, EU=4.2, UK=4.2)   # 유통사에서 못 돌려받는 몫: 10 kg 충당 42.2 $ 의 10 % (가정)
-LAWX = dict(AU=6.0)   # 호주: 2년 보증 뒤 법정 보장으로 나갈 누설 수리비 (서비스 12-28, 고장률 2배). 유통사가 보증을 맡아도 우리 몫으로 봄
+WAR10 = {}   # 2027-01-01: 구매 volume_scn.WARRANTY 가 10 kg 확정 값 (서비스, 고장 3배) 이 되어 그대로 읽음
+DUE = {m: .1 * v.WARRANTY[m] for m in ("AU", "EU", "UK")}   # 유통사에서 못 돌려받는 몫: 10 kg 충당금의 10 % (가정)
+LAWX = dict(AU=16.7, EU=2.3, UK=5.1)   # 2년 보증 뒤 법정 기간에 우리가 낼 몫 (서비스 statutory.py 2027-01-01, 고장률 2배, 청구 50 %, 우리가 모두 낼 때): 누설 AU 6.0, EU 0.6, UK 1.4 + 그 밖 무상 수리 10.7, 1.7, 3.7
 QC = dict(CA=10.0)   # 퀘벡 5년 법정 보증 (부품·공임·운송, 2026-10-05 시행): 퀘벡 대당 순증 44 $ (서비스 12-28, 고장률 2배) x 캐나다 물량의 22 % (인구 비율 가정). 직접 판매일 때만
 def rows(m, P, kind, cut, fixu):
     d = s.M[m]; b = w.x.BASE[m]; pu = P * s.FX[d['cur']]; net = pu / (1 + d['vat']); na = 11.5 if m in ('US', 'CA') else 0; V = w.VAR - cut

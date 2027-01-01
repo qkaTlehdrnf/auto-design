@@ -38,11 +38,8 @@ def matkey(m):
             return k
     return "PP"
 
-PULL = {"hp_module_lower": (0, 0, 1), "hp_module_upper": (0, 0, 1), "fan_housing_rear": (0, 1, 0), "fan_housing_front": (0, 1, 0),
-        "fan_impeller_FC170x80": (0, 1, 0), "rear_duct": (0, 1, 0), "lint_housing": (0, 0, 1), "lint_filter": (0, 0, 1),
-        "plinth_filter_cassette": (0, 1, 0), "tank_housing": (0, 1, 0), "door_outer": (0, 1, 0), "door_inner_bowl": (0, 1, 0),
-        "control_fascia": (0, 1, 0), "aux_fan_shroud": (0, 1, 0), "door_catch": (0, 1, 0), "drum_lifters_x3": (0, 1, 0),
-        "bearing_housing": (0, 1, 0), "knob": (0, 1, 0), "button_cap_1": (0, 1, 0), "display_lens": (0, 1, 0)}
+PULL = {"hp_module_lower": (0, 0, 1), "hp_module_upper": (0, 0, 1), "rear_duct": (0, 1, 0), "water_tank": (0, 0, 1), "tank_housing": (0, 1, 0), "door_bowl": (0, 1, 0), "fan_housing_rear": (0, 1, 0), "fan_housing_front": (0, 1, 0), "fan_impeller_FC170x80": (0, 1, 0), "drum_lifters_x3": (0, 1, 0), "plinth_filter_cassette": (0, 1, 0), "kick_flap": (0, 1, 0), "door_ring": (0, 1, 0), "lint_housing": (0, 0, 1), "lint_filter": (0, 0, 1), "door_trim": (0, 1, 0), "evap_guard": (0, 1, 0), "band_control_homelip": (0, 1, 0), "ui_carrier_fr": (0, 1, 0), "cond_rear_divider": (0, 0, 1), "sump_cover": (0, 0, 1), "finger_guard": (0, 1, 0), "control_skin": (0, 1, 0), "cmp_terminal_cover": (0, 0, 1), "blank_cover": (0, 1, 0), "aux_fan_shroud": (0, 1, 0), "e50_spk_tub": (0, 1, 0), "door_catch": (0, 1, 0), "harness_drive_cover": (0, 0, 1), "knob": (0, 1, 0), "capillary_cap": (0, 0, 1), "defl_pulley": (0, 1, 0), "hinge_barrel_1": (0, 0, 1), "latch_hook": (0, 1, 0)}
+# 01-01: 지금 hp10 부품 (D2 앞면 포함) 으로 바꿈; 옛 door_outer·door_inner_bowl·control_fascia·button_cap_1·display_lens·bearing_housing 는 d2front 에서 빠짐
 
 def to_mesh(s, tol):
     vs, fs = s.tessellate(tol, 0.3)
@@ -192,6 +189,9 @@ def analyse(name, shape, material, pull):
     bb = shape.BoundingBox()
     vol_bb = bb.xlen * bb.ylen * bb.zlen
     p = 0.4 if vol_bb < 4.0e7 else 0.5
+    if vol_bb > 1.5e7:
+        p = 0.8
+# 01-01: 큰 하우징은 0.5 mm 격자에서 메모리가 모자라 (OOM) 0.8 mm 로; 살 두께 ±0.4 오차는 보고서에 적음
     if min(bb.xlen, bb.ylen, bb.zlen) < 30 and vol_bb < 2e5:
         p = 0.2
     m = to_mesh(shape, 0.2 if vol_bb < 2e6 else 0.4)
