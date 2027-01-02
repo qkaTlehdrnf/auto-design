@@ -1,4 +1,4 @@
-# 12-26 사용자 요청 "유로를 그림으로": hp10 CAD STL 로 옆 단면 (x=300) + 입체. 공기 유로 부품만 색, 나머지는 회색
+# 12-26 사용자 요청 (인용 줄임): hp10 CAD STL 로 옆 단면 (x=300) + 입체. 공기 유로 부품만 색, 나머지는 회색
 import sys, os, glob, json, numpy as np, trimesh, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

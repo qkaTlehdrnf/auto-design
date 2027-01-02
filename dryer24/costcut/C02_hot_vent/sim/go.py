@@ -25,6 +25,7 @@ M10=dict(drum_motor_W=106.0,drum_heat_f=0.8)
 H43=dict(Q,T_amb=43.0,RH_amb=0.30,**M10); H35=dict(Q,T_amb=35.0,RH_amb=0.45,**M10); H23=dict(Q,T_amb=23.0,RH_amb=0.55,**M10)
 S={'a':[("43 지금 (보조 팬)",10.0,140,None,H43),("43 배기 H 3%",10.0,140,None,dict(H43,vent_h=0.03)),("43 배기 D 5%",10.0,140,None,dict(H43,vent_d=0.05)),("43 배기 D 10%",10.0,140,None,dict(H43,vent_d=0.10))],
    'b':[("43 나쁜 쪽 지금",10.0,114,0.66,H43),("43 나쁜 쪽 D5",10.0,114,0.66,dict(H43,vent_d=0.05)),("43 충전+5% D5",10.0,147,None,dict(H43,vent_d=0.05)),("43 D7",10.0,140,None,dict(H43,vent_d=0.07)),("35 지금",10.0,140,None,H35),("35 D5",10.0,140,None,dict(H35,vent_d=0.05)),("43 습도50 D5",10.0,140,None,dict(H43,RH_amb=0.5,vent_d=0.05)),("43 습도50 지금",10.0,140,None,dict(H43,RH_amb=0.5)),("23 지금",10.0,140,None,H23),("43 막힌창 (열리지 않음)",10.0,140,None,dict(H43,vent_d=1e-6))],
+   'c':[('없음 43 나쁜 쪽',10.0,114,0.66,dict(H43,vent_d=1e-6)),('없음 43 습도50',10.0,140,None,dict(H43,RH_amb=0.5,vent_d=1e-6)),('없음 35',10.0,140,None,dict(H35,vent_d=1e-6)),('없음 43 충전+5% 나쁨',10.0,147,None,dict(H43,vent_d=1e-6,foul_c=0.85))],
    't':[("t",10.0,140,None,dict(H43,tmax=600,vent_d=0.05))]}
 if __name__=="__main__":
     w,k=sys.argv[1],int(sys.argv[2]); o=one(S[w][k]); json.dump(o,open(f"/tmp/sim/{w}{k}.json","w"),ensure_ascii=False); print({a:v for a,v in o.items() if a!="trace"},flush=True)

@@ -1,5 +1,5 @@
 # 27인치 드럼 세탁기 W27 (2027-01-01, 1차)
-계산과 CAD 만 있음. 실물·시험·QA 확인 없음. 공개 GitHub 에 올리지 않음 (사용자가 말할 때까지).
+계산과 CAD 만 있음. 실물·시험·QA 확인 없음.
 5.0 cu ft 목표 (CAD 원통 139.7 L = 4.94 cu ft, 미국 시험 방식으로 잰 값 아님), 한국 25 kg 급 (가정), 1,300 rpm, 686 x 990 x 795 (문 34 따로), 100.9 kg.
 
 돌리는 차례 (제 디스크로 복사해서): spec.py 기본값 -> `cat b_head.py b_body.py > build.py; python3 build.py` -> dyn.py -> check.py (겹침·나사 물림) -> front_gap.py 7.4 -> fea/spider.py 5, fea/tub.py 17, fea/bracket.py -> whirl.py 1.85e5 2.6e5 -> stack.py -> cost.py -> xvfb-run -a render.py

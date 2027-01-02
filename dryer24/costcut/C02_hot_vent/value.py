@@ -11,3 +11,6 @@ d=dp+dc+lab
 print('빼는',[(a,round(b,2),round(c,2)) for a,b,c,_ in rm]); print('더하는',[(a,round(b,2),round(c,2)) for a,b,c,_ in ad])
 for n in(36500,150000): print(n,'부품',round(dp,2),'공정',round(dc,2),'조립',round(lab,2),sec,'금형 총',dt,'대당',round(dt/n,2),'직접 합',round(d+dt/n,2),'원가',round((d+dt/n)*1.12,2))
 for nm,m in(('싸게',-.9),('비싸게',+1.9)): print(nm,round((d+m+dt/36500)*1.12,2))
+# C02-b
+rb=rm; ab=[ad[0],ad[8]]; dpb=S(ab,1)-S(rb,1); dcb=S(ab,2)-S(rb,2); dtb=(S(ab,3)-S(rb,3))/36500; sb=(1-5)*7-2*6-70; lb=sb/60/.65*LAB
+print('C02-b',round(dpb,2),round(dcb,2),round(lb,2),round(dtb,2),round((dpb+dcb+lb+dtb)*1.12,2))

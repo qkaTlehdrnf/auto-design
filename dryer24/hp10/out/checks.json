@@ -1,19 +1,24 @@
 {
  "static_clash": [
   {
-   "a": "front_bulkhead",
-   "b": "overflow_manifold",
-   "mm3": 5.7
+   "a": "front_panel",
+   "b": "blank_cover",
+   "mm3": 1.7
+  },
+  {
+   "a": "front_panel",
+   "b": "tank_drip_tray",
+   "mm3": 17.9
   },
   {
    "a": "overflow_groove",
    "b": "overflow_manifold",
-   "mm3": 127.1
+   "mm3": 73.2
   },
   {
    "a": "overflow_manifold",
    "b": "hose_overflow",
-   "mm3": 308.6
+   "mm3": 206.3
   },
   {
    "a": "hose_overflow",

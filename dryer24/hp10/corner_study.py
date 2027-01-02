@@ -1,4 +1,4 @@
-# 12-26 사용자 질문 "네모칸에서 원통을 빼면 모서리 쪽에 공간이 남잖아": 드럼을 내리면 무엇이 걸리는지 앞에서 본 단면 (y=180 코일, y=420 드럼 모터, y=600 송풍기)
+# 12-26 사용자 질문 (인용 줄임): 드럼을 내리면 무엇이 걸리는지 앞에서 본 단면 (y=180 코일, y=420 드럼 모터, y=600 송풍기)
 import os, glob, numpy as np, trimesh, matplotlib, math
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

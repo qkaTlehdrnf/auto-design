@@ -119,4 +119,4 @@ flowchart TD
 - 캐시 (`__pycache__`, `*.pyc`, `*.nbc`, `*.nbi`)
 - 안의 파일이 모두 폴더에 그대로 있는 묶음 zip 14개
 - `dryer24/hp2_package.zip` (134 MB, GitHub 파일 한도 100 MB 초과). 폴더에 없는 옛 판 파일만 `dryer24/hp2_package_1225_old/` 에 풀어 두었습니다.
-- `dryer27/cad/dryer27_assembly.step` (168 MB, 같은 한도). 부품별 STEP은 `dryer27/cad/parts/` 에 있습니다.
+- `dryer27/cad/dryer27_assembly.step` (168 MB, 같은 한도)은 압축해 `dryer27/cad/dryer27_assembly.step.gz` 로 올렸습니다. 부품별 STEP은 `dryer27/cad/parts/` 에 있습니다.
