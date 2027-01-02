@@ -1,0 +1,486 @@
+{
+ "문턱_mm3": 0.05,
+ "뺀쌍_가만히": [],
+ "받아들인_물림": {
+  "neck-head": 7,
+  "neck_cover-neck": 0.2
+ },
+ "길마다_뗀_부품": {
+  "콘 묶음 밑으로 (머리 떼고)": [
+   "head",
+   "neck",
+   "neck_glue",
+   "neck_cover",
+   "belt_front",
+   "socket_contact",
+   "wire_belt_L",
+   "wire_belt_R",
+   "harness",
+   "harness_front",
+   "harness_tip",
+   "motor_leads",
+   "head_seal",
+   "tip_seal",
+   "shroud_core",
+   "shroud_mesh",
+   "cup",
+   "cup_latch",
+   "latch_pin",
+   "latch_spring",
+   "wand_tube",
+   "tip_seal",
+   "shroud_core",
+   "shroud_mesh",
+   "cup",
+   "cup_seal",
+   "flap",
+   "tube_seal",
+   "flap_seal",
+   "hinge_pin",
+   "cup_latch",
+   "latch_pin",
+   "latch_spring",
+   "wand_tube",
+   "wand_latch",
+   "wand_contact",
+   "wand_upper",
+   "wand_lower",
+   "wand_wire",
+   "fh_cover",
+   "fh_base",
+   "fh_core",
+   "fh_bristle",
+   "fh_motor",
+   "fh_drive",
+   "fh_motor_flange",
+   "fh_endcap",
+   "fh_bearing",
+   "fh_collar",
+   "fh_pivot_L",
+   "fh_wheel_L",
+   "fh_pivot_R",
+   "fh_wheel_R",
+   "fh_yoke",
+   "fh_spigot",
+   "fh_hose"
+  ],
+  "목 앞으로 (접착 전, 봉 없이)": [
+   "neck_glue",
+   "neck_cover",
+   "belt_front",
+   "socket_contact",
+   "harness_front",
+   "harness_tip",
+   "wand_tube",
+   "wand_latch",
+   "wand_contact",
+   "wand_upper",
+   "wand_lower",
+   "wand_wire",
+   "fh_cover",
+   "fh_base",
+   "fh_core",
+   "fh_bristle",
+   "fh_motor",
+   "fh_drive",
+   "fh_motor_flange",
+   "fh_endcap",
+   "fh_bearing",
+   "fh_collar",
+   "fh_pivot_L",
+   "fh_wheel_L",
+   "fh_pivot_R",
+   "fh_wheel_R",
+   "fh_yoke",
+   "fh_spigot",
+   "fh_hose"
+  ],
+  "앞 접점과 전선 끝 (뒤로 10, 2.4 들고 뒤로 32, 수리)": [
+   "neck_cover",
+   "belt_front",
+   "wire_belt_L",
+   "wire_belt_R",
+   "harness",
+   "harness_front",
+   "harness_tip"
+  ],
+  "앞 조각 위로 (수리)": [
+   "harness",
+   "harness_front",
+   "harness_tip"
+  ],
+  "배선 띠 왼쪽 옆으로": [
+   "neck_cover",
+   "belt_front",
+   "wire_belt_L",
+   "wire_belt_R",
+   "harness",
+   "harness_front",
+   "harness_tip"
+  ],
+  "배선 띠 오른쪽 옆으로": [
+   "neck_cover",
+   "belt_front",
+   "wire_belt_L",
+   "wire_belt_R",
+   "harness",
+   "harness_front",
+   "harness_tip"
+  ],
+  "배기 필터 위로(뚜껑 뺌)": [
+   "top_cap"
+  ],
+  "먼지컵 (걸쇠 누르고 뒤로 3, 아래로)": [
+   "cup_latch"
+  ],
+  "망 통 아래로(컵 뺌, 60도 돌림)": [
+   "cup",
+   "cup_seal",
+   "flap",
+   "flap_seal",
+   "hinge_pin",
+   "latch_pin",
+   "latch_spring",
+   "tube_seal",
+   "tip_seal"
+  ],
+  "커넥터 앞으로 (손잡이 60 뺀 뒤, 창으로)": [
+   "head",
+   "socket_contact",
+   "tip_seal",
+   "shroud_core",
+   "shroud_mesh",
+   "cone_pack",
+   "vf_plug_0",
+   "vf_plug_1",
+   "vf_plug_2",
+   "vf_plug_3",
+   "vf_plug_4",
+   "vf_plug_5",
+   "vf_plug_6",
+   "vf_plug_7",
+   "vf_plug_8",
+   "vf_plug_9",
+   "vf_plug_10",
+   "vf_plug_11",
+   "plug_seal_plug",
+   "plug_seal_plate",
+   "vf_plate",
+   "head_seal",
+   "cone_seal",
+   "chassis",
+   "lead_grommet",
+   "harness",
+   "harness_front",
+   "harness_tip",
+   "neck",
+   "neck_glue",
+   "neck_cover",
+   "filter_drawer",
+   "pre_filter",
+   "filter_seal",
+   "filter_seal_b",
+   "hepa",
+   "top_cap",
+   "belt_front",
+   "wire_belt_L",
+   "wire_belt_R",
+   "impeller",
+   "fan_shroud",
+   "diffuser",
+   "stator",
+   "motor_leads",
+   "rotor",
+   "motor_can",
+   "bearing_f",
+   "bearing_r",
+   "motor_mount_f",
+   "motor_mount_r",
+   "cup",
+   "cup_seal",
+   "flap",
+   "tube_seal",
+   "flap_seal",
+   "hinge_pin",
+   "cup_latch",
+   "latch_pin",
+   "latch_spring",
+   "wand_tube",
+   "wand_latch",
+   "wand_contact",
+   "wand_upper",
+   "wand_lower",
+   "wand_wire",
+   "fh_cover",
+   "fh_base",
+   "fh_core",
+   "fh_bristle",
+   "fh_motor",
+   "fh_drive",
+   "fh_motor_flange",
+   "fh_endcap",
+   "fh_bearing",
+   "fh_collar",
+   "fh_pivot_L",
+   "fh_wheel_L",
+   "fh_pivot_R",
+   "fh_wheel_R",
+   "fh_yoke",
+   "fh_spigot",
+   "fh_hose"
+  ],
+  "손잡이 묶음 뒤로 60 (나사 여섯 풀고)": [
+   "harness",
+   "harness_front",
+   "harness_tip",
+   "motor_leads",
+   "lead_grommet",
+   "wire_belt_L",
+   "wire_belt_R"
+  ],
+  "모터 묶음 위로 (뚜껑·배기 필터 뺌)": [
+   "top_cap",
+   "hepa",
+   "harness",
+   "harness_front",
+   "harness_tip",
+   "motor_leads",
+   "lead_grommet"
+  ]
+ },
+ "떠있는덩이": [],
+ "드라이버": [
+  [
+   0,
+   []
+  ],
+  [
+   50,
+   []
+  ],
+  [
+   100,
+   []
+  ],
+  [
+   150,
+   []
+  ],
+  [
+   170,
+   []
+  ],
+  [
+   190,
+   []
+  ],
+  [
+   210,
+   []
+  ],
+  [
+   260,
+   []
+  ],
+  [
+   310,
+   []
+  ]
+ ],
+ "간섭": [
+  [
+   "tip_seal",
+   "cone_pack",
+   0.13,
+   0
+  ]
+ ],
+ "빼는길": {
+  "먼지컵 (걸쇠 누르고 뒤로 3, 아래로)": [],
+  "필터 서랍 +Y": [],
+  "배터리 뒤로": [],
+  "윗뚜껑 위로(돌린 뒤)": [],
+  "배기 필터 위로(뚜껑 뺌)": [],
+  "망 통 아래로(컵 뺌, 60도 돌림)": [],
+  "콘 묶음 밑으로 (머리 떼고)": [],
+  "목 앞으로 (접착 전, 봉 없이)": [],
+  "배선 띠 왼쪽 옆으로": [],
+  "배선 띠 오른쪽 옆으로": [],
+  "앞 접점과 전선 끝 (뒤로 10, 2.4 들고 뒤로 32, 수리)": [],
+  "앞 조각 위로 (수리)": [],
+  "커넥터 앞으로 (손잡이 60 뺀 뒤, 창으로)": [],
+  "손잡이 묶음 뒤로 60 (나사 여섯 풀고)": [],
+  "모터 묶음 위로 (뚜껑·배기 필터 뺌)": [],
+  "충전 마개 뒤로": []
+ },
+ "나사": [
+  {
+   "id": "S1_0",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_50",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_100",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_150",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_170",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_190",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_210",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_260",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S1_310",
+   "물림_mm": 6.1,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S2_40",
+   "물림_mm": 8.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S2_160",
+   "물림_mm": 8.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S2_280",
+   "물림_mm": 8.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S7_-20",
+   "물림_mm": 9.6,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S7_20",
+   "물림_mm": 9.6,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S3_-16_100",
+   "물림_mm": 9.5,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S3_-16_158",
+   "물림_mm": 9.5,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S3_16_100",
+   "물림_mm": 9.5,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S3_16_158",
+   "물림_mm": 9.5,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S4_0",
+   "물림_mm": 8.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S4_1",
+   "물림_mm": 8.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S5_-1",
+   "물림_mm": 10.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S5_1",
+   "물림_mm": 10.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S6_0",
+   "물림_mm": 9.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S6_1",
+   "물림_mm": 9.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S6_2",
+   "물림_mm": 9.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  },
+  {
+   "id": "S6_3",
+   "물림_mm": 9.0,
+   "머리부품_나사산걸림_mm": 0.0,
+   "합격": true
+  }
+ ],
+ "뜬부품": [],
+ "도는틈": {
+  "impeller-fan_shroud": 0.24,
+  "impeller-diffuser": 0.5,
+  "rotor-stator": 0.6,
+  "rotor-motor_can": 2.2,
+  "fh_core-fh_cover": 2.0,
+  "fh_core-fh_base": 2.0,
+  "fh_core-fh_motor": 1.7,
+  "fh_bristle-fh_cover": 2.89,
+  "fh_bristle-fh_base": 2.91
+ }
+}

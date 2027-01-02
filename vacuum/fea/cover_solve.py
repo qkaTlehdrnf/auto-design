@@ -1,6 +1,6 @@
 """손잡이·몸통 선형 해석: body_fea.py 가 쓴 m.inp 를 읽어 2차 사면체를 MKL Pardiso (대칭) 로 품 (CalculiX 직접법은 15 GB 를 넘고, 반복법 둘은 수렴이 너무 느림)."""
 import numpy as np,scipy.sparse as sp,json,os,time
-os.chdir(os.path.expanduser('~/w/v/fea_cover')); t=time.time(); sec=None; N={};E=[];FIX=[];CL=[];buf=[]
+os.chdir(os.path.expanduser('~/w/v/fea_cover_v22')); t=time.time(); sec=None; N={};E=[];FIX=[];CL=[];buf=[]
 for l in open('m.inp'):
     if l[0]=='*': sec=l.strip(); continue
     v=l.strip().rstrip(',').split(',')
@@ -35,4 +35,4 @@ U=u.reshape(-1,3); srt=np.argsort(vm); cv=np.cumsum(V[srt])/V.sum(); Rf=(K@u-f).
 bk=c[:,0]<-57; gp=(c[:,2]>49.85)&(c[:,2]<50.3)&(np.hypot(c[:,0],c[:,1])<56); mx=lambda m:[round(float(vm[m].max()),1),round(float(np.percentile(vm[m],99.9)),1)]
 res=dict(절점=n,요소=len(E),최대응력_요소평균MPa=round(float(vm.max()),1),부피999=round(float(vm[srt][np.searchsorted(cv,.999)]),1),최대변위mm=round(float(np.linalg.norm(U,axis=1).max()),2),반력N=[round(float(q),2) for q in Rf],남은비율=float(r[-1]/r[0]),뜨거운곳=[[round(float(vm[i]),1)]+[round(float(q),1) for q in c[i]] for i in pk])
 np.savez('sol.npz',U=U,X=X,E=E,vm=vm)
-print(json.dumps(res,ensure_ascii=False)); json.dump(res,open('/mnt/project-files/vacuum/fea/cover.json','w'),ensure_ascii=False,indent=1)
+print(json.dumps(res,ensure_ascii=False)); json.dump(res,open('/root/w/v22/fea/cover.json','w'),ensure_ascii=False,indent=1)

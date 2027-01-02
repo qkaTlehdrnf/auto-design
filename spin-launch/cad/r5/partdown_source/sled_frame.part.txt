@@ -1,0 +1,102 @@
+partdown 2
+part "썰매 요람 (상온, 닫힌 고리)" {
+  material "Ti-6Al-4V"
+  color "#8fa3b0"
+  made by machine then weld
+  // why: 두께는 반지름 3,200 m용 응력 해석 치수(r4.7). 뒤판은 비상 접촉 때의 좌굴이 정했다
+  param strap_t: length = 2.4 in 1.5..12 "띠 두께"
+  param more_t: length = 2.1 in 1.5..8 "띠 덧판 두께"
+  param rib_t: length = 8 in 4..20 "리브 두께"
+  // why: 안쪽 멈춤 띠에 닿을 때 받침 팔이 리브 끝을 비튼다. 리브 끝을 Z 800까지 올리고 양쪽에 덧살을 댄다
+  // why: 앞쪽 끝 리브는 이웃이 한쪽뿐이라 안쪽 접촉 때 먼저 눕는다(좌굴 배율 1.84). 두께를 두 배로 한다
+  param nose_t: length = 16 in 8..24 "앞쪽 끝 리브 두께"
+  param pad_t: length = 6 in 2..12 "리브 끝 덧살 두께(한쪽)"
+  param back_t: length = 6 in 3..10 "뒤판 두께"
+  param wing_t: length = 10 in 3..14 "리브 날개 두께"
+  // why: 발사체를 앞으로 놓아 무게중심을 자석 힘의 중심에 맞춘다
+  param ahead: length = 1650 in 0..2000 "발사체 앞쪽 이동"
+  let r_in = 405
+  let mid_z = r_in + strap_t / 2
+  let u_shape = formula(r, is: circle(r: r) + rect(610, 2 * r, center: [-305, 0]))
+
+  // why: 발사체가 바깥(+X)으로 미는 힘을 띠의 인장으로 뒤판에 넘긴다
+  sketch strap_plan on xz(5900) { band = u_shape(r_in + strap_t) - circle(r: r_in) - rect(700, 2 * r_in, center: [-350, 0]) }
+  strap = extrude(strap_plan, 9900, down: true)
+  // why: 덧판을 앞뒤 끝까지 잇는다(r5). 가운데를 비우면 바깥 비상 접촉에서 얇은 띠가 리브 사이에서 먼저 주름졌다(좌굴 배율 1.46, 목표 2)
+  sketch doubler_plan on xz(5895) { band = u_shape(r_in + strap_t + more_t) - circle(r: mid_z) - rect(700, 2 * mid_z, center: [-350, 0]) }
+  doubler = extrude(doubler_plan, 9885, down: true)
+  // 링크가 붙는 뒤판. 진공 덮개가 닿도록 Z 728까지 올림
+  sketch back_plan on yz(-614) {
+    plate = rect(8436, 1456, center: [-182, 0])
+    tail = rect(1600, 816, center: [-5100, 0])
+  }
+  back_plate = extrude(back_plan, back_t + 0.5)
+
+  // 리브: 안쪽 살과 위아래 날개. 안쪽 모서리 반지름 80은 해석에서 꼭 필요했다
+  let half_web = formula(h, is: (polygon([[-612, -mid_z], [-150, -mid_z], [-310, -382], [-425, -330], [-425, 330], [-310, 382], [-150, mid_z], [-612, mid_z]], corner: [0, 0, 0, 80, 80, 0, 0, 0]) + polygon([[-612, mid_z], [-90, mid_z], [-90, 429], [-250, 459.3], [-530, 698], [-530, 800], [-612, 800]]) + polygon([[-612, -mid_z], [-90, -mid_z], [-90, -429], [-250, -459.3], [-530, -698], [-530, -800], [-612, -800]]) + ((u_shape(r_in + strap_t + 38) - circle(r: mid_z) - rect(700, 2 * mid_z, center: [-350, 0])) & rect(1000, 2000, center: [410, 0]))) & rect(3000, h))
+  sketch rib_plan on xz(3870 + rib_t / 2) { web = half_web(1640) }
+  first_rib = extrude(rib_plan, rib_t, down: true)
+  all_ribs = repeat(first_rib, count: 44, by: [0, 180, 0])
+  sketch end_rib_plan on xz(3989 + rib_t / 2) { web = half_web(1640) }
+  tail_rib = extrude(end_rib_plan, rib_t, down: true)
+  sketch nose_plan on xz(-3993 + nose_t) { web = half_web(1640) }
+  nose_rib = extrude(nose_plan, nose_t, down: true)
+  sketch pad_plan on xz(3870 + rib_t / 2 + pad_t) {
+    top = polygon([[-608, 640], [-462, 640], [-530, 698], [-530, 800], [-608, 800]])
+    crown = polygon([[-200, 408], [-200, 447], [-90, 434], [-20, 443], [-20, 408]])
+    both = top + crown + mirror(top + crown, across: x)
+  }
+  first_pad = extrude(pad_plan, rib_t + 2 * pad_t, down: true)
+  all_pads = repeat(first_pad, count: 44, by: [0, 180, 0])
+  // why: 옆 받침이 리브 위 모서리를 밖으로 민다. 그 자리의 두께를 양쪽 6 mm 씩 늘린다(r5)
+  // why: 안쪽 멈춤 띠에 닿으면 리브가 옆으로 눕고 받침 팔이 앞뒤로 휘청인다. 리브 사이를 세로 판 세 쌍으로 묶는다(좌굴)
+  sketch tie_plan on xz(3995) {
+    top = rect(184, 5, center: [-517, 119.5]) + rect(84, 8, center: [-572, 759]) + rect(75, 5, center: [-362.5, 520.5])
+    both = top + mirror(top, across: x)
+  }
+  ties = extrude(tie_plan, 7990, down: true)
+  sketch flange_plan on yz(-430) { flanges = repeat(rect(40, 660), at: row(from: [-3870, 0], to: [3870, 0], count: 44)) }
+  flanges = extrude(flange_plan, wing_t)
+
+  // 뒤 연장부: 접힌 꼬리 스커트를 받침
+  sketch rear_plan on xz(5620 + rib_t / 2) { web = half_web(890) }
+  rear_rib = extrude(rear_plan, rib_t, down: true)
+  // why: 간격을 360에서 180으로 줄임. 넓으면 얇은 띠가 비상 접촉 때 주름진다
+  rear_ribs = repeat(rear_rib, count: 7, by: [0, 180, 0])
+  sketch end_rear_plan on xz(5803 + rib_t / 2) { web = half_web(890) }
+  end_rear_rib = extrude(end_rear_plan, rib_t, down: true)
+  sketch near_plan on xz(4360 + rib_t / 2) { web = half_web(1456) }
+  near_rib = extrude(near_plan, rib_t, down: true)
+  sketch last_plan on xz(4180 + rib_t / 2) { web = half_web(1456) }
+  last_rib = extrude(last_plan, rib_t, down: true)
+
+  // 발사체를 앞뒤로 잡는 자리: 뒤 받침(가속 때)과 앞으로 밀림을 막는 블록의 집
+  // why: 발사체 5.17 t x 3 g = 152 kN을 한 쌍이 나눠 받는다
+  sketch thrust_plan on xz(5852) {
+    top = rect(240, 166, center: [-180, 323]) - circle(r: 370)
+    both = top + mirror(top, across: x)
+  }
+  thrust_stop = extrude(thrust_plan, 40)
+  sketch hold_plan on xz(5612) { housings = repeat(rect(260, 30, center: [-120, 0]), at: [[0, 422], [0, -422]]) }
+  hold_housing = extrude(hold_plan, 280)
+  sketch hold_window on xy { window = rect(122, 92, center: [-120, -5745]) }
+  hold_ways = cut(hold_window, both: true)
+
+  // 접은 저속 바퀴의 다리. 바깥 쌍은 띠 아래, 안쪽 쌍은 자석 상자 앞뒤에 접힌다
+  sketch leg_plan on xz(3150 + 35) { leg = rect(14, 200, center: [243, -455]) - circle(r: mid_z) }
+  leg = extrude(leg_plan, 70, down: true)
+  nose_leg = repeat(leg, count: 2, by: [0, 6300, 0])
+  sketch hanger_plan on xy(-615) { hanger = polygon([[-704, 4110], [-704, 4190], [-600, 4190], [-600, 3990], [-612, 3990], [-612, 4110]]) }
+  hanger = extrude(hanger_plan, 30)
+  tail_hanger = mirror(hanger, across: xz)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat = place(origin: [0, ahead, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // why: 차로 A의 중심이 0, B가 2500. 실제로는 A가 약 -100, B가 약 2600에서 멈춘다
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hold_top = place(origin: [0, -5745, 0], z: [0, 0, 1])
+  frame hold_low = place(origin: [0, -5745, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame wheel_1 = place(origin: [200, -3150, -510], z: [0, 0, 1])
+  frame wheel_2 = place(origin: [200, 3150, -510], z: [0, 0, 1])
+  frame wheel_3 = place(origin: [-740, -4150, -600], z: [0, 0, 1])
+  frame wheel_4 = place(origin: [-740, 4150, -600], z: [0, 0, 1])
+}

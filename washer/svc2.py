@@ -20,5 +20,5 @@ path('5 모터 (뒤판만 떼고)',['motor','motor_pulley'],R0+['belt'],[((0,-1,
 print('6 공구: 펌프 나사 (앞에서)',tool('scr_pump_1',G0),'막이 판',[tool(f'scr_guard_{i}',F0) for i in (1,2,3,4)],'세제함',tool('scr_disp_r',TB+['top_panel']))
 print('   급수 밸브',[(s,tool(s,TB+['rear_panel','top_panel'])) for s in SC if 'valve' in s or 'inlet' in s])
 for g_ in 'LR': path('7 막이 판 '+g_+' 10.5 내려 앞으로',['guard_plate_'+g_],F0+['filter_cap'],[((0,0,-1),10.5,1),((0,-1,0),60,3)])
-DO=[n for n in J if J[n]['g']=='D']+['door_gasket','door_lock','hinge_fixed','hinge_tap_1','finger_guard_ground']
-path('8 앞판: 18 내려 앞으로 (문·고무·잠금 뗌; 바닥판 앞벽에 걸친 턱은 아래를 조금 당겨 벗김)',['front_panel'],F0+DO,[((0,0,-1),18,1),((0,-1,0),60,3)])
+DO=[n for n in J if J[n]['g']=='D']+['door_gasket','gasket_clamp_front','door_lock','hinge_fixed','finger_guard']
+path('8 앞판 + 경첩 상자: 10 내려 앞으로 (문·고무·잠금 뗌; 바닥판 앞벽에 걸친 턱은 아래를 조금 당겨 벗김)',['front_panel','hinge_tap_1','front_rib_bottom','front_rib_top'],F0+DO,[((0,0,-1),10,1),((0,-1,0),60,3)])

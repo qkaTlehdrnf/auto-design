@@ -1,0 +1,26 @@
+B U C K L I N G   F A C T O R   O U T P U T
+
+ MODE NO       BUCKLING
+                FACTOR
+
+      1   0.1459154E+01
+      2   0.1540150E+01
+      3   0.1644410E+01
+      4   0.1646058E+01
+      5   0.1648819E+01
+      6   0.1738154E+01
+
+                    E I G E N V A L U E    N U M B E R     1
+
+
+ total force (fx,fy,fz) for set NALL and time  0.0000000E+00
+
+        9.933585E-14  1.519570E-13  1.558218E-13
+
+ stresses (elem, integ.pnt.,sxx,syy,szz,sxy,sxz,syz) for set EAPLT and time  0.0000000E모드장 0 최대 변형 위치 x 292 y -5988 z 337
+모드장 1 최대 변형 위치 x -125 y 1980 z 405
+모드장 2 최대 변형 위치 x -119 y 2160 z 407
+모드장 3 최대 변형 위치 x -119 y 1800 z 407
+모드장 4 최대 변형 위치 x -119 y -1620 z 407
+모드장 5 최대 변형 위치 x -119 y 1800 z 407
+모드장 6 최대 변형 위치 x -100 y 2520 z 405

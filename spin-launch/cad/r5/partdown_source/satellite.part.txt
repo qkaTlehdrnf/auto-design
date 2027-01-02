@@ -1,0 +1,15 @@
+partdown 3
+part "위성 (150 kg 급 대체 형상)" {
+  mass 155 kg
+  color "#c9a227"
+  bought
+  // rough: 위성은 크기와 무게만 맞춘 상자다. 위성도 옆 140 g 을 견뎌야 한다
+  param side = 440 mm in 300..460 mm "한 변"
+  param len = 700 mm in 400..700 mm "길이"
+  sketch box_plan on xz(-2400 mm) { box = rect(side, side, corner: 70 mm) }
+  body = extrude(box_plan, len - 10 mm, down: true)
+  // 원뿔 받침에 얹는 고리
+  sketch ring_plan on xz(-2390 mm) { ring = circle(d: 470 mm) - circle(d: 420 mm) }
+  adapter = extrude(ring_plan, 11 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

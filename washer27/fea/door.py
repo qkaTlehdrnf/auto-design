@@ -5,7 +5,11 @@ from fe import *; import fe
 P='../cad/parts/'; REST='norest' not in sys.argv; PULL=200. if 'pull' in sys.argv else 0.; LAT=550. if 'latch' in sys.argv else 0.; CL='clamp' in sys.argv; DN=251. if 'down' in sys.argv else 0.   # 열린 문 끝을 220 N 으로 누름 + 문 무게 6.4 kg 몫 31
 h=float(sys.argv[1]); job='door'+('C' if CL else '')+('' if REST else 'N')+('P' if PULL else '')+('L' if LAT else '')+('D' if DN else '')
 st=[P+'door_frame.step','door_step/hinge_weld.step']+(['door_step/rest.step'] if REST else [])+(['door_step/clamp15.step'] if CL else [])+[P+'door_bowl.step']
-t,X,E,com,vol=mesh(st,h,job); print('nodes',len(t),{k:(round(vol[k]),[round(c) for c in com[k]]) for k in E},flush=True)
+t,X,E,com,vol=mesh(st,h,job)
+_i=np.full(int(t.max())+1,-1); _i[t]=np.arange(len(t))
+for k,(e,c_) in list(E.items()):      # 부피가 0 에 가까운 납작한 요소는 뺌 (부피 0.01 mm3 아래, 몇 개)
+    p=X[_i[c_[:,:4].astype(int)]]; q=np.abs(np.linalg.det(p[:,1:]-p[:,:1]))/6; L_=np.ptp(p,axis=1).max(1); g_=q>1e-3*L_**3; E[k]=(e[g_],c_[g_]); print('뺀 납작 요소',k,int((~g_).sum()),round(float(q[~g_].sum()),4)) if (~g_).any() else 0
+print('nodes',len(t),{k:(round(vol[k]),[round(c) for c in com[k]]) for k in E},flush=True)
 C=np.array([343.,0,530.]); gl=max(vol,key=vol.get); ix=np.full(int(t.max())+1,-1); ix[t]=np.arange(len(t))
 ng=np.zeros(len(t),bool); ng[ix[np.unique(E[gl][1].astype(int))]]=True
 ns=np.zeros(len(t),bool)
@@ -34,22 +38,18 @@ for v in fc.values():
         tot+=g
 print('물 힘 N',tot.round(1))
 # 스프링: 유리 날개 앞면 <-> 강판
-fl=np.where(ng&(abs(X[:,1]+7.15)<.02)&(r>221.5)&(r<229.3))[0]; sp=[]
+fl=np.where(ng&(abs(X[:,1]+7.15)<.02)&((r>221.5)|(X[:,0]>540))&(r>206)&(r<229.3))[0]; sp=[]
 S=np.where(ns)[0]; kl=10.*2*np.pi*225/len(fl) # N/mm (둘레 mm 당 10)
-fr=S[(X[S,1]>-13.2)&((r[S]<234)|(r[S]>237.6))&(r[S]>224.5)&(X[S,1]<-12.3)]; rs=S[(abs(X[S,1]+8.0)<.02)&(r[S]>220)&(r[S]<240)] if REST else np.array([],int)
-for i in fl:
-    a=th[i]
-    cand=rs if (REST and abs(a)<24) else fr
-    if abs(a)<30 and not (REST and abs(a)<24): continue   # 고리가 잘린 곳
-    if 178<abs(a): continue
-    d=np.hypot(X[cand,0]-X[i,0],X[cand,2]-X[i,2]); j=cand[d.argmin()]; 
-    if d.min()<14: sp.append((i,j,1.))
-
+fr=S[(X[S,1]>-13.2)&((r[S]<234)|(r[S]>237.6))&(r[S]>224.5)&(X[S,1]<-12.3)]; rs=S[(abs(X[S,1]+8.0)<.02)&(X[S,0]>537.9)&(r[S]<232)] if REST else np.array([],int)
+for i in fl:      # r17: 경첩 쪽은 채널 앞 다리, 나머지는 테. 가까운 쪽
+    for cand in(rs,fr):
+        d=np.hypot(X[cand,0]-X[i,0],X[cand,2]-X[i,2]) if len(cand) else np.array([99.]); j=cand[d.argmin()] if len(cand) else 0
+        if d.min()<(4 if cand is rs else 14) and not (cand is fr and abs(th[i])<30): sp.append((i,j,1.)); break
 if CL:
-    bk=np.where(ng&(abs(X[:,1]+2.75)<.02)&(r>215)&(r<229.3))[0]; cs=S[(abs(X[S,1]+1.95)<.02)&(r[S]<231)]; kb=10.*2*np.pi*225/len(bk)
+    bk=np.where(ng&(abs(X[:,1]+2.75)<.02)&((r>215)|((X[:,0]>545.6)&(r>206)))&(r<229.3))[0]; cs=S[(abs(X[S,1]+1.95)<.02)&((r[S]<231)|(X[S,0]>545.4))]; kb=10.*2*np.pi*225/len(bk)
     for i in bk:
         d=np.hypot(X[cs,0]-X[i,0],X[cs,2]-X[i,2]); j=cs[d.argmin()]
-        if d.min()<14: sp.append((i,j,-1.))
+        if d.min()<(4 if X[i,0]>545 else 14): sp.append((i,j,-1.))
     print('뒤 스프링',sum(q[2]<0 for q in sp))
 SG=np.array([q[2] for q in sp]); sp=[q[:2] for q in sp]
 print('스프링',len(sp),'날개 점',len(fl),'테 점',len(fr),'받침 점',len(rs),'k',round(kl,2),flush=True)
@@ -112,3 +112,7 @@ if CL:
 w=g[pin]; 
 for nm,m in(('위 눈',X[pin,2]>530),('아래 눈',X[pin,2]<530)): 
     zc=X[pin[m],2]; print('경첩',nm,'힘 N (x,y,z)',w[m].sum(0).round(0),'z',zc.min().round(0),zc.max().round(0))
+
+for nm,k in(('채널',min(bodies,key=lambda k:abs(com[k][0]-549)+abs(com[k][1]+8)+abs(com[k][2]-530))),):
+    n_=ix[np.unique(E[k][1].astype(int))]; o=n_[np.argsort(-v[n_])]; print(nm,round(vol[k]),'최고',[(round(float(v[o[q]])),X[o[q]].round(0).tolist()) for q in(0,10,40,200) if q<len(o)],'처짐 y',u[n_,1].min().round(2),u[n_,1].max().round(2))
+q=np.where(ng&(X[:,0]>551.4))[0]; print('유리 곧은 변: 주응력 최고',np.linalg.eigvalsh(M[q])[:,-1].max().round(1),'모서리 (높이 90~96)',np.linalg.eigvalsh(M[q[abs(X[q,2]-530)>80]])[:,-1].max().round(1),'변의 y',u[q,1].min().round(2),u[q,1].max().round(2))

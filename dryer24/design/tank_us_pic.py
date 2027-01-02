@@ -1,4 +1,4 @@
-"""물통 6i 그림: (왼) 뺀 물통을 앞 아래에서 본 받침 홈, (오른) 위에서 본 150 mm 줄·손 그림, (아래) 미국 앞 표시 104x23 mm → img_d2/tank_6i.png"""
+"""물통 6i 그림: (왼) 뺀 물통을 앞 아래에서 본 받침 홈, (오른) 위에서 본 140 mm 줄·손 그림, (아래) 미국 앞 표시 104x23 mm → img_d2/tank_6i.png"""
 import cadquery as cq,os,math,glob
 from OCP.HLRBRep import HLRBRep_Algo,HLRBRep_HLRToShape
 from OCP.HLRAlgo import HLRAlgo_Projector
@@ -23,9 +23,10 @@ def view(el,az,w,h,cx,S,marks):
     return im.resize((w,h),Image.LANCZOS)
 def under(d,m): d.polygon([m(p) for p in((23.1,3.3,695),(106,3.3,695),(106,39,695),(23.1,39,695))],fill='#F6C9A4')
 def line(d,m):
-    for p in(((21,148.5,842),(145,148.5,842),(145,151.5,842),(21,151.5,842)),((21,148.5,842),(21,151.5,842),(20.5,151.5,740),(20.5,148.5,740))): d.polygon([m(q) for q in p],fill='#5B5B5D')
+    for p in(((21,138.5,842),(145,138.5,842),(145,141.5,842),(21,141.5,842)),((21,138.5,842),(21,141.5,842),(20.5,141.5,740),(20.5,138.5,740))): d.polygon([m(q) for q in p],fill='#5B5B5D')
+    # 140 줄에 맞춰 그림은 10 앞으로
     # 두 손 그림 (옆에서 본 통 앞부분): 위 손은 손잡이 막대를 감고, 아래 손은 앞 아래 홈을 받침. 화살표 없음 (법률 102-6절)
-    def R(q,c='#1D1E20'): d.polygon([m((x,y,842)) for x,y in q],fill=c)
+    def R(q,c='#1D1E20'): d.polygon([m((x,y-10,842)) for x,y in q],fill=c)
     box=lambda x0,x1,y0,y1:[(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
     def cap(a,b,w,c='#1D1E20'):
         t=math.atan2(b[1]-a[1],b[0]-a[0]);R([(a[0]+w*math.cos(t+math.pi/2+k*math.pi/12),a[1]+w*math.sin(t+math.pi/2+k*math.pi/12)) for k in range(13)]+[(b[0]+w*math.cos(t-math.pi/2+k*math.pi/12),b[1]+w*math.sin(t-math.pi/2+k*math.pi/12)) for k in range(13)],c)

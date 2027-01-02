@@ -5,15 +5,17 @@
 ## 있었던 일 (2027-01-02, 펌웨어 41판 초안 33)
 1. 인증 부서가 코드를 읽고 초안 33을 받았습니다. 그때 QA의 독립 시험도 모두 합격이었습니다 ([판정문](https://github.com/qkaTlehdrnf/auto-design/blob/main/dryer24/compliance/answers/2026-12-27_options_courses.md) 307절의 3).
 2. QA가 화재 잠금만 켜진 상태를 만들어 시작을 세 번 누르니, 꺼져 있어야 할 압축기가 60.6초 돌았습니다 (같은 글 307-6절).
-3. 이 경우는 QA 시험의 [첫째 판](https://github.com/qkaTlehdrnf/auto-design/blob/main/qa_r57.c)에도 들어 있었지만, 결과를 합격·불합격으로 세지 않고 "info"로 찍기만 했습니다. [둘째 판](https://github.com/qkaTlehdrnf/auto-design/blob/main/qa_r57-20270102T045214-a0cd.c)에서 불합격으로 세도록 바꿨습니다.
-4. 초안 34에서 한 줄을 고쳐 0초가 됐고, 이 시험은 전체 묶음에 들어갔습니다 ([초안 34 README](https://github.com/qkaTlehdrnf/auto-design/blob/main/dryer24/electronics/fw_patch41_draft/README.md)). 초안 33은 시제품에 쓰지 않기로 했습니다.
+3. 이 경우는 QA 시험의 [첫째 판](https://github.com/qkaTlehdrnf/auto-design/blob/main/qa_r57.c)에도 들어 있었지만, 결과를 합격·불합격으로 세지 않고 "info"로 찍기만 했습니다. [둘째 판](https://github.com/qkaTlehdrnf/auto-design/blob/main/qa_r57-20270102T045214-a0cd.c)에서 불합격으로 세도록 바꿨습니다 (04:52 UTC, 4번의 고침보다 나중).
+4. 초안 34에서 한 줄을 먼저 고쳐 (04:31 UTC) 0초가 됐고, 불합격으로 세는 시험은 그 뒤에 전체 묶음에 들어갔습니다 ([초안 34 README](https://github.com/qkaTlehdrnf/auto-design/blob/main/dryer24/electronics/fw_patch41_draft/README.md)). 초안 33은 시제품에 쓰지 않기로 했습니다.
 
 위험의 크기: 만든 쪽은 정상 코드에서 화재 잠금만 켜지는 길을 찾지 못했고, 메모리가 깨진 경우의 대비라고 적었습니다. 실제로 일어날 고장을 막았다고 말할 수는 없습니다.
 
 ## 이 사례가 말해 주는 것
 - 규칙 기반 검사(시험 묶음)와 LLM 판단(코드 읽기) **두 층이 모두 합격을 준 뒤**에 나왔습니다. 층을 겹쳐도 둘 다 안 본 상태는 남습니다.
 - 시험이 그 상태를 **돌렸는데도** 합격 기준이 없어 잡지 못했습니다. "안 본 것"에는 돌리지 않은 조건뿐 아니라 **돌렸지만 판정하지 않은 값**도 들어갑니다. 이슈 19의 "보지 않은 것을 적는다"에도 해당합니다.
-- 찾은 뒤 시험으로 굳혀 묶음에 넣었다는 점은 앞 의견의 (3)과 같은 순서입니다.
+- 찾은 뒤 고치고, 그다음 시험으로 굳혀 묶음에 넣었다는 점은 앞 의견의 (3)과 같은 순서입니다.
+
+(고침 2027-01-02, 검토부 지적) 둘째 판에도 찍기만 하는 줄이 둘 남아 있습니다 (버튼 잠금, 37~38행). 초안 33의 합격에 첫째 판 시험이 들어 있었는지는 공개 기록으로 확인되지 않습니다.
 
 세는 법: 앞의 13건과 다른 사건입니다. 이슈 19에도 쓰신다면 한 건으로 세어 주세요.
 

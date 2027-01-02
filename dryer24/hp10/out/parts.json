@@ -214,7 +214,7 @@
   "kind": "custom",
   "step": 14,
   "note": "1.0 -> 1.2 mm, 세 변 20 mm 플랜지, 둘레 리브 (높이 2.5)",
-  "volume_cm3": 511.32,
+  "volume_cm3": 511.3,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
@@ -486,13 +486,13 @@
   "kind": "custom",
   "step": 1.7,
   "note": "공급사 조립 단위, 공급사 전수 운전 시험 (압축기 전력, 코일 ΔT, 일련번호 기록). 본체와 냉매 이음 0 (전선·배수·공기 경로만). 운송 중 보조 응축기 쪽은 등뼈로 고정",
-  "volume_cm3": 106.5,
+  "volume_cm3": 110.13,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
    139.7,
    574.0,
-   267.8
+   268.8
   ]
  },
  "compressor_R290": {
@@ -870,7 +870,7 @@
   "kind": "custom",
   "step": 1.3,
   "note": "",
-  "volume_cm3": 111.58,
+  "volume_cm3": 111.54,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
@@ -1473,12 +1473,12 @@
  },
  "dis_pclip_1": {
   "module": "M3",
-  "material": "STS304 + EPDM 라이닝 (공급사 장착)",
+  "material": "STS304 1.0 + EPDM 라이닝 0.5 (쇼어 A 70, 집게 강성 260 N/mm 급: QA 11:18) (공급사 장착)",
   "process": "표준품 P 클립 Ø6.35 폭 6 (고무 라이닝 1 mm, 관 외경 압축 고정). 받침판에서 앞·뒤로 뻗은 탭 위 (QA: 클립 강성 약 130 N/mm 면 배관 2.5 N/mm 의 50배)",
   "kind": "cots",
   "step": 10,
-  "note": "",
-  "volume_cm3": 0.54,
+  "note": " | 01-02 11:2x QA 모드: y260 -> y220 (4집게 안 B)",
+  "volume_cm3": 0.53,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
@@ -1489,12 +1489,12 @@
  },
  "dis_pclip_2": {
   "module": "M3",
-  "material": "STS304 + EPDM 라이닝",
+  "material": "STS304 1.0 + EPDM 라이닝 0.5 (쇼어 A 70, 집게 강성 260 N/mm 급: QA 11:18)",
   "process": "표준품 P 클립 Ø6.35 폭 6 (고무 라이닝 1 mm, 관 외경 압축 고정). 받침판에서 앞·뒤로 뻗은 탭 위 (QA: 클립 강성 약 130 N/mm 면 배관 2.5 N/mm 의 50배)",
   "kind": "cots",
   "step": 10.5,
   "note": " | 16:2x QA 관 떨림: 두 관 겹 P 클립 (토출 x585 z300 + 보조 응축기 출구 x588 z268, 고무 라이닝 둘)",
-  "volume_cm3": 1.47,
+  "volume_cm3": 1.46,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
@@ -1510,7 +1510,7 @@
   "kind": "custom",
   "step": 8,
   "note": "혀 반지름 93, 나선 계수 0.0593 (3.4°), 목 42 x 80 | 12-28 성능 묶음 ⑥: 바깥에 난연 PE 폼 3 mm (HF-1, 막힌 틈 금지) 를 붙여 덕트와 합쳐 2.9 -> 1.8~2.1 W/K (둘레 틈 3.2 mm 가 한도). 온도 센서·화재 센서 자리 25 mm 안은 비움. CAD 에는 폼 모양 아직 없음 (틈 검사는 다음 판) | 21:3x 금형 지시: 틀 +30 mm (27인치 목 66·깊이 117 갈아 끼우는 코어 자리, 24인치 금형을 만들기 전에 정함). 24인치 목은 42 그대로 (나선을 66 으로 키우면 밑이 바닥판 밑 약 20 mm 로 내려가고 위 확산부가 드럼 (지금 7.4)·보조 팬 통 (5.6) 에 닿아 자리 없음)",
-  "volume_cm3": 374.74,
+  "volume_cm3": 377.43,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
@@ -1589,14 +1589,14 @@
   "process": "사출 2분할 + 진동 용착 (QA 12-23 북미: 드럼 인접 구역 V-0 등급 또는 금속 라이너), 뒤 칸막이에 EPDM 스펀지 가스켓 (공칭 압축 2.0 mm, 휨 1.06 mm 흡수)",
   "kind": "custom",
   "step": 15,
-  "note": "세움관 139 x 49 mm",
-  "volume_cm3": 1027.32,
+  "note": "세움관 139 x 49 mm | 01-02 10:4x 생산기술: 목 밑 끝 z254.5 (폼 띠), 홀 받침 둘레 3.0 + 폼 테, 안쪽 둥근 벽 r60~62.5 (베어링 잔 묶음과 3.0)",
+  "volume_cm3": 1016.87,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   560.7,
+   561.2,
    58.6,
-   565.8
+   564.3
   ]
  },
  "rear_duct_foam": {
@@ -1670,12 +1670,12 @@
   "kind": "custom",
   "step": 19,
   "note": "QA 12-23 북미 화재 봉쇄: 드럼 인접 구역 -> 북미 변형 PP V-0 등급 (린트 필터 프레임 포함). 12-25 L3 (패키지 20:1x UTC): 막힌 벽 드럼 쪽 면은 드럼 입 테와 같은 면 (y91, 단차 0), 입구 r246 (약 13,250 mm², 홈 안벽과 살 5 mm 남기려고 r249 에서 줄임), 창 가장자리 R3 (드럼 쪽) / R0.8 (뒤) CAD 반영, 벽 뒤 다리 띠 예압 홈 r251~265.5 y85~91 (펠트가 덮음), 홈 둘레 벽 뒤는 45° 원뿔, 필터 망면까지 퍼짐 공간 7.5 mm (창 안), 띠 아래는 4 mm. L2 (45° 원뿔 목) 는 목이 좁아 +0.005~0.007 kWh 라 버림",
-  "volume_cm3": 175.11,
+  "volume_cm3": 176.45,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
    330.0,
-   33.1,
+   40.2,
    101.0
   ]
  },
@@ -2022,7 +2022,7 @@
   "kind": "custom",
   "step": 19,
   "note": " | 01-02 넘침 골은 따로 찍는 조각 overflow_groove 로 (바닥 구멍 x18.5~53.5 y58.6~372, 밑에서 열판 접합). 옛 골 (폭 4, 뒤로 1°, Ø5) 과 그 자리 앞 턱·끝막이 턱은 조각으로 옮김. 바닥면은 조각 쪽으로 1° 낮춤 (모델은 평면)",
-  "volume_cm3": 535.38,
+  "volume_cm3": 536.12,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
@@ -2054,7 +2054,7 @@
   "kind": "custom",
   "step": 24,
   "note": " | 01-02 윗면 넘침 표시 반달 골 (디자인 dish_ref.step, 깊이 1.5, 가득 2.05 mL; 윗살 1.8 그대로 안팎을 내림; 법률 101절: 센서·홈·거름망 없음) | 01-02 05:5x 물통 6i (design/step_tank/tank_body_6i; 받침 홈 x23~106 y3.3~39 깊이 20, 뒤 발 몸통과 한 몸; 물 −63 mL; 미국판은 골 조각에 190 mm 턱 없음)",
-  "volume_cm3": 686.39,
+  "volume_cm3": 686.3,
   "solids": 10,
   "mass_kg": null,
   "bbox": [
@@ -2214,13 +2214,13 @@
   "kind": "cots",
   "step": 22,
   "note": "",
-  "volume_cm3": 0.08,
+  "volume_cm3": 0.05,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   20.0,
+   16.0,
    0.2,
-   20.0
+   16.0
   ]
  },
  "label_w021_rear": {
@@ -2757,14 +2757,14 @@
   "process": "표준품 NTC 10k (드럼 출구 공기)",
   "kind": "cots",
   "step": 21,
-  "note": "",
-  "volume_cm3": 0.34,
+  "note": " | 01-02 10:1x 새 자리: 필터 집 앞벽 z257.5, 머리 Ø5 끝 y78 (27인치 sensor_split_0102 x −58)",
+  "volume_cm3": 0.47,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   12.0,
-   6.0,
-   6.0
+   5.0,
+   24.0,
+   5.0
   ]
  },
  "ntc_fire": {
@@ -2773,14 +2773,14 @@
   "process": "표준품 NTC 10k 화재 전용, 최고 사용 125 °C 이상 (전장 12-24·12-26: 제어용과 분리. 펌웨어 90 °C 잠금, 하드웨어 비교기 공칭 96 °C (최악 92.5~99.7, 91 °C 복귀) 로 모터 셋 구동 15 V 를 직접 끊고 시작 래치도 지움, MCU 와 무관. RL78 이 이 NTC 와 비교기 출력을 따로 읽음 (E50 대비책))",
   "kind": "cots",
   "step": 21,
-  "note": "",
-  "volume_cm3": 0.34,
+  "note": " | 01-02 10:1x 새 자리: 필터 집 앞벽 z257.5, 머리 Ø5 끝 y78 (27인치 sensor_split_0102 x −58)",
+  "volume_cm3": 0.47,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   12.0,
-   6.0,
-   6.0
+   5.0,
+   24.0,
+   5.0
   ]
  },
  "thermal_fuse": {
@@ -2789,13 +2789,13 @@
   "process": "표준품 온도 퓨즈 축형 Tf 117 °C, Th 92 °C, 250 V 10 A 급, 한 번만 (자동 복귀 없음). 끊기면 E50 (c05), 교체 품번은 화재 NTC 와 한 묶음 (fire_sense_kit)",
   "kind": "cots",
   "step": 21,
-  "note": "",
-  "volume_cm3": 0.27,
+  "note": " | 01-02 10:1x 새 자리: 필터 집 앞벽 z257.5, 머리 Ø5 끝 y78 (27인치 sensor_split_0102 x −58)",
+  "volume_cm3": 0.47,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   14.0,
    5.0,
+   24.0,
    5.0
   ]
  },
@@ -2918,7 +2918,7 @@
   "kind": "custom",
   "step": 22,
   "note": " | 01-02 경첩 Ø10: 옛 바깥 나사·자리잡이 구멍 메움, 새 M5 (518, 442·618) Ø5.5, 자리잡이 둥근 Ø4.2 (517, 460)·긴 구멍 (517, 600) | 01-02 상자 잡는 M3 구멍 Ø3.6 (509, 575)·(91, 485), 왼쪽 경첩 자리도 새 꼴 (M5 (82, 442·618), 자리잡이 둥근 (83, 600)·긴 (83, 460)) | 01-02 04시 오목: 27인치 hinge10 lobe (R278, ±160, 끝 R3) + 안쪽 끝 비탈 RM 0.95 (x474 / x126 부터), 문 구멍 턱은 오목 안에서 바닥 뒤로 3 mm (y5~8.8, 강판 0.8), 비탈에서 5 -> 3 으로 이음 (생산기술 0102c ②, 디자인 손가락) | 문 구멍 둘레 솟은 턱을 고정 경첩 바닥 자리 (x510.5~515, z434~626) 에서 지움 (27인치 판은 턱과 경첩 사이가 26 mm 라 없던 일) | 0102c 24인치 문 구멍 턱 (r190~191.2) 이 공통 마개 덮개 귀 (x121.5~125.1, z453~465·595~607) 와 겹쳐 턱을 그 자리만 따냄 (덮개 밑, 디자인 확인) | 01-02 물통 구멍 아래 끝 뒤로 말아 R3 (바깥 R3.8, 0.8)",
-  "volume_cm3": 248.72,
+  "volume_cm3": 248.74,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
@@ -5439,54 +5439,6 @@
    5.2
   ]
  },
- "overflow_groove": {
-  "module": "M7",
-  "material": "PP (하우징과 같은 수지)",
-  "process": "사출 + 열판 접합 (생산기술 overflow_groove_0102.md: 슬라이드 없음, +0.25~0.35 $, 금형·지그 약 1.2만 $)",
-  "kind": "custom",
-  "step": 19,
-  "note": "01-02 넘침 골 조각: 세로 두 줄 (x19~34·37~52, 폭 15, 사이 살 3, 바닥 y360 z690 -> y76 z679.3 = 앞으로 2.14°) + 앞 가로 골 (y64~73, 폭 9 = 물통 발 평평한 길이 14 의 1/1.5 이하·QA 8 이상, 바닥 z679) + 출구 Ø11 둘 (x26.5: 가로 골 주머니 y70.5 + 세로 골 G1 y85, 꼭지 Ø14.5/11 z664~679.5). 앞 벽 윗면 z692.0 (바닥 z693 보다 1.0 낮음: 공차 ±0.2·평평함 ±0.3 넣어도 0.5 남음; 물통 뒤 발 z694 와 2.0 띄움). 어림: 한 줄 막혀도 22 mL/s 에서 출구 물 높이 z686.6 (앞 끝 모서리 z692.0 보다 5.4 낮음, 인증 307-4 기준 3 mm), 합 33 mL/s 에서 두 출구 약 4.3 위 z683.3. 끝막이 턱 (x33~41, y62~64, z695.5) 은 다른 시장 조각만; 미국판 조각은 턱 없음 + 앞 벽 윗면 US 글자. 물 오는 쪽 모서리 R1, 앞 벽 안쪽은 날카롭게 (도면)",
-  "volume_cm3": 36.49,
-  "solids": 1,
-  "mass_kg": null,
-  "bbox": [
-   35.0,
-   313.4,
-   31.5
-  ]
- },
- "overflow_manifold": {
-  "module": "M7",
-  "material": "PP",
-  "process": "사출",
-  "kind": "custom",
-  "step": 19,
-  "note": "01-02 넘침 모음 관: 하우징 꼭지 둘 (Ø14.5/11, 아래 끝 z664) 과 0.5 띄워 실리콘 토막 (안 12) 으로 잇고, 왼쪽 끝에서 넘침 호스로. 안지름 12 (인증 307-3: 출구 11 뒤로 좁아지지 않게 11 이상, 권함 12). 이음 30 kPa 1분",
-  "volume_cm3": 3.24,
-  "solids": 1,
-  "mass_kg": null,
-  "bbox": [
-   16.1,
-   31.1,
-   17.6
-  ]
- },
- "hose_overflow": {
-  "module": "M7",
-  "material": "실리콘 Ø16/12",
-  "process": "표준품",
-  "kind": "cots",
-  "step": 20,
-  "note": "01-02 넘침 귀환 호스 안지름 12 (인증 307-3: 출구 Ø11 뒤로 좁아지지 않게; 낮은 곳 없이 계속 내려감). 모음 관에서 하우징 밑을 뒤로 2° 내림 (x22, z648 -> 635; 드럼 띠·통은 x35 안쪽) -> 왼옆판 x10 으로 섬프 덮개 Ø20 구멍 위 z88 (평소 수면 위) (물봉 없음). 꺾임 없음, 전기함 (x20~132, y15~307, z151 이하) 위를 안 지남 (z100 가로 구간은 y370)",
-  "volume_cm3": 98.19,
-  "solids": 1,
-  "mass_kg": null,
-  "bbox": [
-   119.5,
-   388.4,
-   567.0
-  ]
- },
  "hose_overflow_clip_1": {
   "module": "M7",
   "material": "PA66",
@@ -5494,13 +5446,13 @@
   "kind": "cots",
   "step": 12,
   "note": "",
-  "volume_cm3": 0.78,
+  "volume_cm3": 0.6,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   20.1,
-   20.1,
-   8.1
+   17.6,
+   17.0,
+   8.0
   ]
  },
  "hose_overflow_clip_2": {
@@ -5510,13 +5462,13 @@
   "kind": "cots",
   "step": 12,
   "note": "",
-  "volume_cm3": 0.78,
+  "volume_cm3": 0.6,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   20.1,
-   20.1,
-   8.1
+   17.6,
+   17.0,
+   8.0
   ]
  },
  "hose_overflow_clip_3": {
@@ -5526,13 +5478,13 @@
   "kind": "cots",
   "step": 12,
   "note": "",
-  "volume_cm3": 0.78,
+  "volume_cm3": 0.6,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   20.1,
-   20.1,
-   8.1
+   17.6,
+   17.0,
+   8.0
   ]
  },
  "tank_drip_tray": {
@@ -5541,14 +5493,414 @@
   "process": "사출",
   "kind": "custom",
   "step": 19,
-  "note": "01-02 물받이: 앞판 구멍~하우징 앞 끝 사이 쏟은 물을 받아 골 조각 가로 골로 (뒤로 0.66°). 골이 막히면 앞 선 벽 z693.0 을 넘어 앞판 바깥으로만 나옴. 밑의 조작부 전선 (z688 아래) 과 2.4. 솟은 턱 없음, 물통과 1.6 이상 (법률 102). 24·27 공통 꼴",
-  "volume_cm3": 11.47,
+  "note": "01-02 06:5x 물받이 = 27인치 꼴 한 금형 (앞 벽 y4.8 폼 띠, 왼벽 x16.8, 앞 벽을 뒤로 돌려 이음; 24인치는 z −140) + 뒤 끝 혀 x18.5~53.5 y58.6~63.0 (골 조각 앞 벽 z690.9 위를 4.4 덮음, 밑면 물끊기 홈 y62.0~62.6 깊이 0.4) + x53.5~149 뒤 막이 z693.6 (물을 골 조각 쪽으로). 조작부 전선 커넥터는 물받이 밑에 두지 않음 (QA), 전선은 걸이로 높이를 잡고 물고리",
+  "volume_cm3": 13.1,
   "solids": 1,
   "mass_kg": null,
   "bbox": [
-   133.0,
-   54.7,
-   3.6
+   132.2,
+   58.2,
+   9.6
+  ]
+ },
+ "overflow_groove": {
+  "module": "M7",
+  "material": "PP (하우징과 같은 수지)",
+  "process": "사출 + 열판 접합 (테 폭 3)",
+  "kind": "custom",
+  "step": 19,
+  "note": "01-02 06:5x 고친 판: 세로 골 G1 x20.3~34 (왼벽 1.8), G2 x37~48, 레일 x48~53.5 z693, 바닥 y64 z679 -> y360 z687.5 (y300 깊이 7.2), 가로 골 y64~73, 출구 Ø11 둘 (26.5, 70.5·85), 앞 벽 윗면 z690.9 (물받이 혀가 덮음), 테 z689.5~691.5 폭 3, 귀 둘 (하우징 앞 벽 뒤), 190 mm 멈춤 혹 x33~41 y63.2~65.5 z695.5 (미국판은 없음, 조각 두 가지)",
+  "volume_cm3": 61.45,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   48.0,
+   316.4,
+   19.3
+  ]
+ },
+ "overflow_funnel": {
+  "module": "M7",
+  "material": "PP (하우징과 같은 수지)",
+  "process": "사출 + 열판 접합",
+  "kind": "custom",
+  "step": 19,
+  "note": "01-02 06:5x 넘침 깔때기: 골 조각 밑 출구 Ø11 둘 (y70.5·85) 을 받는 위가 트인 통 x19.5~33.5 y64~92, 꼭지 Ø14/12 하나 (26.5, 78, z650~668). 옛 모음 관·꼭지 둘 대신 (생산기술: 맞닿은 꼭지에 실리콘 토막 못 끼움, 속 굽은 관 한 번에 못 찍음)",
+  "volume_cm3": 2.3,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   28.0,
+   28.5
+  ]
+ },
+ "hose_overflow_bend_1": {
+  "module": "M7",
+  "material": "실리콘 (모양 잡아 굳힌 토막) Ø17/13.4 ±0.15 (PP 관 Ø14 에 조임 0.6)",
+  "process": "사출",
+  "kind": "custom",
+  "step": 20,
+  "note": "01-02 06:5x 넘침 길 굽은 토막 (생산기술: 긴 실리콘 호스는 배불러 드럼 쪽으로 감 -> 곧은 데 PP 관, 굽은 데만 실리콘). PP 관 Ø14 을 12 씌움, 안지름 14 > 관 안지름 12",
+  "volume_cm3": 5.57,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   22.6,
+   50.9,
+   37.3
+  ]
+ },
+ "hose_overflow_bend_2": {
+  "module": "M7",
+  "material": "실리콘 (모양 잡아 굳힌 토막) Ø17/13.4 ±0.15 (PP 관 Ø14 에 조임 0.6)",
+  "process": "사출",
+  "kind": "custom",
+  "step": 20,
+  "note": "01-02 06:5x 넘침 길 굽은 토막 (생산기술: 긴 실리콘 호스는 배불러 드럼 쪽으로 감 -> 곧은 데 PP 관, 굽은 데만 실리콘). PP 관 Ø14 을 12 씌움, 안지름 14 > 관 안지름 12",
+  "volume_cm3": 5.78,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   28.1,
+   50.9,
+   44.3
+  ]
+ },
+ "hose_overflow_pipe_1": {
+  "module": "M7",
+  "material": "PP 관 Ø14/12 (살 1.0, 27인치와 같은 관)",
+  "process": "표준품 관 자름",
+  "kind": "cots",
+  "step": 20,
+  "note": "01-02 06:5x 넘침 귀환 곧은 관, 안지름 12 (인증 307-3), 양 끝은 실리콘 굽은 토막에 12 꽂음",
+  "volume_cm3": 12.83,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   314.6,
+   25.4
+  ]
+ },
+ "hose_overflow_pipe_2": {
+  "module": "M7",
+  "material": "PP 관 Ø14/12 (살 1.0, 27인치와 같은 관)",
+  "process": "표준품 관 자름",
+  "kind": "cots",
+  "step": 20,
+  "note": "01-02 06:5x 넘침 귀환 곧은 관, 안지름 12 (인증 307-3), 양 끝은 실리콘 굽은 토막에 12 꽂음",
+  "volume_cm3": 19.91,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   14.0,
+   14.0,
+   487.5
+  ]
+ },
+ "hose_overflow_lower": {
+  "module": "M7",
+  "material": "실리콘 (모양 잡아 굳힌 한 토막) Ø17/13.4 ±0.15, 쇼어 A 60",
+  "process": "사출",
+  "kind": "custom",
+  "step": 20,
+  "note": "01-02 10:5x QA·인증: 굽은 자리 흐름 단면 = 곧은 자리 안지름 13.4 (타원 0, 주름 0), 가장 얇은 벽 80 % 이상, 70 °C 500 h 뒤 줄어듦 20 % 이하, 33 mL/s·30 kPa 1분. 기울기 G~H 1.54°, H~I 1.52°. 위 끝은 PP 관 2 (Ø14) 에 12 씌움, 아래 끝은 섬프 덮개 구멍",
+  "volume_cm3": 16.46,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   119.4,
+   99.2,
+   35.6
+  ]
+ },
+ "hose_overflow_clip_4": {
+  "module": "M7",
+  "material": "PA66 (옆판 꽂음 혀)",
+  "process": "표준품 호스 걸이 (옆판 사각 구멍에 꽂음, 나머지 걸이 셋과 같은 꼴)",
+  "kind": "cots",
+  "step": 20,
+  "note": "01-02 11:3x QA: 실리콘 한 토막 곧은 자리 y430 (R51 굽힘 시작 y421 뒤, G 에서 22)",
+  "volume_cm3": 0.83,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.4,
+   8.1,
+   20.7
+  ]
+ },
+ "hose_overflow_clip_5": {
+  "module": "M7",
+  "material": "PA66",
+  "process": "사출 걸이 (섬프 덮개 윗면 구멍에 딸깍 꽂는 발)",
+  "kind": "custom",
+  "step": 20,
+  "note": "01-02 11:3x QA 집게 사이 150 이하: z200 걸이 ~ y430 걸이 약 118, y430 ~ 이것 약 105, 이것 ~ 섬프 꼭지 약 47",
+  "volume_cm3": 1.12,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.1,
+   20.6,
+   28.9
+  ]
+ },
+ "dis_pclip_3": {
+  "module": "M7",
+  "material": "STS304 1.0 + EPDM 라이닝 0.5 (쇼어 A 70, 집게 강성 260 N/mm 급: QA 11:18)",
+  "process": "표준품 P 클립 Ø6.35 폭 6 (drive_bracket 탭 위, 4집게 안 C)",
+  "kind": "cots",
+  "step": 10.5,
+  "note": "01-02 11:2x QA 토출관 모드: y440",
+  "volume_cm3": 0.53,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   19.7,
+   6.0,
+   15.7
+  ]
+ },
+ "cmp_dis_post": {
+  "module": "M7",
+  "material": "SPCC 3.0 기둥 + STS304 P 고리 + EPDM 라이닝",
+  "process": "압축기 공급사: 윗 껍데기에 점용접한 기둥 (토출관 뿌리에서 약 85 mm, 압축기와 함께 움직여 관 정적 응력 없음)",
+  "kind": "custom",
+  "step": 3,
+  "note": "01-02 11:2x QA 토출관 모드 4집게 A (555, 130, 300). 기둥 3x12 높이 46: y 방향 강성 약 2,800 N/mm",
+  "volume_cm3": 2.27,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   12.0,
+   12.0,
+   57.7
+  ]
+ },
+ "dis_clip_bkt_rear": {
+  "module": "M7",
+  "material": "SECC 1.5",
+  "process": "프레스 ㄷ 꼴 받침 (옆 날개 둘로 강성; 뒤 칸막이 뒷면에 M4 둘)",
+  "kind": "custom",
+  "step": 14,
+  "note": "01-02 11:2x QA 토출관 모드 4집게 D (560, 619, 300). 팔 25 mm, 옆 날개 높이 18",
+  "volume_cm3": 2.54,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   18.0,
+   27.0,
+   28.0
+  ]
+ },
+ "dis_pclip_4": {
+  "module": "M7",
+  "material": "STS304 1.0 + EPDM 라이닝 0.5 (쇼어 A 70, 집게 강성 260 N/mm 급: QA 11:18)",
+  "process": "표준품 P 클립 Ø6.35 폭 6 (귀를 받침 앞면에 M4)",
+  "kind": "cots",
+  "step": 14,
+  "note": "01-02 11:2x QA 토출관 모드 4집게 D",
+  "volume_cm3": 0.54,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   6.0,
+   11.7,
+   23.7
+  ]
+ },
+ "fire_sense_holder": {
+  "module": "M7",
+  "material": "PBT GF30 V-0 (열변형 150 °C 이상)",
+  "process": "사출",
+  "kind": "part",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 화재 NTC 혼자 받침, 받침 쪽 2핀 빨강 한 몸, 위 PT4x10 0.9 N·m (푸는 토크 0.3 이상), 아래 끝 z253.5",
+  "volume_cm3": 1.53,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   20.4,
+   14.4,
+   22.5
+  ]
+ },
+ "out_sense_holder": {
+  "module": "M7",
+  "material": "PBT GF30 V-0 (열변형 150 °C 이상)",
+  "process": "사출",
+  "kind": "part",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 출구 NTC + 117 °C 퓨즈 받침, 받침 쪽 4핀 흰색 한 몸, 머리마다 제 껍질 (둘을 함께 덮는 가리개 없음, 법률 111)",
+  "volume_cm3": 2.28,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   29.8,
+   14.4,
+   22.5
+  ]
+ },
+ "fire_sense_foam": {
+  "module": "M7",
+  "material": "HF-1 폼 1.5 -> 1.0",
+  "process": "표준품 자름",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 받침 ~ 벽 실",
+  "volume_cm3": 0.07,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   11.9,
+   1.0,
+   9.5
+  ]
+ },
+ "out_sense_foam": {
+  "module": "M7",
+  "material": "HF-1 폼 1.5 -> 1.0",
+  "process": "표준품 자름",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 받침 ~ 벽 실",
+  "volume_cm3": 0.09,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   20.3,
+   1.0,
+   9.5
+  ]
+ },
+ "fire_sense_header": {
+  "module": "M7",
+  "material": "PA66 V-0",
+  "process": "표준품 서랍식 금도금 2핀 (빼는 힘 2~4 N)",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 배선 쪽 반쪽, 벽 기둥에 PT3x8 + 꼭지 둘 (빼는 힘 3배 24/12 N)",
+  "volume_cm3": 0.6,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.0,
+   9.5,
+   16.2
+  ]
+ },
+ "out_sense_header": {
+  "module": "M7",
+  "material": "PA66 V-0",
+  "process": "표준품 서랍식 금도금 4핀 (빼는 힘 4~8 N)",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 배선 쪽 반쪽, 벽 기둥에 PT3x8 + 꼭지 둘",
+  "volume_cm3": 0.71,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   9.5,
+   9.5,
+   16.2
+  ]
+ },
+ "fire_sense_screw": {
+  "module": "M7",
+  "material": "강 PT4x10",
+  "process": "표준품",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 받침 나사",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.0,
+   12.6,
+   8.0
+  ]
+ },
+ "out_sense_screw": {
+  "module": "M7",
+  "material": "강 PT4x10",
+  "process": "표준품",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 받침 나사",
+  "volume_cm3": 0.25,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   8.0,
+   12.6,
+   8.0
+  ]
+ },
+ "fire_header_screw": {
+  "module": "M7",
+  "material": "강 PT3x8",
+  "process": "표준품",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 벽 커넥터 나사",
+  "volume_cm3": 0.1,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   5.6,
+   10.0,
+   5.6
+  ]
+ },
+ "out_header_screw": {
+  "module": "M7",
+  "material": "강 PT3x8",
+  "process": "표준품",
+  "kind": "cots",
+  "step": 19,
+  "note": "01-02 10:1x 27인치 sensor_split_0102 x −58: 벽 커넥터 나사",
+  "volume_cm3": 0.1,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   5.6,
+   10.0,
+   5.6
+  ]
+ },
+ "duct_neck_foam": {
+  "module": "M7",
+  "material": "EPDM 폼 띠 3 (1.5 눌림)",
+  "process": "표준품 자름",
+  "kind": "cots",
+  "step": 8,
+  "note": "01-02 10:4x 바람통 목 밑 ~ 송풍기 집 윗면 둘레 실 (성능 누설 합 25 mm2 이하)",
+  "volume_cm3": 1.75,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   145.0,
+   55.0,
+   1.5
+  ]
+ },
+ "duct_hall_foam": {
+  "module": "M7",
+  "material": "EPDM 폼 테 3",
+  "process": "표준품 자름",
+  "kind": "cots",
+  "step": 14,
+  "note": "01-02 10:4x 바람통 구멍 ~ 드럼 홀 받침 사이 3 mm 를 무른 폼으로 막음 (공차 흡수, 틈 0)",
+  "volume_cm3": 0.71,
+  "solids": 1,
+  "mass_kg": null,
+  "bbox": [
+   32.0,
+   2.0,
+   32.0
   ]
  }
 }

@@ -70,21 +70,23 @@ def original(ax,k,rg=None):
         for t,a,b in mk: place(ax,x,M+16+2,a,b,t); x+=a+2
     REP.append((NM[k],'대문자',cap,'줄 간격',round(st,2),'가장 긴 줄',round(max(w),1),'한도',LW-2*M,'마지막 줄 밑',round(y,1),'그림 위',round(bot,1))); assert max(w)<=LW-2*M and y>=bot-.01,(k,max(w),y,bot)
 URL='https://www.example.com/s#'      # 주소 미정. 번호는 # 뒤 = 서버로 안 보내짐 (서비스 01-01). # 앞이 29 글자를 넘으면 칸이 작아짐
-assert len(URL)<=30; PAPER='#fff'; R0,R1,AN=209,232,45      # 인쇄 파일은 순백 (크림색은 종이 색, 그림에서만)
-def copy_(ax,na=0):      # 문 중심이 원점
+assert len(URL)<=30; PAPER='#fff'; R0,R1,AN=211,233,42      # 인쇄 파일은 순백 (크림색은 종이 색, 그림에서만)
+def copy_(ax,na=0,up=0):      # 문 중심이 원점. up: 27인치는 반지름 +27
+    R0,R1,KA=211+up,233+up,222/(222+up)
     import numpy as np
-    a=np.radians(np.linspace(90+AN,90-AN,361)); mid=lambda t:abs(math.degrees(t)-90)<=11.5      # 01-02: 가운데 ±11.5도만 폭 23, 나머지는 213.5~226.5 (사발 나사 r209.5 의 60·105도, 테 나사 r230.2 의 45·75·105·135도 머리를 피함)
-    hi=[R1 if mid(t) else 226.5 for t in a]; lo=[R0 if mid(t) else 213.5 for t in a]; pts=[(r*math.cos(t),r*math.sin(t)) for r,t in zip(hi,a)]+[(r*math.cos(t),r*math.sin(t)) for r,t in zip(lo[::-1],a[::-1])]
+    a=np.radians(np.linspace(270-AN,270+AN,361))      # 01-02: 문 안쪽 위에서 앞판 문 구멍 아래로 옮김 (문을 180도 돌려 달아도 그대로, 나사를 피할 잘록한 꼴이 필요 없음)
+    pts=[(R1*math.cos(t),R1*math.sin(t)) for t in a]+[(R0*math.cos(t),R0*math.sin(t)) for t in a[::-1]]
     ax.add_patch(Polygon(pts,fc=PAPER,ec='#9a9a9a',lw=.4))
-    def arc(t,cap,r,deg,b=0,anchor='c',col=INK):      # 글을 활을 따라. deg: 가운데에서 오른쪽 +
+    def arc(t,cap,r,deg,b=0,anchor='c',col=INK):      # 글을 아래 활을 따라, 바로 섬. deg: 가운데에서 오른쪽 +. r 은 옛 위쪽 활 값 (209~232) 을 거꾸로 씀
+        r=442+up-r; deg*=KA
         f=lambda q:tp(q,cap,b).get_extents(); adv=lambda q:TextPath((0,0),q+'.',cap/CAP[b],prop=FB if b else FM).get_extents().x1-TextPath((0,0),'.',cap/CAP[b],prop=FB if b else FM).get_extents().x1
         tp('H',cap,b); W=adv(t); s0=math.radians(deg)*r-(W/2 if anchor=='c' else 0); 
         for i,c in enumerate(t):
             if c==' ': continue
             s=s0+adv(t[:i]) if i else s0; wc=adv(c); th=(s+wc/2)/r
-            ax.add_patch(PathPatch(tp(c,cap,b),fc=col,lw=0,transform=Affine2D().translate(-wc/2,r).rotate(-th)+ax.transData))
+            ax.add_patch(PathPatch(tp(c,cap,b),fc=col,lw=0,transform=Affine2D().translate(-wc/2,-r).rotate(th)+ax.transData))
         return W
-    q=qrcode.QRCode(border=0,box_size=1,error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(URL+SN('NA' if na else 'EU')); q.make(fit=True); m=q.get_matrix(); n=len(m); u=6*D3; S=u*n; y0=(R0+R1)/2-S/2+.4
+    q=qrcode.QRCode(border=0,box_size=1,error_correction=qrcode.constants.ERROR_CORRECT_M); q.add_data(URL+SN('NA' if na else 'EU')); q.make(fit=True); m=q.get_matrix(); n=len(m); u=6*D3; S=u*n; y0=-(R0+R1)/2-S/2
     for i,row in enumerate(m):
         for j,v in enumerate(row):
             if v: ax.add_patch(Rectangle((-S/2+j*u,y0+S-(i+1)*u),u*1.02,u*1.02,fc=INK,lw=0))
@@ -98,17 +100,18 @@ def copy_(ax,na=0):      # 문 중심이 원점
 def fig(w,h,s=1): f=plt.figure(figsize=(w/25.4*s,h/25.4*s)); ax=f.add_axes([0,0,1,1]); ax.set_aspect('equal'); ax.axis('off'); return f,ax
 O=D+'/labels_rating'; os.makedirs(O,exist_ok=True)
 for k,rg,nm in [('KR','KR','KR'),('EU_UK','EU','EU'),('EU_UK','UK','UK'),('US_CA','NA','US_CA'),('AU','AU','AU')]: f,ax=fig(LW+2,LH+2); ax.set_xlim(-1,LW+1); ax.set_ylim(-1,LH+1); original(ax,k,rg); f.savefig(f'{O}/original_{nm}.pdf'); plt.close(f)
-f,ax=fig(336,90); ax.set_xlim(-168,168); ax.set_ylim(145,235); copy_(ax); f.savefig(O+'/copy_arc.pdf'); plt.close(f)
-f,ax=fig(336,90); ax.set_xlim(-168,168); ax.set_ylim(145,235); copy_(ax,1); f.savefig(O+'/copy_arc_US_CA.pdf'); plt.close(f)
+f,ax=fig(336,90); ax.set_xlim(-168,168); ax.set_ylim(-236,-146); copy_(ax); f.savefig(O+'/copy_arc.pdf'); plt.close(f)
+f,ax=fig(336,90); ax.set_xlim(-168,168); ax.set_ylim(-236,-146); copy_(ax,1); f.savefig(O+'/copy_arc_US_CA.pdf'); plt.close(f)
+for na,nm in((0,''),(1,'_US_CA')): f,ax=fig(360,100); ax.set_xlim(-180,180); ax.set_ylim(-263,-163); copy_(ax,na,27); f.savefig(O+f'/copy_arc27{nm}.pdf'); plt.close(f)
 f,ax=fig(340,335,1.2); f.patch.set_facecolor('#E4DFD6'); ax.set_xlim(-170,170); ax.set_ylim(0,335)
 def off(ax,dx,dy,fn,*a):      # 옮겨 그리기
     n=len(ax.patches); fn(ax,*a)
     for p in ax.patches[n:]:
         g=p.get_data_transform()-ax.transData; p.set_transform(g+Affine2D().translate(dx,dy)+ax.transData)
-PAPER='#F3EFE6'; off(ax,0,95,copy_); off(ax,0,12,copy_,1)
+PAPER='#F3EFE6'; off(ax,0,487,copy_); off(ax,0,412,copy_,1)
 REP.clear()
 for i,k in enumerate(MK): off(ax,-143+i*80,16,original,k); text(ax,-143+i*80+LW/2,8,NM[k],3.4,1,None,'c')
-text(ax,0,270,'문을 열면 보이는 사본',4.4,1,None,'c'); text(ax,0,185,'미국·캐나다용 사본 (두 언어)',4.4,1,None,'c'); text(ax,0,130,'아래 덮개를 열면 보이는 원본 (44 x 92 mm)',4.4,1,None,'c'); f.savefig(D+'/img_d2/rating_labels.png',dpi=150,facecolor=f.get_facecolor()); plt.close(f)
+text(ax,0,297,'문을 열면 보이는 사본 (문 구멍 아래, 앞판)',4.4,1,None,'c'); text(ax,0,222,'미국·캐나다용 사본 (두 언어)',4.4,1,None,'c'); text(ax,0,130,'아래 덮개를 열면 보이는 원본 (44 x 92 mm)',4.4,1,None,'c'); f.savefig(D+'/img_d2/rating_labels.png',dpi=150,facecolor=f.get_facecolor()); plt.close(f)
 for r in REP: print(*r)
 
 # 보수 기판 라벨 (기판과 봉투에 한 장씩, 40 x 20): 기판 번호와 지역만, 제품 번호는 안 찍음

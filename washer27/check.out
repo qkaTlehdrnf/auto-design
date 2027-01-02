@@ -1,10 +1,17 @@
-정적 간섭 2
-  ('hinge_door', 'plug_lock_screw_top') 16
-  ('hinge_door', 'plug_lock_screw_bot') 16
-흔들림 간섭 0 자세 16
+읽기 13 쌍 926
+정적 끝 72
+흔들림 끝 466
+정적 간섭 (문턱 0.1 mm3, 뺀 것: 나사산 기둥 겹침만) 6
+  ('tub_front', 'hose_gasket') 60.62
+  ('hinge_door', 'plug_lock_screw_top') 16.37
+  ('hinge_door', 'plug_lock_screw_bot') 16.37
+  ('pump', 'hose_sump') 0.98
+  ('door_ring', 'door_trim') 0.62
+  ('side_panel_R', 'band_control') 0.6
+흔들림 간섭 (문턱 1 mm3; 고무·호스·스프링·댐퍼는 안 봄, 문 고무는 gasket_swing.py) 0 자세 16
 도는 부품 거리 <6
   ('pulley', 'tub_rear') 4.0
   ('spider', 'tub_rear') 4.97
   ('drum_shell', 'tub_rear') 5.8
-물림 1d 미만 (판금 나사 빼고) [('scr_base_L280', 4.0, 1.0), ('scr_base_L520', 4.0, 1.0), ('scr_base_L720', 4.0, 1.0), ('scr_base_L80', 4.0, 1.0), ('scr_base_R280', 4.0, 1.0), ('scr_base_R520', 4.0, 1.0), ('scr_base_R720', 4.0, 1.0), ('scr_base_R80', 4.0, 1.0), ('scr_bowl_-105', 4.0, 1.0), ('scr_bowl_-150', 4.0, 1.0), ('scr_bowlh_-14', 2.4, 0.61), ('scr_bowlh_14', 2.5, 0.61), ('scr_earth_door', 4.1, 1.04), ('scr_hdoor_1', 3.0, 0.6), ('scr_hdoor_2', 3.0, 0.6), ('scr_hdoor_3', 3.0, 0.6), ('scr_hdoor_4', 3.0, 0.6), ('scr_hfix_1', 4.3, 0.86), ('scr_hfix_2', 4.3, 0.86), ('scr_hfix_3', 4.3, 0.86), ('scr_hfix_4', 4.3, 0.86), ('scr_hook_521', 3.8, 0.95), ('scr_hook_539', 3.8, 0.95), ('scr_motor_481', 5.9, 0.99), ('scr_motor_583', 6.0, 0.99), ('scr_rail_L290', 4.0, 1.0), ('scr_rail_L500', 4.0, 1.0), ('scr_rail_L700', 4.0, 1.0), ('scr_rail_R290', 4.0, 1.0), ('scr_rail_R500', 4.0, 1.0), ('scr_rail_R700', 4.0, 1.0), ('scr_rear_679_130', 3.3, 0.79), ('scr_rear_679_350', 3.3, 0.79), ('scr_rear_679_570', 3.3, 0.79), ('scr_rear_679_790', 3.3, 0.79), ('scr_rear_679_940', 3.3, 0.79), ('scr_rear_7_130', 3.3, 0.79), ('scr_rear_7_350', 3.3, 0.79), ('scr_rear_7_570', 3.3, 0.79), ('scr_rear_7_790', 3.3, 0.79), ('scr_rear_7_940', 3.3, 0.79), ('scr_rear_b130', 4.7, 1.12), ('scr_rear_b343', 4.7, 1.12), ('scr_rear_b556', 4.7, 1.12)]
-물림 대표 {'scr_spider_270_a': 18.6, 'scr_tub_147': 14.0, 'scr_tub_33': 14.0, 'scr_tub_s0': 14.0, 'scr_tub_s2': 14.0, 'scr_motor_583': 6.0, 'scr_hdoor_2': 3.0, 'scr_hfix_4': 4.3, 'scr_bowl_105': 4.0, 'scr_hook_539': 3.8}
+물림 1d 미만 (판금 나사 빼고) [('scr_base_L280', 4.0, 1.0), ('scr_base_L520', 4.0, 1.0), ('scr_base_L720', 4.0, 1.0), ('scr_base_L80', 4.0, 1.0), ('scr_base_R280', 4.0, 1.0), ('scr_base_R520', 4.0, 1.0), ('scr_base_R720', 4.0, 1.0), ('scr_base_R80', 4.0, 1.0), ('scr_bowl_-105', 4.0, 1.0), ('scr_bowl_-150', 4.0, 1.0), ('scr_bowlh_-14', 2.9, 0.74), ('scr_bowlh_14', 3.0, 0.74), ('scr_box_1', 3.5, 0.88), ('scr_box_2', 3.5, 0.88), ('scr_box_3', 3.5, 0.87), ('scr_box_4', 3.5, 0.87), ('scr_disp_r', 3.5, 0.89), ('scr_earth_door', 4.1, 1.04), ('scr_front_1', 3.6, 0.9), ('scr_front_2', 3.6, 0.9), ('scr_front_3', 3.6, 0.9), ('scr_front_bL', 3.2, 0.8), ('scr_front_bR', 3.2, 0.8), ('scr_hatch_1', 2.9, 0.72), ('scr_hatch_2', 2.9, 0.72), ('scr_hdoor_1', 3.0, 0.6), ('scr_hdoor_2', 3.0, 0.6), ('scr_hdoor_3', 3.0, 0.6), ('scr_hdoor_4', 3.0, 0.6), ('scr_hfix_1', 4.3, 0.86), ('scr_hfix_2', 4.3, 0.86), ('scr_hfix_3', 4.3, 0.86), ('scr_hfix_4', 4.3, 0.86), ('scr_hook_521', 3.8, 0.95), ('scr_hook_539', 3.8, 0.95), ('scr_motor_481', 5.9, 0.99), ('scr_motor_583', 6.0, 0.99), ('scr_press', 8.0, 1.9), ('scr_pump_1', 3.3, 0.82), ('scr_rail_L290', 4.0, 1.0), ('scr_rail_L500', 4.0, 1.0), ('scr_rail_L700', 4.0, 1.0), ('scr_rail_R290', 4.0, 1.0), ('scr_rail_R500', 4.0, 1.0), ('scr_rail_R700', 4.0, 1.0), ('scr_rail_end_1', 3.6, 0.9), ('scr_rail_end_2', 3.6, 0.9), ('scr_rail_rear_L', 3.6, 0.9), ('scr_rail_rear_R', 3.6, 0.9), ('scr_rail_top_L', 3.6, 0.9), ('scr_rail_top_R', 3.6, 0.9), ('scr_rear_679_130', 3.3, 0.79), ('scr_rear_679_350', 3.3, 0.79), ('scr_rear_679_570', 3.3, 0.79), ('scr_rear_679_790', 3.3, 0.79), ('scr_rear_679_940', 3.3, 0.79), ('scr_rear_7_130', 3.3, 0.79), ('scr_rear_7_350', 3.3, 0.79), ('scr_rear_7_570', 3.3, 0.79), ('scr_rear_7_790', 3.3, 0.79), ('scr_rear_7_940', 3.3, 0.79), ('scr_rear_b130', 4.7, 1.12), ('scr_rear_b343', 4.7, 1.12), ('scr_rear_b556', 4.7, 1.12), ('scr_shelf_1', 3.6, 0.89), ('scr_shelf_2', 3.6, 0.89), ('scr_shelf_3', 3.6, 0.89), ('scr_shield_1', 3.2, 0.8), ('scr_shield_2', 3.2, 0.8), ('scr_tap_box', 1.2, 0.4), ('scr_top_1', 3.3, 0.79), ('scr_top_2', 3.3, 0.79), ('scr_top_3', 3.3, 0.79), ('scr_valve_1', 7.4, 1.76), ('scr_valve_2', 7.4, 1.76)]
+물림 대표 {'scr_spider_30_a': 18.7, 'scr_pulley': 25.5, 'scr_tub_111': 14.0, 'scr_tub_226': 14.0, 'scr_cwf_R62': 21.0, 'scr_rail_top_R': 3.6, 'scr_cwf_L205': 21.0, 'scr_hdoor_4': 3.0, 'scr_bowlh_14': 3.0, 'scr_bowl_150': 4.0}

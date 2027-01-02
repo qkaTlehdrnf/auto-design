@@ -1,0 +1,21 @@
+partdown 3
+part "발사체 받침 안감" {
+  material "Glass fiber foam" (density: 1000 kg/m3)
+  mass 100 kg
+  color "#c9a227"
+  made by mold
+  // rough: 무게는 안감 약 42 kg 과 속이 빈 샌드위치 옆 받침 약 58 kg 의 합. 아주 낮은 온도와 미끄럼에서의 성질은 시험이 필요하다
+  // why: 아래 절반만 받치면 140 g 에서 1단 통이 60 mm 넘게 눌려 깨지는 것으로 계산됐다. 좌우 130도까지 감싸면 변형률이 한도의 절반 아래로 내려간다
+  // 좌표는 썰매 기준
+  param pad: length = 5 mm in 3..8 mm "안감 두께"
+  let r_in = 400 mm
+  sketch liner_plan on xz(-3990 mm) { band = (circle(r: r_in + pad) - circle(r: r_in)) & rect(500 mm, 900 mm, center: [250 mm, 0]) }
+  liner = extrude(liner_plan, 9838 mm)
+  // 옆 받침: 띠의 곧은 다리와 발사체 사이를 채운다. 뒤쪽 고정 블록 자리는 비운다
+  sketch side_plan on xz(-3990 mm) {
+    top = polygon([[0, 310 mm], [0, 404.9 mm], [-150 mm, 404.9 mm], [-258 mm, 389 mm], [-258 mm, 300 mm]]) - circle(r: r_in)
+    both = top + mirror(top, across: x)
+  }
+  side_pads = extrude(side_plan, 9590 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

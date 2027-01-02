@@ -1,0 +1,340 @@
+{
+"rear_roller_R": {
+"material": "PA66-GF30 바퀴 Ø50 (대전 방지 10^6~10^9 Ω) + 608ZZ 볼베어링 압입",
+"note": "COTS 드럼 롤러 Ø50 폭 18, 앞 모서리 R2 (드럼 넣을 때 타고 넘음). 도면: 구름 저항 ≤0.006 (459 N 에서 하나 재기), 두 롤러 지름 차 ≤0.2, 10년 닳음·눌린 자국 ≤0.3, 좌우 높이 차 ≤0.5 (성능·생산기술)",
+"volume_cm3": 34.79,
+"solids": 1
+},
+"rear_roller_axle_R": {
+"material": "어깨 볼트 M6 / 어깨 Ø8 h8 (ISO 7379)",
+"note": "뒤 롤러 축: 머리는 앞 (y513~517, 드럼을 뺀 뒤 앞에서 Ø16 공구), 뒤 뺨 뒷면 M6 용접 너트 + 풀림 막는 수지 점",
+"volume_cm3": 2.31,
+"solids": 1
+},
+"rear_roller_spacer_f_R": {
+"material": "강 스페이서",
+"note": "표준품",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_spacer_r_R": {
+"material": "강 스페이서",
+"note": "표준품",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_axnut_R": {
+"material": "DIN 929 M6 용접 너트",
+"note": "뒤 뺨 뒷면",
+"volume_cm3": 0.2,
+"solids": 1
+},
+"rear_wall_doubler_R": {
+"material": "SPCC 1.6",
+"note": "레이저 + 뒤벽 뒷면에 점용접 6",
+"volume_cm3": 5.33,
+"solids": 1
+},
+"rear_roller_weldnut_R_1": {
+"material": "DIN 929 M5 용접 너트",
+"note": "받침 발 앞면 (생산기술 가) | 5판: 1 mm 앞으로",
+"volume_cm3": 0.19,
+"solids": 1
+},
+"scr_rear_roller_R_1": {
+"material": "M5x10 8.8 플랜지 머리 + 톱니 (접지 길), 4.5 ±0.4 N·m",
+"note": "뒤 (+y) 에서 덧판·뒤벽·발을 지나 발 앞 용접 너트로. 뒤벽을 본체에 넣기 전 작업대에서 조임 (받침은 수리 때 안 뗌, 롤러만 앞에서 바꿈) | 5판: M5x8 -> M5x10",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_weldnut_R_2": {
+"material": "DIN 929 M5 용접 너트",
+"note": "받침 발 앞면 (생산기술 가) | 5판: 1 mm 앞으로",
+"volume_cm3": 0.19,
+"solids": 1
+},
+"scr_rear_roller_R_2": {
+"material": "M5x10 8.8 플랜지 머리 + 톱니 (접지 길), 4.5 ±0.4 N·m",
+"note": "뒤 (+y) 에서 덧판·뒤벽·발을 지나 발 앞 용접 너트로. 뒤벽을 본체에 넣기 전 작업대에서 조임 (받침은 수리 때 안 뗌, 롤러만 앞에서 바꿈) | 5판: M5x8 -> M5x10",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_weldnut_R_3": {
+"material": "DIN 929 M5 용접 너트",
+"note": "받침 발 앞면 (생산기술 가) | 5판: 1 mm 앞으로",
+"volume_cm3": 0.19,
+"solids": 1
+},
+"scr_rear_roller_R_3": {
+"material": "M5x10 8.8 플랜지 머리 + 톱니 (접지 길), 4.5 ±0.4 N·m",
+"note": "뒤 (+y) 에서 덧판·뒤벽·발을 지나 발 앞 용접 너트로. 뒤벽을 본체에 넣기 전 작업대에서 조임 (받침은 수리 때 안 뗌, 롤러만 앞에서 바꿈) | 5판: M5x8 -> M5x10",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_thrust_pad_R": {
+"material": "POM (윤활 등급)",
+"note": "드럼 뒤 밀림 받이, 받침 발에 딸깍. 드럼이 뒤로 1.0 mm 밀리면 닿음 (성능 조건 ±1.5) | 5판: 홈으로 발의 혀를 감싸고 혹 0.5 로 걸림 (생산기술 v5), 드럼 틈 1.0 그대로",
+"volume_cm3": 1.78,
+"solids": 1
+},
+"rear_roller_L": {
+"material": "PA66-GF30 바퀴 Ø50 (대전 방지 10^6~10^9 Ω) + 608ZZ 볼베어링 압입",
+"note": "COTS 드럼 롤러 Ø50 폭 18, 앞 모서리 R2 (드럼 넣을 때 타고 넘음). 도면: 구름 저항 ≤0.006 (459 N 에서 하나 재기), 두 롤러 지름 차 ≤0.2, 10년 닳음·눌린 자국 ≤0.3, 좌우 높이 차 ≤0.5 (성능·생산기술)",
+"volume_cm3": 34.79,
+"solids": 1
+},
+"rear_roller_axle_L": {
+"material": "어깨 볼트 M6 / 어깨 Ø8 h8 (ISO 7379)",
+"note": "뒤 롤러 축: 머리는 앞 (y513~517, 드럼을 뺀 뒤 앞에서 Ø16 공구), 뒤 뺨 뒷면 M6 용접 너트 + 풀림 막는 수지 점",
+"volume_cm3": 2.31,
+"solids": 1
+},
+"rear_roller_spacer_f_L": {
+"material": "강 스페이서",
+"note": "표준품",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_spacer_r_L": {
+"material": "강 스페이서",
+"note": "표준품",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_axnut_L": {
+"material": "DIN 929 M6 용접 너트",
+"note": "뒤 뺨 뒷면",
+"volume_cm3": 0.2,
+"solids": 1
+},
+"rear_wall_doubler_L": {
+"material": "SPCC 1.6",
+"note": "레이저 + 뒤벽 뒷면에 점용접 6; 뒤 칸막이 모서리 덧판 자리 따냄",
+"volume_cm3": 3.57,
+"solids": 1
+},
+"rear_roller_weldnut_L_1": {
+"material": "DIN 929 M5 용접 너트",
+"note": "받침 발 앞면 (생산기술 가) | 5판: 1 mm 앞으로",
+"volume_cm3": 0.19,
+"solids": 1
+},
+"scr_rear_roller_L_1": {
+"material": "M5x10 8.8 플랜지 머리 + 톱니 (접지 길), 4.5 ±0.4 N·m",
+"note": "뒤 (+y) 에서 덧판·뒤벽·발을 지나 발 앞 용접 너트로. 뒤벽을 본체에 넣기 전 작업대에서 조임 (받침은 수리 때 안 뗌, 롤러만 앞에서 바꿈) | 5판: M5x8 -> M5x10",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_weldnut_L_2": {
+"material": "DIN 929 M5 용접 너트",
+"note": "받침 발 앞면 (생산기술 가) | 5판: 1 mm 앞으로",
+"volume_cm3": 0.19,
+"solids": 1
+},
+"scr_rear_roller_L_2": {
+"material": "M5x10 8.8 플랜지 머리 + 톱니 (접지 길), 4.5 ±0.4 N·m",
+"note": "뒤 (+y) 에서 덧판·뒤벽·발을 지나 발 앞 용접 너트로. 뒤벽을 본체에 넣기 전 작업대에서 조임 (받침은 수리 때 안 뗌, 롤러만 앞에서 바꿈) | 5판: M5x8 -> M5x10",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_roller_weldnut_L_3": {
+"material": "DIN 929 M5 용접 너트",
+"note": "받침 발 앞면 (생산기술 가) | 5판: 1 mm 앞으로",
+"volume_cm3": 0.19,
+"solids": 1
+},
+"scr_rear_roller_L_3": {
+"material": "M5x10 8.8 플랜지 머리 + 톱니 (접지 길), 4.5 ±0.4 N·m",
+"note": "뒤 (+y) 에서 덧판·뒤벽·발을 지나 발 앞 용접 너트로. 뒤벽을 본체에 넣기 전 작업대에서 조임 (받침은 수리 때 안 뗌, 롤러만 앞에서 바꿈) | 5판: M5x8 -> M5x10",
+"volume_cm3": 0.39,
+"solids": 1
+},
+"rear_thrust_pad_L": {
+"material": "POM (윤활 등급)",
+"note": "드럼 뒤 밀림 받이, 받침 발에 딸깍. 드럼이 뒤로 1.0 mm 밀리면 닿음 (성능 조건 ±1.5) | 5판: 홈으로 발의 혀를 감싸고 혹 0.5 로 걸림 (생산기술 v5), 드럼 틈 1.0 그대로",
+"volume_cm3": 1.78,
+"solids": 1
+},
+"rear_shelf_weldnut_R_530": {
+"material": "DIN 929 M5 용접 너트",
+"note": "선반 세운 살 안쪽",
+"volume_cm3": 0.12,
+"solids": 1
+},
+"scr_rear_shelf_R_530": {
+"material": "M5x8 낮은 둥근 머리 (옆판 나사와 같은 것) + 톱니",
+"note": "옆판 바깥에서 선반 세운 살 용접 너트로",
+"volume_cm3": 0.3,
+"solids": 1
+},
+"rear_shelf_weldnut_R_556": {
+"material": "DIN 929 M5 용접 너트",
+"note": "선반 세운 살 안쪽",
+"volume_cm3": 0.12,
+"solids": 1
+},
+"scr_rear_shelf_R_556": {
+"material": "M5x8 낮은 둥근 머리 (옆판 나사와 같은 것) + 톱니",
+"note": "옆판 바깥에서 선반 세운 살 용접 너트로",
+"volume_cm3": 0.3,
+"solids": 1
+},
+"rear_roller_shelf_R": {
+"material": "SPCC 2.0",
+"note": "롤러 받침 ~ 옆판 선반 (생산기술 다: 밀림 0.11 mm, 약 100 MPa), 받침 바깥 판에 점용접 4, 옆판에 M5 바깥 나사 둘 (앞 롤러 받침과 같은 나사); 3판: 끝 날개 14 를 받침 바깥 판에 눕혀 점용접 4 (살 모서리로만 닿던 것), 세운 살에 1 mm 눌러 낸 자리로 뒤벽 앞 테두리에 점용접 2 (y575, z366); 4판: C 자리에서 1 mm 물림 (생산기술) | 5판: 날개 2.0, A 에 닿게",
+"volume_cm3": 8.87,
+"solids": 1
+},
+"rear_shelf_weldnut_L_530": {
+"material": "DIN 929 M5 용접 너트",
+"note": "선반 세운 살 안쪽",
+"volume_cm3": 0.12,
+"solids": 1
+},
+"scr_rear_shelf_L_530": {
+"material": "M5x8 낮은 둥근 머리 (옆판 나사와 같은 것) + 톱니",
+"note": "옆판 바깥에서 선반 세운 살 용접 너트로 | 5판: 머리 0.1 뜬 것 바로잡음",
+"volume_cm3": 0.31,
+"solids": 1
+},
+"rear_shelf_weldnut_L_556": {
+"material": "DIN 929 M5 용접 너트",
+"note": "선반 세운 살 안쪽",
+"volume_cm3": 0.12,
+"solids": 1
+},
+"scr_rear_shelf_L_556": {
+"material": "M5x8 낮은 둥근 머리 (옆판 나사와 같은 것) + 톱니",
+"note": "옆판 바깥에서 선반 세운 살 용접 너트로 | 5판: 머리 0.1 뜬 것 바로잡음",
+"volume_cm3": 0.31,
+"solids": 1
+},
+"rear_roller_shelf_L": {
+"material": "SPCC 2.0",
+"note": "롤러 받침 ~ 옆판 선반 (생산기술 다: 밀림 0.11 mm, 약 100 MPa), 받침 바깥 판에 점용접 4, 옆판에 M5 바깥 나사 둘 (앞 롤러 받침과 같은 나사); 3판: 끝 날개 14 를 받침 바깥 판에 눕혀 점용접 4 (살 모서리로만 닿던 것), 세운 살에 1 mm 눌러 낸 자리로 뒤벽 앞 테두리에 점용접 2 (y575, z366); 4판: C 자리에서 1 mm 물림 (생산기술) | 5판: 날개 2.0, A 에 닿게",
+"volume_cm3": 8.91,
+"solids": 1
+},
+"rb_center_spacer": {
+"material": "강 냉간 단조 기둥 (테 Ø30x2, 돌기 셋 반지름 12.5, 몸통 Ø11, 뒤 끝 M5 깊이 14)",
+"note": "뒤벽 뒷면에 돌기 용접, 뒤판을 떼도 남음 | 5판: 통짜 Ø20 관 대신, 뒤벽에 붙음",
+"volume_cm3": 6.72,
+"solids": 1
+},
+"rb_center_weldnut": {
+"material": "DIN 929 M5 용접 너트",
+"note": "뒤벽 앞면 가운데",
+"volume_cm3": 0.37,
+"solids": 1
+},
+"scr_rb_center": {
+"material": "M5x12 8.8 톱니 머리, 3.0 ±0.3 N·m",
+"note": "뒤판 뒤에서 기둥 끝 탭으로. 뒤판 나사 가운데 맨 먼저 풀고 맨 나중에 조임. 다시 끼운 뒤 드럼 접지 0.1 Ω 확인 | 5판: M5x70 -> M5x12",
+"volume_cm3": 0.35,
+"solids": 1
+},
+"drum_earth_contact": {
+"material": "황동 통 + 압축 스프링 + 은 흑연 단추 Ø8 (예압 2 N)",
+"note": "드럼 접지 접점: 뒤 원판 가운데 (반지름 0, 문지르는 길 0) 를 단추가 누름. 통은 뒤벽 가운데 용접 너트에 나사로 (사이통 나사와 같은 축), 접지 = 단추 → 통 → 뒤벽 → 사이통 → 뒤판. 서비스: 드럼 뺀 뒤 앞에서 돌려 뺌",
+"volume_cm3": 1.53,
+"solids": 1
+},
+"rear_roller_bracket_a_L": {
+"material": "SPCC 2.0 (묶은 뒤 아연 니켈 도금)",
+"note": "생산기술 v3 A: 앞 뺨 Ø8.1 + 바깥 판 + 뒤 뺨 Ø6.4 (ㄷ), 뺨 옆 혀 10 에 점용접 8 로 C 에. 좌우 같은 부품",
+"volume_cm3": 18.25,
+"solids": 1
+},
+"rear_roller_bracket_c_L": {
+"material": "항복 340~355 MPa 급 저합금 강판 2.0 (SPCC 대신: QA 메시 178 MPa)",
+"note": "생산기술 v3 C: 옆 살 둘 + 바닥 (ㄷ), 바닥을 발 위에 눕혀 점용접 4, 셋째 너트 자리 Ø15 구멍. 좌우 같은 부품 | 5판: 1 mm 앞으로, 파낸 자리 없음 (좌우 거울)",
+"volume_cm3": 10.12,
+"solids": 1
+},
+"rear_roller_bracket_L": {
+"material": "항복 340 MPa 이상 저합금 강판 3.0 (항복 340~355 급, 두께 ±0.15; 벨트 힘 때문에 SPCC 대신, 생산기술 받음)",
+"note": "생산기술 v3 발 (평판, 용접 너트 셋, 좌우 다름). 차례: 너트 -> C 를 발에 -> A 를 C 에 -> 선반, 도금은 묶은 뒤 | 5판: 발 두께 2.0 -> 3.0, 밀림 받이 혀 (생산기술 v5)",
+"volume_cm3": 14.21,
+"solids": 1
+},
+"rear_roller_bracket_a_R": {
+"material": "SPCC 2.0 (묶은 뒤 아연 니켈 도금)",
+"note": "생산기술 v3 A: 앞 뺨 Ø8.1 + 바깥 판 + 뒤 뺨 Ø6.4 (ㄷ), 뺨 옆 혀 10 에 점용접 8 로 C 에. 좌우 같은 부품",
+"volume_cm3": 18.25,
+"solids": 1
+},
+"rear_roller_bracket_c_R": {
+"material": "항복 340~355 MPa 급 저합금 강판 2.0 (SPCC 대신: QA 메시 178 MPa)",
+"note": "생산기술 v3 C: 옆 살 둘 + 바닥 (ㄷ), 바닥을 발 위에 눕혀 점용접 4, 셋째 너트 자리 Ø15 구멍. 좌우 같은 부품 | 5판: 1 mm 앞으로, 파낸 자리 없음 (좌우 거울)",
+"volume_cm3": 10.12,
+"solids": 1
+},
+"rear_roller_bracket_R": {
+"material": "항복 340 MPa 이상 저합금 강판 3.0 (항복 340~355 급, 두께 ±0.15; 벨트 힘 때문에 SPCC 대신, 생산기술 받음)",
+"note": "생산기술 v3 발 (평판, 용접 너트 셋, 좌우 다름). 차례: 너트 -> C 를 발에 -> A 를 C 에 -> 선반, 도금은 묶은 뒤 | 5판: 발 두께 2.0 -> 3.0, 밀림 받이 혀 (생산기술 v5)",
+"volume_cm3": 17.64,
+"solids": 1
+},
+"rear_bulkhead": {
+"material": "SECC 1.2 (가운데 베어링 구멍 없앰)",
+"volume_cm3": 512.94,
+"solids": 1,
+"note": "본 조립체 뒤벽 + 구멍 메움"
+},
+"side_panel_R": {
+"material": "SECC 0.8 (본 조립체 + 선반 나사 구멍 둘)",
+"note": "",
+"volume_cm3": 0,
+"solids": 1
+},
+"side_panel_L": {
+"material": "SECC 0.8 (본 조립체 + 선반 나사 구멍 둘)",
+"note": "",
+"volume_cm3": 0,
+"solids": 1
+},
+"_removed": [
+"drum_spider",
+"drum_hub",
+"bearing_6204",
+"circlip_DIN471_20",
+"bearing_cup_press",
+"bearing_cup_tie",
+"tie_weldnut_1",
+"tie_weldnut_2",
+"tie_weldnut_3"
+],
+"rear_panel": {
+"material": "SECC 0.8 (본 조립체, 가운데 Ø60 과 나사 구멍 셋을 안 뚫고 Ø5.5 하나)",
+"note": " | 5판: 사이통 뒤 끝이 닿게",
+"volume_cm3": 380.62,
+"solids": 1
+},
+"_changed5": [
+"rear_roller_bracket_c_R",
+"rear_roller_bracket_R",
+"rear_roller_shelf_R",
+"rear_thrust_pad_R",
+"rear_roller_weldnut_R_1",
+"scr_rear_roller_R_1",
+"rear_roller_weldnut_R_2",
+"scr_rear_roller_R_2",
+"rear_roller_weldnut_R_3",
+"scr_rear_roller_R_3",
+"rear_roller_bracket_c_L",
+"rear_roller_bracket_L",
+"rear_roller_shelf_L",
+"rear_thrust_pad_L",
+"rear_roller_weldnut_L_1",
+"scr_rear_roller_L_1",
+"rear_roller_weldnut_L_2",
+"scr_rear_roller_L_2",
+"rear_roller_weldnut_L_3",
+"scr_rear_roller_L_3",
+"rear_panel",
+"scr_rear_shelf_L_530",
+"scr_rear_shelf_L_556",
+"rb_center_spacer",
+"scr_rb_center"
+]
+}

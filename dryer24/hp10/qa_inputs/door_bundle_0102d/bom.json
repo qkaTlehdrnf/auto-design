@@ -1,0 +1,1036 @@
+{
+ "parts": [
+  {
+   "name": "door_catch",
+   "material": "PA66",
+   "volume_cm3": 23.71,
+   "density": 1.14,
+   "mass_g": 27.0
+  },
+  {
+   "name": "door_hall",
+   "material": "-",
+   "volume_cm3": 2.12,
+   "density": null,
+   "mass_g": null
+  },
+  {
+   "name": "door_switch",
+   "material": "-",
+   "volume_cm3": 4.42,
+   "density": null,
+   "mass_g": null
+  },
+  {
+   "name": "front_panel",
+   "material": "SECC 아연도 강판 0.8",
+   "volume_cm3": 248.72,
+   "density": 7.85,
+   "mass_g": 1952.4
+  },
+  {
+   "name": "blank_cover",
+   "material": "ABS 흰색",
+   "volume_cm3": 42.54,
+   "density": 1.05,
+   "mass_g": 44.7
+  },
+  {
+   "name": "hinge_fixed",
+   "material": "형강 (550 MPa 급)",
+   "volume_cm3": 34.99,
+   "density": 7.85,
+   "mass_g": 274.7
+  },
+  {
+   "name": "hinge_tap_1",
+   "material": "SPCC 3.0 + 탭 M5",
+   "volume_cm3": 51.32,
+   "density": null,
+   "mass_g": null
+  },
+  {
+   "name": "hinge_tap_2",
+   "material": "SPCC 3.0 + 탭 M5 (왼쪽 경첩용 예비)",
+   "volume_cm3": 9.38,
+   "density": null,
+   "mass_g": null
+  },
+  {
+   "name": "finger_guard",
+   "material": "PA66",
+   "volume_cm3": 40.74,
+   "density": 1.14,
+   "mass_g": 46.4
+  },
+  {
+   "name": "door_seal_soft",
+   "material": "실리콘 스펀지",
+   "volume_cm3": 19.5,
+   "density": 0.35,
+   "mass_g": 6.8
+  },
+  {
+   "name": "latch_plug",
+   "material": "PA66 흰색",
+   "volume_cm3": 0.25,
+   "density": 1.14,
+   "mass_g": 0.3
+  },
+  {
+   "name": "sensor_plug",
+   "material": "PA66 흰색",
+   "volume_cm3": 0.5,
+   "density": 1.14,
+   "mass_g": 0.6
+  },
+  {
+   "name": "door_ring",
+   "material": "PC/ABS 먹색 원착 (칠 없음)",
+   "volume_cm3": 190.68,
+   "density": 1.15,
+   "mass_g": 219.3
+  },
+  {
+   "name": "door_trim",
+   "material": "PC/ABS + 비전도 금속풍 도장",
+   "volume_cm3": 93.16,
+   "density": 1.15,
+   "mass_g": 107.1
+  },
+  {
+   "name": "door_lens",
+   "material": "강화유리 3.2 (평면, 사용자 결정 12-27)",
+   "volume_cm3": 510.85,
+   "density": 2.5,
+   "mass_g": 1277.1
+  },
+  {
+   "name": "glass_foam",
+   "material": "실리콘 스펀지 3.0",
+   "volume_cm3": 8.23,
+   "density": 0.35,
+   "mass_g": 2.9
+  },
+  {
+   "name": "glass_pads",
+   "material": "실리콘 스펀지 3.2 x6",
+   "volume_cm3": 0.75,
+   "density": 0.35,
+   "mass_g": 0.3
+  },
+  {
+   "name": "glass_tape",
+   "material": "완충 띠",
+   "volume_cm3": 1.83,
+   "density": 0.3,
+   "mass_g": 0.5
+  },
+  {
+   "name": "door_bowl",
+   "material": "PC 투명 (UL 2158 봉쇄 판정은 QA)",
+   "volume_cm3": 490.25,
+   "density": 1.2,
+   "mass_g": 588.3
+  },
+  {
+   "name": "door_gasket",
+   "material": "실리콘",
+   "volume_cm3": 54.7,
+   "density": 1.2,
+   "mass_g": 65.6
+  },
+  {
+   "name": "door_magnet",
+   "material": "NdFeB Ø10x5 인서트",
+   "volume_cm3": 0.39,
+   "density": 7.5,
+   "mass_g": 2.9
+  },
+  {
+   "name": "latch_hook",
+   "material": "PA66-GF30 먹색 (문 테와 같은 색)",
+   "volume_cm3": 2.18,
+   "density": 1.14,
+   "mass_g": 2.5
+  },
+  {
+   "name": "hinge_door",
+   "material": "강판 3.0 420급 (끝을 말아 눈) + 무광 검정 (부시 눈 안쪽은 도막 두께 뺌)",
+   "volume_cm3": 34.23,
+   "density": 7.85,
+   "mass_g": 268.7
+  },
+  {
+   "name": "hinge_barrel_1",
+   "material": "PA66 흰색 (속 솟음 홈, 안쪽 코어)",
+   "volume_cm3": 11.56,
+   "density": 1.14,
+   "mass_g": 13.2
+  },
+  {
+   "name": "hinge_barrel_2",
+   "material": "PA66 흰색 (속 솟음 홈, 안쪽 코어)",
+   "volume_cm3": 11.56,
+   "density": 1.14,
+   "mass_g": 13.2
+  },
+  {
+   "name": "hinge_bush_1",
+   "material": "소결 부시 Ø12x1.5 턱",
+   "volume_cm3": 0.58,
+   "density": 6.8,
+   "mass_g": 3.9
+  },
+  {
+   "name": "hinge_bush_2",
+   "material": "소결 부시 Ø12x1.5 턱",
+   "volume_cm3": 0.58,
+   "density": 6.8,
+   "mass_g": 3.9
+  },
+  {
+   "name": "pin_plug_1",
+   "material": "POM 코폴리머 (두 갈래, 솟음 0.35)",
+   "volume_cm3": 0.61,
+   "density": 1.41,
+   "mass_g": 0.9
+  },
+  {
+   "name": "pin_plug_2",
+   "material": "POM 코폴리머 (두 갈래, 솟음 0.35)",
+   "volume_cm3": 0.61,
+   "density": 1.41,
+   "mass_g": 0.9
+  },
+  {
+   "name": "hinge_pin",
+   "material": "STS304 Ø10",
+   "volume_cm3": 14.71,
+   "density": 7.9,
+   "mass_g": 116.2
+  },
+  {
+   "name": "plug_lock_screw_top",
+   "material": "M3x12 무두나사 (육각 1.5, 풀림 막이)",
+   "volume_cm3": 0.08,
+   "density": null,
+   "mass_g": null
+  },
+  {
+   "name": "plug_lock_screw_bot",
+   "material": "M3x12 무두나사 (육각 1.5, 풀림 막이)",
+   "volume_cm3": 0.08,
+   "density": null,
+   "mass_g": null
+  },
+  {
+   "name": "ring_sleeve_447_377",
+   "material": "강 통 안 Ø5.3 바깥 Ø8 길이 3.4 (아연 도금; 테 바닥 1.6 만큼 짧게)",
+   "volume_cm3": 0.1,
+   "density": 7.85,
+   "mass_g": 0.8
+  },
+  {
+   "name": "ring_sleeve_462_394",
+   "material": "강 통 안 Ø5.3 바깥 Ø8 길이 3.4 (아연 도금; 테 바닥 1.6 만큼 짧게)",
+   "volume_cm3": 0.1,
+   "density": 7.85,
+   "mass_g": 0.8
+  },
+  {
+   "name": "ring_sleeve_462_666",
+   "material": "강 통 안 Ø5.3 바깥 Ø8 길이 3.4 (아연 도금; 테 바닥 1.6 만큼 짧게)",
+   "volume_cm3": 0.1,
+   "density": 7.85,
+   "mass_g": 0.8
+  },
+  {
+   "name": "ring_sleeve_447_683",
+   "material": "강 통 안 Ø5.3 바깥 Ø8 길이 3.4 (아연 도금; 테 바닥 1.6 만큼 짧게)",
+   "volume_cm3": 0.1,
+   "density": 7.85,
+   "mass_g": 0.8
+  },
+  {
+   "name": "door_band",
+   "material": "냉연 340 급 1.6 (용접 뒤 무광 검정 전착, 경첩 나사 자리 맨 금속; 22:5x 27인치 door_frame 과 같은 ㄷ 단면, 반지름 28.8 줄임)",
+   "volume_cm3": 54.85,
+   "density": null,
+   "mass_g": null
+  },
+  {
+   "name": "hinge_glass_pad",
+   "material": "실리콘 고무 띠 0.9 (쇼어 A 50, 검정, 한 면 점착)",
+   "volume_cm3": 5.96,
+   "density": 1.2,
+   "mass_g": 7.2
+  },
+  {
+   "name": "hinge_contact_1",
+   "material": "STS301 강한 급 0.15, 폭 5.5, 물결 다섯 C 꼴",
+   "volume_cm3": 0.03,
+   "density": 7.9,
+   "mass_g": 0.2
+  },
+  {
+   "name": "hinge_contact_2",
+   "material": "STS301 강한 급 0.15, 폭 5.5, 물결 다섯 C 꼴",
+   "volume_cm3": 0.03,
+   "density": 7.9,
+   "mass_g": 0.2
+  },
+  {
+   "name": "guard_sleeve_1",
+   "material": "강 통 8/5.3 x3.1 (도금)",
+   "volume_cm3": 0.09,
+   "density": 7.85,
+   "mass_g": 0.7
+  },
+  {
+   "name": "guard_sleeve_2",
+   "material": "강 통 8/5.3 x3.1 (도금)",
+   "volume_cm3": 0.09,
+   "density": 7.85,
+   "mass_g": 0.7
+  }
+ ],
+ "total_g": 5052,
+ "fasteners": [
+  {
+   "name": "scr_hinge_518_618",
+   "spec": "M5x14 T25 (12-28 D2: 막이 finger_guard 의 Ø9.8 자리 (y-3.2) 에서 막이·고정 팔·앞판 오목 자리를 함께 조여 뒤 보강판으로; 막이는 이 바깥 둘이 잡음)",
+   "module": "M7",
+   "step": 22,
+   "kind": "screw",
+   "d": 5,
+   "L": 14.0,
+   "p": [
+    518.0,
+    -3.1,
+    618.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "thread_into": "hinge_tap_1",
+   "clamps": [
+    "guard_sleeve_2",
+    "hinge_fixed",
+    "front_panel"
+   ]
+  },
+  {
+   "name": "scr_hinge_518_442",
+   "spec": "M5x14 T25 (12-28 D2: 막이 finger_guard 의 Ø9.8 자리 (y-3.2) 에서 막이·고정 팔·앞판 오목 자리를 함께 조여 뒤 보강판으로; 막이는 이 바깥 둘이 잡음)",
+   "module": "M7",
+   "step": 22,
+   "kind": "screw",
+   "d": 5,
+   "L": 14.0,
+   "p": [
+    518.0,
+    -3.1,
+    442.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "thread_into": "hinge_tap_1",
+   "clamps": [
+    "guard_sleeve_1",
+    "hinge_fixed",
+    "front_panel"
+   ]
+  },
+  {
+   "name": "scr_hinge_528_575",
+   "spec": "M5x14 T25 + 풀림 방지 (12-28: 경첩 접지 나사, 막이 Ø9.6 구멍 안, 고정 팔 맨 금속에 앉음, 안쪽 둘 먼저 조임; 끝 y14) [머리 T25]",
+   "module": "M7",
+   "step": 22,
+   "kind": "screw",
+   "d": 5,
+   "L": 14.0,
+   "p": [
+    528.0,
+    0.0,
+    575.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "thread_into": "hinge_tap_1",
+   "clamps": [
+    "hinge_fixed",
+    "front_panel"
+   ]
+  },
+  {
+   "name": "scr_hinge_528_485",
+   "spec": "M5x14 T25 + 풀림 방지 (12-28: 경첩 접지 나사, 막이 Ø9.6 구멍 안, 고정 팔 맨 금속에 앉음, 안쪽 둘 먼저 조임; 끝 y14) [머리 T25]",
+   "module": "M7",
+   "step": 22,
+   "kind": "screw",
+   "d": 5,
+   "L": 14.0,
+   "p": [
+    528.0,
+    0.0,
+    485.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "thread_into": "hinge_tap_1",
+   "clamps": [
+    "hinge_fixed",
+    "front_panel"
+   ]
+  },
+  {
+   "name": "scr_tng_82_442",
+   "spec": "M5x8 T25 둥근 납작 머리 + 톱니 머리 (12-28 19:4x: 반대쪽 혀 조각 side_clip, blank_cover 뒤 y5 오목 안) [머리 T25]",
+   "module": "M7",
+   "step": 22,
+   "kind": "screw",
+   "d": 5,
+   "L": 8.0,
+   "p": [
+    82.0,
+    5.0,
+    442.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "thread_into": "hinge_tap_2",
+   "clamps": [
+    "front_panel"
+   ]
+  },
+  {
+   "name": "scr_tng_82_618",
+   "spec": "M5x8 T25 둥근 납작 머리 + 톱니 머리 (12-28 19:4x: 반대쪽 혀 조각 side_clip, blank_cover 뒤 y5 오목 안) [머리 T25]",
+   "module": "M7",
+   "step": 22,
+   "kind": "screw",
+   "d": 5,
+   "L": 8.0,
+   "p": [
+    82.0,
+    5.0,
+    618.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "thread_into": "hinge_tap_2",
+   "clamps": [
+    "front_panel"
+   ]
+  },
+  {
+   "name": "scr_latch_hook_521",
+   "spec": "M4x20 T15 (문 쪽 갈고리 혀 뒤 y−7 -> 고리 -> 강판 테 바닥 버링 탭, 23:5x x88.6), 0.8 ±0.1 N·m + 나일론 패치",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 20.0,
+   "p": [
+    88.6,
+    -7.0,
+    521.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "latch_hook",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_latch_hook_539",
+   "spec": "M4x20 T15 (문 쪽 갈고리 혀 뒤 y−7 -> 고리 -> 강판 테 바닥 버링 탭, 23:5x x88.6), 0.8 ±0.1 N·m + 나일론 패치",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 20.0,
+   "p": [
+    88.6,
+    -7.0,
+    539.0
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "latch_hook",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_hdoor_447_377",
+   "spec": "M5x8 T25 검은색 (문 고리 기둥 강 통 -> 보강 띠 door_band -> 경첩 문 쪽 판 M5 탭 3.0), 3.5 ±0.4 N·m + 고정제 (생산기술: 물림 3.0 예외를 이 자리만 인정) [머리 T25]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 5,
+   "L": 8.0,
+   "p": [
+    447.27,
+    -20.0,
+    377.5
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "hinge_door",
+   "clamps": [
+    "ring_sleeve_447_377",
+    "door_band",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_hdoor_462_394",
+   "spec": "M5x8 T25 검은색 (문 고리 기둥 강 통 -> 보강 띠 door_band -> 경첩 문 쪽 판 M5 탭 3.0), 3.5 ±0.4 N·m + 고정제 (생산기술: 물림 3.0 예외를 이 자리만 인정) [머리 T25]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 5,
+   "L": 8.0,
+   "p": [
+    462.4,
+    -20.0,
+    393.73
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "hinge_door",
+   "clamps": [
+    "ring_sleeve_462_394",
+    "door_band",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_hdoor_462_666",
+   "spec": "M5x8 T25 검은색 (문 고리 기둥 강 통 -> 보강 띠 door_band -> 경첩 문 쪽 판 M5 탭 3.0), 3.5 ±0.4 N·m + 고정제 (생산기술: 물림 3.0 예외를 이 자리만 인정) [머리 T25]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 5,
+   "L": 8.0,
+   "p": [
+    462.4,
+    -20.0,
+    666.27
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "hinge_door",
+   "clamps": [
+    "ring_sleeve_462_666",
+    "door_band",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_hdoor_447_683",
+   "spec": "M5x8 T25 검은색 (문 고리 기둥 강 통 -> 보강 띠 door_band -> 경첩 문 쪽 판 M5 탭 3.0), 3.5 ±0.4 N·m + 고정제 (생산기술: 물림 3.0 예외를 이 자리만 인정) [머리 T25]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 5,
+   "L": 8.0,
+   "p": [
+    447.27,
+    -20.0,
+    682.5
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "hinge_door",
+   "clamps": [
+    "ring_sleeve_447_683",
+    "door_band",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_26",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    506.9,
+    -21.6,
+    630.91
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_45",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    462.78,
+    -21.6,
+    692.78
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_75",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    359.58,
+    -21.6,
+    752.36
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_105",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    240.42,
+    -21.6,
+    752.36
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_135",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    137.22,
+    -21.6,
+    692.78
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_165",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    77.64,
+    -21.6,
+    589.58
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_334",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    506.9,
+    -21.6,
+    429.09
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_315",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    462.78,
+    -21.6,
+    367.22
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_285",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    359.58,
+    -21.6,
+    307.64
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_255",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    240.42,
+    -21.6,
+    307.64
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_225",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    137.22,
+    -21.6,
+    367.22
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_trim_195",
+   "spec": "ST2.9x9.5 T8 납작 머리 (문 고리 뒤 -> 테 나사 기둥, 디자인 D2; 사발 T10 과 홈이 달라 섞이지 않음), 0.6 ±0.1 N·m",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 2.9,
+   "L": 9.5,
+   "p": [
+    77.64,
+    -21.6,
+    470.42
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_trim",
+   "clamps": [
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_bowl_404_711",
+   "spec": "M4x22 T20 검은 머리 (높이 2.5·지름 8 이하; 사발 뒤 -> 고리 기둥 Ø9 -> 강판 테 바닥 버링 탭, 27인치와 같게), 0.6 ±0.1 N·m + 나일론 패치 [머리 T20]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 22.0,
+   "p": [
+    404.8,
+    -5.0,
+    711.4
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "door_bowl",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_bowl_245_732",
+   "spec": "M4x22 T20 검은 머리 (높이 2.5·지름 8 이하; 사발 뒤 -> 고리 기둥 Ø9 -> 강판 테 바닥 버링 탭, 27인치와 같게), 0.6 ±0.1 N·m + 나일론 패치 [머리 T20]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 22.0,
+   "p": [
+    245.8,
+    -5.0,
+    732.4
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "door_bowl",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_bowl_118_634",
+   "spec": "M4x22 T20 검은 머리 (높이 2.5·지름 8 이하; 사발 뒤 -> 고리 기둥 Ø9 -> 강판 테 바닥 버링 탭, 27인치와 같게), 0.6 ±0.1 N·m + 나일론 패치 [머리 T20]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 22.0,
+   "p": [
+    118.6,
+    -5.0,
+    634.8
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "door_bowl",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_bowl_118_425",
+   "spec": "M4x22 T20 검은 머리 (높이 2.5·지름 8 이하; 사발 뒤 -> 고리 기둥 Ø9 -> 강판 테 바닥 버링 탭, 27인치와 같게), 0.6 ±0.1 N·m + 나일론 패치 [머리 T20]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 22.0,
+   "p": [
+    118.6,
+    -5.0,
+    425.2
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "door_bowl",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_bowl_245_327",
+   "spec": "M4x22 T20 검은 머리 (높이 2.5·지름 8 이하; 사발 뒤 -> 고리 기둥 Ø9 -> 강판 테 바닥 버링 탭, 27인치와 같게), 0.6 ±0.1 N·m + 나일론 패치 [머리 T20]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 22.0,
+   "p": [
+    245.8,
+    -5.0,
+    327.6
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "door_bowl",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_bowl_404_348",
+   "spec": "M4x22 T20 검은 머리 (높이 2.5·지름 8 이하; 사발 뒤 -> 고리 기둥 Ø9 -> 강판 테 바닥 버링 탭, 27인치와 같게), 0.6 ±0.1 N·m + 나일론 패치 [머리 T20]",
+   "module": "M7",
+   "step": 26,
+   "kind": "screw",
+   "d": 4,
+   "L": 22.0,
+   "p": [
+    404.8,
+    -5.0,
+    348.6
+   ],
+   "axis": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "thread_into": "door_band",
+   "clamps": [
+    "door_bowl",
+    "door_ring"
+   ]
+  },
+  {
+   "name": "scr_hbox_m3",
+   "spec": "M3x8 T10 낮은 머리 (Ø5.5, 높이 1.9 이하; 01-02 생산기술 16절: 보강 상자를 경첩 나사와 따로 앞판에 묶음, 고정 경첩을 바꿀 때 상자가 안 떨어짐), 0.6 ±0.1 N·m [머리 T10]",
+   "module": "M7",
+   "step": 22,
+   "kind": "screw",
+   "d": 3,
+   "L": 8.0,
+   "p": [
+    509.0,
+    5.0,
+    575.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "thread_into": "hinge_tap_1",
+   "clamps": [
+    "front_panel"
+   ]
+  }
+ ]
+}

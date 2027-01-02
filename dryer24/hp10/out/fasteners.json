@@ -4064,5 +4064,143 @@
   "clamps": [
    "front_panel"
   ]
+ },
+ {
+  "name": "scr_dis_pclip_1",
+  "spec": "M4x6 + 받침판 세운 살 클린치 너트 (01-02 11:2x, 위에서) [머리 T20]",
+  "module": "M7",
+  "step": 10,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   577.0,
+   220.0,
+   291.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "hp_pallet",
+  "clamps": [
+   "dis_pclip_1"
+  ]
+ },
+ {
+  "name": "scr_dis_pclip_2",
+  "spec": "M4x6 + drive_bracket 탭 클린치 너트 (01-02 11:2x, 위에서) [머리 T20]",
+  "module": "M7",
+  "step": 10.5,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   577.0,
+   480.0,
+   291.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "drive_bracket",
+  "clamps": [
+   "dis_pclip_2"
+  ]
+ },
+ {
+  "name": "scr_dis_pclip_3",
+  "spec": "M4x6 + drive_bracket 탭 클린치 너트 (01-02 11:2x, 위에서) [머리 T20]",
+  "module": "M7",
+  "step": 10.5,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   577.0,
+   440.0,
+   291.2
+  ],
+  "axis": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "thread_into": "drive_bracket",
+  "clamps": [
+   "dis_pclip_3"
+  ]
+ },
+ {
+  "name": "scr_dis_pclip_4",
+  "spec": "M4x6 + 받침 클린치 너트 (01-02 11:2x, 뒤에서 앞으로) [머리 T20]",
+  "module": "M7",
+  "step": 14,
+  "kind": "screw",
+  "d": 4,
+  "L": 6,
+  "p": [
+   560.0,
+   614.5,
+   312.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "dis_clip_bkt_rear",
+  "clamps": [
+   "dis_pclip_4"
+  ]
+ },
+ {
+  "name": "scr_dis_bkt_556",
+  "spec": "M4x8 + 뒤 칸막이 클린치 너트 (01-02 11:2x, 뒤에서 앞으로) [머리 T20]",
+  "module": "M7",
+  "step": 14,
+  "kind": "screw",
+  "d": 4,
+  "L": 8,
+  "p": [
+   556.0,
+   587.5,
+   327.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "dis_clip_bkt_rear"
+  ]
+ },
+ {
+  "name": "scr_dis_bkt_564",
+  "spec": "M4x8 + 뒤 칸막이 클린치 너트 (01-02 11:2x, 뒤에서 앞으로) [머리 T20]",
+  "module": "M7",
+  "step": 14,
+  "kind": "screw",
+  "d": 4,
+  "L": 8,
+  "p": [
+   564.0,
+   587.5,
+   327.0
+  ],
+  "axis": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "thread_into": "rear_bulkhead",
+  "clamps": [
+   "dis_clip_bkt_rear"
+  ]
  }
 ]

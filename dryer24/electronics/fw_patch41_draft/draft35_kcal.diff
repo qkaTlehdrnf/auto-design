@@ -1,0 +1,141 @@
+diff -ruN -x __pycache__ -x '*.so' n41_d34/drum_drive.c n41/drum_drive.c
+--- n41_d34/drum_drive.c	2027-01-02 04:30:53.603906419 +0000
++++ n41/drum_drive.c	2027-01-02 08:49:04.054947920 +0000
+@@ -7,14 +7,31 @@
+   if (!want) { if (d->rest < DD_REST_MS) d->rest++; else { d->flow = 0; d->cut = 0; } } else d->rest = 0;
+   if (d->pwm) { if (d->mon.turning) d->flow = 0; else if (++d->flow >= DD_STALL_MS) d->cut = 1; }
+   if (d->pwm && (!ok || d->cut || want != d->dir)) d->pwm = 0;
++#if DI_KCAL
++  if (d->pwm) d->kage = 0; else if (d->kage < DD_K_OLD_MS) d->kage++; else d->k = 0.0f;
++#endif
+   if (!d->pwm) {
++#if DI_KCAL
++    if (d->on && !d->started && !d->mon.turning && d->k > 1.0f) d->k = 0.0f;   // 낮춘 전류로 못 돌았음 -> 다음은 1.7 A (인증 320절)
++    d->started = 0; d->kn = 0; d->ksum = 0.0f;
++#endif
+     d->ref = 0.0f; d->i_max = 0.0f; d->on = 0;
+     const uint8_t slow = fabsf(est) < DD_STOP_RPM;   // 아직 도는 모터에는 전류를 안 줌. NaN 이면 안 켬
+     if (want && ok && !d->cut && slow) { d->pwm = 1; d->dir = want; } else return 0;
+   }
+   const float top = fabsf(m), r = fabsf(d->ref) + DD_RAMP_RPM_S * 0.001f;
+   if ((float)d->dir * est >= fabsf(d->ref) - DD_LAG_RPM) d->ref = (float)d->dir * (r < top ? r : top);   // 축이 못 따라오면 지령이 기다림: 떨어진 만큼 한꺼번에 따라잡느라 튀지 않게
++#if DI_KCAL
++  const float along = (float)d->dir * est;
++  if (along >= 0.9f * top || d->on >= DD_START_MS) d->started = 1;
++  if (d->started && along >= 0.95f * top && along <= 1.05f * top && isfinite(emf)) {
++    d->ksum += fabsf(emf) / along;
++    if (++d->kn >= DD_K_MS) { const float k = d->ksum / (float)d->kn / DM_KE; d->k = k >= DI_K_LO && k <= DI_K_HI ? k : 0.0f; d->kn = 0; d->ksum = 0.0f; }
++  } else { d->kn = 0; d->ksum = 0.0f; }
++  d->i_max = drum_ilim_soft(d->started ? drum_ilim((float)d->dir, est, v_in) : drum_ilim_start(d->k, est, v_in), d->on); if (d->on < DD_START_MS) d->on++;
++#else
+   d->i_max = drum_ilim_soft(drum_ilim((float)d->dir, est, v_in), d->on); if (d->on < DI_FULL_MS) d->on++;
++#endif
+   return 1;
+ }
+ float drum_drive_iq(const DrumDrive* d, float iq) {
+diff -ruN -x __pycache__ -x '*.so' n41_d34/drum_drive.h n41/drum_drive.h
+--- n41_d34/drum_drive.h	2027-01-02 04:30:53.601283221 +0000
++++ n41/drum_drive.h	2027-01-02 08:49:04.054536905 +0000
+@@ -12,8 +12,11 @@
+ #define DD_LAG_RPM     60.0f    // 지령이 축보다 이만큼까지만 앞섬. 그래야 실제 축의 오름도 450 안팎
+ #define DD_STOP_RPM    60.0f    // 전류는 축이 이 아래로 느려진 뒤에만 새로 줌. 반대 방향도 같음 (힘을 끊고 저절로 느려짐)
+ #define DD_STALL_MS    4000u    // 축이 안 도는데 이만큼 전류를 흘렸으면 끊음 (본체 칩의 3초 시도가 늘 먼저. 통신·본체 칩이 잘못된 때의 마지막 한도)
++#define DD_K_MS       5000u     // 정속이 이만큼 이어진 평균이 있어야 상수로 씀
++#define DD_K_OLD_MS    1800000u  // 30분 넘게 서 있었으면 버림 (식으면 자석이 다시 세져 전류가 지나침)
++#define DD_START_MS    4000u     // 맞춘 전류는 기동 이만큼까지만. 정속의 90 % 에 닿으면 바로 1.7 A 로
+ #define DD_REST_MS     2500u    // 지령이 이만큼 0 이어야 흘린 시간을 지움 (본체 칩의 쉼은 3초)
+-typedef struct { AxisMon mon; uint32_t on, flow, rest; float ref, i_max; int8_t dir; uint8_t pwm, cut; } DrumDrive;   // 칩이 켜질 때 0
++typedef struct { AxisMon mon; uint32_t on, flow, rest; float ref, i_max; int8_t dir; uint8_t pwm, cut; float k, ksum; uint16_t kn; uint32_t kage; uint8_t started; } DrumDrive;   // 칩이 켜질 때 0
+ uint8_t drum_drive_1ms(DrumDrive* d, float drum_rpm_dir, float rpm_est, float emf_v, float v_in, uint8_t ok);   // 1 = PWM 을 내도 됨. drum_rpm_dir: 본체 칩의 지령 (음수 = 거꾸로). ok: 15 V·버스·과전류 이상 없음
+ float drum_drive_iq(const DrumDrive* d, float iq);   // 꼭지 A. 멈춤이거나 모르는 값이면 0
+ // 속도 제어의 비례 몫 p 와 적분 *integ (둘 다 꼭지 A) 를 더해 상한으로 자름. 적분을 상한 안에 묶고, 전류를 안 줄 때는 0 으로 지움
+diff -ruN -x __pycache__ -x '*.so' n41_d34/drum_ilim.c n41/drum_ilim.c
+--- n41_d34/drum_ilim.c	2027-01-02 04:30:53.603807994 +0000
++++ n41/drum_ilim.c	2027-01-02 08:49:04.054017579 +0000
+@@ -1,13 +1,19 @@
+ #include "drum_ilim.h"
+ #include <math.h>
+-float drum_ilim(float dir, float rpm, float v) {
+-  const float m = dir < 0.0f ? DI_REV_A : DI_MAX_A;
++static float lim_at(float m, float rpm, float v) {
+   float p = v >= DI_V_LOW ? DI_P_W : DI_P_W - DI_W_PER_V * (DI_V_LOW - v);
+   if (!(p >= DI_P_MIN_W)) p = DI_P_MIN_W;                                  // NaN 포함
+   const float n = isfinite(rpm) ? fabsf(rpm) : DM_RPM_MAX;
+   const float a = 1.5f * DI_R_OHM, b = 1.5f * DI_KE * n, i = (sqrtf(b * b + 4.0f * a * p) - b) / (2.0f * a);
+   return i < m ? i : m;
+ }
++float drum_ilim(float dir, float rpm, float v) { return lim_at(dir < 0.0f ? DI_REV_A : DI_MAX_A, rpm, v); }
++float drum_ilim_start(float k, float rpm, float v) { return lim_at(drum_ilim_cal(k), rpm, v); }
++float drum_ilim_cal(float k) {
++  if (!DI_KCAL || !(k >= DI_K_LO && k <= DI_K_HI)) return DI_MAX_A;
++  const float i = DI_MAX_A / k;
++  return i > DI_CAL_MAX_A ? DI_CAL_MAX_A : i < DI_CAL_MIN_A ? DI_CAL_MIN_A : i;
++}
+ float drum_motor_cmd(float d) {
+   if (!isfinite(d)) return 0.0f;
+   const float m = d * DM_RATIO;
+@@ -15,6 +21,6 @@
+ }
+ float drum_ilim_soft(float lim, uint32_t ms) {
+   if (ms >= DI_FULL_MS) return lim;
+-  const float s = ms < DI_SOFT_MS ? DI_SOFT_A : DI_SOFT_A + (DI_MAX_A - DI_SOFT_A) * (float)(ms - DI_SOFT_MS) / (float)(DI_FULL_MS - DI_SOFT_MS);
++  const float s = ms < DI_SOFT_MS ? DI_SOFT_A : DI_SOFT_A + ((DI_KCAL && lim > DI_MAX_A ? lim : DI_MAX_A) - DI_SOFT_A) * (float)(ms - DI_SOFT_MS) / (float)(DI_FULL_MS - DI_SOFT_MS);
+   return s < lim ? s : lim;
+ }
+diff -ruN -x __pycache__ -x '*.so' n41_d34/drum_ilim.h n41/drum_ilim.h
+--- n41_d34/drum_ilim.h	2027-01-02 04:30:53.603916357 +0000
++++ n41/drum_ilim.h	2027-01-02 08:49:24.426214762 +0000
+@@ -14,6 +14,20 @@
+ #ifndef DI_REV_A
+ #define DI_REV_A  DI_MAX_A   // 거꾸로 돌 때의 제한. 설계·성능이 정하면 여기만 고침. 정속 0.79 N·m 은 약한 모터에서 0.85 A 가 있어야 하므로 그 아래면 거꾸로를 없애는 것이 맞음 (hp_ctrl 의 DRUM_REV)
+ #endif
++// 상수 맞춤 (초안 35 후보, 인증 320절 조건부, **법률 확인 전이라 꺼 둠**): 자석이 뜨거우면 상수가 7~16 % 줄어 약한 모터가 뭉친 짐을 못 돌림 (drum_motor_120w.md 12·13절).
++// 정속에서 역기전력 / 회전수로 지금의 상수를 재어 **다음 기동의 전류 상한에만** 씀. 짐, 시간, 온도, 미끄럼을 어림하는 데 쓰지 말 것
++#ifndef DI_KCAL
++#define DI_KCAL   0
++#endif
++#define DI_CAL_MAX_A 1.85f  // 고정 상한 (QA: 축·벨트 판정 전까지 줄 힘 차 218 N 안, 곧 1.9 아래). 올리려면 인증 320절과 QA 판정부터
++#define DI_CAL_MIN_A 1.5f
++#define DI_K_LO   0.80f      // 잰 상수 / DM_KE 가 이 밖이면 안 믿고 1.7 A
++#define DI_K_HI   1.18f
++#if defined(__GNUC__)
++_Static_assert(DI_CAL_MAX_A <= 1.9f, "DI_CAL_MAX_A (QA 2027-01-02, compliance 320)");
++#endif
++float drum_ilim_start(float k, float rpm, float v_in);   // 기동 때의 상한 (264 W 제한 포함)
++float drum_ilim_cal(float k);   // 기동 때의 꼭지 상한. k = 잰 상수 / DM_KE, 모르면 0 -> DI_MAX_A
+ #define DI_P_W    264.0f
+ #define DI_V_LOW  98.0f
+ #define DI_W_PER_V 12.0f
+diff -ruN -x __pycache__ -x '*.so' n41_d34/test_kcal.c n41/test_kcal.c
+--- n41_d34/test_kcal.c	1970-01-01 00:00:00.000000000 +0000
++++ n41/test_kcal.c	2027-01-02 08:49:57.022302811 +0000
+@@ -0,0 +1,29 @@
++// 드럼 모터 상수 맞춤 (초안 35 후보, 빌드 값 DI_KCAL 1). 진짜 상수를 바꾼 모형에 drum_drive 를 그대로 붙임. 모형 값은 가정
++#include "drum_drive.h"
++#include <math.h>
++#include <stdio.h>
++#include <string.h>
++static int n, bad; static void ck(const char* s, float v, int ok) { n++; bad += !ok; printf("%s %s (%.3f)\n", ok ? "합격" : "불합격", s, (double)v); }
++static DrumDrive d; static float w, integ, k, err, load, pk; static int jam;   // k: 진짜 상수 / 1.47, err: 역기전력 재기 오차
++static void ms(float cmd) {
++  drum_drive_1ms(&d, cmd, w, fabsf(w) * DM_KE * k * err, 120, 1);
++  const float e = d.ref - w; integ += e * .0005f; const float iq = drum_drive_pi(&d, e * .02f, &integ); if (fabsf(iq) > pk) pk = fabsf(iq);
++  const float tq = iq * 1.47f / 1.41421f * k; float a = tq; if (fabsf(w) > 1) a -= w > 0 ? load : -load; else a = fabsf(tq) > load ? tq - (tq > 0 ? load : -load) : 0;
++  const float o = w; if (jam) w = 0; else { w += a / 1.1e-3f * 9.549f * .001f; if (o * w < 0 && fabsf(tq) < load) w = 0; if (fabsf(w) <= 1 && fabsf(tq) < load) w = 0; } }
++static void go(uint32_t t, float c) { while (t--) ms(c); }
++static void boot(float kk, float e) { memset(&d, 0, sizeof d); w = integ = pk = 0; k = kk; err = e; load = .79f; jam = 0; }
++static float stall(float c) { jam = 1; pk = 0; go(3000, c); const float t = pk * 1.47f / 1.41421f * k; jam = 0; go(3000, 0); return t; }   // 걸린 채 내는 가장 큰 토크
++int main(void) {
++  boot(.861f, 1); load = 1.60f; go(3500, 46); ck("(확인) 안 잰 뜨거운 약한 페라이트 모터: 1.60 을 못 돌림", w, !d.mon.turning && pk <= 1.7001f);
++  const float K[] = {.861f, .93f, 1, 1.05f, 1.129f}, E[] = {.96f, 1, 1.04f};
++  for (int i = 0; i < 5; i++) for (int j = 0; j < 3; j++) { boot(K[i], E[j]); go(10000, 46); go(3000, 0); const float q = stall(-46); char s[99]; snprintf(s, 99, "상수 %.3f, 오차 %+.0f %%: 다음 기동 1.63~1.87 N·m, 1.85 A 안", K[i], (E[j] - 1) * 100); ck(s, q, q >= 1.63f && q <= 1.87f && pk <= 1.8501f); }
++  boot(.861f, 1); go(10000, 46); go(3000, 0); load = 1.60f; go(3500, -46); ck("잰 뒤에는 1.60 을 돌림 (거꾸로)", w, d.mon.turning); load = .9f; go(1000, -46); ck("  정속에 닿으면 상한은 1.7 A 아래", d.i_max, d.i_max <= 1.7001f);
++  boot(.861f, 1); go(10000, 46); pk = 0; load = 3; go(3000, 46); ck("도는 중 짐이 늘어도 1.7 A 까지만", pk, pk <= 1.7001f);
++  boot(.78f, 1); go(10000, 46); ck("범위 밖 (0.78) 은 안 믿음", d.k, d.k == 0); go(3000, 0); stall(46); ck("  1.7 A", pk, pk <= 1.7001f);
++  boot(1, NAN); go(10000, 46); ck("역기전력을 모르면 안 믿음", d.k, d.k == 0);
++  boot(1.129f, 1); go(10000, 46); go(3000, 0); stall(46); ck("센 모터: 첫 시도는 낮춘 전류", pk, pk < 1.6f); stall(46); ck("  못 돌면 재시도는 1.7 A", pk, fabsf(pk - 1.7f) < .001f);
++  boot(.861f, 1); go(10000, 46); go(1790000, 0); ck("29분 쉼: 아직 씀", d.k, d.k > 0); go(20000, 0); ck("  30분 넘으면 버림", d.k, d.k == 0);
++  boot(.861f, 1); go(6000, 46); ck("정속 5초가 안 되면 아직 모름", d.k, d.k == 0);
++  boot(1.129f, .81f / 1.129f); go(10000, 46); go(3000, 0); { const float q = stall(46); printf("  참고: 센 모터를 0.81 로 잘못 재면 %.2f N·m, 줄 힘 차 %.0f N\n", q, q / .01f); ck("잘못 재도 1.85 A 를 안 넘음", pk, pk <= 1.8501f); }
++  printf("%d개 중 불합격 %d\n", n, bad); return bad != 0;
++}

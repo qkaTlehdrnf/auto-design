@@ -1,0 +1,18 @@
+partdown 3
+part "제어 장치 상자 (대체 형상)" {
+  mass 3060 kg
+  color "#4a6fa5"
+  bought
+  // rough: 간격 제어 장치 3.06 t 이 들어갈 자리와 무게만 보인다. 안의 전력 장치와 배선은 설계하지 않았다
+  // why: 리브 사이 칸에 넣고 양쪽 리브에 볼트로 건다. 얇은 띠나 뒤판에 걸지 않는다. 리브 바깥의 세로 판을 피해 세 칸과 어깨 두 칸으로 나눈다
+  param depth = 160 mm in 120..168 mm "칸 방향 길이"
+  let inner_shape = formula(is: rect(162 mm, 226 mm, center: [-519 mm, 0]) + rect(162 mm, 196 mm, center: [-519 mm, 226 mm]) + rect(162 mm, 196 mm, center: [-519 mm, -226 mm]))
+  let shoulder = formula(is: polygon([[-604 mm, 474 mm], [-420 mm, 474 mm], [-420 mm, 594 mm], [-540 mm, 690 mm], [-604 mm, 690 mm]]))
+  sketch main_plan on xz(3780 mm + depth / 2) { all = inner_shape() + shoulder() + mirror(shoulder(), across: x) }
+  box = extrude(main_plan, depth, down: true)
+  boxes = repeat(box, count: 43, by: [0, 180 mm, 0])
+  sketch rear_plan on xz(5530 mm + depth / 2) { all = inner_shape() }
+  rear_box = extrude(rear_plan, depth, down: true)
+  rear_boxes = repeat(rear_box, count: 7, by: [0, 180 mm, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

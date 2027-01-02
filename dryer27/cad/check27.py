@@ -38,8 +38,10 @@ if __name__=="__main__":
             x,y=P[a]["bb"],P[b]["bb"]
             if all(x[2*k]+.02<y[2*k+1] and y[2*k]+.02<x[2*k+1] for k in range(3)): pr.append((a,b))
     print(len(pr),"쌍")
-    with ProcessPoolExecutor(3) as ex: r=[q for q in ex.map(f,pr,chunksize=12) if q]
-    bad=[q for q in r if isinstance(q[2],str) or q[2]>max(20,1.5*q[3])]
+    with ProcessPoolExecutor(4) as ex: r=[q for q in ex.map(f,pr,chunksize=12) if q]
+    bad=[q for q in r if isinstance(q[2],str) or q[2]>max(2,1.5*q[3])]
     json.dump(dict(pairs=len(pr),all=r,bad=bad),open(H+"/interference.json","w"),ensure_ascii=False,indent=0)
     for q in sorted(bad,key=lambda q:-q[2] if not isinstance(q[2],str) else 0): print(*q)
     print("새 겹침",len(bad),"/ 24인치에도 있던 것",len(r)-len(bad))
+    print("24인치에도 있는 겹침 (의도한 것인지 하나씩 볼 것; 물통 발~하우징 턱이 여기 숨어 있었음 2027-01-02):")
+    for q in sorted((q for q in r if q not in bad),key=lambda q:-q[2]): print("  ",*q)

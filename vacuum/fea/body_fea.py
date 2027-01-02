@@ -2,17 +2,17 @@
 body: 손잡이 아래 60 mm 를 쥠(고정), 봉 소켓에 바닥헤드+봉이 수평으로 매달린 힘 x 3 (휘두름). 플랜지 면은 0.25 mm 떼어 나사 자리로만 이어지게 함(보수적).
 imp: 110,000 rpm (정격 최고 95,000 의 1.16배), 그리고 고유 진동."""
 import sys,os,math,json,subprocess,numpy as np
-sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','cad'))
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import cadquery as cq, gmsh
 K=sys.argv[1]; MH=679   # 바닥헤드 g (10판)
 if K=='body': import build_cad as b
-D=os.path.expanduser('~/w/v15/fea_'+K); os.makedirs(D,exist_ok=True); os.chdir(D)
+D=os.path.expanduser('~/w/v22/fea_'+K); os.makedirs(D,exist_ok=True); os.chdir(D)
 W=lambda n:cq.Workplane(obj=b.P[n]['s'])
 if K=='body':
-    c=W('chassis'); r=b.ring(56,51.8,49.9,50.25).union(b.ring(52.35,51,50,60))      # 11판: 몸통 밑면은 떼고 옆 나사 여섯 (강철, 속을 채움) 으로만 이음
+    c=W('chassis'); r=b.ring(56,51.8,49.9,50.25).union(b.ring(52.15,50.8,50,60))      # 11판: 몸통 밑면은 떼고 옆 나사 여섯 (강철, 속을 채움) 으로만 이음
     scr=None
     for a in b.AS1:
-        q=b.cylx(1.45,45.8,54,0,54.6).union(b.cylx(2.75,53.5,54.7,0,54.6)).rotate((0,0,0),(0,0,1),a); scr=q if scr is None else scr.union(q)
+        q=b.cylx(1.45,45.8,54,0,54.6).union(b.cylx(3.5,53.5,54.7,0,54.6)).rotate((0,0,0),(0,0,1),a); scr=q if scr is None else scr.union(q)
     s=W('head').union(W('neck').cut(b.cyl(55.9,-5,80)).cut(b.duct(2.9).intersect(b.box(30,100,-60,38.6,2.1,51.7)))).union(W('neck_glue').cut(b.cyl(56.5,-5,80))).union(c.cut(r)).union(scr)   # 11판: 목은 볼 둘의 접착면과 앞 소켓 둘레에서만 붙음, 원통 쪽은 0.3 떨어짐
     s=s.union(W('rear_L').union(W('rear_R'))); h=(1.0,6.0); M=dict(E=2600,nu=.38,rho=1.15e-9)
 else:
@@ -30,14 +30,14 @@ def mk(vin,cv,mn,hm,al=6):
         for k_,v_ in dict(VIn=1.5,VOut=hm,XMin=-57,XMax=57,YMin=-57,YMax=57,ZMin=47,ZMax=60,Thickness=8).items(): gmsh.model.mesh.field.setNumber(f3,k_,v_)
         FX=[]
         if os.environ.get('FINE'):      # 메시 확인: 힘이 몰리는 두 자리만 잘게
-            for bx in ((-112,-92,11,19,68,88),(47,57,8,17,38,47)):
+            for bx in (((-98,-84,11,16,66,82),(-98,-84,-16,-11,66,82)) if os.environ.get('BX')=='h' else ((47,58,8,17,38,47),(38,46,-41,-35,1.5,13),(51,55.2,-4.5,4.5,51,58))):
                 q_=gmsh.model.mesh.field.add('Box'); FX.append(q_)
                 for k_,v_ in zip(('XMin','XMax','YMin','YMax','ZMin','ZMax'),bx): gmsh.model.mesh.field.setNumber(q_,k_,v_)
                 for k_,v_ in dict(VIn=float(os.environ['FINE']),VOut=hm,Thickness=6).items(): gmsh.model.mesh.field.setNumber(q_,k_,v_)
         fm=gmsh.model.mesh.field.add('Min'); gmsh.model.mesh.field.setNumbers(fm,'FieldsList',[f,f2,f3]+FX); f=fm
         gmsh.model.mesh.field.setAsBackgroundMesh(f)
     gmsh.model.mesh.generate(3)
-for pm in ([(1.3 if not os.environ.get('FINE') else 1.7,14,1.0 if not os.environ.get('FINE') else float(os.environ['FINE'])*.8,6.,5),(1.3,14,1.0,6.,1),(1.1,16,.9,5.,6),(1.3,20,1.0,4.,5)] if K=='body' else [(0,14,.28,.9)]):
+for pm in ([(1.4 if not os.environ.get('FINE') else 1.9,13,1.1 if not os.environ.get('FINE') else float(os.environ['FINE'])*.8,6.,5),(1.3,14,1.0,6.,1),(1.1,16,.9,5.,6),(1.3,20,1.0,4.,5)] if K=='body' else [(0,14,.28,.9)]):
     try: mk(*pm); print('메시',pm); break
     except Exception as e: print(pm,e,flush=True); gmsh.finalize()
 gmsh.model.mesh.optimize('Netgen'); nt,xyz,_=gmsh.model.mesh.getNodes(); X=np.zeros((int(nt.max())+1,3)); X[nt]=xyz.reshape(-1,3)

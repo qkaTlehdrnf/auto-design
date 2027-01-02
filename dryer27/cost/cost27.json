@@ -2,15 +2,15 @@
  "out": {
   "base24": 530.31,
   "parts_M3": 21.41,
-  "parts_other": 43.63,
-  "extras": 19.2,
-  "delta": 97.2,
-  "tool_per_unit": 66.9,
-  "tool": 1337500,
+  "parts_other": 43.55,
+  "extras": 20.6,
+  "delta": 98.7,
+  "tool_per_unit": 67.2,
+  "tool": 1345000,
   "vol5": 20000,
-  "total27": 627.5,
-  "total27_with_tool": 694.4,
-  "common_parts": 185,
+  "total27": 629.0,
+  "total27_with_tool": 696.3,
+  "common_parts": 188,
   "common_cost_pct": 21
  },
  "rows": [
@@ -354,15 +354,15 @@
    "name": "door_ring",
    "module": "M7",
    "c24": 1.04,
-   "d": 0.22,
-   "why": "부피 1.25배"
+   "d": 0.25,
+   "why": "부피 1.28배"
   },
   {
    "name": "door_trim",
    "module": "M7",
    "c24": 4.384,
-   "d": 0.68,
-   "why": "부피 1.18배"
+   "d": 0.63,
+   "why": "부피 1.17배"
   },
   {
    "name": "door_lens",
@@ -389,22 +389,8 @@
    "name": "hinge_door",
    "module": "M7",
    "c24": 0.618,
-   "d": 0.23,
-   "why": "부피 1.46배"
-  },
-  {
-   "name": "pin_plug_1",
-   "module": "M7",
-   "c24": 0.182,
-   "d": -0.02,
-   "why": "부피 0.90배"
-  },
-  {
-   "name": "pin_plug_2",
-   "module": "M7",
-   "c24": 0.182,
-   "d": -0.02,
-   "why": "부피 0.90배"
+   "d": 0.13,
+   "why": "부피 1.25배"
   },
   {
    "name": "top_panel",
@@ -443,6 +429,10 @@
   }
  ],
  "extras": [
+  [
+   "물통 넘침 길·물받이 1.2~1.6 의 가운데 (생산기술 어림 01-02)",
+   1.4
+  ],
   [
    "문 경첩 Ø10 묶음 2.9~3.5 의 가운데 + 상자 나사 0.06 + 사발 강 통 0.25 (생산기술 어림)",
    3.5

@@ -1,5 +1,10 @@
 // 운전 끝내기 시험과 QA R57 시험 (ext/qa/qa_r57.c) 이 함께 쓰는 모형. 고치면 둘 다 돌릴 것
 #include "rl78_app.h"
+#ifdef QA_HOOK   // QA 가 센서 값을 바꿔 넣는 자리 (QA 파일이 이 함수를 줌)
+void qa_hook(AppIn* p);
+#else
+#define qa_hook(p) ((void)0)
+#endif
 #include "ntc_plant.h"
 #include "ntc_conv.h"
 #include "codes.h"
@@ -33,7 +38,7 @@ static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof
   fan += ((mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0, fan, mains ? 230.f : 0.f, vf, vc, ths) && !(rxfirst && noff > 500)) in.frame = f;
   ctin += .05f * ((o.hp.comp ? cmax : 45.f) - ctin) / 70.f;
   in.moist_pct = g_m; in.press_ack = g_ack; in.press_raw = ++g_raw; in.press_kpa = g_kpa; in.r_drum_in = inv(clog ? ctin : o.hp.comp ? g_tin : 30, 0); in.r_fire = inv(tdo, 0); in.r_drum_out = pl_seat(NS_OUT, tdo); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? 70 : 40, 1); in.r_amb = inv(tamb, 0);
-  app_step(&a, &in, &o); if (trip) mf = M_V15; trip = 0; comp(!(rxfirst && noff > 500), mains); moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
+  qa_hook(&in); app_step(&a, &in, &o); if (trip) mf = M_V15; trip = 0; comp(!(rxfirst && noff > 500), mains); moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
 static int go_(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
 
 static float lv, g_kg = 5; static int stuck; static float rate(void) { const float v = .05f / g_kg; return (v > .05f ? .05f : v) * (g_m > 12 ? 1 : (g_m + 1) / 13); }   // %/s: 물 0.5 mL/s (1 kg 아래는 0.05 %/s), 끝 12 % 는 느려짐

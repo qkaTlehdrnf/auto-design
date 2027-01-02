@@ -1,7 +1,7 @@
 """바닥 헤드 덮개를 발로 밟는 힘 300 N (지름 40, 아래로): 아랫면 z14 고정, ABS E 2200. python3 cover_fea.py"""
-import sys,os,json,numpy as np; sys.path.insert(0,'/mnt/project-files/vacuum/cad')
+import sys,os,json,numpy as np; sys.path.insert(0,'/root/w/v22')
 import build_cad as b, cadquery as cq, gmsh
-D=os.path.expanduser('~/w/v/fea_cover'); os.chdir(D); s=b.headparts()['fh_cover'][0]; cq.exporters.export(s,'g.step')
+D=os.path.expanduser('~/w/v/fea_cover_v22'); os.chdir(D); s=b.headparts()['fh_cover'][0]; cq.exporters.export(s,'g.step')
 gmsh.initialize(); o=gmsh.option.setNumber; o('General.Verbosity',1); gmsh.model.occ.importShapes('g.step'); gmsh.model.occ.synchronize(); ok=False
 for c,mn,mx in ((14,1.0,4.),(18,.8,3.5),(10,1.2,3.)):
     o('Mesh.MeshSizeMin',mn); o('Mesh.MeshSizeMax',mx); o('Mesh.MeshSizeFromCurvature',c); o('Mesh.Algorithm3D',1); o('Mesh.ElementOrder',2); o('Mesh.SecondOrderLinear',1)

@@ -1,45 +1,33 @@
 {
  "static_clash": [
   {
-   "a": "front_panel",
-   "b": "blank_cover",
-   "mm3": 1.7
+   "a": "sump_cover",
+   "b": "hose_overflow_clip_5",
+   "mm3": 32.0
   },
   {
-   "a": "front_panel",
-   "b": "tank_drip_tray",
-   "mm3": 17.9
+   "a": "hose_overflow_lower",
+   "b": "hose_overflow_clip_4",
+   "mm3": 7.6
   },
   {
-   "a": "overflow_groove",
-   "b": "overflow_manifold",
-   "mm3": 73.2
-  },
-  {
-   "a": "overflow_manifold",
-   "b": "hose_overflow",
-   "mm3": 206.3
-  },
-  {
-   "a": "hose_overflow",
-   "b": "hose_overflow_clip_1",
-   "mm3": 3.8
-  },
-  {
-   "a": "hose_overflow",
-   "b": "hose_overflow_clip_2",
-   "mm3": 3.8
-  },
-  {
-   "a": "hose_overflow",
-   "b": "hose_overflow_clip_3",
-   "mm3": 3.8
+   "a": "hose_overflow_lower",
+   "b": "hose_overflow_clip_5",
+   "mm3": 7.5
   }
  ],
  "fasteners": {
-  "ok": 174,
-  "total": 174,
-  "problems": []
+  "ok": 179,
+  "total": 180,
+  "problems": [
+   {
+    "name": "scr_pclip_1",
+    "spec": "M3x6 나사 (모듈 받침판 기둥 버링 탭, 공급사 장착) [머리 T10]",
+    "problems": [
+     "머리가 dis_pclip_1 표면에 안 닿음"
+    ]
+   }
+  ]
  },
  "rotation": {
   "clashes": [],

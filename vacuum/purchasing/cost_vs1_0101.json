@@ -7,15 +7,15 @@
   79,
   98
  ],
- "variable_with_overhead": 99.9,
+ "variable_with_overhead": 100.05,
  "variable_with_overhead_range": [
   96.7,
   103.7
  ],
  "purchasing_target": 93,
  "tooling_equipment_usd": [
-  1715000,
-  2035000
+  1730000,
+  2060000
  ],
  "tooling_mid": 1750000,
  "amortize_years": 3,
@@ -46,15 +46,15 @@
   "suction_motor_module": 13.5
  },
  "notes": "20:4x 헤드 덮개 247 g 반영, 날개 다이캐스트 불가, 셀 조건 ≥20 A 연속·≤15 mΩ",
- "build": "15판 (v15_change.md)",
- "module_motor_variable_with_overhead": 95.9,
+ "build": "19판",
+ "module_motor_variable_with_overhead": 96.05,
  "module_motor_range": [
   93.2,
   98.7
  ],
  "tooling_equipment_usd_module": [
-  1515000,
-  1735000
+  1530000,
+  1760000
  ],
  "tool_per_unit_module": 6.3
 }

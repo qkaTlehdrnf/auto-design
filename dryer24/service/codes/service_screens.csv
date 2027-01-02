@@ -23,3 +23,15 @@
 메뉴 20·21,결과 4,"할 수 없습니다. 문, 물통, 바닥 물, 다른 번호를 보세요.","Cannot run. Check the door, the water tank, the water level and other codes.",E31·E50 이면 그 절차부터. 메뉴 21 은 물을 5분 기다린 뒤에도 이 결과
 메뉴 21,결과 5,"물이 적어 기다립니다. 깨끗한 물을 50 mL 씩, 5초 쉬며 부으세요 (모두 300 mL 까지). 돌기 시작하면 그만 부으세요.","Waiting: not enough water. Add clean water 50 mL at a time, waiting 5 seconds each time (300 mL in total at most). Stop when the rinse starts.",153행의 자리와 양
 메뉴 20·21,결과 7,도는 중입니다. 안에 손을 넣지 마세요.,Running. Keep your hands out.,
+메뉴 22,시작 전,드럼을 비우고 필터를 끼우세요. 문을 한 번 열었다 닫고 시작을 누르세요. 약 20분 걸립니다.,"Empty the drum and fit the filters. Open and close the door once, then press Start. Takes about 20 minutes.",식은 채로 시작 (166행 3번)
+메뉴 22,도는 중,재는 중입니다. 문을 열지 마세요. {남은 시간},Measuring. Do not open the door. {TIME LEFT},
+메뉴 22,결과 1,합격했습니다.,Passed.,값을 적음. E12 가 저장되어 있었으면 풀린 것을 봄
+메뉴 22,"결과 2, 까닭 1",불합격입니다. 왼쪽 받침 1 (화재 센서) 을 보세요. E12 가 저장되었습니다.,Failed. Check left holder 1 (fire sensor). E12 is stored.,166행 5번
+메뉴 22,"결과 2, 까닭 2",불합격입니다. 오른쪽 받침 2 (드럼 출구 센서) 를 보세요. E12 가 저장되었습니다.,Failed. Check right holder 2 (drum outlet sensor). E12 is stored.,166행 5번
+메뉴 22,"결과 2, 까닭 3","불합격입니다. 두 받침, 필터, 드럼 입구 센서를 보세요. E12 가 저장되었습니다.","Failed. Check both holders, the filters and the drum inlet sensor. E12 is stored.",166행 5번
+메뉴 22,"결과 3, 까닭 4",확인하지 못했습니다. 아직 식지 않았습니다. 식힌 뒤 다시 하세요.,"Not completed. Not cool enough yet. Let it cool, then try again.",필터를 빼고 문을 연 채 식힘. 오래 식어도 나오면 센서 저항
+메뉴 22,"결과 3, 까닭 5",확인하지 못했습니다. 도중에 멈췄습니다. 식힌 뒤 다시 하세요.,"Not completed. It was stopped. Let it cool, then try again.",
+메뉴 22,"결과 3, 까닭 6",확인하지 못했습니다. 다른 고장으로 멈췄습니다. 나온 번호부터 고치세요.,Not completed. Stopped by another fault. Repair the code shown first.,
+메뉴 22,"결과 3, 까닭 7",확인하지 못했습니다. 드럼으로 드는 공기가 데워지지 않았습니다. 압축기와 냉매 쪽을 먼저 보세요.,Not completed. The air entering the drum did not warm up. Check the compressor and refrigerant circuit first.,받침 탓으로 적지 않음
+메뉴 22,"결과 3, 까닭 8",확인하지 못했습니다. 온도 센서를 읽을 수 없습니다. 커넥터와 저항을 보세요.,Not completed. A temperature sensor cannot be read. Check the connector and resistance.,"E10, E11, E12 차례"
+메뉴 22,"결과 3, 까닭 9",시작하지 못했습니다. 문을 한 번 열었다 닫고 시작을 다시 누르세요.,"Could not start. Open and close the door once, then press Start again.",

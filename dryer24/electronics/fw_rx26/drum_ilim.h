@@ -4,13 +4,13 @@
 // 드럼만 다룸: 압축기 지령, 온도, 방 온도, 함수율은 입력으로 받지 않는다 (받게 고치려면 법률에 먼저 물을 것)
 #ifndef DRUM_ILIM_H
 #define DRUM_ILIM_H
-// 드럼 모터와 벨트의 값은 여기 한곳에만 (41판 초안 9: 풀리 Ø20, 토크 상수 1.47). 모터나 풀리를 바꾸면 이 묶음을 함께 고침. 하나라도 옛값이면 정상 제품이 E22·E24 로 섬 (인증 209-4)
+// 드럼 모터와 벨트의 값은 여기 한곳에만 (41판 초안 9: 풀리 Ø20, 토크 상수 1.65). 모터나 풀리를 바꾸면 이 묶음을 함께 고침. 하나라도 옛값이면 정상 제품이 E22·E24 로 섬 (인증 209-4)
 #include <stdint.h>
 #define DM_RATIO   27.9f     // 모터 / 드럼 회전 비 (드럼 벨트 자리 지름 / 풀리 유효 Ø20)
-#define DM_KE      0.0727f   // 상 역기전력 꼭지 V/rpm. 모터가 정말 도는지 보는 AxisCfg 도 이 값
+#define DM_KE      0.0816f   // 상 역기전력 꼭지 V/rpm. 모터가 정말 도는지 보는 AxisCfg 도 이 값
 #define DM_RPM_MAX 1350.0f   // 모터 지령 상한 (드럼 48.4 rpm)
 #define DM_AXIS    {DM_KE, 0.5f, 200, 300}   // rx_status.h 의 AxisCfg
-#define DI_MAX_A  1.7f       // 꼭지. 토크 1.59~1.94 N·m (토크 상수 ±10 %): 뭉친 10 kg 기동 1.47 (풀리 Ø20) 을 채우고, 벨트 줄 힘을 195 N 안에. 잠긴 채 권선 약 67 W (식을 때)
+#define DI_MAX_A  1.9f       // 꼭지 (초안 35: 1.7 -> 1.9, 인증 321절). 모터 상수 1.65 ±7.5 % (20 °C 1.53~1.77, 80 °C 1.35 이상). 토크: 찬 2.05~2.38, 80 °C 약한 모터 1.81 N·m. 탈수 안 한 시험 빨래 10+10 kg 의 1.68 을 채움 (drum_motor_120w.md 14절). 벨트 허용 290 N 이상 (6PJ, 대전 방지) 이 조건. 잠긴 채 권선 약 120 W (100 °C)
 #ifndef DI_REV_A
 #define DI_REV_A  DI_MAX_A   // 거꾸로 돌 때의 제한. 설계·성능이 정하면 여기만 고침. 정속 0.79 N·m 은 약한 모터에서 0.85 A 가 있어야 하므로 그 아래면 거꾸로를 없애는 것이 맞음 (hp_ctrl 의 DRUM_REV)
 #endif
@@ -18,8 +18,8 @@
 #define DI_V_LOW  98.0f
 #define DI_W_PER_V 12.0f
 #define DI_P_MIN_W 170.0f
-#define DI_R_OHM  15.4f      // 상 저항 (가정, 모터가 정해지면 고침)
-#define DI_KE     DM_KE      // 상 역기전력 꼭지 V/rpm (토크 상수 1.47 N·m/A 실효)
+#define DI_R_OHM  17.0f      // 상 저항 (가정, 모터가 정해지면 고침)
+#define DI_KE     DM_KE      // 상 역기전력 꼭지 V/rpm (토크 상수 1.65 N·m/A 실효)
 float drum_ilim(float rpm_cmd_dir, float rpm, float v_in);   // rpm_cmd_dir: 지령의 부호만 봄 (음수 = 거꾸로)
 //   // 꼭지 A. rpm 은 부호 상관없음. 값을 모르면 (NaN) 낮은 쪽
 float drum_motor_cmd(float drum_rpm_dir);   // 드럼 rpm (음수 = 거꾸로) -> 모터 rpm. 상한 안, 모르면 0

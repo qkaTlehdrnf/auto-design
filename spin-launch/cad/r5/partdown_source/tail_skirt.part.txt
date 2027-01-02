@@ -1,0 +1,18 @@
+partdown 2
+part "접힌 꼬리 스커트 (대체 형상)" {
+  material "CFRP" (density: 0.0016 g/mm3)
+  mass 170000 g
+  color "#5b8c85"
+  made by layup
+  or made by machine, material "6061-T6"
+  // rough: 접힌 상태의 자리만 표시. 펼침과 분리 장치는 설계하지 않음
+  param dia: length = 800 "접힌 지름"
+  param len: length = 2500 in 1500..3000 "길이"
+  param wall: length = 8 in 6..30 "벽 두께"
+  sketch plan on xz(5000) { tube = circle(d: dia) - circle(d: dia - 2 * wall) }
+  tube = extrude(plan, len)
+  // 앞으로 밀림을 막는 블록이 걸리는 창 두 개
+  sketch window_plan on xy { window = rect(128, 94, center: [-120, -7395]) }
+  windows = cut(window_plan, both: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

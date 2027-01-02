@@ -14,7 +14,7 @@ diff -ruN -x __pycache__ -x '*.so' n41_d33/app_nv.c n41/app_nv.c
    if (!strcmp(l, "SHIP?")) return ship_show(a, out);
 diff -ruN -x __pycache__ -x '*.so' n41_d33/ext/qa/qa_r57.c n41/ext/qa/qa_r57.c
 --- n41_d33/ext/qa/qa_r57.c	1970-01-01 00:00:00.000000000 +0000
-+++ n41/ext/qa/qa_r57.c	2027-01-02 04:53:06.132047571 +0000
++++ n41/ext/qa/qa_r57.c	2027-01-02 06:07:22.465478390 +0000
 @@ -0,0 +1,39 @@
 +// QA R57 (2027-01-02): protective stops must hold with the cause present through wait, start x3, door, power cycle; locks vs start paths.
 +#include "harness.inc"
@@ -52,8 +52,8 @@ diff -ruN -x __pycache__ -x '*.so' n41_d33/ext/qa/qa_r57.c n41/ext/qa/qa_r57.c
 +    for (int i = 0; i < 3; i++) { obs(4, 1, 1); obs(20 * 10, 1, 0); } ck("lock: panel/main-board start x3 does not start", 0, o.hp.state == ST_IDLE && !qcm);
 +    obs(40, 0, 0); obs(40, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); ck("lock: door open/close + start does not start", 0, o.hp.state == ST_IDLE);
 +    pwrcycle(); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); ck("lock survives power cycle, start refused", 0, o.hp.state == ST_IDLE && o.lock_on);
-+    g_rem = 1; obs(1, 1, 0); obs(20 * 30, 1, 0); printf("info: lock + remote request -> state %d\n", o.hp.state);
-+    g_lock = 1; obs(2, 1, 0); printf("info: after unlock lock_on %d state %d code %d\n", o.lock_on, o.hp.state, app_code(&o)); obs(40, 0, 0); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); ck("unlock + door + start runs", 0, o.hp.state == ST_RUN); }
++    g_rem = 1; obs(1, 1, 0); obs(20 * 30, 1, 0); ck("lock: remote/app start request does not start (no-radio build ignores it)", 0, o.hp.state == ST_IDLE && o.lock_on);
++    g_lock = 1; obs(2, 1, 0); ck("unlock command clears lock, nothing starts by itself", 0, !o.lock_on && o.hp.state == ST_IDLE); obs(40, 0, 0); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); ck("unlock + door + start runs", 0, o.hp.state == ST_RUN); }
 +  printf("QA R57: %d, fail %d\n", n, bad); return bad != 0; }
 diff -ruN -x __pycache__ -x '*.so' n41_d33/ext/qa/qa_r57_tank.c n41/ext/qa/qa_r57_tank.c
 --- n41_d33/ext/qa/qa_r57_tank.c	1970-01-01 00:00:00.000000000 +0000

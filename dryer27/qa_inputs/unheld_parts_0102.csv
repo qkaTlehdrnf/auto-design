@@ -1,0 +1,347 @@
+﻿부품,붙드는 것,2 mm 밀 때 막는 이웃이 없는 방향,근거,설계가 본 것
+aux_bracket,나사,,"scr_palaux_599, scr_auxb_500, scr_auxb_550",
+aux_condenser,볼 것: 글에도 CAD 에도 없음,+y,,정해야 함: 뒤로 빠짐. 받침이나 나사 자리가 안 적힘
+aux_duct_foam,"글에 끼움, CAD 는 +y +z -z 로 빠짐",+y +z -z,"x)  폼 PE 닫힌 기포, 자유 두께 4 (끼우면 2, 50 % 눌림; 난연 HF-1)",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+aux_fan_120,나사,,"scr_afan_438_82, scr_afan_438_187, scr_afan_543_82",
+aux_fan_duct_box,여섯 방향 이웃에 막힘,,"aux_condenser, aux_duct_foam, aux_fan_shroud",
+aux_fan_shroud,나사,,"scr_afan_438_82, scr_afan_438_187, scr_afan_543_82",
+aux_pclip,나사,,scr_auxpclip,
+band_control_homelip,여섯 방향 이웃에 막힘,,"button_opt_1, button_opt_2, button_opt_3",
+band_drawer,볼 것: 글에도 CAD 에도 없음,-x -y +z,,정해야 함: 서랍 앞판: 걸이 없음
+base_doubler_cmp,나사,,"scr_pal_590_46, scr_pal_572_178, scr_pal_462_44",
+base_doubler_drv,글에 접착·용접 등,,용접,
+base_pan,나사,,"scr_sL_base_80, scr_sR_base_80, scr_sL_base_320",
+base_weldnut_141_25,나사,,scr_mod_141_25,
+base_weldnut_145_270,나사,,scr_mod_145_270,
+base_weldnut_464_500,나사,,scr_mod_464_500,
+base_weldnut_post_527_540,나사,,scr_post_527_540,
+base_weldnut_post_527_572,나사,,scr_post_527_572,
+base_weldnut_post_577_505,나사,,scr_post_577_505,
+base_weldnut_post_578_550,나사,,scr_post_578_550,
+bearing_6204,볼 것: 글에도 CAD 에도 없음,+y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+bearing_cup_press,글에 접착·용접 등,,용접,
+bearing_cup_tie,글에 접착·용접 등,,용접,
+blank_cover,여섯 방향 이웃에 막힘,,"door_gasket, door_hall, door_switch",
+bulkhead_grommet_fs,여섯 방향 이웃에 막힘,,front_bulkhead,
+bus_test_points,볼 것: 글에도 CAD 에도 없음,+x +z,,정해야 함: 옆과 위로 빠짐 (기판 땜이면 괜찮음)
+button_opt_1,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+button_opt_2,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+button_opt_3,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+button_power,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+button_start,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+cap_clip_bar,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,"집게 막대 (덮개 내린 뒤 기둥에 끼움, 두 다리",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+cap_clip_post,글에 접착·용접 등,,용접,
+cap_hat,나사,,scr_cap_cover,
+cap_hat_weldnut,나사,,scr_cap_cover,
+capillary_cap,나사,,scr_cap_cover,
+capillary_foam,글에 접착·용접 등,,테이프,
+capillary_tube,여섯 방향 이웃에 막힘,,"cap_clip_bar, cap_clip_post, capillary_cap",
+circlip_DIN471_20,여섯 방향 이웃에 막힘,,drum_hub,
+cmp_clinch_m8_1,나사,,bolt_cmp_1,
+cmp_clinch_m8_2,나사,,bolt_cmp_2,
+cmp_clinch_m8_3,나사,,bolt_cmp_3,
+cmp_grommet_1,나사,,bolt_cmp_1,
+cmp_grommet_2,나사,,bolt_cmp_2,
+cmp_grommet_3,나사,,bolt_cmp_3,
+cmp_sleeve_1,나사,,bolt_cmp_1,
+cmp_sleeve_2,나사,,bolt_cmp_2,
+cmp_sleeve_3,나사,,bolt_cmp_3,
+cmp_terminal_cover,볼 것: 글에도 CAD 에도 없음,+x,,정해야 함: 오른쪽으로 빠짐 (압축기 회사 집게일 것)
+comp_ntc_band,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,"귀 조임 띠 z188~196 (단자 덮개 위, 공구로",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+comp_ntc_cap,글에 접착·용접 등,,접착,
+comp_ntc_clip,"글에 끼움, CAD 는 +y -y +z -z 로 빠짐",+y -y +z -z,띠 밑에 끼우는 판 스프링: 아래 끝이 러그를 누름,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+comp_shell_ntc,글에 접착·용접 등,,접착,
+compressor_R290,나사,,"bolt_cmp_1, bolt_cmp_2, bolt_cmp_3",
+cond_rear_divider,여섯 방향 이웃에 막힘,,"cond_top_foam, condenser, hp_module_lower",
+cond_top_foam,여섯 방향 이웃에 막힘,,"cond_rear_divider, condenser, hp_module_upper",
+condensate_pump,여섯 방향 이웃에 막힘,,"hose_pump_out, hp_module_lower, sump_cover",
+condenser,글에 접착·용접 등,,납땜,
+controller_pcb,여섯 방향 이웃에 막힘,,"fire_buzzer, key_mat, ui_carrier_fr",
+cord_drip_hood,"글에 끼움, CAD 는 +x -x +y +z -z 로 빠짐",+x -x +y +z -z," 이음 아래 전원선 출구 물막이. 뒤판 바깥 클립 2개, 앞끝이 아래로 꺾여 물이 전원선 앞에",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+defl_pulley,볼 것: 글에도 CAD 에도 없음,+y -y,,정해야 함: 방향 풀리: 축 끝 멈춤 고리와 홈이 CAD 에 없음. 빠지면 벨트가 풀림
+defl_pulley_bracket,나사,,"scr_defl_R, scr_defl_L",
+dis_pclip_1,나사,,scr_pclip_1,
+dis_pclip_2,나사,,scr_pclip_2,
+door_bowl,나사,,"scr_bowl_60, scr_bowl_105, scr_bowl_150",
+door_catch,"글에 끼움, CAD 는 +y 로 빠짐",+y,"M3 나사 2개는 blank_cover 뒤라 스냅 2개로 (앞판 사각 구멍, 방향 바꿀 때 앞","정해야 함: 글은 스냅 둘, CAD 에 없음: 뒤로 그냥 빠짐 (문 잠금)"
+door_gasket,볼 것: 글에도 CAD 에도 없음,+x -x +z -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+door_hall,글에 접착·용접 등,,굳힘,
+door_lens,여섯 방향 이웃에 막힘,,"door_bowl, door_ring, door_trim",
+door_magnet,볼 것: 글에도 CAD 에도 없음,+y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+door_ring,나사,,"scr_latch_hook_521, scr_latch_hook_539, scr_bowl_60",
+door_seal_soft,글에 접착·용접 등,,접착,
+door_switch,글에 접착·용접 등,,몰딩,
+door_trim,나사,,"scr_trim_-165, scr_trim_-135, scr_trim_-105",
+drain_loop_hose,"글에 끼움, CAD 는 +x -x +y -y -z 로 빠짐",+x -x +y -y -z," 머리 y662 안), 손으로 조이는 스프링 클립). 배수 호스 모드에서 뺌  EPDM Ø8/",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+drain_port_P,글에 접착·용접 등,,한 몸,
+drain_port_T,볼 것: 글에도 CAD 에도 없음,+x -x +y +z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+drier_clip_1,"글에 끼움, CAD 는 +y -y 로 빠짐",+y -y,드라이어 고무 클립 (받침판 세운 살에 M4 하나; 인증 235,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+drier_clip_2,"글에 끼움, CAD 는 +y -y 로 빠짐",+y -y,드라이어 고무 클립 (받침판 세운 살에 M4 하나; 인증 235,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+drive_bracket,나사,,"scr_drv_480, scr_drv_570, scr_pclip_2",
+drum_belt,볼 것: 글에도 CAD 에도 없음,+y -y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+drum_front_ring,볼 것: 글에도 CAD 에도 없음,+y,,정해야 함: 드럼 몸통과 잇는 법 (말아 접기 등) 이 안 적힘
+drum_hall_carrier,여섯 방향 이웃에 막힘,,"drum_hall_conn, drum_hall_mag_holder_1, drum_hall_magnet_1",
+drum_hall_conn,볼 것: 글에도 CAD 에도 없음,+x -x +y +z -z,,정해야 함: 커넥터 물 자리 없음
+drum_hall_mag_holder_1,글에 접착·용접 등,,양면,
+drum_hall_mag_holder_2,글에 접착·용접 등,,양면,
+drum_hall_magnet_1,여섯 방향 이웃에 막힘,,"drum_hall_carrier, drum_hall_mag_holder_1, drum_hall_sensor",
+drum_hall_magnet_2,여섯 방향 이웃에 막힘,,"drum_hall_mag_holder_2, drum_rear_head, drum_shell",
+drum_hall_sensor,여섯 방향 이웃에 막힘,,"drum_hall_carrier, drum_hall_mag_holder_1, drum_hall_magnet_1",
+drum_hub,글에 접착·용접 등,,압입,
+drum_lifters_x3,나사,,"scr_lift_90_205, scr_lift_90_475, scr_lift_210_205",
+drum_motor,나사,,"scr_mot_1, scr_mot_2, scr_mot_3",
+drum_motor_cradle,나사,,"scr_cradle_mot_550_147, scr_cradle_mot_545_101, scr_cradle_mot_540_86",
+drum_motor_pulley,글에 접착·용접 등,,압입,
+drum_rear_head,글에 접착·용접 등,,용접,
+drum_roller_1,볼 것: 글에도 CAD 에도 없음,-x -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+drum_roller_2,볼 것: 글에도 CAD 에도 없음,+x -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+drum_shell,나사,,"scr_lift_90_205, scr_lift_90_475, scr_lift_210_205",
+drum_spider,글에 접착·용접 등,,용접,
+e50_guide,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+e50_hall_cup,"글에 끼움, CAD 는 +y 로 빠짐",+y,"전기함 앞벽 Ø10 구멍에 안에서 끼움 (턱 Ø14, O링 밀봉 IPX4). 센서면",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+e50_plunger,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+e50_speaker,볼 것: 글에도 CAD 에도 없음,+x -x -y,,정해야 함: 통에 끼는지 나사인지 안 적힘 (화재 경보 부품이라 먼저)
+e50_spk_bushing,여섯 방향 이웃에 막힘,,e50_spk_lid,
+e50_spk_gasket,여섯 방향 이웃에 막힘,,"e50_spk_tub, ui_carrier_fr",
+e50_spk_lid,여섯 방향 이웃에 막힘,,"e50_spk_bushing, e50_spk_tub",
+e50_spk_tub,여섯 방향 이웃에 막힘,,"band_control_homelip, controller_pcb, e50_speaker",
+e50_spring,여섯 방향 이웃에 막힘,,"e50_guide, e50_hall_cup, e50_plunger",
+ebox,나사,,"scr_ebox_34_22, scr_ebox_110_22, scr_ebox_32_300",
+ebox_drip_lip,"글에 끼움, CAD 는 +x +y +z -z 로 빠짐",+x +y +z -z,"4~28·124~128, y42~62, 꺾은 혀는 판금 공정, 모델은 구멍만))  SECC ",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ebox_grommet_hv,여섯 방향 이웃에 막힘,,"ebox, ebox_strain_clamp, harness_drive",
+ebox_grommet_lv,여섯 방향 이웃에 막힘,,"ebox, ebox_lid, ebox_strain_clamp",
+ebox_hood,볼 것: 글에도 CAD 에도 없음,+x -x -y +z -z,,정해야 함: 전기함 앞 갓: 걸이나 나사 없음 (떨어지면 물 튐 막이가 없어짐)
+ebox_lid,나사,,"scr_eboxlid_60, scr_eboxlid_276",
+ebox_strain_clamp,"글에 끼움, CAD 는 +x -x +y -z 로 빠짐",+x -x +y -z, 걸쇠 커넥터 앞). 앞벽 안면에 반쯤 박는 클립 2개  PA66 V-0,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+evap_drain_wick,글에 접착·용접 등,,접착,
+evap_guard,나사,,"scr_evg_203_64, scr_evg_203_229, scr_evg_401_64",
+evap_in_stub,글에 접착·용접 등,,땜,
+evap_side_foam_1,볼 것: 글에도 CAD 에도 없음,+y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+evap_top_foam,여섯 방향 이웃에 막힘,,"evap_side_foam_1, evaporator, evg_nut_203_229",
+evaporator,글에 접착·용접 등,,납땜,
+evg_nut_203_229,나사,,scr_evg_203_229,
+evg_nut_203_64,나사,,scr_evg_203_64,
+evg_nut_401_229,나사,,scr_evg_401_229,
+evg_nut_401_64,나사,,scr_evg_401_64,
+fan_housing_front,나사,,"scr_fanc_0, scr_fanc_1, scr_fanc_2",
+fan_housing_rear,나사,,"scr_fan_170, scr_fanc_0, scr_fanc_1",
+fan_impeller_FC170x80,"글에 끼움, CAD 는 +y 로 빠짐",+y,601) 에 황동 인서트로 축 Ø8 D컷 + 너트. 모터 공급사가 축에 끼우고 밸런싱까지 해서,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+fan_inlet_gasket,볼 것: 글에도 CAD 에도 없음,+x -x +z -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+fan_motor_inner,나사,,"scr_fanmot_0, scr_fanmot_1, scr_fanmot_2",
+fill_channel_cover,"글에 끼움, CAD 는 +y -y 로 빠짐",+y -y,"사출 (12-28 생산기술: 급수 홈 덮개, 둘레 초음파 접합, 공급사 공기 누설",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+filter2_lip_front,"글에 끼움, CAD 는 -y 로 빠짐",-y,"는 TPE 고리, 카세트 앞 둘레 띠 자리에 끼움 (01-01 04:1x 디자인; 금형·각도 ",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+filter2_lip_rear,여섯 방향 이웃에 막힘,,"hp_module_lower, hp_module_upper, plinth_filter_cassette",
+filter2_strike_1,글에 접착·용접 등,,코킹,
+filter2_strike_2,글에 접착·용접 등,,코킹,
+filter_drier,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+finger_guard,여섯 방향 이웃에 막힘,,"door_lens, door_ring, door_seal_soft",
+fire_buzzer,볼 것: 글에도 CAD 에도 없음,+x -x +y +z -z,,"정해야 함: 자리 임시, 기판 땜"
+fire_sense_conn,"글에 끼움, CAD 는 +x -y -z 로 빠짐",+x -y -z,00 °C 슬리브. 다른 커넥터와 다른 극성 홈·색 (생산기술 위탁 조립 조건). 퓨즈·NT,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+flap_magnet_1,여섯 방향 이웃에 막힘,,"filter2_strike_1, kick_flap, plinth_filter_cassette",
+flap_magnet_2,여섯 방향 이웃에 막힘,,"filter2_strike_2, kick_flap, plinth_filter_cassette",
+front_bulkhead,나사,,"scr_fbh_L_300, scr_fbh_R_300, scr_fbh_L_450",
+front_felt_foam,글에 접착·용접 등,,점착,
+front_felt_seal,글에 접착·용접 등,,접착,
+front_lip_ring,볼 것: 글에도 CAD 에도 없음,+x -x -y +z -z,,정해야 함: 앞 칸막이에 용접인지 말림인지 안 적힘 (드럼 입구)
+front_panel,나사,,"earth_fp_base_60, scr_service_cap, scr_hinge_518_618",
+gap_check_cover,나사,,scr_gap_cover,
+gap_cover_weldnut,나사,,scr_gap_cover,
+glass_foam,"글에 끼움, CAD 는 +x 로 빠짐",+x,0) | 01-02 경첩 Ø10 꼴: 경첩판 혀 자리 따냄 | 01-02 01:2x 2판 (,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+glass_pads,볼 것: 글에도 CAD 에도 없음,+y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+glass_tape,볼 것: 글에도 CAD 에도 없음,+x -x +z -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+harness_drive,전선·호스·관·라벨 (이 검사에서 뺌),,,
+harness_drive_clip_1,"글에 끼움, CAD 는 +x -x 로 빠짐",+x -x,"표준품 묶음 클립 (바닥판 Ø6 구멍, 12-27 전장",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+harness_drive_clip_2,"글에 끼움, CAD 는 +x -x 로 빠짐",+x -x,"표준품 묶음 클립 (바닥판 Ø6 구멍, 12-27 전장",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+harness_drive_cover,나사,,"scr_hvcover_200, scr_hvcover_400",
+harness_drive_pclip,"글에 끼움, CAD 는 +y -y 로 빠짐",+y -y,"표준품 P 클립 (뒤 기둥 오른 살 x585 면에 끼움, 관",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+harness_drive_sleeve2,전선·호스·관·라벨 (이 검사에서 뺌),,,
+harness_drive_sleeve3,전선·호스·관·라벨 (이 검사에서 뺌),,,
+harness_hv_sleeve,전선·호스·관·라벨 (이 검사에서 뺌),,,
+harness_sensor,전선·호스·관·라벨 (이 검사에서 뺌),,,
+harness_ui,전선·호스·관·라벨 (이 검사에서 뺌),,,
+hinge_barrel_1,여섯 방향 이웃에 막힘,,"door_lens, door_ring, door_trim",
+hinge_barrel_2,여섯 방향 이웃에 막힘,,"door_lens, door_ring, door_trim",
+hinge_bush_1,여섯 방향 이웃에 막힘,,"door_lens, door_ring, door_trim",
+hinge_bush_2,여섯 방향 이웃에 막힘,,"door_lens, door_ring, door_trim",
+hinge_door,나사,,"scr_hdoor_1, scr_hdoor_2, scr_hdoor_3",
+hinge_fixed,나사,,"scr_hinge_518_618, scr_hinge_518_442, scr_hinge_528_575",
+hinge_pin,여섯 방향 이웃에 막힘,,"door_trim, finger_guard, hinge_barrel_1",
+hinge_tap_1,나사,,"scr_hinge_518_618, scr_hinge_518_442, scr_hinge_528_575",
+hinge_tap_2,나사,,"scr_tng_82_442, scr_tng_82_618",
+hold_cmp_terminal_cover_compressor_R290_1,여섯 방향 이웃에 막힘,,"cmp_terminal_cover, compressor_R290",
+hold_door_switch_door_catch_1,"글에 끼움, CAD 는 -x +z 로 빠짐",-x +z,"tch, 4.2 mm 틈을 잇는 스위치 받침 스냅 혀; 인증 235) 자리만 그린 6 mm 상",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hold_fire_sense_conn_front_bulkhead_1,"글에 끼움, CAD 는 -x +y +z 로 빠짐",-x +y +z, mm 틈을 잇는 커넥터 받침 (칸막이 구멍 스냅); 인증 235) 자리만 그린 6 mm 상자,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hold_moisture_bars_lint_housing_1,글에 접착·용접 등,,한 몸,
+hold_moisture_bars_lint_housing_2,글에 접착·용접 등,,한 몸,
+hold_overflow_probe_hp_module_lower_1,글에 접착·용접 등,,한 몸,
+hold_power_cord_ebox_1,"글에 끼움, CAD 는 -y 로 빠짐",-y,"-> ebox, 4.0 mm 틈을 잇는 코드 클립 (전기함 옆); 인증 235) 자리만 그린 ",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hold_power_cord_rear_panel_1,"글에 끼움, CAD 는 +y -y 로 빠짐",+y -y,"anel, 3.0 mm 틈을 잇는 코드 고정 클립 (당김 막이 앞); 인증 235) 자리만 그",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+home_lip,글에 접착·용접 등,,테이프,
+hose_clip_1,"글에 끼움, CAD 는 -x +y -y 로 빠짐",-x +y -y,"표준품 호스 걸이 (밀어 끼움; 1·2 는 바닥판, 3~6 은",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_clip_2,"글에 끼움, CAD 는 -x +y -y 로 빠짐",-x +y -y,"표준품 호스 걸이 (밀어 끼움; 1·2 는 바닥판, 3~6 은",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_clip_3,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,"표준품 호스 걸이 (밀어 끼움; 1·2 는 바닥판, 3~6 은",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_clip_4,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,"표준품 호스 걸이 (밀어 끼움; 1·2 는 바닥판, 3~6 은",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_clip_5,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,"표준품 호스 걸이 (밀어 끼움; 1·2 는 바닥판, 3~6 은",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_clip_6,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,"표준품 호스 걸이 (밀어 끼움; 1·2 는 바닥판, 3~6 은",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_fill,전선·호스·관·라벨 (이 검사에서 뺌),,,
+hose_overflow,전선·호스·관·라벨 (이 검사에서 뺌),,,
+hose_overflow_clip_1,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,표준품 호스 걸이 Ø16 (왼옆판 Ø6 구멍 y452 로 옮김,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_overflow_clip_2,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,표준품 호스 걸이 Ø16 (왼옆판 Ø6 구멍 y452 로 옮김,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_overflow_clip_3,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,표준품 호스 걸이 Ø16 (왼옆판 Ø6 구멍 y452 로 옮김,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+hose_pump_out,글에 접착·용접 등,,한 몸,
+hp_module_lower,나사,,"scr_mod_141_25, scr_mod_145_270, scr_mod_464_500",
+hp_module_upper,나사,,"scr_lid_158_120, scr_lid_158_330, scr_lid_158_430",
+hp_pallet,나사,,"scr_pal_590_46, scr_pal_572_178, scr_pal_462_44",
+hp_switch,볼 것: 글에도 CAD 에도 없음,-x,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+hp_switch_clip,나사,,"scr_hp_switch_clip_515, scr_hp_switch_clip_545",
+hvc_weldnut_200,나사,,scr_hvcover_200,
+hvc_weldnut_400,나사,,scr_hvcover_400,
+ipm_duct_foam,글에 접착·용접 등,,테이프,
+ipm_fan,볼 것: 글에도 CAD 에도 없음,+x -x +y +z -z,,정해야 함: 나사 넷이나 고무 못이 CAD 에 없음
+ipm_fan_duct,볼 것: 글에도 CAD 에도 없음,+z,,"정해야 함: 글은 고무 받침, CAD 에 없음"
+ipm_heatsink,글에 접착·용접 등,,납땜,
+key_mat,볼 것: 글에도 CAD 에도 없음,+x -x +z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+kick_flap,볼 것: 글에도 CAD 에도 없음,-y,,정해야 함: 걸이나 경첩이 앞으로 빠짐
+knob,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+knob_seat,볼 것: 글에도 CAD 에도 없음,-y,,정해야 함: 앞으로 빠짐
+label_copy,전선·호스·관·라벨 (이 검사에서 뺌),,,
+label_manual,전선·호스·관·라벨 (이 검사에서 뺌),,,
+label_rating,전선·호스·관·라벨 (이 검사에서 뺌),,,
+label_w021_rear,전선·호스·관·라벨 (이 검사에서 뺌),,,
+latch_hook,나사,,"scr_latch_hook_521, scr_latch_hook_539",
+latch_plug,볼 것: 글에도 CAD 에도 없음,+y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+leveling_foot_1,볼 것: 글에도 CAD 에도 없음,-z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+leveling_foot_2,볼 것: 글에도 CAD 에도 없음,-z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+leveling_foot_3,볼 것: 글에도 CAD 에도 없음,+z -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+leveling_foot_4,볼 것: 글에도 CAD 에도 없음,-z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+lint_bridge_spring,여섯 방향 이웃에 막힘,,"hold_moisture_bars_lint_housing_1, hold_moisture_bars_lint_housing_2, lint_felt_bridge",
+lint_felt_bridge,글에 접착·용접 등,,점착,
+lint_filter,글에 접착·용접 등,,접착,
+lint_filter_magnet,볼 것: 글에도 CAD 에도 없음,+y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+lint_hall_sensor,"글에 끼움, CAD 는 -x +y -y +z -z 로 빠짐",-x +y -y +z -z,"스위치에서 바꿈, 약 +0.1 $). 필터를 끼우면 필터 틀의 자석이 센서 앞 (소자까지 6 ",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+lint_housing,여섯 방향 이웃에 막힘,,"front_bulkhead, front_felt_foam, front_felt_seal",
+lp_switch,글에 접착·용접 등,,땜,
+main_pcb,여섯 방향 이웃에 막힘,,"bus_test_points, pcb_components, pcb_standoffs",
+module_seal_gasket,글에 접착·용접 등,,접착,
+moisture_bars,볼 것: 글에도 CAD 에도 없음,+y -y +z,,정해야 함: 수지 틀에 묻는지 나사인지 안 적힘 (전기가 통하는 부품)
+motor_earth_bracket,나사,,scr_motor_earth,
+motor_earth_spring,볼 것: 글에도 CAD 에도 없음,+x -x +z -z,,정해야 함: 받침에 붙이는 법 없음 (접지 부품)
+motor_post_link,나사,,"scr_drv_570, scr_drv_550, scr_post_577_505",
+motor_swing_collar_1,볼 것: 글에도 CAD 에도 없음,-z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+motor_swing_collar_2,볼 것: 글에도 CAD 에도 없음,+z -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+motor_swing_collar_3,여섯 방향 이웃에 막힘,,"drive_bracket, drum_motor, motor_swing_plate",
+motor_swing_collar_4,여섯 방향 이웃에 막힘,,"drive_bracket, drum_motor, motor_swing_plate",
+motor_swing_damper,볼 것: 글에도 CAD 에도 없음,+x -x +z -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+motor_swing_pin_rear,볼 것: 글에도 CAD 에도 없음,-y,,정해야 함: E링이 글에만 있음
+motor_swing_plate,나사,,"scr_mot_1, scr_mot_2, scr_mot_3",
+motor_swing_post,나사,,"scr_post_527_540, scr_post_527_572, scr_post_578_550",
+motor_swing_spring,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+motor_swing_spring_legs,글에 접착·용접 등,,한 몸,
+motor_swing_stop_ring,글에 접착·용접 등,,용접,
+motor_swing_washer,여섯 방향 이웃에 막힘,,"drum_motor_cradle, motor_swing_pin_rear, motor_swing_post",
+motor_swing_wire_guard,"글에 끼움, CAD 는 -x 로 빠짐",-x,"는 다리 2.25, 코일 1.5; 뒤 기둥에 끼움)  | 도면: 뒤 기둥 뒤 벽 (y586~5",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ntc_air_in,볼 것: 글에도 CAD 에도 없음,-y,,정해야 함: 앞으로 빠짐
+ntc_air_out,볼 것: 글에도 CAD 에도 없음,+x +y -y +z -z,,정해야 함: 집게가 없음
+ntc_amb,"글에 끼움, CAD 는 +x -x +y -y +z -z 로 빠짐",+x -x +y -y +z -z,표준품 NTC 10k 수지 몰드 머리 + 클립 (12-27 인증·성능·전장·QA: 뒤 루버,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ntc_amb_pocket,"글에 끼움, CAD 는 +x -x +y +z -z 로 빠짐",+x -x +y +z -z,"전장 안으로 z62 -> z78: 구동 고압 묶음과 22.5 mm, 압축기와 30 mm) 만",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ntc_cond_out,"글에 끼움, CAD 는 +y -y +z -z 로 빠짐",+y -y +z -z,표준품 NTC 10k 파이프 클립형. 12-25 서비스·QA: 응축기 출구 관,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ntc_cond_out_tie,글에 접착·용접 등,,접착,
+ntc_cond_out_wire,전선·호스·관·라벨 (이 검사에서 뺌),,,
+ntc_discharge,"글에 끼움, CAD 는 +x +y -y +z 로 빠짐",+x +y -y +z,표준품 NTC 10k 파이프 클립형  -,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ntc_evap_in,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,표준품 NTC 10k 파이프 클립형  | 인증 244: 증발기 입구 짧은 관에,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ntc_evap_in_clip,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,표준품 NTC 관 집게 (Ø6.35 + 센서 Ø6)  STS301 ,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ntc_fire,볼 것: 글에도 CAD 에도 없음,+x +y -y +z -z,,정해야 함: 집게가 없음 (화재 감지)
+ntc_grommet,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+ntc_suction,"글에 끼움, CAD 는 -x +y -y +z -z 로 빠짐",-x +y -y +z -z,표준품 NTC 10k 파이프 클립형  -,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+overflow_probe,글에 접착·용접 등,,몰딩,
+pal_clinch_m4_464_250,나사,,scr_mod_464_250,
+pal_clinch_m4_464_60,나사,,scr_mod_464_60,
+pal_weldnut_462_44,나사,,scr_pal_462_44,
+pal_weldnut_490_184,나사,,scr_pal_490_184,
+pal_weldnut_572_178,나사,,scr_pal_572_178,
+pal_weldnut_590_46,나사,,scr_pal_590_46,
+pal_weldnut_cap_476_276,나사,,scr_pal_cap_476_276,
+pal_weldnut_cap_476_334,나사,,scr_pal_cap_476_334,
+pal_weldnut_cap_540_276,나사,,scr_pal_cap_540_276,
+pcb_components,전선·호스·관·라벨 (이 검사에서 뺌),,,
+pcb_standoffs,여섯 방향 이웃에 막힘,,"base_pan, bus_test_points, ebox",
+pin_plug_1,"글에 끼움, CAD 는 -z 로 빠짐",-z," 01-02 01:2x 2판 (27인치 고친 묶음) POM 흰색 Ø12 x5.6, M3 관통",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+pin_plug_2,"글에 끼움, CAD 는 +z 로 빠짐",+z," 01-02 01:2x 2판 (27인치 고친 묶음) POM 흰색 Ø12 x5.6, M3 관통",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+pipe_aux_out,전선·호스·관·라벨 (이 검사에서 뺌),,,
+pipe_discharge,전선·호스·관·라벨 (이 검사에서 뺌),,,
+pipe_liquid,전선·호스·관·라벨 (이 검사에서 뺌),,,
+pipe_suction,전선·호스·관·라벨 (이 검사에서 뺌),,,
+plinth_filter_cassette,여섯 방향 이웃에 막힘,,"evap_guard, evaporator, filter2_lip_front",
+plinth_sponge,여섯 방향 이웃에 막힘,,"evap_guard, filter2_lip_rear, hp_module_lower",
+plug_lock_screw_bot,여섯 방향 이웃에 막힘,,"hinge_barrel_1, hinge_door, hinge_pin",
+plug_lock_screw_top,여섯 방향 이웃에 막힘,,"hinge_barrel_2, hinge_door, hinge_pin",
+power_cord,볼 것: 글에도 CAD 에도 없음,-x +y -z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+rb_corner_doubler,글에 접착·용접 등,,용접,
+rb_grommet_T,볼 것: 글에도 CAD 에도 없음,+y -y,,정해야 함: 고무 테의 홈이 CAD 에 없음
+rb_standoff_1,나사,,scr_rbso_1,
+rb_standoff_2,나사,,scr_rbso_2,
+rb_standoff_3,나사,,scr_rbso_3,
+rbr_gus_weldnut_1_285,나사,,scr_rbr_gus_1_285,
+rbr_gus_weldnut_1_318,나사,,scr_rbr_gus_1_318,
+rbr_gus_weldnut_2_285,나사,,scr_rbr_gus_2_285,
+rbr_gus_weldnut_2_318,나사,,scr_rbr_gus_2_318,
+rear_bulkhead,나사,,"scr_rbh_L_380, scr_rbh_R_380, scr_rbh_L_600",
+rear_bulkhead_leg,나사,,"scr_rbleg_1, scr_rbleg_2, scr_rbleg_3",
+rear_duct,나사,,"scr_duct_0, scr_duct_1, scr_duct_2",
+rear_duct_foam,글에 접착·용접 등,,점착,
+rear_felt_foam,글에 접착·용접 등,,점착,
+rear_felt_seal,글에 접착·용접 등,,접착,
+rear_panel,나사,,"scr_rp_L_150, scr_rp_R_150, scr_rp_L_750",
+rear_panel_stiffener,나사,,"scr_rp_base_247, scr_rp_base_353, scr_bhr_1",
+roller_bracket_1,나사,,"bolt_roller_1, scr_rbr_1_a, scr_rbr_1_b",
+roller_bracket_2,나사,,"bolt_roller_2, scr_rbr_2_a, scr_rbr_2_b",
+roller_spacer_f_1,나사,,bolt_roller_1,
+roller_spacer_f_2,나사,,bolt_roller_2,
+roller_spacer_r_1,나사,,bolt_roller_1,
+roller_spacer_r_2,나사,,bolt_roller_2,
+sensor_plug,볼 것: 글에도 CAD 에도 없음,+y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+serial_port,볼 것: 글에도 CAD 에도 없음,+x -x -y +z -z,,정해야 함: 앞판 쪽으로 빠짐
+serial_sleeve,볼 것: 글에도 CAD 에도 없음,+y -y,,정해야 함: 앞뒤로 빠짐
+service_cap,나사,,scr_service_cap,
+side_panel_L,나사,,"scr_sL_base_80, scr_sL_base_320, scr_sL_base_566",
+side_panel_R,나사,,"scr_sR_base_80, scr_sR_base_320, scr_sR_base_566",
+siphon_return,볼 것: 글에도 CAD 에도 없음,+x +y -y +z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+siphon_vent,"글에 끼움, CAD 는 +x -x +y -y 로 빠짐",+x -x +y -y,Pa 새지 않음. 위 꼭지 (Ø6) 는 덜 닫혀 샌 물을 siphon_return 으로 넘침,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+spine_edge_rubber,볼 것: 글에도 CAD 에도 없음,+x +y -y +z,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+sump_cover,여섯 방향 이웃에 막힘,,"cond_rear_divider, condensate_pump, hp_module_lower",
+tank_full_hall,볼 것: 글에도 CAD 에도 없음,-x,,정해야 함: 하우징 돌기 안에서 왼쪽으로 빠짐 (가득 신호)
+tank_housing,여섯 방향 이웃에 막힘,,"drum_belt, drum_front_ring, drum_shell",
+thermal_fuse,"글에 끼움, CAD 는 +x +y -y +z -z 로 빠짐",+x +y -y +z -z,"(c05), 교체 품번은 화재 NTC 와 한 묶음 (fire_sense_kit)  -",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+tie_weldnut_1,나사,,scr_bhr_1,
+tie_weldnut_2,나사,,scr_bhr_2,
+tie_weldnut_3,나사,,scr_bhr_3,
+top_corner_foam_L,글에 접착·용접 등,,점착,
+top_corner_foam_R,글에 접착·용접 등,,점착,
+top_hook_felt,글에 접착·용접 등,,점착,
+top_lock_bracket,나사,,scr_top_lock,
+top_lock_clipnut,나사,,scr_top_lock,
+top_panel,나사,,scr_top_lock,
+top_slide_hook,글에 접착·용접 등,,용접,
+ts_R_gasket,글에 접착·용접 등,,점착,
+ui_carrier_fr,글에 접착·용접 등,,한 몸,
+water_tank,글에 접착·용접 등,,한 몸,
+weldnut_M10_1,전선·호스·관·라벨 (이 검사에서 뺌),,,
+weldnut_M10_2,전선·호스·관·라벨 (이 검사에서 뺌),,,
+weldnut_M10_3,전선·호스·관·라벨 (이 검사에서 뺌),,,
+weldnut_M10_4,전선·호스·관·라벨 (이 검사에서 뺌),,,
+drawer_skin,볼 것: 글에도 CAD 에도 없음,+x -x -y -z,,"정해야 함: 27인치 전용, 붙이는 법을 적어야 함 (접착)"
+ring_sleeve_x4,나사,,"scr_hdoor_1, scr_hdoor_2, scr_hdoor_3",
+door_frame,나사,,"scr_latch_hook_521, scr_latch_hook_539, scr_bowl_60",
+hinge_glass_pad,글에 접착·용접 등,,점착,
+bowl_sleeve_x6,여섯 방향 이웃에 막힘,,"door_bowl, door_ring, door_trim",
+guard_sleeve_x2,볼 것: 글에도 CAD 에도 없음,-y,,"헛 경보로 봄: 눌림, 중력, 축, 땜, 호스 물림으로 잡힘"
+hinge_contact_x2,여섯 방향 이웃에 막힘,,"door_lens, door_trim, finger_guard",
+tank_drip_tray,"글에 끼움, CAD 는 +z 로 빠짐",+z, 이음; 24인치는 z −140) + 뒤 끝 혀 x18.5~53.5 y58.6~63.0 (골,글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+overflow_groove,여섯 방향 이웃에 막힘,,"front_bulkhead, tank_housing, water_tank",
+hose_overflow_pipe,전선·호스·관·라벨 (이 검사에서 뺌),,,
+hose_overflow_bot,전선·호스·관·라벨 (이 검사에서 뺌),,,
+overflow_funnel,여섯 방향 이웃에 막힘,,"hose_overflow, tank_housing, overflow_groove",
+cover_foam_x2,글에 접착·용접 등,,점착,
+cover_clip_x4,"글에 끼움, CAD 는 +z -z 로 빠짐",+z -z,"  STS301 강한 급 0.2 접은 스프링 클립, 덮개 살에 눌러 끼움 (넷 같은 부품)",글에만 있음: 걸리는 꼴을 CAD 에 그려야 확인됨
+ebox_lid_window,글에 접착·용접 등,,점착,
+ebox_lid_bush,"글에 끼움, CAD 도 턱 둘로 물림",,갈라진 부싱,

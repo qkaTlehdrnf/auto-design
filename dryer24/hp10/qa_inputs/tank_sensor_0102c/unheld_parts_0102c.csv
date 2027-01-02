@@ -1,0 +1,366 @@
+part,kind,"붙드는 법 (나사는 fasteners.json, 나머지는 재료·공정·글에서 찾음)"
+aux_bracket,custom,나사 3
+aux_condenser,custom,없음 (CAD·글 모두)
+aux_duct_foam,cots,없음 (CAD·글 모두)
+aux_fan_120,cots,나사 4
+aux_fan_duct_box,custom,없음 (CAD·글 모두)
+aux_fan_shroud,custom,나사 4; 스냅
+aux_pclip,cots,나사 1; 끼움; 클립
+band_control_homelip,custom,없음 (CAD·글 모두)
+band_drawer,custom,없음 (CAD·글 모두)
+base_doubler_cmp,custom,나사 4; 용접
+base_doubler_drv,custom,용접
+base_pan,custom,나사 37; 묶음
+base_weldnut_141_25,cots,나사 1; 용접
+base_weldnut_145_270,cots,나사 1; 용접
+base_weldnut_464_500,cots,나사 1; 용접
+base_weldnut_post_527_540,cots,나사 1; 용접
+base_weldnut_post_527_572,cots,나사 1; 용접
+base_weldnut_post_577_505,cots,나사 1; 용접
+base_weldnut_post_578_550,cots,나사 1; 용접
+bearing_6204,cots,없음 (CAD·글 모두)
+bearing_cup_press,custom,용접
+bearing_cup_tie,custom,용접
+blank_cover,custom,없음 (CAD·글 모두)
+bulkhead_grommet_fs,cots,끼움
+bus_test_points,cots,용착
+button_opt_1,custom,없음 (CAD·글 모두)
+button_opt_2,custom,없음 (CAD·글 모두)
+button_opt_3,custom,없음 (CAD·글 모두)
+button_power,custom,없음 (CAD·글 모두)
+button_start,custom,없음 (CAD·글 모두)
+cap_clip_bar,custom,끼움; 집게
+cap_clip_post,custom,용접; 집게
+cap_hat,custom,나사 1; 용접
+cap_hat_weldnut,cots,나사 1; 용접
+capillary_cap,custom,나사 1; 끼움; 땜; 묶음; 용접; 집게; 한 몸
+capillary_foam,cots,집게
+capillary_tube,custom,집게
+circlip_DIN471_20,cots,없음 (CAD·글 모두)
+cmp_clinch_m8_1,cots,나사 1; 끼움; 클린치
+cmp_clinch_m8_2,cots,나사 1; 끼움; 클린치
+cmp_clinch_m8_3,cots,나사 1; 끼움; 클린치
+cmp_grommet_1,cots,나사 1
+cmp_grommet_2,cots,나사 1
+cmp_grommet_3,cots,나사 1
+cmp_sleeve_1,cots,나사 1
+cmp_sleeve_2,cots,나사 1
+cmp_sleeve_3,cots,나사 1
+cmp_terminal_cover,cots,없음 (CAD·글 모두)
+comp_ntc_band,cots,클립
+comp_ntc_cap,cots,접착; 클립
+comp_ntc_clip,cots,없음 (CAD·글 모두)
+comp_shell_ntc,cots,접착; 클립
+compressor_R290,cots,나사 3
+cond_rear_divider,custom,끼움
+cond_top_foam,cots,없음 (CAD·글 모두)
+condensate_pump,cots,스냅
+condenser,custom,땜
+control_skin,custom,없음 (CAD·글 모두)
+controller_pcb,custom,없음 (CAD·글 모두)
+cord_drip_hood,custom,클립
+defl_pulley,cots,없음 (CAD·글 모두)
+defl_pulley_bracket,custom,나사 2; 용접; 클린치
+dis_pclip_1,cots,나사 1; 클립
+dis_pclip_2,cots,나사 1; 클립
+door_band,custom,나사 12; 끼움; 묶음; 용접
+door_bowl,custom,나사 6; 스냅
+door_catch,custom,스냅
+door_gasket,custom,없음 (CAD·글 모두)
+door_hall,cots,스냅
+door_lens,custom,없음 (CAD·글 모두)
+door_magnet,cots,없음 (CAD·글 모두)
+door_ring,custom,나사 24; 묶음; 스냅
+door_seal_soft,cots,접착
+door_switch,cots,없음 (CAD·글 모두)
+door_trim,custom,나사 12; 묶음
+drain_loop_hose,cots,클립
+drain_port_P,cots,끼움; 스냅; 한 몸
+drain_port_T,cots,끼움
+drier_clip_1,cots,클립
+drier_clip_2,cots,클립
+drive_bracket,custom,나사 8
+drum_belt,cots,없음 (CAD·글 모두)
+drum_front_ring,custom,없음 (CAD·글 모두)
+drum_hall_carrier,custom,끼움; 스냅
+drum_hall_conn,cots,없음 (CAD·글 모두)
+drum_hall_mag_holder_1,custom,리벳
+drum_hall_mag_holder_2,custom,리벳
+drum_hall_magnet_1,cots,없음 (CAD·글 모두)
+drum_hall_magnet_2,cots,없음 (CAD·글 모두)
+drum_hall_sensor,cots,없음 (CAD·글 모두)
+drum_hub,custom,스냅; 압입; 용접
+drum_lifters_x3,custom,나사 6
+drum_motor,cots,나사 9
+drum_motor_cradle,custom,나사 4; 끼움; 스냅; 용접; 클립
+drum_motor_pulley,cots,압입
+drum_rear_head,custom,용접
+drum_roller_1,cots,없음 (CAD·글 모두)
+drum_roller_2,cots,없음 (CAD·글 모두)
+drum_shell,custom,나사 6; 용접
+drum_spider,custom,용접
+e50_guide,custom,없음 (CAD·글 모두)
+e50_hall_cup,cots,끼움
+e50_plunger,custom,없음 (CAD·글 모두)
+e50_speaker,cots,없음 (CAD·글 모두)
+e50_spk_bushing,cots,없음 (CAD·글 모두)
+e50_spk_gasket,cots,없음 (CAD·글 모두)
+e50_spk_lid,custom,용착
+e50_spk_tub,custom,없음 (CAD·글 모두)
+e50_spring,cots,없음 (CAD·글 모두)
+ebox,custom,나사 6; 용접
+ebox_drip_lip,custom,스냅
+ebox_grommet_hv,cots,끼움; 묶음; 스냅
+ebox_grommet_lv,cots,끼움; 묶음; 스냅
+ebox_hood,custom,용착
+ebox_lid,custom,나사 2
+ebox_strain_clamp,cots,끼움; 스냅; 클립
+evap_drain_wick,cots,접착
+evap_guard,custom,나사 4
+evap_in_stub,custom,끼움; 땜
+evap_side_foam_1,cots,없음 (CAD·글 모두)
+evap_top_foam,cots,끼움
+evaporator,custom,땜; 묶음
+evg_nut_203_229,cots,나사 1
+evg_nut_203_64,cots,나사 1
+evg_nut_401_229,cots,나사 1
+evg_nut_401_64,cots,나사 1
+fan_housing_front,custom,나사 3
+fan_housing_rear,custom,나사 7; 묶음; 스냅
+fan_impeller_FC170x80,custom,묶음
+fan_inlet_gasket,custom,없음 (CAD·글 모두)
+fan_motor_inner,cots,나사 3; 끼움
+fill_channel_cover,custom,용착
+filter2_lip_front,custom,끼움; 스냅
+filter2_lip_rear,custom,끼움; 스냅
+filter2_strike_1,cots,끼움; 용착
+filter2_strike_2,cots,끼움; 용착
+filter_drier,cots,없음 (CAD·글 모두)
+finger_guard,custom,묶음
+fire_buzzer,cots,없음 (CAD·글 모두)
+fire_header_screw,cots,없음 (CAD·글 모두)
+fire_sense_conn,cots,끼움
+fire_sense_foam,cots,없음 (CAD·글 모두)
+fire_sense_header,cots,없음 (CAD·글 모두)
+fire_sense_holder,part,한 몸
+fire_sense_screw,cots,없음 (CAD·글 모두)
+flap_magnet_1,cots,없음 (CAD·글 모두)
+flap_magnet_2,cots,없음 (CAD·글 모두)
+front_bulkhead,custom,나사 18
+front_felt_foam,custom,묶음; 접착
+front_felt_seal,custom,끼움; 접착
+front_lip_ring,custom,없음 (CAD·글 모두)
+front_panel,custom,나사 9; 걸이
+gap_check_cover,custom,나사 1; 스냅
+gap_cover_weldnut,cots,나사 1; 묶음; 용접
+glass_foam,cots,묶음; 스냅
+glass_pads,cots,없음 (CAD·글 모두)
+glass_tape,cots,없음 (CAD·글 모두)
+guard_sleeve_1,cots,나사 1
+guard_sleeve_2,cots,나사 1
+harness_drive,cots,끼움; 묶음; 클립
+harness_drive_clip_1,cots,묶음; 클립
+harness_drive_clip_2,cots,묶음; 클립
+harness_drive_cover,custom,나사 2; 묶음
+harness_drive_pclip,cots,끼움; 클립
+harness_drive_sleeve2,cots,없음 (CAD·글 모두)
+harness_drive_sleeve3,cots,없음 (CAD·글 모두)
+harness_hv_sleeve,cots,없음 (CAD·글 모두)
+harness_sensor,cots,묶음
+harness_ui,cots,끼움
+hinge_barrel_1,custom,묶음
+hinge_barrel_2,custom,묶음
+hinge_bush_1,cots,묶음
+hinge_bush_2,cots,묶음
+hinge_contact_1,custom,없음 (CAD·글 모두)
+hinge_contact_2,custom,없음 (CAD·글 모두)
+hinge_door,custom,나사 4; 묶음; 스냅; 용접
+hinge_fixed,custom,나사 4; 묶음
+hinge_glass_pad,cots,접착
+hinge_pin,cots,묶음
+hinge_tap_1,custom,나사 5; 용접
+hinge_tap_2,custom,나사 2; 스냅; 용접
+hold_cmp_terminal_cover_compressor_R290_1,cots,자리 표시 (시제품 도면 전 실제 부품); 걸이; 스냅
+hold_door_switch_door_catch_1,cots,자리 표시 (시제품 도면 전 실제 부품); 스냅
+hold_fire_sense_conn_front_bulkhead_1,cots,자리 표시 (시제품 도면 전 실제 부품); 스냅
+hold_moisture_bars_lint_housing_1,cots,자리 표시 (시제품 도면 전 실제 부품); 한 몸
+hold_moisture_bars_lint_housing_2,cots,자리 표시 (시제품 도면 전 실제 부품); 한 몸
+hold_overflow_probe_hp_module_lower_1,cots,자리 표시 (시제품 도면 전 실제 부품); 한 몸
+hold_power_cord_ebox_1,cots,자리 표시 (시제품 도면 전 실제 부품); 클립
+hold_power_cord_rear_panel_1,cots,자리 표시 (시제품 도면 전 실제 부품); 클립
+home_lip,custom,없음 (CAD·글 모두)
+hose_clip_1,cots,걸이; 끼움
+hose_clip_2,cots,걸이; 끼움
+hose_clip_3,cots,걸이; 끼움
+hose_clip_4,cots,걸이; 끼움
+hose_clip_5,cots,걸이; 끼움
+hose_clip_6,cots,걸이; 끼움
+hose_fill,cots,없음 (CAD·글 모두)
+hose_overflow_bend_1,custom,끼움
+hose_overflow_bend_2,custom,끼움
+hose_overflow_bend_3,custom,끼움
+hose_overflow_bend_4,custom,끼움
+hose_overflow_bend_5,custom,끼움
+hose_overflow_clip_1,cots,걸이
+hose_overflow_clip_2,cots,걸이
+hose_overflow_clip_3,cots,걸이
+hose_overflow_pipe_1,cots,끼움
+hose_overflow_pipe_2,cots,끼움
+hose_overflow_pipe_3,cots,끼움
+hose_overflow_pipe_4,cots,끼움
+hose_pump_out,cots,걸이; 끼움; 한 몸
+hp_module_lower,custom,나사 16; 끼움; 스냅; 용착
+hp_module_upper,custom,나사 11; 스냅; 집게; 한 몸
+hp_pallet,custom,나사 9; 용접; 클린치
+hp_switch,cots,없음 (CAD·글 모두)
+hp_switch_clip,cots,나사 2; 땜; 클립
+hvc_weldnut_200,cots,나사 1; 용접
+hvc_weldnut_400,cots,나사 1; 용접
+ipm_duct_foam,cots,용착
+ipm_fan,cots,용착
+ipm_fan_duct,custom,용착
+ipm_heatsink,cots,땜; 묶음; 용착
+key_mat,custom,없음 (CAD·글 모두)
+kick_flap,custom,없음 (CAD·글 모두)
+knob,custom,없음 (CAD·글 모두)
+knob_seat,custom,없음 (CAD·글 모두)
+label_copy,custom,없음 (CAD·글 모두)
+label_manual,cots,없음 (CAD·글 모두)
+label_rating,cots,없음 (CAD·글 모두)
+label_w021_rear,cots,없음 (CAD·글 모두)
+latch_hook,custom,나사 2; 스냅
+latch_plug,custom,없음 (CAD·글 모두)
+leveling_foot_1,cots,없음 (CAD·글 모두)
+leveling_foot_2,cots,없음 (CAD·글 모두)
+leveling_foot_3,cots,없음 (CAD·글 모두)
+leveling_foot_4,cots,없음 (CAD·글 모두)
+lint_bridge_spring,custom,없음 (CAD·글 모두)
+lint_felt_bridge,custom,접착
+lint_filter,custom,접착
+lint_filter_magnet,cots,없음 (CAD·글 모두)
+lint_hall_sensor,cots,없음 (CAD·글 모두)
+lint_housing,custom,없음 (CAD·글 모두)
+lp_switch,cots,땜; 스냅
+main_pcb,custom,용착
+module_seal_gasket,custom,접착
+moisture_bars,custom,없음 (CAD·글 모두)
+motor_earth_bracket,custom,나사 1
+motor_earth_spring,cots,없음 (CAD·글 모두)
+motor_post_link,custom,나사 3; 묶음; 용접
+motor_swing_collar_1,cots,없음 (CAD·글 모두)
+motor_swing_collar_2,cots,없음 (CAD·글 모두)
+motor_swing_collar_3,cots,없음 (CAD·글 모두)
+motor_swing_collar_4,cots,없음 (CAD·글 모두)
+motor_swing_damper,cots,없음 (CAD·글 모두)
+motor_swing_pin_rear,cots,없음 (CAD·글 모두)
+motor_swing_plate,custom,나사 4
+motor_swing_post,custom,나사 4; 묶음; 스냅; 용접
+motor_swing_spring,cots,끼움
+motor_swing_spring_legs,cots,묶음; 스냅; 한 몸
+motor_swing_stop_ring,cots,용접
+motor_swing_washer,cots,없음 (CAD·글 모두)
+motor_swing_wire_guard,custom,끼움; 스냅
+ntc_air_in,cots,없음 (CAD·글 모두)
+ntc_air_out,cots,없음 (CAD·글 모두)
+ntc_amb,cots,클립
+ntc_amb_pocket,custom,끼움; 묶음
+ntc_cond_out,cots,클립
+ntc_cond_out_tie,cots,묶음; 접착
+ntc_cond_out_wire,cots,묶음
+ntc_discharge,cots,클립
+ntc_evap_in,cots,집게; 클립
+ntc_evap_in_clip,cots,집게
+ntc_fire,cots,없음 (CAD·글 모두)
+ntc_grommet,cots,끼움
+ntc_suction,cots,클립
+out_header_screw,cots,없음 (CAD·글 모두)
+out_sense_foam,cots,없음 (CAD·글 모두)
+out_sense_header,cots,없음 (CAD·글 모두)
+out_sense_holder,part,한 몸
+out_sense_screw,cots,없음 (CAD·글 모두)
+overflow_funnel,custom,끼움; 용착
+overflow_groove,custom,스냅; 용착
+overflow_probe,cots,끼움
+pal_clinch_m4_464_250,cots,나사 1; 끼움; 클린치
+pal_clinch_m4_464_60,cots,나사 1; 끼움; 클린치
+pal_weldnut_462_44,cots,나사 1; 용접
+pal_weldnut_490_184,cots,나사 1; 용접
+pal_weldnut_572_178,cots,나사 1; 용접
+pal_weldnut_590_46,cots,나사 1; 용접
+pal_weldnut_cap_476_276,cots,나사 1; 용접
+pal_weldnut_cap_476_334,cots,나사 1; 용접
+pal_weldnut_cap_540_276,cots,나사 1; 용접
+pcb_components,cots,없음 (CAD·글 모두)
+pcb_standoffs,cots,없음 (CAD·글 모두)
+pin_plug_1,custom,묶음
+pin_plug_2,custom,묶음
+pipe_aux_out,custom,없음 (CAD·글 모두)
+pipe_discharge,custom,없음 (CAD·글 모두)
+pipe_liquid,custom,없음 (CAD·글 모두)
+pipe_suction,custom,없음 (CAD·글 모두)
+plinth_filter_cassette,custom,없음 (CAD·글 모두)
+plinth_sponge,cots,없음 (CAD·글 모두)
+plug_lock_screw_bot,cots,묶음
+plug_lock_screw_top,cots,묶음
+power_cord,cots,없음 (CAD·글 모두)
+rb_corner_doubler,custom,용접
+rb_grommet_T,cots,없음 (CAD·글 모두)
+rb_standoff_1,cots,나사 1; 끼움
+rb_standoff_2,cots,나사 1; 끼움
+rb_standoff_3,cots,나사 1; 끼움
+rbr_gus_weldnut_1_285,cots,나사 1; 용접
+rbr_gus_weldnut_1_318,cots,나사 1; 용접
+rbr_gus_weldnut_2_285,cots,나사 1; 용접
+rbr_gus_weldnut_2_318,cots,나사 1; 용접
+rear_bulkhead,custom,나사 17
+rear_bulkhead_leg,custom,나사 3
+rear_duct,custom,나사 6
+rear_duct_foam,custom,접착
+rear_felt_foam,custom,묶음; 접착
+rear_felt_seal,custom,끼움; 접착
+rear_panel,custom,나사 12; 스냅
+rear_panel_stiffener,custom,나사 5; 묶음; 용접
+ring_sleeve_447_377,cots,나사 1; 압입
+ring_sleeve_447_683,cots,나사 1; 압입
+ring_sleeve_462_394,cots,나사 1; 압입
+ring_sleeve_462_666,cots,나사 1; 압입
+roller_bracket_1,custom,나사 5; 스냅
+roller_bracket_2,custom,나사 5; 스냅
+roller_spacer_f_1,cots,나사 1
+roller_spacer_f_2,cots,나사 1
+roller_spacer_r_1,cots,나사 1
+roller_spacer_r_2,cots,나사 1
+sensor_plug,custom,없음 (CAD·글 모두)
+serial_port,cots,없음 (CAD·글 모두)
+serial_sleeve,custom,없음 (CAD·글 모두)
+service_cap,custom,나사 1
+side_panel_L,custom,나사 14; 스냅
+side_panel_R,custom,나사 15; 스냅
+siphon_return,cots,없음 (CAD·글 모두)
+siphon_vent,cots,스냅
+skin_tape,cots,없음 (CAD·글 모두)
+spine_edge_rubber,cots,없음 (CAD·글 모두)
+sump_cover,custom,스냅; 용착
+tank_drip_tray,custom,걸이; 스냅
+tank_full_hall,cots,없음 (CAD·글 모두)
+tank_housing,custom,용착
+thermal_fuse,cots,묶음
+tie_weldnut_1,cots,나사 1; 용접
+tie_weldnut_2,cots,나사 1; 용접
+tie_weldnut_3,cots,나사 1; 용접
+top_corner_foam_L,cots,접착
+top_corner_foam_R,cots,접착
+top_hook_felt,cots,걸이; 접착
+top_lock_bracket,custom,나사 1; 묶음; 스냅; 용접; 클립
+top_lock_clipnut,cots,나사 1; 클립
+top_panel,custom,나사 1; 걸이; 스냅
+top_slide_hook,custom,용접
+ts_R_gasket,custom,접착
+ui_carrier_fr,custom,한 몸
+wash_grommet,custom,끼움
+wash_grommet_plug,custom,끼움
+water_tank,custom,묶음; 한 몸
+weldnut_M10_1,cots,없음 (CAD·글 모두)
+weldnut_M10_2,cots,없음 (CAD·글 모두)
+weldnut_M10_3,cots,없음 (CAD·글 모두)
+weldnut_M10_4,cots,없음 (CAD·글 모두)

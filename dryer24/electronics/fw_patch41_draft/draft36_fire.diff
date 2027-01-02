@@ -1,0 +1,162 @@
+diff -ruN -x __pycache__ -x '*.so' -x '*.csv' n41_d35/hp_ctrl.c n41/hp_ctrl.c
+--- n41_d35/hp_ctrl.c	2027-01-02 09:35:31.280212093 +0000
++++ n41/hp_ctrl.c	2027-01-02 10:02:39.122342617 +0000
+@@ -175,7 +175,7 @@
+ #define IPM_COOL_MS 600000u
+ #define DEL_HOT_HZ    40.0f
+ #ifndef RUN_HOT_C
+-#define RUN_HOT_C  31.0f       // 운전 중 방 센서 (보정 안 한 값). 문턱은 이 한 곳만 고칠 것. 시작 문턱 30.5 (AMB_FAN_ON) 는 따로이고 그대로. 초안 35: 32 → 31, 5분 → 2분 (더워지는 방의 섬세 입구가 인증 67절 선을 넘어서). 모든 코스 같은 값
++#define RUN_HOT_C  32.0f       // 운전 중 방 센서 (보정 안 한 값). 문턱은 이 한 곳만 고칠 것. 시작 문턱 30.5 (AMB_FAN_ON) 는 따로이고 그대로. 초안 36: 31 → 32 로 되돌림 (인증 334·335절: 25 °C 등급 시험 방에서 헛켜질 여유), 기다림만 5분 → 2분. 초안 35 는 31: 초안 35: 32 → 31, 5분 → 2분 (더워지는 방의 섬세 입구가 인증 67절 선을 넘어서). 모든 코스 같은 값
+ #endif
+ #define RUN_HOT_MS 120000u
+ // 40판 (법률·인증 104·118·139절, 성능·마케팅 12-31): 기계가 따뜻하면 방 센서에 앞 운전의 남은 열이 있을 수 있으므로 늘 빼고 RUN_HOT_C 와 견줌. 남은 열 = 15 K x exp(-운전 분/40) - RUN_RES_OFF, 0 아래로는 안 감
+@@ -186,7 +186,7 @@
+ #ifndef RUN_RES_REST
+ #define RUN_RES_REST 0           // 0 = 쉰 시간을 안 셈, 끝값 4 K (인증 147절·마케팅·성능 12-31 이 받은 값). 1 = 쉰 시간까지 셈, 끝값 0 (전장 안: 26~30 °C 헛켜짐이 훨씬 적고 더운 방에서 늦게 켜짐. 인증이 받기 전에는 쓰지 말 것)
+ #endif
+-#define RUN_RES_OFF  (RUN_RES_REST ? 0.0f : 3.0f)   // 초안 35: 4 → 3 (문턱을 1 K 내린 만큼 더 뺌: 이어 돌릴 때의 헛켜짐 선은 32 °C 때 그대로)
++#define RUN_RES_OFF  (RUN_RES_REST ? 0.0f : 3.0f)   // 초안 35: 4 → 3, 36 에서도 둠 (인증 341절: 4 로 되돌리지 말 것. 이어 돌릴 때 헛켜지는 가장 서늘한 방 25 → 26 °C)
+ #define HELD_REST_MS 420000u     // 7분: 3분 돌고 7분 쉬면 6번이 한 시간에 고르게 나뉨
+ #define LATE_REST_MS 900000u     // 15분
+ #define RUN_RES_KEEP 60000u      // 이만큼 이어서 넘을 것
+diff -ruN -x __pycache__ -x '*.so' -x '*.csv' n41_d35/hp_safety.c n41/hp_safety.c
+--- n41_d35/hp_safety.c	2027-01-02 09:35:31.280936233 +0000
++++ n41/hp_safety.c	2027-01-02 09:43:36.397689233 +0000
+@@ -102,7 +102,7 @@
+     const uint8_t dead = isnan(s->t_fire);                                     // 단선: 0.5 s 확인. 그 사이 15 V 도 잃으면 아래에서 화재로 봄
+     if (held(dead || (!isnan(in->t_drum_out) && fabsf(s->t_fire - in->t_drum_out) > NTC_DIFF_C), &s_ntc, t, dead ? T_OFF_MS : t - s_run_t < WARM_MS ? 2u * NTC_DIFF_MS : NTC_DIFF_MS) && f_on) { fail(c, SF_NTC); return; }
+   } else s_ntc = 0;
+-  if (!isnan(s->t_fire) && !isnan(in->t_drum_out) && s->t_fire > 90.0f && s->t_fire > in->t_drum_out) in->t_drum_out = s->t_fire;
++  if (!isnan(s->t_fire) && s->t_fire > 90.0f && (isnan(in->t_drum_out) || s->t_fire > in->t_drum_out)) in->t_drum_out = s->t_fire;   // 출구 NTC 가 끊겨도 화재 NTC 만으로 E50 (인증 333-5절, 초안 35 까지 빠져 있었음)
+   if ((!isnan(s->t_fire) && s->t_fire >= LOST_FIRE_C) || (!isnan(in->t_drum_out) && in->t_drum_out >= LOST_FIRE_C)) s_hot_t = t ? t : 1;
+   // ---- 온도 퓨즈: 어느 상태든, 문이 열려 있어도. 끊긴 채면 잠금을 풀어도 다시 잠김 (QA·서비스 12-27: E44 의 "문을 여닫으세요" 가 나오면 안 됨)
+   if (held(s->tco == 2, &s_tco, t, TCO_MS) && !hp_log.fire_lock) { fire(in, FW_TCO); o->latch_clr = 1; s_st = S_WAIT; s_open_ok = 0; return; }
+@@ -131,6 +131,7 @@
+       if (s->latch_q || !(s_dc_open && s_dc_boot)) o->latch_clr = 1;   // 지움을 붙들고 있어 누름이 래치를 켜지 못함: 15 V 가 한순간도 안 돌아옴. 다시 시작해도 되는 때 (전원 껐다 켬 + 문 엶) 에만 놓음
+       s_dc_new = 0; s_prev_state = c->state; return; } }
+   s_dc_new = 0;
++  if (s_st == S_WAIT && s->latch_q && (hp_log.fire_lock || c->error == ERR_FIRE)) o->latch_clr = 1;   // 초안 36: 다른 고장 (E12 등) 으로 선 뒤 불이 나면 끝 점검 (S_ARMED) 을 안 지나 15 V 가 켜진 채 남았음 (지령은 0)
+   if (c->state == ST_FAULT && !c->comp && s_st != S_ARMED) return;   // 식힘 송풍 중 (S_ARMED) 이 아니면 할 일 없음
+   // ---- 문이 열리면 어느 단계든 처음으로
+   if (!closed) {
+diff -ruN -x __pycache__ -x '*.so' -x '*.csv' n41_d35/rl78_app.c n41/rl78_app.c
+--- n41_d35/rl78_app.c	2027-01-02 09:35:31.279782577 +0000
++++ n41/rl78_app.c	2027-01-02 09:56:08.543675945 +0000
+@@ -116,6 +116,8 @@
+   h.press_bad = !press_filter_ok(&a->pr);   // 설계 12-26: 해수면 값을 쓰는 동안 H01·H09 쉼 (filter_judge)
+   SafeIn s; memset(&s, 0, sizeof s); s.v15_fan = link ? a->rx.v15_fan : NAN; s.v15_comp = link ? a->rx.v15_comp : NAN; s.t_fire = ntc_c(in->r_fire);
+   s.sd = !FIT(in->sd_fit) ? 0 : link && (a->rx.flags & RXF_SD_LOW) ? 2 : 1;
++  // 초안 36: 출구 NTC 가 한 주기만 끊겨도 서던 것을 화재 NTC 와 같은 0.5초로 (받침과 함께 빠지는 커넥터의 떨림). 그동안 화재 NTC 가 살아 있을 때만 앞 값을 씀
++  if (!isnan(h.t_drum_out)) { a->out_c = h.t_drum_out; a->out_ms = t ? t : 1; } else if (a->out_ms && t - a->out_ms < 500u && !isnan(s.t_fire)) h.t_drum_out = a->out_c;
+   s.tco = !FIT(in->tco_fit) || !in->tco_a ? 0 : in->tco_b ? 1 : 2; s.wind_fit = FIT(in->wind_fit) ? 1 : 0; s.t_wind = s.wind_fit ? ntc_wind_c(in->r_wind) : NAN; s.wind_open = !(in->r_wind < 0.5f);
+   s.cmp_fire = in->cmp_fire; s.latch_q = in->latch_q; s.hold = in->hold; s.go = in->go;
+   // ---- 설계 12-26: 예약·원격·자동 끔 (hp_region). 인증: hp_power_fault 를 매 주기 hp_power_step 앞에서
+diff -ruN -x __pycache__ -x '*.so' -x '*.csv' n41_d35/rl78_app.h n41/rl78_app.h
+--- n41_d35/rl78_app.h	2027-01-02 09:35:31.280839201 +0000
++++ n41/rl78_app.h	2027-01-02 09:56:08.542979619 +0000
+@@ -151,7 +151,7 @@
+ #ifndef AUX_BAD_BLOCK
+ #define AUX_BAD_BLOCK 0   // 보조 팬 고장 (E27) 인 채: 0 막지 않음, 1 예약·원격만 거절 (E26 과 같음), 2 본체 시작도 막음. 인증 판정 대기 (12-31)
+ #endif
+-typedef struct { uint32_t dc_ms; uint32_t ue_t, ue_c; uint8_t ue, klock_p, klock_h; uint32_t tc_ms, tc_lt, tc_t; uint8_t tc_run, tc_pw, tc_end; uint32_t ws_t; uint8_t ws_run, ws_pw, ws_end, ws_b, ws_sb, ws_rq, hk, hk_pw, hk_sb; uint32_t hk_t; uint16_t ws_n; uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_end, fc_run, fc_pw, fc_late, cold_set, cold_lv, wf_wait, wf_ack, wf_door; uint32_t fc_t, fc_p, fc_ms, fc_lt, wf_bl; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
++typedef struct { float out_c; uint32_t out_ms; uint32_t dc_ms; uint32_t ue_t, ue_c; uint8_t ue, klock_p, klock_h; uint32_t tc_ms, tc_lt, tc_t; uint8_t tc_run, tc_pw, tc_end; uint32_t ws_t; uint8_t ws_run, ws_pw, ws_end, ws_b, ws_sb, ws_rq, hk, hk_pw, hk_sb; uint32_t hk_t; uint16_t ws_n; uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_end, fc_run, fc_pw, fc_late, cold_set, cold_lv, wf_wait, wf_ack, wf_door; uint32_t fc_t, fc_p, fc_ms, fc_lt, wf_bl; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
+ #define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+ #define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+ //   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
+diff -ruN -x __pycache__ -x '*.so' -x '*.csv' n41_d35/test_all.sh n41/test_all.sh
+--- n41_d35/test_all.sh	2027-01-02 09:35:31.280877931 +0000
++++ n41/test_all.sh	2027-01-02 09:38:06.329455122 +0000
+@@ -86,6 +86,7 @@
+ ct "데우기 끝: 기동 직후 튐" "-DHP_10KG" test_warm.c hp_ctrl.c
+ ct "압축기 회전수 57 Hz 감시 (RX26T)" "" test_hzg.c hz_guard.c
+ ct "드럼 잠김 15 V 차단 (41판 초안 35)" "-DHP_10KG" test_drumcut.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "출구 NTC 고장과 화재 감지 (41판 초안 36)" "-DHP_10KG" test_outntc.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "더운 방 판단 헛켜짐 (초안 35)" "-DHP_10KG" test_runhot.c
+ ct "드럼 모터 지령 (RX26T, 41판 초안 10)" "" test_drum_drive.c drum_drive.c drum_ilim.c rx_status.c -DHP_10KG $L
+ ct "드럼 모터 전류 제한 (RX26T)" "" test_ilim.c drum_ilim.c
+diff -ruN -x __pycache__ -x '*.so' -x '*.csv' n41_d35/test_fw34.c n41/test_fw34.c
+--- n41_d35/test_fw34.c	2027-01-02 09:35:31.278940689 +0000
++++ n41/test_fw34.c	2027-01-02 09:56:00.183886266 +0000
+@@ -20,14 +20,14 @@
+   room = 35; run(PRG_DELICATE, 600); ck("섬세 35 °C 방: 고속", o.comp && o.aux_fan == 2);
+   room = 32; run(PRG_COTTON, 600); ck("기본 32 °C 방: 섬세와 같음", o.comp && o.aux_fan == 2);
+   for (int p = 0; p < PRG_N; p++) { int e = 0; room = 30; run(p, 300); e += o.aux_fan != 0; room = 31; run(p, 300); e += o.aux_fan != 2; char s[160]; sprintf(s, "코스 %d: 30 °C 안 켬, 31 °C 켬 (법률: 코스와 무관)", p); ck(s, !e); }
+-  room = 28; run(PRG_COTTON, 300); room = 31; go(3600, 1, 0); ck("운전 중 센서 31 °C: 시작 때 정한 대로 안 켬", !AMB_FAN_ONCE_ || !o.aux_fan); room = 31.5f; go(90, 1, 0); int k0 = !AMB_FAN_ONCE_ || !o.aux_fan; go(40, 1, 0); ck("  31.5 °C 가 2분 이어지면 켬 (39판)", k0 && o.aux_fan == 2 && hp_run_hot()); room = 28; go(1200, 1, 0); ck("  다시 식어도 끝까지, 압축기가 서면 끔", o.aux_fan == 2 && (go(5, 0, 0), !o.aux_fan)); room = 28; run(PRG_COTTON, 300); room = 39; go(310, 1, 0); ck("  센서 39 °C (방 36): 켬", o.aux_fan == 2);
++  room = 28; run(PRG_COTTON, 300); room = 32; go(3600, 1, 0); ck("운전 중 센서 32 °C: 시작 때 정한 대로 안 켬", !AMB_FAN_ONCE_ || !o.aux_fan); room = 32.5f; go(90, 1, 0); int k0 = !AMB_FAN_ONCE_ || !o.aux_fan; go(40, 1, 0); ck("  32.5 °C 가 2분 이어지면 켬 (39판)", k0 && o.aux_fan == 2 && hp_run_hot()); room = 28; go(1200, 1, 0); ck("  다시 식어도 끝까지, 압축기가 서면 끔", o.aux_fan == 2 && (go(5, 0, 0), !o.aux_fan)); room = 28; run(PRG_COTTON, 300); room = 39; go(310, 1, 0); ck("  센서 39 °C (방 36): 켬", o.aux_fan == 2);
+   room = 31; run(PRG_COTTON, 300); room = 29; go(600, 1, 0); ck("켜고 시작했으면 방이 29 °C 로 식어도 이번 운전은 그대로", !AMB_FAN_ONCE_ || o.aux_fan == 2);
+   hp_log.last_aux_min = 7; room = 25; run(PRG_COTTON, 900); go(5, 0, 0); hp_init(&c, PRG_COTTON); go(1, 1, 0); ck("25 °C 방: 보조 팬 시간 기록 0", hp_log.last_aux_min == 0);
+   room = 33; run(PRG_COTTON, 900); go(5, 0, 0); hp_init(&c, PRG_COTTON); go(1, 1, 0); printf("  33 °C 방 기록 %u 분\n", hp_log.last_aux_min); ck("33 °C 방: 기록이 남음", hp_log.last_aux_min >= 14 && hp_log.last_aux_min <= 16);
+   room = 25; run(PRG_DELICATE, 600); ti = 44.5f; tc = 61; go(60, 1, 0); ck("섬세 25 °C 방: 입구나 응축이 뜨거워도 이 규칙으로는 안 켬", !o.aux_fan);
+   // 섬세 40 Hz 상한 (37판)
+   { ti = 30; room = 30; run(PRG_DELICATE, 300); ti = 30; go(1500, 1, 0); ck("섬세 30 °C 방: 45 Hz 까지", o.comp_hz > 44); room = 31; run(PRG_DELICATE, 300); ti = 30; float mx = 0; for (int k = 0; k < 40; k++) { if (k == 20) room = 28; go(60, 1, 0); if (o.comp_hz > mx) mx = o.comp_hz; } ck("섬세 31 °C 방: 40 Hz 까지, 도중에 28 °C 로 식어도 그대로", mx > 39 && mx < 41 && o.comp_hz > 39);
+-    room = 28; run(PRG_DELICATE, 300); ti = 30; room = 31; go(1500, 1, 0); ck("28 °C 로 시작했으면 도중에 31 °C 가 돼도 상한 없음", o.comp_hz > 44); room = 31; run(PRG_COTTON, 300); ti = 30; go(1500, 1, 0); ck("기본 코스 31 °C 방에는 안 씀", o.comp_hz > 44);
++    room = 28; run(PRG_DELICATE, 300); ti = 30; room = 32; go(1500, 1, 0); ck("28 °C 로 시작했으면 도중에 32 °C 가 돼도 상한 없음", o.comp_hz > 44); room = 31; run(PRG_COTTON, 300); ti = 30; go(1500, 1, 0); ck("기본 코스 31 °C 방에는 안 씀", o.comp_hz > 44);
+     room = 31; run(PRG_DELICATE, 60); go(5, 0, 0); room = 25; run(PRG_DELICATE, 300); ti = 30; go(1500, 1, 0); ck("앞 운전의 상한을 이어받지 않음", o.comp_hz > 44); }
+   // 운전 중 더워짐 (39판): 5분 시계는 쉬는 동안에도 셈, 섬세만 40 Hz, 화면 1:45 는 안 바뀜
+   { room = 29; run(PRG_DELICATE, 300); ti = 30; go(900, 1, 0); const float h0 = o.comp_hz; room = 34; go(120, 1, 0); ti = 47; go(30, 1, 0); const int off = !o.comp; go(160, 1, 0); const int hot = hp_run_hot(); ck("입구 한도로 쉬는 동안에도 시계를 셈, 팬은 압축기가 설 때 끔", h0 > 44 && off && hot && !o.comp && !o.aux_fan); ti = 30; float mx = 0; for (int k = 0; k < 40; k++) { if (k == 20) room = 29; go(60, 1, 0); if (o.comp_hz > mx) mx = o.comp_hz; } ck("  그 뒤 섬세는 40 Hz 까지, 팬 고속, 식어도 그대로", mx > 39 && mx < 41 && o.aux_fan == 2 && !hp_del_hot(&c) && hp_del_slow(&c)); go(5, 0, 0);
+diff -ruN -x __pycache__ -x '*.so' -x '*.csv' n41_d35/test_outntc.c n41/test_outntc.c
+--- n41_d35/test_outntc.c	1970-01-01 00:00:00.000000000 +0000
++++ n41/test_outntc.c	2027-01-02 10:06:51.866399889 +0000
+@@ -0,0 +1,62 @@
++// 제어용 드럼 출구 NTC 가 고장 난 뒤 (끊김·단락·30 °C 에 굳음) 에도 화재 감지가 그대로 도는지 (인증 333-5절)
++// 화재 NTC (펌웨어 90 °C), 같은 NTC 의 비교기 (96 °C, 15 V 를 직접), 온도 퓨즈 (117 °C). 하나만 살려 두고 1 K/s 로 데움
++#include "rl78_app.h"
++static void om_step(AppIn* i);
++#define app_step(a, i, o) (om_step(i), app_step(a, i, o))
++#define main main_dc
++#include "test_drumcut.c"
++#undef main
++#undef app_step
++static int om, cmp_ok, tco_ok, ntc_ok_; static float ct; static int sk = -1, sf, both, flk, sep; static float hot2; static int gdl; static long on_any, on_start;   // sk: 고장 난 센서 0 입구 1 출구 2 화재 3 응축 4 토출 5 방, sf 1 끊김 2 단락 3 굳음, sep: 화재·출구 가운데 성한 쪽만 hot2
++static void om_step(AppIn* i) {
++  const float f = hotout; if (om == 1) i->r_drum_out = .99f; if (om == 2) i->r_drum_out = .001f; if (om == 3) i->r_drum_out = pl_seat(NS_OUT, 30);
++  i->r_drum_in = bis(o.hp.comp ? 45 : f < 60 ? f : 60, ntc_c); i->r_fire = ntc_ok_ ? bis(f, ntc_c) : .99f;
++  float* const P[] = {&i->r_drum_in, &i->r_drum_out, &i->r_fire, &i->r_cond, &i->r_dis, &i->r_amb};
++  if (sk >= 0) { if (sep && hot2 > 0) { if (sk != 2) { i->r_fire = bis(hot2, ntc_c); if (hot2 >= 96 && cmp_ok) i->cmp_fire = 1; } else i->r_drum_out = pl_seat(NS_OUT, hot2); }
++    *P[sk] = sf == 1 ? .99f : sf == 2 ? .001f : sk == 1 ? pl_seat(NS_OUT, 30) : sk == 4 ? bis(40, ntc_dis_c) : bis(30, ntc_c); }
++  if (both) { i->r_drum_out = i->r_fire = both == 1 ? .99f : .001f; }
++  if (flk) { if (flk & 1) i->r_drum_out = flk & 4 ? .001f : .99f; if (flk & 2) i->r_fire = flk & 4 ? .001f : .99f; flk = 0; }
++  i->delay_min = gdl; i->tco_fit = 1; i->tco_a = 1; i->tco_b = !(tco_ok && f >= 117);
++  const int cut = (cmp_ok && ntc_ok_ && f >= 96); if (cut) i->cmp_fire = 1; ct = cut ? ct + DT : 0; if (ct >= 1200) q = 0;
++  if (cut || !i->tco_b) { vf = vf * .4f; vc = vc * .4f; } }
++int main(void) {
++  static const char* ON[] = {"정상", "끊김", "단락", "30 C 에 굳음"}; static const char* LN[] = {"화재 NTC 만", "화재 NTC + 비교기", "온도 퓨즈만"};
++  for (int m = 0; m < 4; m++) for (int l = 0; l < 3; l++) for (int w0 = 0; w0 < 2; w0++) {
++    om = 0; ntc_ok_ = 1; cmp_ok = tco_ok = 0; reset(); hotin = 45; hotout = 40; press(); go(600); char b[200];
++    if (!o.hp.comp) { ck("돌고 있어야 함", 0, 0); continue; }
++    om = m; cmp_ok = l == 1; tco_ok = l == 2; if (l == 2) ntc_ok_ = 0; go(w0 ? 150 : 1);   // w0: 고장이 이미 드러나 멈춘 뒤 / 거의 함께
++    float T50 = 999, Tv = 999; for (; hotout < 130; hotout += DT * .001f) { step(); if (app_code(&o) == C_FIRE && T50 > 900) T50 = hotout; if (vf < 1 && Tv > 900 && hotout > 60) Tv = hotout; }
++    snprintf(b, sizeof b, "출구 NTC %s, %s, %s: E50 이 뜬 온도", ON[m], LN[l], w0 ? "150초 뒤 불" : "바로 불"); ck(b, T50, T50 < (l == 2 ? 119 : l == 1 ? 98 : 92) && hp_log.fire_lock && !o.hp.comp && !o.hp.fan_pct);
++  }
++  // QA 01-02: 센서 여섯 x 고장 셋 x 상태 넷, 성한 화재 쪽 센서 하나만 95 C 로 (비교기·퓨즈는 죽은 것으로)
++  static const char* SN[] = {"입구", "출구", "화재", "응축", "토출", "방"}; static const char* FN[] = {"", "끊김", "단락", "굳음"}; static const char* ST[] = {"건조 중", "대기", "식힘", "고장으로 선 뒤"};
++  for (int st = 0; st < 4; st++) for (int k = 0; k < 6; k++) for (int f = 1; f < 4; f++) {
++    om = 0; ntc_ok_ = 1; cmp_ok = tco_ok = 0; sk = -1; sep = 0; hot2 = 0; reset(); hotin = 45; hotout = 40; char b[200];
++    if (st != 1) { press(); go(600); } if (st == 2) { a.m.c.state = ST_COOL; a.m.c.t_cool = t; a.m.c.comp = 0; go(5); } if (st == 3) { hp_fault_ext(&a.m.c, ERRD_BLOWER); go(30); }
++    sk = k; sf = f; go(1); sep = 1; uint32_t t50 = 0, tsnd = 0; const uint32_t t0 = t; int s0 = a.m.c.state; for (hot2 = 40; hot2 < 95; hot2 += DT * .001f * 5) step();
++    for (int i = 0; i < 400; i++) { step(); if (app_code(&o) == C_FIRE && !t50) t50 = t; if (o.alarm_lv && !tsnd) tsnd = t; }
++    snprintf(b, sizeof b, "%s (상태 %d), %s %s, 성한 쪽 95 C: E50·잠금·소리·가열 끔 (15 V 끊김)", ST[st], s0, SN[k], FN[f]); (void)t0;
++    ck(b, vf, t50 && tsnd && hp_log.fire_lock && !o.hp.comp && !o.hp.fan_pct && vf < 1); }
++  sk = -1; sep = 0;
++  for (int k = 1; k < 3; k++) for (int f = 1; f < 3; f++) { sk = -1; sep = 0; hot2 = 0; reset(); hotin = 45; hotout = 40; press(); go(600); sk = k; sf = f; go(5); const int c0 = app_code(&o); door = 0; go(20); sep = 1; for (hot2 = 40; hot2 < 95; hot2 += DT * .001f * 5) step(); go(2);
++    char b[160]; snprintf(b, sizeof b, "%s %s 로 E12 가 뜬 뒤 문이 열린 채 성한 쪽 95 C: E50 경보음 (앞 번호 %d)", SN[k], FN[f], c0); ck(b, app_code(&o), c0 == 12 && app_code(&o) == C_FIRE && o.alarm_lv && hp_log.fire_lock); door = 1; }
++  sk = -1; sep = 0;
++  // 인증 348절·법률: E12 로 선 뒤 전원을 켜 둔 채 1 문 열고 닫기 2 시작 누름 3 예약 시각이 됨 4 정전 뒤 복귀 (와 그 뒤 시작) 에서 압축기·드럼·송풍·히터가 다시 안 켜짐
++  static const char* AC[] = {"문 세 번 열고 닫기", "시작 세 번 누르기", "예약을 걸고 시각이 됨", "예약 대기 중에 센서가 끊기고 시각이 됨", "정전 뒤 복귀, 문 열고 닫고 시작"};
++  { sk = -1; sep = 0; hot2 = 0; gdl = 0; reset(); hotin = 45; hotout = 40; gdl = 30; press(); gdl = 0; go(1700); const int b0 = o.hp.comp; go(200); ck("견줌: 센서가 성하면 예약 시각에 돎 (앞 0, 뒤 1)", o.hp.comp, !b0 && o.hp.comp); }
++  for (int k = 1; k < 3; k++) for (int f = 1; f < 3; f++) for (int ac = 0; ac < 5; ac++) { sk = -1; sep = 0; hot2 = 0; gdl = 0; reset(); hotin = 45; hotout = 40; int c0 = 12;
++    if (ac == 3) { gdl = 30; press(); gdl = 0; go(60); } else { press(); go(600); }
++    sk = k; sf = f; go(8); if (ac != 3) c0 = app_code(&o); long on = 0; int cN = 0; const int dt0 = (int)vf;
++    #define WATCH(sec) for (int z = 0; z < (int)((sec) * 1000 / DT); z++) { step(); on += o.hp.comp || o.hp.drum_dir || o.hp.fan_pct; }
++    #define PRESS() do { btn = 1; WATCH(.2f) btn = 0; WATCH(15) } while (0)
++    if (ac == 0) for (int r = 0; r < 3; r++) { door = 0; WATCH(4) door = 1; WATCH(10) }
++    if (ac == 1) for (int r = 0; r < 3; r++) PRESS();
++    if (ac == 2) { door = 0; WATCH(4) door = 1; WATCH(2) gdl = 30; PRESS(); gdl = 0; WATCH(1900) }
++    if (ac == 3) WATCH(1900)
++    if (ac == 4) { plug(); WATCH(5) door = 0; WATCH(4) door = 1; WATCH(2) PRESS(); }
++    cN = app_code(&o); char b[200]; snprintf(b, sizeof b, "%s %s, E12 뒤 %s: 압축기·드럼·송풍 켜짐 %ld주기 (앞 %d 뒤 %d)", SN[k], FN[f], AC[ac], on, c0, cN); ck(b, on * DT * .001f, c0 == 12 && !on); (void)dt0; }
++  sk = -1;
++  for (int f = 1; f < 3; f++) { both = 0; reset(); hotin = 45; hotout = 40; press(); go(600); both = f; go(3); ck("출구·화재 둘 다 못 읽음: 멈춤", a.m.c.state, !o.hp.comp && a.m.c.state == ST_FAULT && (o.hp.error || app_code(&o))); const int c0 = app_code(&o); cyc(); press(); go(20); ck("  문 열고 닫고 시작: 안 돎, 번호", app_code(&o), !o.hp.comp && !o.hp.fan_pct && app_code(&o)); (void)c0; }
++  both = 0;
++  for (int f = 1; f < 8; f++) if (f & 3) { reset(); hotin = 45; hotout = 40; press(); go(600); int e = 0; for (int i = 0; i < 1200; i++) { if (i % 20 == 0) flk = f; step(); e += app_code(&o) == C_FIRE; } char b[120]; snprintf(b, sizeof b, "커넥터가 1초마다 한 주기 흔들림 (%s%s, %s): 헛 E50·E12 없이 계속 돎 (둘이 함께 끊기면 섬)", f & 1 ? "출구 " : "", f & 2 ? "화재" : "", f & 4 ? "단락" : "끊김"); ck(b, app_code(&o), !e && !hp_log.fire_lock && ((f & 3) == 3 || (o.hp.comp && !app_code(&o)))); printf("      돌고 있음 %d 번호 %d\n", o.hp.comp, app_code(&o)); }
++  printf("출구 NTC 고장과 화재 감지 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }

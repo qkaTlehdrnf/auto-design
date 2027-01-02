@@ -19,5 +19,5 @@ R_LUG=R_TB+22; Z_HOOK=946.0; X_HOOK=315.0
 V_DR=math.pi*(R_DR/100)**2*(Y_DB-Y_DF)/100
 # 회전수별 허용 편심 (kg, 드럼 벽 자리) -> 넘으면 다시 풀기
 OOB={1300:0.30,1000:0.50,600:0.80}
-CWT_Y0,CWT_Y1,CWT_H=120.0,330.0,420.0       # 윗 추 앞·뒤, 축에서 위 끝
+CWT_Y0,CWT_Y1,CWT_H=120.0,330.0,394.0       # 윗 추 앞·뒤, 축에서 위 끝
 if __name__=='__main__': print('drum L',round(V_DR,1),'cuft',round(V_DR/28.317,2),'G',round(OM**2*R_DR/1000/9.81),'ratio',round(RATIO,2),'motor',MOT,'motor rpm',RPM*RATIO)

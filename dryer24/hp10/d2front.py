@@ -1549,23 +1549,23 @@ for _y in (70.5, 85.0):
     _og = _og.fuse(_zt(14.5, 11.0, 664.0, 679.5, 26.5, _y).cut(_og)).cut(_zc(11.0, 660.0, 682.0, 26.5, _y))
 _og = _og.fuse(box(33.0, 41.0, 62.0, 64.0, 692.0, 695.5))
 PARTS["tank_housing"]["shape"] = max(_th.clean().Solids(), key=lambda q: q.Volume())
-PARTS["tank_housing"]["check_shape"] = PARTS["tank_housing"]["shape"].cut(box(29.5, 42.5, 532.0, 541.5, 693.0, 695.5))
+PARTS["tank_housing"]["check_shape"] = PARTS["tank_housing"]["shape"].cut(box(29.5, 42.5, 531.5, 543.0, 693.0, 695.6))
 print("tank_housing solids", len(_th.clean().Solids()))
 PARTS["tank_housing"]["note"] = PARTS["tank_housing"].get("note", "") + " | 01-02 넘침 골은 따로 찍는 조각 overflow_groove 로 (바닥 구멍 x18.5~53.5 y58.6~372, 밑에서 열판 접합). 옛 골 (폭 4, 뒤로 1°, Ø5) 과 그 자리 앞 턱·끝막이 턱은 조각으로 옮김. 바닥면은 조각 쪽으로 1° 낮춤 (모델은 평면)"
 add("overflow_groove", max(_og.clean().Solids(), key=lambda q: q.Volume()), "PP (하우징과 같은 수지)", MOLD + " + 열판 접합 (생산기술 overflow_groove_0102.md: 슬라이드 없음, +0.25~0.35 $, 금형·지그 약 1.2만 $)", 19,
     note="01-02 넘침 골 조각: 세로 두 줄 (x19~34·37~52, 폭 15, 사이 살 3, 바닥 y360 z690 -> y76 z679.3 = 앞으로 2.14°) + 앞 가로 골 (y64~73, 폭 9 = 물통 발 평평한 길이 14 의 1/1.5 이하·QA 8 이상, 바닥 z679) + 출구 Ø11 둘 (x26.5: 가로 골 주머니 y70.5 + 세로 골 G1 y85, 꼭지 Ø14.5/11 z664~679.5). 앞 벽 윗면 z692.0 (바닥 z693 보다 1.0 낮음: 공차 ±0.2·평평함 ±0.3 넣어도 0.5 남음; 물통 뒤 발 z694 와 2.0 띄움). 어림: 한 줄 막혀도 22 mL/s 에서 출구 물 높이 z686.6 (앞 끝 모서리 z692.0 보다 5.4 낮음, 인증 307-4 기준 3 mm), 합 33 mL/s 에서 두 출구 약 4.3 위 z683.3. 끝막이 턱 (x33~41, y62~64, z695.5) 은 다른 시장 조각만; 미국판 조각은 턱 없음 + 앞 벽 윗면 US 글자. 물 오는 쪽 모서리 R1, 앞 벽 안쪽은 날카롭게 (도면)")
-_mf = _pipe([(26.5, 70.5, 663.5), (26.5, 70.5, 658.0), (26.5, 85.0, 657.0)], 16.0, 12.0).fuse(_zt(16.0, 12.0, 650.0, 663.5, 26.5, 85.0))
+_mf = _pipe([(26.5, 70.5, 662.5), (26.5, 70.5, 656.5), (26.5, 85.0, 655.5)], 16.0, 12.0).fuse(_zt(16.0, 12.0, 640.0, 662.5, 26.5, 85.0))
 PARTS.pop("tank_overflow_probe", None)
 add("overflow_manifold", _mf, "PP", MOLD, 19, note="01-02 넘침 모음 관: 하우징 꼭지 둘 (Ø14.5/11, 아래 끝 z664) 과 0.5 띄워 실리콘 토막 (안 12) 으로 잇고, 왼쪽 끝에서 넘침 호스로. 안지름 12 (인증 307-3: 출구 11 뒤로 좁아지지 않게 11 이상, 권함 12). 이음 30 kPa 1분")
 PARTS.pop("hose_overflow", None)
-add("hose_overflow", _pipe([(26.5, 85.0, 650.0), (26.5, 85.0, 646.0), (22.0, 100.0, 644.0), (22.0, 430.0, 632.0), (11.0, 452.0, 617.0), (11.0, 452.0, 100.0), (11.0, 370.0, 100.0), (112.0, 370.0, 100.0), (112.0, 370.0, 88.0)], 16, 12),
+add("hose_overflow", _pipe([(26.5, 85.0, 640.0), (26.5, 85.0, 636.0), (22.0, 100.0, 634.0), (22.0, 430.0, 622.0), (11.0, 452.0, 607.0), (11.0, 452.0, 100.0), (11.0, 370.0, 100.0), (112.0, 370.0, 100.0), (112.0, 370.0, 88.0)], 16, 12),
     "실리콘 Ø16/12", "표준품", 20, kind="cots",
-    note="01-02 넘침 귀환 호스 안지름 12 (인증 307-3: 출구 Ø11 뒤로 좁아지지 않게; 낮은 곳 없이 계속 내려감). 모음 관에서 하우징 밑을 뒤로 2° 내림 (x22, z648 -> 635; 드럼 띠·통은 x35 안쪽) -> 왼옆판 x10 으로 섬프 덮개 Ø20 구멍 위 z88 (평소 수면 위) (물봉 없음). 꺾임 없음, 전기함 (x20~132, y15~307, z151 이하) 위를 안 지남 (z100 가로 구간은 y370)")
+    note="01-02 넘침 귀환 호스 안지름 12 (인증 307-3: 출구 Ø11 뒤로 좁아지지 않게; 낮은 곳 없이 계속 내려감). 모음 관에서 하우징 밑을 뒤로 2° 내림 (x22, z634 -> 622; 드럼 띠·통은 x35 안쪽) -> 왼옆판 x10 으로 섬프 덮개 Ø20 구멍 위 z88 (평소 수면 위) (물봉 없음). 꺾임 없음, 전기함 (x20~132, y15~307, z151 이하) 위를 안 지남 (z100 가로 구간은 y370)")
 for _k in range(3):
     _n = f"hose_overflow_clip_{_k + 1}"
-    _z = (590.0, 400.0, 200.0)[_k]
+    _z = (575.0, 400.0, 200.0)[_k]
     PARTS.pop(_n, None)
-    add(_n, _zt(20, 16.8, _z - 8, _z, 11, 452).fuse(box(0.9, 3.2, 448, 456, _z - 8, _z)), "PA66", "표준품 호스 걸이 Ø16 (왼옆판 Ø6 구멍 y452 로 옮김 (y470 은 사이펀 관), 옆판 부분조립)", 12, kind="cots")
+    add(_n, _zt(20, 16.8, _z - 8, _z, 11, 452).fuse(box(0.9, 2.9, 448, 456, _z - 8, _z)), "PA66", "표준품 호스 걸이 Ø16 (왼옆판 Ø6 구멍 y452 로 옮김 (y470 은 사이펀 관), 옆판 부분조립)", 12, kind="cots")
 PARTS["sump_cover"]["shape"] = PARTS["sump_cover"]["shape"].cut(_zc(20.0, 78.0, 84.0, 112.0, 370.0))
 # ---- 57. 01-02 04시 생산기술 0102c ①: hinge_tap_1 = 27인치 새 상자 (03:18, 앞 벽 전체 y5.8 한 평면, 탭 입구 C0.5) 를 폭만 줄여 (hinge10_24/tapbox24.py). 구멍 13 자리 옛 상자와 같음
 PARTS["hinge_tap_1"]["shape"] = cq.importers.importStep(os.path.join(_H10, "v2", "hinge_tap_1_24.step")).val()
@@ -1630,7 +1630,7 @@ PARTS["finger_guard"]["note"] += " | 01-02 05:2x 디자인 s2n1b: 가운데 ±29
 PARTS["finger_guard"].pop("check_shape", None)
 # ---- 63. 01-02 05:5x 디자인 물통 6i (6h 대신) (모든 시장 공통, QA 받음): 몸통 (받침 홈 x23.1~106, y1.8~38, 깊이 20; 윗면 반달 골 들어 있음) + 뒤 발 (x22~52.5, y537~555, R0.9)
 _wt = PARTS["water_tank"]["shape"].Solids()
-_wt[0] = cq.importers.importStep(os.path.join(_D2, "..", "step_tank", "tank_body_6i.step")).val()
+_wt[0] = cq.importers.importStep(os.path.join(_D2, "..", "step_tank", "tank_body_6n.step")).val()
 _wt = _wt[:10]
 PARTS["water_tank"]["shape"] = cq.Compound.makeCompound(_wt)
 PARTS["water_tank"]["note"] += " | 01-02 05:5x 물통 6i (design/step_tank/tank_body_6i; 받침 홈 x23~106 y3.3~39 깊이 20, 뒤 발 몸통과 한 몸; 물 −63 mL; 미국판은 골 조각에 190 mm 턱 없음)"
@@ -1639,7 +1639,7 @@ PARTS["finger_guard"]["shape"] = cq.importers.importStep(os.path.join(_D2, "..",
 PARTS["finger_guard"]["note"] += " | 05:5x s2n1d (뒤 속 더 팜)"
 #   앞판 물통 구멍 아래 끝 (z693, x18~147.5) 을 뒤로 말아 R3 (QA: 밀어 넣을 때 마지막 14 mm 손끼임). 말린 끝 윗면 z693 그대로 (물통 바닥 z695 와 2)
 _hem = cq.Solid.makeCylinder(3.8, 129.5, V(18.0, 3.8, 689.2), V(1, 0, 0)).cut(cq.Solid.makeCylinder(3.0, 131.5, V(17.0, 3.8, 689.2), V(1, 0, 0)))
-_hem = _hem.intersect(box(18.0, 147.5, 0.0, 3.8, 689.2, 693.0))
+_hem = _hem.intersect(box(18.0, 147.5, 0.0, 3.8, 689.2, 693.0)).cut(PARTS["blank_cover"]["shape"])
 PARTS["front_panel"]["shape"] = PARTS["front_panel"]["shape"].cut(box(18.0, 147.5, -0.1, 0.9, 689.2, 693.1)).fuse(_hem)
 PARTS["front_panel"]["note"] += " | 01-02 물통 구멍 아래 끝 뒤로 말아 R3 (바깥 R3.8, 0.8)"
 # ---- 64. 01-02 05:5x 물받이 (27인치 제안 options_0102.md 15절, 24·27 공통 꼴; 법률: 솟은 턱 없음, 물통에 안 닿음)
@@ -1654,4 +1654,270 @@ _tA = _tray_prof(16.0, 0.0).extrude(37.0).val()
 _tB = cq.Solid.makeLoft([_tray_prof(53.0, 0.0).wires().val(), _tray_prof(149.0, 0.0046 * 96.0).wires().val()], True)
 _tray = _tA.fuse(_tB)
 _tray = _tray.fuse(box(16.0, 149.0, 3.9, 5.4, 690.4, 693.0)).fuse(box(16.0, 17.5, 3.9, 58.6, 690.4, 694.0)).fuse(box(147.5, 149.0, 3.9, 58.6, 690.4, 694.0))
-add("tank_drip_tray", _tray.clean(), "PP (하우징과 같은 수지)", MOLD, 19, note="01-02 물받이: 앞판 구멍~하우징 앞 끝 사이 쏟은 물을 받아 골 조각 가로 골로 (뒤로 0.66°). 골이 막히면 앞 선 벽 z693.0 을 넘어 앞판 바깥으로만 나옴. 밑의 조작부 전선 (z688 아래) 과 2.4. 솟은 턱 없음, 물통과 1.6 이상 (법률 102). 24·27 공통 꼴")
+add("tank_drip_tray", _tray.cut(PARTS["front_panel"]["shape"]).clean(), "PP (하우징과 같은 수지)", MOLD, 19, note="01-02 물받이: 앞판 구멍~하우징 앞 끝 사이 쏟은 물을 받아 골 조각 가로 골로 (뒤로 0.66°). 골이 막히면 앞 선 벽 z693.0 을 넘어 앞판 바깥으로만 나옴. 밑의 조작부 전선 (z688 아래) 과 2.4. 솟은 턱 없음, 물통과 1.6 이상 (법률 102). 24·27 공통 꼴")
+# ---- 65. 01-02 06시: 모음 관 양 끝은 실리콘 끼움 (꼭지 밑 0.5 띄움을 pipe 굽은 곳이 1 mm 안쪽 넘음, 호스는 모음 관 아래 꼭지에 씌움) -> 검사 모양에서만 서로 뺌
+PARTS["overflow_manifold"]["check_shape"] = PARTS["overflow_manifold"]["shape"].cut(PARTS["overflow_groove"]["shape"])
+PARTS["hose_overflow"]["check_shape"] = PARTS["hose_overflow"]["shape"].cut(PARTS["overflow_manifold"]["shape"])
+# ---- 66. 01-02 06:5x 넘침 골 조각 고친 판 (생산기술 다섯 고침, QA y300 깊이, 27인치 물받이 꼴, 생산기술 호스 PP 관, 디자인 앞판 띠)
+#   1) 접합 테: 하우징 옆벽 (x16.25~18.25, x53.75~55) 과 뒤 바닥 (y372~) 밑면 z691.5 에 붙는 폭 3 테 (z689.5~691.5), 하우징 옆벽 밑에 같은 폭 땅 (z691.5~692.5) 을 더해 닿는 면 폭 약 2.8; 골 조각 왼벽 1.8 (G1 x20.3~34)
+#   2) 꼭지·모음 관 없앰: 골 바닥 Ø11 구멍 둘 밑에 위가 트인 깔때기 overflow_funnel (열판 접합, 꼭지 Ø14/12 하나, x26.5 y78)
+#   3) 오른 골 G2 x37~48, x48~53.5 는 윗면 z693 평평한 레일 (물통 뒤 발 걸침)
+#   4) 물받이 = 27인치 tank_drip_tray (z −140) + 뒤 끝 혀 x18.5~53.5 y58.6~63.0 (골 조각 앞 벽을 4.4 덮음, 밑면 z691.0, 물끊기 홈 y62.0~62.6 깊이 0.4) + x53.5~149 뒤 막이 y57.6~58.6 z693.6; 골 조각 앞 벽 윗면 z690.9
+#   5) 190 mm 멈춤 혹 (미국 밖) 을 y63.2~65.5 로 (물받이 혀 뒤), 힘은 골 조각 귀 둘 (x12~18.5, x53.5~60, y63.1~65.1, z681~689) 이 하우징 앞 벽 (y61.5~63.0) 뒤에 걸려 받음
+#   QA: 골 바닥 y64 z679 -> y360 z687.5 (앞으로 1.64°), y300 골 깊이 7.2 (옛 5.2)
+def _gp2(x0, x1, dz, top, zr=687.5):
+    _pts = [(64.0, 679.0 - dz), (360.0, zr - dz), (372.0, top), (64.0, top)]
+    return cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(_pts).close().extrude(x1 - x0).val()
+_og = _gp2(18.5, 53.5, 2.0, 693.0).fuse(box(18.5, 53.5, 61.8, 66.0, 677.0, 693.0)).fuse(box(18.5, 53.5, 58.6, 61.8, 689.6, 693.0))
+_og = _og.fuse(box(19.0, 34.0, 61.8, 78.0, 677.0, 679.0).cut(_og)).fuse(box(18.5, 53.5, 355.0, 372.0, 685.0, 693.0).cut(_og))
+for _b in (box(15.5, 18.5, 63.1, 375.0, 689.2, 691.0), box(53.5, 56.5, 63.1, 375.0, 689.2, 691.0), box(15.5, 56.5, 366.0, 375.0, 689.2, 691.0), box(12.0, 18.5, 63.1, 65.1, 681.0, 689.2), box(53.5, 60.0, 63.1, 65.1, 681.0, 689.2)):
+    _og = _og.fuse(_b.cut(_og))
+for _x0, _x1, _zr in ((20.3, 32.5, 687.5), (35.0, 46.0, 687.0)):
+    _og = _og.cut(_gp2(_x0, _x1, 0.0, 694.0, _zr))
+_og = _og.cut(box(20.3, 46.0, 64.0, 73.0, 679.0, 694.0)).cut(box(20.5, 32.5, 63.5, 76.5, 679.0, 694.0)).cut(box(18.0, 54.0, 58.0, 64.0, 690.9, 694.0))
+for _y in (70.5, 85.0):
+    _og = _og.cut(_zc(11.0, 660.0, 682.0, 26.5, _y))
+#   07:5x 멈춤 혹 (생산기술·QA·디자인): 두께 3.7 y61.8~65.5 (걸리는 뒷면 y65.5 그대로, 물통 6k), z693 아래 폭 16 x29~45, 위 폭 8 x33~41 윗면 z696.3, 앞 위 45° 비탈 y61.8~64.0, 좁아지는 모서리 R1.0 (도면). 미국판은 뿌리만 z692.5 까지
+_bump = box(29.0, 45.0, 61.8, 65.5, 677.0, 693.0).fuse(cq.Workplane("YZ", origin=(33.0, 0, 0)).polyline([(61.8, 693.0), (61.8, 694.1), (64.0, 696.3), (65.5, 696.3), (65.5, 693.0)]).close().extrude(8.0).val())
+_og = _og.fuse(_bump)
+_ogs = _og.clean().Solids()
+print("overflow_groove solids", len(_ogs), [round(s.Volume(), 1) for s in _ogs])
+_og = max(_ogs, key=lambda q: q.Volume())
+PARTS.pop("overflow_groove", None)
+add("overflow_groove", _og, "PP (하우징과 같은 수지)", MOLD + " + 열판 접합 (테 폭 3)", 19,
+    note="01-02 06:5x 고친 판: 세로 골 G1 x20.3~34 (왼벽 1.8), G2 x37~48, 레일 x48~53.5 z693, 바닥 y64 z679 -> y360 z687.5 (y300 깊이 7.2), 가로 골 y64~73, 출구 Ø11 둘 (26.5, 70.5·85), 앞 벽 윗면 z690.9 (물받이 혀가 덮음), 테 z689.5~691.5 폭 3, 귀 둘 (하우징 앞 벽 뒤), 190 mm 멈춤 혹 x33~41 y63.2~65.5 z695.5 (미국판은 없음, 조각 두 가지)")
+_th = PARTS["tank_housing"]["shape"]
+_thc = box(15.5, 18.5, 63.1, 376.0, 675.0, 691.0).fuse(box(53.5, 56.5, 63.1, 376.0, 675.0, 691.0)).fuse(box(15.5, 56.5, 366.0, 376.0, 675.0, 691.0)).clean()
+try:
+    _th = _th.clean().cut(_thc)
+    _th.Solids()[0]
+except Exception as _e:
+    print("housing cut retry", _e)
+    _th = PARTS["tank_housing"]["shape"].cut(_thc.translate(V(0, 0, 0.01)))
+for _b in (box(15.5, 18.5, 63.1, 375.0, 691.0, 692.8), box(53.5, 56.5, 63.1, 375.0, 691.0, 692.8), box(15.5, 56.5, 372.0, 375.0, 691.0, 692.8)):
+    try:
+        _add = _b.cut(_th).cut(box(18.5, 53.5, 58.0, 372.0, 660.0, 696.0))
+        if _add.Volume() > 0.01:
+            _th = _th.fuse(_add)
+    except Exception as _e:
+        print("land skip", _e)
+PARTS["tank_housing"]["shape"] = max(_th.clean().Solids(), key=lambda q: q.Volume())
+PARTS["tank_housing"]["check_shape"] = PARTS["tank_housing"]["shape"].cut(box(29.5, 42.5, 531.5, 543.0, 693.0, 695.6))
+_og = max(_og.cut(PARTS["tank_housing"]["shape"]).clean().Solids(), key=lambda q: q.Volume())
+PARTS["overflow_groove"]["shape"] = _og
+_fn = box(19.5, 33.5, 64.0, 92.0, 666.0, 678.5).cut(box(21.0, 32.0, 65.5, 90.5, 668.0, 679.0)).cut(_og)
+_fn = _fn.fuse(_zt(14.0, 12.0, 650.0, 668.0, 26.5, 78.0).cut(_fn)).cut(_zc(12.0, 660.0, 669.0, 26.5, 78.0))
+_fns = _fn.clean().Solids()
+print("funnel solids", len(_fns), [round(s.Volume(), 1) for s in _fns])
+for _n in ("overflow_manifold", "hose_overflow", "overflow_funnel"):
+    PARTS.pop(_n, None)
+add("overflow_funnel", max(_fns, key=lambda q: q.Volume()), "PP (하우징과 같은 수지)", MOLD + " + 열판 접합", 19,
+    note="01-02 06:5x 넘침 깔때기: 골 조각 밑 출구 Ø11 둘 (y70.5·85) 을 받는 위가 트인 통 x19.5~33.5 y64~92, 꼭지 Ø14/12 하나 (26.5, 78, z650~668). 옛 모음 관·꼭지 둘 대신 (생산기술: 맞닿은 꼭지에 실리콘 토막 못 끼움, 속 굽은 관 한 번에 못 찍음)")
+import numpy as _np
+_hp = [(26.5, 78.0, 662.0), (26.5, 78.0, 640.0), (26.5, 85.0, 636.0), (21.0, 100.0, 634.0), (21.0, 430.0, 622.0), (10.0, 452.0, 607.0), (10.0, 452.0, 103.5), (10.0, 370.0, 101.3), (112.0, 370.0, 98.6), (112.0, 370.0, 88.0)]
+def _along(a, b, L):
+    a, b = _np.array(a), _np.array(b)
+    return tuple(a + (b - a) / _np.linalg.norm(b - a) * L)
+_bends = [_hp[0:4] + [_along(_hp[3], _hp[4], 20.0)],
+    [_along(_hp[4], _hp[3], 20.0), _hp[4], _hp[5], _along(_hp[5], _hp[6], 20.0)],
+    [_along(_hp[6], _hp[5], 20.0), _hp[6], _along(_hp[6], _hp[7], 20.0)],
+    [_along(_hp[7], _hp[6], 20.0), _hp[7], _along(_hp[7], _hp[8], 20.0)],
+    [_along(_hp[8], _hp[7], 20.0), _hp[8], _hp[9]]]
+_pipes = [(_along(_hp[3], _hp[4], 8.0), _along(_hp[4], _hp[3], 8.0)), (_along(_hp[5], _hp[6], 8.0), _along(_hp[6], _hp[5], 8.0)),
+    (_along(_hp[6], _hp[7], 8.0), _along(_hp[7], _hp[6], 8.0)), (_along(_hp[7], _hp[8], 8.0), _along(_hp[8], _hp[7], 8.0))]
+for _k, _pts in enumerate(_bends):
+    _n = f"hose_overflow_bend_{_k + 1}"
+    PARTS.pop(_n, None)
+    add(_n, (_pipe(_pts, 17.0, 13.4, bend_r=12.0) if _k < 4 else _pipe(_pts, 17.0, 13.4)), "실리콘 (모양 잡아 굳힌 토막) Ø17/13.4 ±0.15 (PP 관 Ø14 에 조임 0.6)", MOLD, 20,
+        note="01-02 06:5x 넘침 길 굽은 토막 (생산기술: 긴 실리콘 호스는 배불러 드럼 쪽으로 감 -> 곧은 데 PP 관, 굽은 데만 실리콘). PP 관 Ø14 을 12 씌움, 안지름 14 > 관 안지름 12")
+for _k, (_a, _b) in enumerate(_pipes):
+    _n = f"hose_overflow_pipe_{_k + 1}"
+    PARTS.pop(_n, None)
+    add(_n, _pipe([_a, _b], 14.0, 12.0), "PP 관 Ø14/12 (살 1.0, 27인치와 같은 관)", "표준품 관 자름", 20, kind="cots",
+        note="01-02 06:5x 넘침 귀환 곧은 관, 안지름 12 (인증 307-3), 양 끝은 실리콘 굽은 토막에 12 꽂음")
+for _k in range(3):
+    _n = f"hose_overflow_clip_{_k + 1}"
+    _z = (575.0, 400.0, 200.0)[_k]
+    PARTS[_n]["shape"] = _zt(17.0, 14.2, _z - 8, _z, 10.0, 452).fuse(box(0.9, 2.0, 448, 456, _z - 8, _z))
+    PARTS[_n].pop("check_shape", None)
+_fnS = PARTS["overflow_funnel"]["shape"]
+PARTS["hose_overflow_bend_1"]["check_shape"] = PARTS["hose_overflow_bend_1"]["shape"].cut(_zc(14.2, 640.0, 668.5, 26.5, 78.0)).cut(_fnS)
+for _k in range(4):
+    _sh = PARTS[f"hose_overflow_pipe_{_k + 1}"]["shape"]
+    for _j in (_k + 1, _k + 2):
+        _sh = _sh.cut(PARTS[f"hose_overflow_bend_{_j}"]["shape"])
+    PARTS[f"hose_overflow_pipe_{_k + 1}"]["check_shape"] = _sh
+#   굽은 토막 ~ PP 관 조임 0.3 (반지름) 은 관 쪽 검사 모양에서 뺌 (토막은 그대로)
+PARTS["hose_overflow_pipe_4"]["check_shape"] = PARTS["hose_overflow_pipe_4"]["shape"].cut(box(0.0, 30.5, 360.0, 380.0, 85.0, 115.0)).cut(box(91.5, 125.0, 360.0, 380.0, 80.0, 115.0))
+_t27 = cq.importers.importStep(_H10 + "/v2/tank_drip_tray27_0643.step").val().translate(cq.Vector(0, 0, -140.0))
+#   08:3x 인증 315-1·디자인 벽 높이: 옆 벽 z700, 뒤 막이 x60~149 z700, x53.5~55 z694 + x55~60 비탈 (막히면 여기로 넘쳐 골 조각으로), 혀를 x16.8~60 으로 넓혀 y58.6~61.4 틈을 막고 양 끝 벽 z700 이 하우징 앞 벽 (y61.5) 에 닿음
+_t27 = _t27.fuse(box(18.5, 53.5, 58.0, 63.0, 691.0, 692.0)).fuse(box(16.8, 60.0, 58.0, 61.4, 691.0, 692.0))
+_t27 = _t27.fuse(box(16.8, 18.3, 4.8, 61.4, 690.5, 700.0)).fuse(box(147.5, 149.0, 4.8, 58.6, 690.5, 700.0)).fuse(box(58.5, 60.0, 57.6, 61.4, 690.6, 700.0))
+_t27 = _t27.fuse(box(60.0, 149.0, 57.6, 58.6, 690.6, 700.0)).fuse(box(53.5, 55.0, 57.6, 58.6, 690.6, 694.0))
+_t27 = _t27.fuse(cq.Workplane("XZ", origin=(0, 58.6, 0)).polyline([(55.0, 690.6), (55.0, 694.0), (58.5, 700.0), (58.5, 690.6)]).close().extrude(1.0).val())
+_t27 = _t27.cut(box(18.5, 53.5, 62.0, 62.6, 690.9, 691.4)).cut(box(28.5, 45.5, 61.5, 63.2, 690.0, 693.5))
+PARTS["tank_drip_tray"]["shape"] = max(_t27.cut(PARTS["front_panel"]["shape"]).cut(PARTS["front_bulkhead"]["shape"]).cut(PARTS["tank_housing"]["shape"]).clean().Solids(), key=lambda q: q.Volume())
+PARTS["tank_drip_tray"].pop("check_shape", None)
+PARTS["tank_drip_tray"]["note"] = "01-02 06:5x 물받이 = 27인치 꼴 한 금형 (앞 벽 y4.8 폼 띠, 왼벽 x16.8, 앞 벽을 뒤로 돌려 이음; 24인치는 z −140) + 뒤 끝 혀 x18.5~53.5 y58.6~63.0 (골 조각 앞 벽 z690.9 위를 4.4 덮음, 밑면 물끊기 홈 y62.0~62.6 깊이 0.4) + x53.5~149 뒤 막이 z693.6 (물을 골 조각 쪽으로). 조작부 전선 커넥터는 물받이 밑에 두지 않음 (QA), 전선은 걸이로 높이를 잡고 물고리"
+PARTS["front_panel"]["shape"] = PARTS["front_panel"]["shape"].cut(box(18.0, 117.0, -0.1, 0.9, 693.05, 693.7))
+if "check_shape" in PARTS["front_panel"]:
+    PARTS["front_panel"]["check_shape"] = PARTS["front_panel"]["check_shape"].cut(box(18.0, 117.0, -0.1, 0.9, 693.05, 693.7))
+print("front_panel solids", len(PARTS["front_panel"]["shape"].Solids()))
+# ---- 70. 01-02 10:5x 넘침 아래 관 한 토막 (QA 10:43 받음, 인증 기울기 1.5 이상·안지름 12 이상)
+#   옛: 굽은 토막 3 (G R12) + PP 관 3 (G~H) + 굽은 토막 4 (H R12) + PP 관 4 (H~I) + 굽은 토막 5 (I) -> 굳힌 실리콘 한 토막 (G R12, H R51, I 맞꺾음 꼴 안 단면 그대로)
+#   이음: 세로 PP 관 2 아래 끝 1 + 섬프 꼭지 1 만 남음 (옛 6 -> 2). 걸이 하나 (G~H, y405, 옆판 x0.9~2).
+for _n in ("hose_overflow_bend_3", "hose_overflow_bend_4", "hose_overflow_bend_5", "hose_overflow_pipe_3", "hose_overflow_pipe_4"):
+    PARTS.pop(_n, None)
+_G, _H, _I, _E = _hp[6], _hp[7], _hp[8], _hp[9]
+_m1 = _along(_G, _H, 30.0)
+_m2 = _along(_H, _I, 60.0)
+_lo = _pipe([_along(_G, _hp[5], 20.0), _G, _m1], 17.0, 13.4, bend_r=12.0)
+_lo = _lo.fuse(_pipe([_m1, _H, _m2], 17.0, 13.4, bend_r=51.0))
+_lo = _lo.fuse(_pipe([_m2, _I, _E], 17.0, 13.4)).clean()
+add("hose_overflow_lower", _lo, "실리콘 (모양 잡아 굳힌 한 토막) Ø17/13.4 ±0.15, 쇼어 A 60", MOLD, 20,
+    note="01-02 10:5x QA·인증: 굽은 자리 흐름 단면 = 곧은 자리 안지름 13.4 (타원 0, 주름 0), 가장 얇은 벽 80 % 이상, 70 °C 500 h 뒤 줄어듦 20 % 이하, 33 mL/s·30 kPa 1분. 기울기 G~H 1.54°, H~I 1.52°. 위 끝은 PP 관 2 (Ø14) 에 12 씌움, 아래 끝은 섬프 덮개 구멍")
+print("hose_lower solids", len(_lo.Solids()), round(_lo.Volume(), 1))
+from core import xtube as _xt
+_yc = 430.0
+_zcl = _G[2] + (_H[2] - _G[2]) * (452.0 - _yc) / 82.0
+_hc = ytube(20.6, 17.0, _yc - 4.0, _yc + 4.0, 10.0, _zcl).intersect(box(0.9, 25.0, _yc - 5.0, _yc + 5.0, _zcl - 15.0, _zcl + 15.0))
+_hc = _hc.fuse(box(0.9, 2.0, _yc - 4.0, _yc + 4.0, _zcl - 8.0, _zcl + 8.0)).cut(ycyl(17.0, _yc - 5.0, _yc + 5.0, 10.0, _zcl)).clean()
+PARTS.pop("hose_overflow_clip_4", None)
+add("hose_overflow_clip_4", _hc, "PA66 (옆판 꽂음 혀)", "표준품 호스 걸이 (옆판 사각 구멍에 꽂음, 나머지 걸이 셋과 같은 꼴)", 20, kind="cots",
+    note="01-02 11:3x QA: 실리콘 한 토막 곧은 자리 y430 (R51 굽힘 시작 y421 뒤, G 에서 22)")
+PARTS["hose_overflow_pipe_2"]["check_shape"] = PARTS["hose_overflow_pipe_2"]["shape"].cut(PARTS["hose_overflow_bend_2"]["shape"]).cut(_lo)
+_xc5 = 75.0
+_zc5 = _H[2] + (_I[2] - _H[2]) * (_xc5 - _H[0]) / (_I[0] - _H[0])
+_c5 = _xt(20.6, 17.0, _xc5 - 4.0, _xc5 + 4.0, 370.0, _zc5).fuse(box(_xc5 - 2.0, _xc5 + 2.0, 366.0, 374.0, 81.0, _zc5 - 9.0)).cut(xcyl(17.0, _xc5 - 5.0, _xc5 + 5.0, 370.0, _zc5)).clean()
+PARTS.pop("hose_overflow_clip_5", None)
+add("hose_overflow_clip_5", _c5, "PA66", "사출 걸이 (섬프 덮개 윗면 구멍에 딸깍 꽂는 발)", 20, kind="custom", nohole=True,
+    note="01-02 11:3x QA 집게 사이 150 이하: z200 걸이 ~ y430 걸이 약 118, y430 ~ 이것 약 105, 이것 ~ 섬프 꼭지 약 47")
+print("clip5 z", round(_zc5, 2))
+_sock = box(70.0, 80.0, 363.0, 377.0, 81.0, 85.0).cut(box(72.0, 78.0, 365.0, 375.0, 80.0, 86.0))
+PARTS["sump_cover"]["shape"] = PARTS["sump_cover"]["shape"].fuse(_sock.cut(PARTS["sump_cover"]["shape"])).clean()
+PARTS["hose_overflow_clip_5"]["shape"] = PARTS["hose_overflow_clip_5"]["shape"].cut(PARTS["sump_cover"]["shape"]).clean()
+PARTS["sump_cover"]["note"] = PARTS["sump_cover"].get("note", "") + " | 01-02 11:3x 넘침 실리콘 걸이 발 받이 (x70~80 y363~377 z81~85, 속 6x10, 걸이 발을 딸깍 꽂음)"
+for _n in ("hose_overflow_clip_4", "hose_overflow_clip_5"):
+    PARTS[_n]["check_shape"] = PARTS[_n]["shape"].cut(_lo)
+# ---- 71. 01-02 11:1x 세탁기 5차·디자인: 앞판 경첩 오목 위아래 좁은 V 골 둘 (CAD 찌꺼기, x475~481, z690~697 과 z363~370, 깊이 5) -> 앞 살 0.8 로 메움 (손끼임 셈 높이 밖)
+for _z0, _z1 in ((689.0, 698.0), (362.0, 371.0)):
+    _pt = box(474.0, 482.5, 0.0, 0.8, _z0, _z1)
+    PARTS["front_panel"]["shape"] = PARTS["front_panel"]["shape"].fuse(_pt).clean()
+    if "check_shape" in PARTS["front_panel"]:
+        PARTS["front_panel"]["check_shape"] = PARTS["front_panel"]["check_shape"].fuse(_pt).clean()
+print("front_panel solids after groove fill", len(PARTS["front_panel"]["shape"].Solids()))
+# ---- 72. 01-02 11:2x QA 토출관 모드 (QA 11:18: 모든 운전 점 1~4배에서 10 % -> 첫 모드 258 Hz 이상; 4집게 안 받음, 집게 강성 260 N/mm 급)
+#   집게: A (555,130) 압축기 위 기둥 (압축기와 같이 움직임, 공급사 땜) / B y220 (옛 dis_pclip_1 y260 을 옮김, 받침판 세운 살을 y214 까지) / C y440 (drive_bracket 탭 위) / D (560,619) 뒤 칸막이 뒷면 ㄱ 받침
+#   y480 두 관 겹 클립 (dis_pclip_2) 은 보조 관 때문에 그대로 둠 (토출관에는 다섯째 받침). 모든 P 클립에 M4 나사 (옛 판은 나사 없음 = 붙드는 것 없음)
+from core import xtube as _xt
+_LIN = "STS304 1.0 + EPDM 라이닝 0.5 (쇼어 A 70, 집게 강성 260 N/mm 급: QA 11:18)"
+PARTS["dis_pclip_1"]["shape"] = PARTS["dis_pclip_1"]["shape"].translate(V(0, -40.0, 0))
+PARTS["dis_pclip_1"]["material"] = _LIN + " (공급사 장착)"
+PARTS["dis_pclip_1"]["note"] = PARTS["dis_pclip_1"].get("note", "") + " | 01-02 11:2x QA 모드: y260 -> y220 (4집게 안 B)"
+PARTS["hp_pallet"]["shape"] = PARTS["hp_pallet"]["shape"].fuse(box(571.0, 584.0, 214.0, 256.0, 283.0, 290.0)).clean()
+PARTS["dis_pclip_2"]["material"] = _LIN
+PARTS.pop("dis_pclip_3", None)
+add("dis_pclip_3", PARTS["dis_pclip_1"]["shape"].translate(V(0, 220.0, 0)), _LIN, "표준품 P 클립 Ø6.35 폭 6 (drive_bracket 탭 위, 4집게 안 C)", 10.5, kind="cots",
+    note="01-02 11:2x QA 토출관 모드: y440")
+_A = _xt(11.4, 6.35, 552.0, 558.0, 130.0, 300.0).fuse(box(553.5, 556.5, 124.0, 136.0, 249.0, 295.0)).fuse(box(549.0, 561.0, 124.0, 136.0, 248.0, 249.5)).cut(xcyl(6.35, 551.0, 559.0, 130.0, 300.0)).clean()
+PARTS.pop("cmp_dis_post", None)
+add("cmp_dis_post", _A, "SPCC 3.0 기둥 + STS304 P 고리 + EPDM 라이닝", "압축기 공급사: 윗 껍데기에 점용접한 기둥 (토출관 뿌리에서 약 85 mm, 압축기와 함께 움직여 관 정적 응력 없음)", 3, kind="custom", nohole=True,
+    note="01-02 11:2x QA 토출관 모드 4집게 A (555, 130, 300). 기둥 3x12 높이 46: y 방향 강성 약 2,800 N/mm")
+_D = box(552.0, 568.0, 586.0, 587.5, 318.0, 336.0).fuse(box(552.0, 568.0, 587.5, 613.0, 334.5, 336.0)).fuse(box(552.0, 568.0, 611.5, 613.0, 308.0, 336.0))
+_D = _D.fuse(box(551.0, 552.0, 587.5, 613.0, 318.0, 336.0)).fuse(box(568.0, 569.0, 587.5, 613.0, 318.0, 336.0))
+PARTS.pop("dis_clip_bkt_rear", None)
+add("dis_clip_bkt_rear", _D, "SECC 1.5", "프레스 ㄷ 꼴 받침 (옆 날개 둘로 강성; 뒤 칸막이 뒷면에 M4 둘)", 14, kind="custom",
+    note="01-02 11:2x QA 토출관 모드 4집게 D (560, 619, 300). 팔 25 mm, 옆 날개 높이 18")
+_Dc = _xt(11.4, 6.35, 557.0, 563.0, 619.0, 300.0).fuse(box(557.0, 563.0, 613.0, 614.5, 300.0, 318.0)).cut(xcyl(6.35, 556.0, 564.0, 619.0, 300.0)).clean()
+PARTS.pop("dis_pclip_4", None)
+add("dis_pclip_4", _Dc, _LIN, "표준품 P 클립 Ø6.35 폭 6 (귀를 받침 앞면에 M4)", 14, kind="cots", note="01-02 11:2x QA 토출관 모드 4집게 D")
+_nj0 = len(_J)
+_J[:] = [j for j in _J if j["name"] != "scr_pclip_1"]
+_nj0 = len(_J)
+joint("scr_dis_pclip_1", "M4x6 버링 탭 (옛 scr_pclip_1 을 y260 -> y220, 01-02 11:2x, 위에서)", (576.0, 220.0, 291.2), (0, 0, -1), 4, 6, 10, thread_into="hp_pallet", clamps=["dis_pclip_1"])
+joint("scr_dis_pclip_3", "M4x6 + drive_bracket 탭 클린치 너트 (01-02 11:2x, 위에서)", (576.0, 440.0, 291.2), (0, 0, -1), 4, 6, 10.5, thread_into="drive_bracket", clamps=["dis_pclip_3"])
+joint("scr_dis_pclip_4", "M4x6 + 받침 클린치 너트 (01-02 11:2x, 뒤에서 앞으로)", (560.0, 614.5, 312.0), (0, -1, 0), 4, 6, 14, thread_into="dis_clip_bkt_rear", clamps=["dis_pclip_4"])
+for _xx in (556.0, 564.0):
+    joint(f"scr_dis_bkt_{int(_xx)}", "M4x8 + 뒤 칸막이 클린치 너트 (01-02 11:2x, 뒤에서 앞으로)", (_xx, 587.5, 327.0), (0, -1, 0), 4, 8, 14, thread_into="rear_bulkhead", clamps=["dis_clip_bkt_rear"])
+_keep = list(_J); _J[:] = _keep[_nj0:]
+for _pn in ("hp_pallet", "drive_bracket", "rear_bulkhead", "dis_pclip_1", "dis_pclip_2", "dis_pclip_3", "dis_pclip_4", "dis_clip_bkt_rear"):
+    _sh = PARTS[_pn]["shape"]
+    for (_a0, _a1, _dd) in _jh(_pn):
+        _sh = _sh.cut(_cyla(_dd, _a0.toTuple(), _a1.toTuple()))
+    PARTS[_pn]["shape"] = _sh
+    if "check_shape" in PARTS[_pn]:
+        _cs = PARTS[_pn]["check_shape"]
+        for (_a0, _a1, _dd) in _jh(_pn):
+            _cs = _cs.cut(_cyla(_dd, _a0.toTuple(), _a1.toTuple()))
+        PARTS[_pn]["check_shape"] = _cs
+_J[:] = _keep
+print("dis clips", [len(PARTS[_n]["shape"].Solids()) for _n in ("dis_pclip_1", "dis_pclip_3", "dis_pclip_4", "cmp_dis_post", "dis_clip_bkt_rear")])
+# ---- 67. 빈 모양 찾기 (빌드 실패 막기)
+for _n, _p in list(PARTS.items()):
+    try:
+        _p["shape"].BoundingBox()
+    except Exception:
+        print("EMPTY SHAPE", _n)
+    if "check_shape" in _p:
+        try:
+            _p["check_shape"].BoundingBox()
+        except Exception:
+            print("EMPTY CHECK_SHAPE (dropped)", _n)
+            _p.pop("check_shape")
+# ---- 68. 01-02 10:1x 화재·출구 온도 센서 새 자리 = 27인치 확정 꼴 (dryer27/qa_inputs/sensor_split_0102, QA·인증 340·341·344 받음) 을 x −58 로 그대로 (24·27 한 부품)
+#   옛 자리 (필터 집 오른벽 바깥 x450~464, z320~347) 는 벽에 구멍이 없어 바람에 안 닿았음. 새 자리 = 필터 집 앞벽, 필터 바닥 (z262) 과 모듈 덮개 (z252) 사이.
+#   받침 둘 (인증 337): 화재 NTC 혼자 (Ø6.7, x412 z257.5) / 출구 NTC (x433.5) + 117 °C 퓨즈 (x426.5) (홈 14.4 x 6.8, x422.8~437.2). 머리 Ø5 끝 y78. 혀 없음, 곧게 넣고 위 PT4x10 (앞을 봄).
+#   커넥터: 받침 쪽 핀은 받침과 한 몸, 배선 쪽 반쪽 (header) 은 벽 기둥에 PT3x8 + 꼭지 둘 (빼는 힘 3배), 받침이 3.0 물러나면 끊김 (QA 창 2.0~4.0). 코는 벽 안쪽 면보다 안 나옴.
+#   필터 집 앞벽은 x395~452 만 27인치 꼴 (구멍·기둥·벽 두께 2.5, y61.5~64.0) 을 옮겨 씀 (나머지 벽은 y61.75~63.75, 0.25 단).
+_SS = _H10 + "/v2/sensor_split27_1003/"
+_M = V(-58.0, 0, 0)
+_R = box(395.0, 452.0, 40.0, 64.3, 250.0, 280.0)
+_l27 = cq.importers.importStep(_SS + "lint_housing.step").val().translate(_M)
+_lh = PARTS["lint_housing"]["shape"].fuse(box(137.0, 157.0, 61.8, 67.0, 259.5, 262.0)).fuse(box(382.0, 395.0, 61.8, 67.0, 259.5, 262.0))
+PARTS["lint_housing"]["shape"] = max(_lh.cut(_R).fuse(_l27.intersect(_R)).clean().Solids(), key=lambda q: q.Volume())
+PARTS["lint_housing"]["check_shape"] = PARTS["lint_housing"]["shape"]
+for _n in ("ntc_fire", "thermal_fuse", "ntc_air_out"):
+    PARTS[_n]["shape"] = cq.importers.importStep(_SS + _n + ".step").val().translate(_M)
+    PARTS[_n].pop("check_shape", None)
+    PARTS[_n]["note"] = PARTS[_n].get("note", "") + " | 01-02 10:1x 새 자리: 필터 집 앞벽 z257.5, 머리 Ø5 끝 y78 (27인치 sensor_split_0102 x −58)"
+for _n in ("fire_sense_holder", "fire_sense_foam", "fire_sense_holder_A", "fire_sense_holder_B", "fire_sense_foam_A", "fire_sense_foam_B", "fire_sense_conn_A", "fire_sense_conn_B",
+           "out_sense_holder", "out_sense_foam", "fire_sense_header", "out_sense_header", "fire_sense_screw", "out_sense_screw", "fire_header_screw", "out_header_screw"):
+    PARTS.pop(_n, None)
+for _n, _mat, _pr, _k, _nt in (
+    ("fire_sense_holder", "PBT GF30 V-0 (열변형 150 °C 이상)", MOLD, "part", "화재 NTC 혼자 받침, 받침 쪽 2핀 빨강 한 몸, 위 PT4x10 0.9 N·m (푸는 토크 0.3 이상), 아래 끝 z253.5"),
+    ("out_sense_holder", "PBT GF30 V-0 (열변형 150 °C 이상)", MOLD, "part", "출구 NTC + 117 °C 퓨즈 받침, 받침 쪽 4핀 흰색 한 몸, 머리마다 제 껍질 (둘을 함께 덮는 가리개 없음, 법률 111)"),
+    ("fire_sense_foam", "HF-1 폼 1.5 -> 1.0", "표준품 자름", "cots", "받침 ~ 벽 실"),
+    ("out_sense_foam", "HF-1 폼 1.5 -> 1.0", "표준품 자름", "cots", "받침 ~ 벽 실"),
+    ("fire_sense_header", "PA66 V-0", "표준품 서랍식 금도금 2핀 (빼는 힘 2~4 N)", "cots", "배선 쪽 반쪽, 벽 기둥에 PT3x8 + 꼭지 둘 (빼는 힘 3배 24/12 N)"),
+    ("out_sense_header", "PA66 V-0", "표준품 서랍식 금도금 4핀 (빼는 힘 4~8 N)", "cots", "배선 쪽 반쪽, 벽 기둥에 PT3x8 + 꼭지 둘"),
+    ("fire_sense_screw", "강 PT4x10", "표준품", "cots", "받침 나사"), ("out_sense_screw", "강 PT4x10", "표준품", "cots", "받침 나사"),
+    ("fire_header_screw", "강 PT3x8", "표준품", "cots", "벽 커넥터 나사"), ("out_header_screw", "강 PT3x8", "표준품", "cots", "벽 커넥터 나사")):
+    add(_n, cq.importers.importStep(_SS + _n + ".step").val().translate(_M), _mat, _pr, 19, kind=_k, note="01-02 10:1x 27인치 sensor_split_0102 x −58: " + _nt)
+for _n in ("fire_sense_screw", "out_sense_screw", "fire_header_screw", "out_header_screw"):
+    PARTS[_n]["check_shape"] = box(0, 0.01, 0, 0.01, 0, 0.01)
+for _n in ("ntc_fire", "thermal_fuse", "ntc_air_out"):
+    PARTS[_n]["check_shape"] = PARTS[_n]["shape"].cut(PARTS["fire_sense_holder"]["shape"]).cut(PARTS["out_sense_holder"]["shape"])
+#   드럼 입구 NTC 벽 구멍은 이미 EPDM 그로밋 ntc_grommet (Ø12/6, y640~643) 이 막고 있음 (10:1x 확인; 09:4x 에 더한 그로밋은 겹쳐 지움)
+PARTS.pop("ntc_air_in_grommet", None)
+# ---- 69. 01-02 10:4x 바람통 (생산기술 duct_1pc README 1·2번, c07_epp_duct_0102.md 3번; 성능·QA: 목 밑 구멍은 꼭 막음)
+#   1) 목 밑 왼쪽 x303~315, y591~640 (약 6 cm2) 이 열려 있던 것: 송풍기 뒤 집에 선반 x299~318 y587~643 z250~253 (생산기술 STEP 과 같은 자리)
+#   2) 목 밑 끝과 송풍기 집이 맞대기 (폼 0): 바람통 밑 끝을 1.5 올리고 (z253 -> 254.5) 송풍기 집 윗면 둘레에 폼 띠 폭 3 (1.5 눌림)
+#   3) 바람통 ~ 드럼 홀 받침 0.49 -> 3.0 (구멍 키움 + 폼 테로 틈 0), 바람통 안쪽 둥근 벽 ~ 베어링 잔 묶음 0.75 -> 3.0 (벽 r58~60.5 -> r60~62.5)
+_fr = PARTS["fan_housing_rear"]["shape"]
+_sh = box(299.0, 318.0, 587.0, 643.0, 250.0, 253.0)
+for _n in ("rear_bulkhead", "rear_duct", "fan_housing_front", "rear_panel"):
+    if _n in PARTS:
+        _sh = _sh.cut(PARTS[_n]["shape"])
+PARTS["fan_housing_rear"]["shape"] = _fr.fuse(_sh).clean()
+_rd = PARTS["rear_duct"]["shape"].cut(box(280.0, 470.0, 585.0, 644.0, 250.0, 254.5))
+_rd = _rd.cut(box(491.5, 523.5, 585.0, 589.0, 729.5, 761.5))
+_rd = _rd.cut(ycyl(121.2, 588.0, 640.6, 300.0, 538.0)).fuse(ycyl(125.0, 588.0, 640.6, 300.0, 538.0).cut(ycyl(120.0, 587.0, 641.0, 300.0, 538.0)))
+PARTS["rear_duct"]["shape"] = max(_rd.clean().Solids(), key=lambda q: q.Volume())
+PARTS["rear_duct"].pop("check_shape", None)
+PARTS["rear_duct"]["note"] = PARTS["rear_duct"].get("note", "") + " | 01-02 10:4x 생산기술: 목 밑 끝 z254.5 (폼 띠), 홀 받침 둘레 3.0 + 폼 테, 안쪽 둥근 벽 r60~62.5 (베어링 잔 묶음과 3.0)"
+for _n in ("duct_neck_foam", "duct_hall_foam"):
+    PARTS.pop(_n, None)
+_nf = box(300.0, 445.0, 588.0, 643.0, 253.0, 254.5).cut(box(303.0, 442.0, 591.0, 640.0, 252.0, 256.0))
+add("duct_neck_foam", _nf, "EPDM 폼 띠 3 (1.5 눌림)", "표준품 자름", 8, kind="cots", note="01-02 10:4x 바람통 목 밑 ~ 송풍기 집 윗면 둘레 실 (성능 누설 합 25 mm2 이하)")
+_hf = box(491.5, 523.5, 586.0, 588.0, 729.5, 761.5).cut(PARTS["drum_hall_carrier"]["shape"]).cut(box(494.6, 520.4, 585.0, 590.0, 732.6, 758.4))
+add("duct_hall_foam", _hf, "EPDM 폼 테 3", "표준품 자름", 14, kind="cots", note="01-02 10:4x 바람통 구멍 ~ 드럼 홀 받침 사이 3 mm 를 무른 폼으로 막음 (공차 흡수, 틈 0)")
