@@ -1,0 +1,157 @@
+{
+ "vent_body_lower": {
+  "material": "PP-T20 V-0 사출",
+  "volume_cm3": 36.31,
+  "solids": 1,
+  "bbox": [
+   405.1,
+   513.0,
+   480.0,
+   639.5,
+   200.0,
+   218.0
+  ]
+ },
+ "vent_body_upper": {
+  "material": "PP-T20 V-0 사출",
+  "volume_cm3": 30.95,
+  "solids": 1,
+  "bbox": [
+   419.2,
+   513.0,
+   480.0,
+   639.5,
+   218.0,
+   236.0
+  ]
+ },
+ "vent_rotor_closed": {
+  "material": "POM 또는 PP + TPE 입술",
+  "volume_cm3": 6.55,
+  "solids": 1,
+  "bbox": [
+   479.0,
+   485.0,
+   481.0,
+   632.6,
+   206.5,
+   229.5
+  ]
+ },
+ "vent_rotor_open": {
+  "material": "열린 자리 (같은 부품)",
+  "volume_cm3": 6.55,
+  "solids": 1,
+  "bbox": [
+   470.5,
+   493.5,
+   481.0,
+   632.6,
+   215.0,
+   221.0
+  ]
+ },
+ "vent_step_motor": {
+  "material": "표준품 24 V 걸음 모터 (감속 내장)",
+  "volume_cm3": 11.7,
+  "solids": 1,
+  "bbox": [
+   468.0,
+   496.0,
+   461.0,
+   480.0,
+   204.0,
+   232.0
+  ]
+ },
+ "vent_foam": {
+  "material": "난연 PE 폼",
+  "volume_cm3": 3.15,
+  "solids": 1,
+  "bbox": [
+   486.0,
+   516.0,
+   639.5,
+   645.9,
+   201.0,
+   235.0
+  ]
+ },
+ "fan_duct": {
+  "material": "PP-T20 V-0 사출 (팬 틀 + 통 한 몸)",
+  "volume_cm3": 86.06,
+  "solids": 1,
+  "bbox": [
+   429.0,
+   586.5,
+   587.9,
+   645.0,
+   48.0,
+   197.6
+  ]
+ },
+ "pipe_discharge": {
+  "material": "Cu Ø6.35 x 0.8",
+  "volume_cm3": 14.64,
+  "solids": 1,
+  "bbox": [
+   439.8,
+   591.2,
+   126.8,
+   561.2,
+   248.0,
+   303.2
+  ]
+ },
+ "fan_housing_rear": {
+  "material": "본 CAD + 구멍",
+  "volume_cm3": 371.63,
+  "solids": 1,
+  "bbox": [
+   109.3,
+   446.2,
+   556.0,
+   643.1,
+   18.8,
+   262.5
+  ]
+ },
+ "hp_module_lower": {
+  "material": "본 CAD + 구멍",
+  "volume_cm3": 1776.6,
+  "solids": 1,
+  "bbox": [
+   70.0,
+   472.0,
+   3.0,
+   545.1,
+   21.2,
+   246.6
+  ]
+ },
+ "rear_panel": {
+  "material": "본 CAD + 틈 셋",
+  "volume_cm3": 378.12,
+  "solids": 1,
+  "bbox": [
+   -0.0,
+   600.0,
+   646.2,
+   647.0,
+   20.0,
+   829.0
+  ]
+ },
+ "_pipe_mm": {
+  "new": 1052,
+  "old_discharge": 778,
+  "old_aux_out": 623
+ },
+ "_removed": [
+  "aux_condenser",
+  "aux_fan_shroud",
+  "aux_fan_duct_box",
+  "aux_duct_foam",
+  "pipe_aux_out"
+ ]
+}

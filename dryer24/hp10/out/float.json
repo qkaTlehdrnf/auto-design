@@ -11,6 +11,11 @@
 "vol": 680.3
 },
 {
+"part": "motor_swing_wire_guard",
+"solid": 0,
+"vol": 7811.0
+},
+{
 "part": "rear_duct_foam",
 "solid": 1,
 "vol": 403251.1
@@ -19,11 +24,6 @@
 "part": "serial_sleeve",
 "solid": 0,
 "vol": 2809.8
-},
-{
-"part": "drum_hall_sensor",
-"solid": 0,
-"vol": null
 },
 {
 "part": "harness_sensor",
@@ -46,15 +46,29 @@
 "vol": null
 },
 {
-"part": "motor_swing_wire_guard",
+"part": "ntc_evap_in",
 "solid": 0,
-"vol": null
+"vol": null,
+"why": "관·폼·묶음에만 닿음"
+},
+{
+"part": "rear_felt_seal",
+"solid": 0,
+"vol": null,
+"why": "관·폼·묶음에만 닿음"
 }
 ],
 "pipe_hung": [
 "lp_switch",
 "ntc_discharge",
 "ntc_suction"
+],
+"soft_only": [
+"lp_switch",
+"ntc_discharge",
+"ntc_evap_in",
+"ntc_suction",
+"rear_felt_seal"
 ],
 "metal_not_to_base": [
 "aux_condenser",
@@ -227,21 +241,17 @@
 "cap_hat",
 "capillary_tube"
 ],
-"capillary_clip_corner": [
-"capillary_foam",
-"capillary_tube"
-],
 "capillary_foam": [
-"capillary_clip_corner",
 "capillary_tube",
+"hp_module_upper",
 "ntc_evap_in"
 ],
 "capillary_tube": [
 "cap_clip_bar",
 "capillary_cap",
-"capillary_clip_corner",
 "capillary_foam",
-"filter_drier"
+"filter_drier",
+"hp_module_upper"
 ],
 "circlip_DIN471_20": [
 "drum_hub"
@@ -461,6 +471,7 @@
 ],
 "drum_hall_carrier": [
 "drum_hall_conn",
+"drum_hall_sensor",
 "rear_bulkhead"
 ],
 "drum_hall_conn": [
@@ -482,7 +493,9 @@
 "drum_hall_mag_holder_2",
 "drum_shell"
 ],
-"drum_hall_sensor": [],
+"drum_hall_sensor": [
+"drum_hall_carrier"
+],
 "drum_hub": [
 "bearing_6204",
 "circlip_DIN471_20",
@@ -994,6 +1007,8 @@
 "ts_R_gasket"
 ],
 "hp_module_upper": [
+"capillary_foam",
+"capillary_tube",
 "cond_top_foam",
 "evap_guard",
 "evap_top_foam",
@@ -1210,6 +1225,7 @@
 "motor_post_link",
 "motor_swing_pin_rear",
 "motor_swing_washer",
+"motor_swing_wire_guard",
 "post_weldnut_527_540",
 "post_weldnut_527_572",
 "post_weldnut_578_550"
@@ -1226,7 +1242,9 @@
 "motor_swing_pin_rear",
 "motor_swing_post"
 ],
-"motor_swing_wire_guard": [],
+"motor_swing_wire_guard": [
+"motor_swing_post"
+],
 "ntc_air_in": [
 "ntc_grommet",
 "rear_duct_foam"

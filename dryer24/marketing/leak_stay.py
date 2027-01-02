@@ -20,7 +20,7 @@ if __name__ == '__main__':
             for h in (0, 1):
                 o = []
                 for z in (0, 1):
-                    per = {m: L.LK[m] * (v[z] + FALSE[z] + z * (FO3[0] + h * FO3[1])) / L.LEAK + h * S[z][m] for m in MS}
+                    per = {m: L.LK10[m] * (v[z] + FALSE[z] + z * (FO3[0] + h * FO3[1])) / L.LEAK10 + h * S[z][m] for m in MS}
                     y = [B.Y(1, K, u=u, e=e) - x - sum(V.Q[u, e][m] * K[m] * per[m] for m in MS) / 1e4 for u, e in B.C4 for x in B.F2(1)]
                     d = B.unit(1, K)[1]['US'] - per['US']; o.append(f'{-max(y):.0f}~{-min(y):.0f} 미국 {d:.0f} (늘어남 연 {sum(V.Q[1399, 2][m] * K[m] * per[m] for m in MS) / 1e4:.1f}, 미국 {per["US"]:.1f})')
                 print('  ', n, '숙박 냄' if h else '안 냄', '| 보통', o[0], '| 나쁨', o[1])

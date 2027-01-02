@@ -1,0 +1,11 @@
+합친 윗판: 부피 528995 -> 514054 덩이 1 -> 1
+wash_nozzle_bar 가장 가까운 새 부품 (48.9, 'lint_housing')
+wash_hose 가장 가까운 새 부품 (67.9, 'lint_housing')
+wash_valve 가장 가까운 새 부품 (297.6, 'lint_housing')
+wash_valve_holder 가장 가까운 새 부품 (301.8, 'lint_housing')
+합친 윗판 ~ plinth_filter_cassette 거리 2.1 겹침 0.0 (고치기 전 0.0 )
+합친 윗판 ~ plinth_sponge 거리 0.6 겹침 0.0 (고치기 전 0.0 )
+합친 윗판 ~ evap_guard 거리 0.0 겹침 0.0 (고치기 전 0.0 )
+합친 윗판 ~ wash_nozzle_bar 거리 0.0 겹침 0.0 (고치기 전 0.0 )
+겹침 수 0
+[(0.0, 'lint_housing', 'hp_module_upper'), (3.5, 'cage_seal', 'hp_module_upper'), (4.0, 'belt_cage', 'hp_module_upper'), (5.83, 'lint_bin', 'hp_module_upper'), (5.85, 'bin_seal', 'hp_module_upper'), (7.0, 'lint_housing', 'hp_module_lower'), (9.4, 'felt_bottom', 'hp_module_upper'), (10.0, 'mesh_belt', 'hp_module_upper')]

@@ -1,0 +1,90 @@
+diff -u -r -x __pycache__ n41_d23/rl78_app.c n41/rl78_app.c
+--- n41_d23/rl78_app.c	2027-01-01 21:37:08.122536302 +0000
++++ n41/rl78_app.c	2027-01-01 21:38:33.709883102 +0000
+@@ -32,7 +32,7 @@
+   *id = f[8]; *why = f[1]; *hz = (float)get(f + 2) * 0.1f; *amp = (float)get(f + 4) * 0.01f; *vbus = (float)get(f + 6) * 0.1f; return 1;
+ }
+ static int seen_2s(const App* a) { return a->pw.powered && a->pw_prev && a->m.c.state != ST_RUN && a->pw_seen; }
+-void app_new_program(App* a, uint8_t program) { if (a->wf_wait) { if (a->wf_wait == 2) hp_hot_keep(); } else if (seen_2s(a)) hp_hot_ack();   /* 켜는 순간의 기본 코스 고르기로는 안 지움 */ hp_main_init(&a->m, program); a->blow_on = a->blow_low = a->blow_dead = 0; }
++void app_new_program(App* a, uint8_t program) { if (a->wf_wait) { if (a->wf_wait == 2) hp_hot_keep(); } else if (seen_2s(a)) hp_hot_ack();   /* 켜는 순간의 기본 코스 고르기로는 안 지움 */ hp_main_init(&a->m, program); a->cold_set = 0; a->blow_on = a->blow_low = a->blow_dead = 0; }
+ void app_init(App* a, uint8_t program) { memset(a, 0, sizeof *a); app_new_program(a, program); press_init(&a->pr, 0.0f, 0); ml_init(&a->ml); a->moist_use = 60.0f; hp_moist_link(0); safe_init(); hp_power_init(&a->pw, RG_KR); a->prev_start = 1; a->prev_door = 1; }
+ void app_touch(App* a) { a->ae_on = 0; a->fc_p = 0; }
+ void svc_r04_text(int16_t v, char s[4]) {
+@@ -259,6 +259,9 @@
+   { const uint8_t pg = a->m.c.program < PRG_N ? a->m.c.program : 0; const HpCourse* k = &hp_course[pg];
+     TlIn q = { t, a->m.o.state, h.moist_pct, k->target, k->full_min, hp_timed_min(), in->drum_nm > 0.0f ? in->drum_nm : NAN, k->min_min, k->cls_min[0], k->cls_min[1], 0, 0 };
+     if (!hp_timed_min()) { q.more_add = hp_more_min(pg, 0); q.more_k = (hp_more_min(pg, 100) - q.more_add) / 100.0f; if (hp_is_more_dry()) { q.full_min = 295; q.cls1 = 115; q.cls2 = 220; } }   // 더 마름 시작 값 (디자인 LCD_REQ)
++    // 추운 방의 처음 시간: 켜진 대기에서 코스를 고른 뒤 처음 읽은 방 온도로 한 번. 다른 코스를 고르거나 꺼질 때까지 그대로 (예약을 기다리는 동안도)
++    if (!out->powered && a->m.o.state == ST_IDLE && !a->pw.delay_on) a->cold_set = 0; else if (!a->cold_set && (a->m.o.state != ST_IDLE || !isnan(h.t_amb))) { a->cold_set = 1; a->cold_lv = a->m.o.state == ST_IDLE ? tl_cold_lv(h.t_amb) : 0; }
++    { const uint16_t add = hp_timed_min() || !a->cold_set ? 0 : tl_cold_add(pg, a->cold_lv); q.full_min = (uint16_t)(q.full_min + add); out->start_min = hp_timed_min() ? hp_timed_min() : q.full_min; }
+     q.hot_min = hp_timed_min() ? 0u : hp_del_hot(&a->m.c); q.held_wait = !hp_timed_min() && a->m.c.program == PRG_DELICATE && hp_fan_wait(t); q.held_min = hp_timed_min() ? 0u : hp_del_held(&a->m.c); out->left = tl_step(&a->tl, &q);
+     out->room_wait = !hp_timed_min() && hp_del_wait(&a->m.c); out->hot_slow = DEL_HOT_ICON && (q.hot_min || (!hp_timed_min() && hp_del_slow(&a->m.c))); out->left_blink = (q.hot_min || q.held_min) && a->tl.hot && t - a->tl.hot_t < 3000u;
+     out->dry_lv = hp_timed_min() ? 0 : pg == PRG_IRON ? 1 : pg == PRG_COTTON ? (hp_is_more_dry() ? 3 : 2) : 0;
+diff -u -r -x __pycache__ n41_d23/rl78_app.h n41/rl78_app.h
+--- n41_d23/rl78_app.h	2027-01-01 21:37:08.124555130 +0000
++++ n41/rl78_app.h	2027-01-01 21:37:38.688903379 +0000
+@@ -114,6 +114,7 @@
+   uint8_t dry2;      /* 최대 시간까지 안 마른 운전이 두 번 이어짐 (H07 두 번, 막지 않음). 1 = 두 번째 운전의 끝 화면, 2 = 켤 때 5초, 3 = 그 밖 (앱에만). 1 과 2 에서는 hp.error·err_detail 이 H57 을 가리킴 */
+   uint8_t end_filter; /* 1 = 정상으로 끝난 화면: 0:00 과 함께 필터 그림을 깜박임 없이. 끝난 까닭이 정상이면 늘 같음: 코스·걸린 시간·방 온도·기동 횟수로 가르지 말 것 (법률, EP2333149). 이때 온도계는 끔 */
+   uint8_t fc_alt;    /* H62 필터 확인 (초안 18, LCD_REQ): 다 마른 끝 화면에서 1 = 지금 0:00 을, 2 = 지금 H62 를 보일 차례. 필터 그림은 이것 때문에 켜지도 끄지도 말 것. 소리·깜박임 없음 */
++  uint16_t start_min;   // 초안 24: 대기 화면과 예약 계산에 쓸 이 코스의 처음 시간 (분, 추운 방 더함 포함). 조작 기판은 표에서 따로 읽지 말고 이 값을 보일 것
+   uint8_t code_blank; /* 1 = 지금 숫자 칸을 비움 (초안 22: 남은 끝 번호와 H62 사이 0.5초). 그림과 소리는 그대로 없음 */
+   uint8_t fc_on;     /* 1, 2 = 켠 뒤 5초 H62 (2: 앞 운전의 끝 번호를 5초 보인 뒤라 그 번호 대신) (못 보고 꺼졌거나 두 번 이어 밀린 때 한 번만). 켤 때 5초 번호가 따로 있으면 그것이 끝난 뒤 */
+   uint8_t aux_on;    /* 1 = 화면이 켜진 뒤 5초, E27 을 깜박임 없이 (인증 82절, 고칠 때까지 켤 때마다). 코스 그림·시작 표시·조작은 평소대로 */
+@@ -129,7 +130,7 @@
+ #ifndef AUX_BAD_BLOCK
+ #define AUX_BAD_BLOCK 0   // 보조 팬 고장 (E27) 인 채: 0 막지 않음, 1 예약·원격만 거절 (E26 과 같음), 2 본체 시작도 막음. 인증 판정 대기 (12-31)
+ #endif
+-typedef struct { uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_end, fc_run, fc_pw, fc_late, wf_wait, wf_ack, wf_door; uint32_t fc_t, fc_p, fc_ms, fc_lt, wf_bl; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
++typedef struct { uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_end, fc_run, fc_pw, fc_late, cold_set, cold_lv, wf_wait, wf_ack, wf_door; uint32_t fc_t, fc_p, fc_ms, fc_lt, wf_bl; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
+ #define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+ #define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+ //   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
+diff -u -r -x __pycache__ n41_d23/test_h62.c n41/test_h62.c
+--- n41_d23/test_h62.c	2027-01-01 21:37:08.124799699 +0000
++++ n41/test_h62.c	2027-01-01 21:38:33.710314413 +0000
+@@ -108,5 +108,17 @@
+     watch(10u * 60000u, 1, 0); watch(3000, 0, 0); ck("문을 연 동안 H01 그대로", (uint32_t)w, app_code(&o) == C_FILTER); watch(50, 1, 0); ck("닫으면 0.5초 빔", (uint32_t)w, o.code_blank); watch(1000, 1, 0); ck("그 뒤 기다린 번호", (uint32_t)w, !o.code_blank && app_code(&o) == next && !o.hp.warn_filter && (cold || o.hp.warn_hot)); if (app_code(&o) != next) printf("w %d c %d\n", w, app_code(&o));
+     watch(14u * 60000u, 1, 0); ck("14분 뒤에도 보임", (uint32_t)w, o.powered && app_code(&o) == next); watch(2u * 60000u, 1, 0); ck("15분 뒤 꺼짐", (uint32_t)w, !o.powered); }
+   tamb = 23; clog = 0; cmax = 63.5f;
++  // QA 조건 (초안 23): 안전 번호는 H01·H05·H07 차례보다 늘 위. H01 + 더운 방 + 덜 마른 끝을 함께 세워 둠
++  for (int w = 0; w < 6; w++) { const int kind = w % 3, want = kind == 0 ? C_REFC : kind == 1 ? C_FIRE : C_LOCK_BLANK; FRESH(); if (w >= 3) hp_log.hot_note = 2 | 5 << 4; if (kind == 0) hp_log.refc = 1; else if (kind == 1) hp_log.fire_lock = 1; else hp_heat_block(1); app_new_program(&a, PRG_COTTON); a.pw_prev = a.pw_seen = 0; int wrong = 0;
++    for (int k = 0; k < 20 * 20; k++) { a.m.c.warn_filter = 1; watch(50, 1, 0); if (k > 40) wrong += app_code(&o) != want; } ck("안전 번호가 H01 차례보다 위", (uint32_t)(w * 100 + want), !wrong); hp_log.refc = hp_log.fire_lock = 0; hp_log.hot_note = 0; hp_heat_block(0); }
++  // ---- 초안 24. 추운 방의 처음 시간 (법률 83-1절). 모두 대기 화면의 분
++  { static const float T[] = { 23, 18.6f, 17.4f, 13.6f, 12.4f, 5 }; static const int ADD[] = { 0, 0, 10, 10, 20, 20 }, PG[] = { PRG_COTTON, PRG_IRON, PRG_DELICATE, PRG_SHIRT, PRG_TOWEL, PRG_DUVET, PRG_QUICK }; int wrong = 0;
++    for (int k = 0; k < 6; k++) { tamb = T[k]; FRESH(); for (int p = 0; p < 7; p++) { app_new_program(&a, (uint8_t)PG[p]); watch(500, 1, 0); const int pg = PG[p], ad = pg == PRG_SHIRT || pg == PRG_QUICK ? 0 : pg == PRG_DELICATE ? (ADD[k] == 20 ? 10 : 0) : ADD[k]; if (o.start_min != hp_course[pg].full_min + ad) { wrong++; printf("%.1f °C 코스 %d: %d\n", T[k], pg, o.start_min); } } } ck("온도 여섯 x 코스 일곱", 0, !wrong);
++    tamb = 17.4f; FRESH(); app_new_program(&a, PRG_COTTON); watch(500, 1, 0); int m0 = o.start_min, flip = 0; for (int k = 0; k < 600; k++) { tamb = k & 8 ? 12 : 25; watch(100, 1, 0); flip += o.start_min != m0; } ck("고른 뒤에는 방이 바뀌어도 그대로", 0, m0 == 270 && !flip); tamb = 25; g_m = 60; watch(200, 1, 1); watch(2000, 1, 0); ck("시작해도 같은 값 4:30, 최대 시간은 그대로", 0, o.hp.state == ST_RUN && o.left.show && o.left.min == 270 && hp_course[PRG_COTTON].max_min == 420); if (o.left.min != 270) printf("%d\n", o.left.min);
++    FRESH(); tamb = 10; watch(500, 1, 0); app_new_program(&a, PRG_COTTON); watch(500, 1, 0); app_set_timed(&a, 60); watch(500, 1, 0); ck("시간 건조는 안 더함", 0, o.start_min == 60); tamb = 23;
++    { int dif = 0; uint8_t c[2][6]; for (int k = 0; k < 2; k++) { tamb = k ? 12 : 23; FRESH(); app_new_program(&a, PRG_COTTON); int bz = 0, al = 0; for (int q = 0; q < 200; q++) { watch(50, 1, 0); bz += o.hp.buzzer != 0; al += o.spk || o.buz; } const uint8_t v[6] = { app_code(&o), (uint8_t)(o.hp.warn_hot | o.hot_slow << 4), (uint8_t)(bz | al), o.left_blink, o.code_blank, o.hp.state }; memcpy(c[k], v, 6); } dif = memcmp(c[0], c[1], 6); ck("숫자 말고는 같음 (번호·온도계·소리·깜박임)", 0, !dif && !c[1][0]); }
++    // 예약: 기다리는 동안 방이 바뀌어도 같은 값, 시작한 뒤의 첫 시간도 같음
++    tamb = 17.4f; FRESH(); app_new_program(&a, PRG_COTTON); watch(500, 1, 0); g_m = 60; g_dloc = 1; g_delay = 60; watch(50, 1, 0); g_dloc = 0; watch(200, 1, 1); { const int on = o.delay_on, m = o.start_min; int fl = 0, k = 0, off = 0; for (; k < 90 * 60 && o.hp.state != ST_RUN; k++) { tamb = k % 40 < 20 ? 11 : 24; watch(1000, 1, 0); if (o.hp.state == ST_IDLE) { fl += o.start_min != m; off += !o.powered; } } watch(1000, 1, 0); ck("예약하는 동안과 시작 뒤 모두 4:30", 0, on && m == 270 && !fl && o.hp.state == ST_RUN && o.left.min == 270); if (!on || fl || o.left.min != 270 || o.hp.state != ST_RUN) printf("예약 %d m %d fl %d st %d left %d k %d 꺼짐 %d\n", on, m, fl, o.hp.state, o.left.min, k, off); }
++    FRESH(); watch(16u * 60000u, 1, 0); tamb = 10; watch(1000, 1, 0); watch(2000, 0, 0); ck("꺼졌다 켜면 새로 정함", 0, o.powered && o.start_min == 280); if (o.start_min != 280) printf("%d\n", o.start_min); tamb = 23; }
+   printf("H62·E59·H01 차례 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
+ }
+diff -u -r -x __pycache__ n41_d23/time_left.c n41/time_left.c
+--- n41_d23/time_left.c	2027-01-01 21:37:08.122785049 +0000
++++ n41/time_left.c	2027-01-01 21:37:38.688305328 +0000
+@@ -10,6 +10,9 @@
+ // 빨래 양 어림 (떼어 낼 수 있음). 드럼 토크 = 젖은 무게 x 9.81 x 0.27 x 0.3 (성능 12-27). 1~4분의 평균을 문턱 두 개, 세 단계로 나눔 (3 kg 이하, 7 kg 이하, 그 위). 시간은 코스 표의 cls_min (디자인)
+ static const float TQ[2] = { 4.4f, 9.5f };
+ #endif
++uint8_t tl_cold_lv(float c) { return isnan(c) ? 0 : c < 13.0f ? 2 : c < 18.0f ? 1 : 0; }   // 센서를 못 읽으면 안 더함
++uint16_t tl_cold_add(uint8_t prg, uint8_t lv) { static const uint8_t T[PRG_N][2] = { {10, 20}, {10, 20}, {0, 10}, {0, 0}, {10, 20}, {10, 20}, {0, 0} };   // 기본, 다림질, 섬세 (모의 없음, 시제품), 셔츠, 수건, 이불, 소량
++  return prg < PRG_N && lv >= 1u && lv <= 2u ? T[prg][lv - 1u] : 0; }
+ void tl_init(TimeLeft* x) { memset(x, 0, sizeof *x); }
+ static float slope(const TimeLeft* x) {   // %p/분. 0 = 아직 모름
+   const float d = x->n > TL_WIN ? x->h[TL_WIN] - x->h[0] : 0.0f, s = x->n > 5u ? x->h[5] - x->h[0] : 0.0f;
+diff -u -r -x __pycache__ n41_d23/time_left.h n41/time_left.h
+--- n41_d23/time_left.h	2027-01-01 21:37:08.122720378 +0000
++++ n41/time_left.h	2027-01-01 21:37:38.687962660 +0000
+@@ -20,6 +20,10 @@
+ 
+ // state: hp_ctrl 의 ST_*. full_min: 그 코스 최대 양의 시간 (라벨 전부하 시간보다 짧지 않게, 인증). timed_min: 시간 건조면 고른 분, 아니면 0. torque: 드럼 토크 - 빈 드럼 토크 (N·m), 모르면 NAN
+ typedef struct { uint16_t min; uint8_t show, calc; } TlOut;   // show 0 = 안 보임. calc 1 = "계산 중" (코스 그림 깜박임). min 0 은 운전이 끝난 상태에서만
++// 추운 방의 처음 시간 (초안 24, 성능 r0101o·u·v, 법률 83·83-1절): 코스를 고를 때 방 센서로 단계 (0, 1 = 18 °C 아래, 2 = 13 °C 아래) 를 한 번 정하고 정해 둔 분을 더함. 화면에만: 끝 판정, 최대 시간, 회전수, 송풍, 필터 안내, H07 횟수에 넘기지 말 것.
++//   지난 운전의 시간으로 고치지 말 것. 양 단계 값 (cls1, cls2) 에는 안 더함 (빨래 양과 섞지 않음)
++uint8_t tl_cold_lv(float room_c);
++uint16_t tl_cold_add(uint8_t prg, uint8_t lv);   // 분. 셔츠·소량 0
+ void tl_init(TimeLeft* x);
+ TlOut tl_step(TimeLeft* x, const TlIn* in);   // 주기마다
+ // 이불 뒤집기 알림 (디자인·성능 12-27): 말린 지 60분, 또는 45분 뒤에 함수율 30 % 에 먼저 닿을 때 한 번. 알림일 뿐 끝 판정에는 안 씀. show 1 = 이불·문 그림을 1초 주기로 같이 깜박임. beep = 이번 주기에 낼 소리 수 (처음 3, 5분 뒤 1). 10분이 지나거나 문을 열면 끝. 드럼과 가열은 그대로

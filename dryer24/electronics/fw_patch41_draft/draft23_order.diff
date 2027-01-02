@@ -1,0 +1,232 @@
+diff -u -r -x __pycache__ n41_d22/hp_ctrl.c n41/hp_ctrl.c
+--- n41_d22/hp_ctrl.c	2027-01-01 21:06:11.146799421 +0000
++++ n41/hp_ctrl.c	2027-01-01 21:06:11.300060763 +0000
+@@ -228,6 +228,7 @@
+ uint8_t hp_hot_block(void) { return s_hot_blk; }
+ void hp_hot_ack(void) { if (hp_log.hot_note) { hp_log.hot_note = 0; s_hot_end = 0; s_hot = 0; } }
+ uint8_t hp_hot_end(void) { return s_hot_end; }
++void hp_hot_keep(void) { if (!hp_log.hot_note && s_hot) hp_log.hot_note = (uint8_t)(1u | (s_hot << 4)); }   // 초안 23: H01 뒤에서 기다리다 한 번도 안 보인 H05·H06 (덜 마른 끝) 을 코스를 골라도 남김
+ static uint8_t cmp_hr_ok(uint32_t t) { return s_cst_n < CMP_HR_N || t - s_cst[s_cst_i] >= CMP_HR_MS; }   // s_cst_i = 여섯 번 앞의 기동
+ static float room_mean(void) { float m = 0; for (int i = 0; i < s_rm_n; i++) m += s_rm[i]; return s_rm_n >= 10u ? m / 10.0f : NAN; }
+ static uint32_t s_gap_t = 0; static uint16_t s_gap_rest = 0;
+@@ -323,6 +324,7 @@
+    정전 복귀 (hp_init), 고장 뒤, 예약·원격 시작도 이 에지를 거쳐야 함 (hp_region 은 start 를 직접 RUN 으로 넣지 말 것). */
+ static float s_cb_sum[6]; static uint16_t s_cb_n[6]; static uint8_t s_cb_i; static uint32_t s_cb_t;   // 식힘 송풍 회전수 10 s 칸 6개 (끝 1분)
+ static float s_rl_sum; static uint32_t s_rl_n, s_rl_t;   // 운전 중 10분 평균
++static uint8_t s_wf_open, s_wf_run; static uint32_t s_wf_t;   // 초안 23: H01 뒤에 문을 열었음 / 이번 운전에 H01 이 섰음 (H57 세기용)
+ static uint8_t s_fchk, s_slow_log; static uint32_t s_fchk_t; static float s_fchk_sum; static uint16_t s_fchk_n, s_fchk_max;    // H09 시작 재확인
+ void hp_factory_ref(float rpm_cool, float rpm_still) {   // 공장 (또는 서비스 필터·코일 교체 뒤) 기준 재측정. 횟수를 모두 처음부터
+   hp_log.fan_ref_cool = rpm_cool; hp_log.fan_ref_still = rpm_still; hp_log.cool_hi_n = 0; hp_log.h09_pend = 0; hp_log.warned = 0; hp_log.after_n = 0; hp_log.h04 = 0; hp_log.coil_n = 0; hp_log.coil_check = 0;
+@@ -425,7 +427,7 @@
+   s_timed_ms = 0; s_timed_chk = 0; s_vdry = 0; s_ok_ms = s_more_ms = 0; s_in_trip = s_hot_blk = s_hot_end = 0; s_rm_n = s_rm_i = s_rm_k = 0; s_rm_s = 0; s_rm_t = 0;   /* s_moist_open 은 매 주기 다시 받으므로 그대로 */
+   s_wblk = 0; s_wblk_n = 0; s_pp_n = 0; s_bak = 0; s_pump_off = 0; s_pb = 0;
+   s_pchk = 0; s_pre_on = 0; s_cold_start = 0; s_sump = 0; s_sump_idle = 0; s_sump_t = 0; s_cs_t = 0;   /* s_cold·s_cold_fail·s_cold_clr 는 코스를 바꿔도 유지 (4 시간 기다림을 코스 바꿈으로 못 건너뜀) */
+-  c->program = program; c->state = ST_IDLE; c->error = ERR_NONE; c->comp = 0; c->aux = 0; s_aux_hold = 0; c->warn_filter = 0;
++  c->program = program; c->state = ST_IDLE; c->error = ERR_NONE; c->comp = 0; c->aux = 0; s_aux_hold = 0; c->warn_filter = 0; s_wf_open = s_wf_run = 0; s_wf_t = 0;
+   c->t_start = c->t_comp_change = c->t_dry_ok = c->t_cool = c->t_pause_comp = c->t_drum_phase = 0;
+   c->drum_dir = 0; c->dis_trips = 0; c->hz = 0; c->t_confirm = 0; c->t_resume = 0; c->confirm_n = 0; c->soft_hp = 0; c->warm_done = 0; s_warm_t = 0; s_near_t = 0; s_amb_fan = s_amb_set = s_del_cap = s_run_hot = s_run_cap = s_run_res = s_cap_hit = 0; s_run_t = 0; s_aux_sum = 0; s_ww = 30000u; s_drop = 0; s_tch_t = s_rel_t = 0; s_slow = 0; s_ban = 0; s_dn = 0; s_hot_sum = 0; s_oil_low = s_oil_run = 0; s_oil_n = 0; c->ipm_fan = 0; s_v_low = 0; s_amb_lv = 0; s_pt_ms = 0; s_pt_wait = PT_UP_MS; s_pt_up_ms = 0; s_start_prev = 1; s_door_mis_ms = 0; s_mis_idle = 0; s_mis_open = 0; s_agree_ms = 0; s_fault_cool = 0; s_hps_ms = 0; s_hot = 0; s_damp = 0; s_comp_ran = hp_log.comp_hot; s_dry_ms = 0; s_t_prev = 0; s_tank_t = 0; s_hps2_ms = 0; s_ep = 0; s_ep_on = 0; s_ch_miss[0] = s_ch_miss[1] = 0; s_b_pend = 0; s_mis_run = 0; s_soft_n = 0; s_lost = s_lost_n = s_lost_pwr_n = 0; s_svc_test = 0; c->t_rpm_hi = 0; c->rpm_cap = 0; c->rpm_booked = 0; c->rpm_run_min = 0.0f; c->t_rpm_max = 0; c->warn_lint = 0; c->blow_only = 0;
+   c->warn_sponge = hp_log.h04; c->blow_only = s_ntc_blow = 0; c->warn_lint = 0; s_fchk = 0; s_cb_i = 0; s_cb_t = 0; for (int k = 0; k < 6; k++) { s_cb_sum[k] = 0; s_cb_n[k] = 0; }
+@@ -875,7 +877,10 @@
+     s_rl_sum += in->fan_rpm; s_rl_n++;
+     if (s_dry_ms - s_rl_t >= FR_RUN_MS) { if (hp_log.fan_ref_still > 0.0f && s_rl_sum / (float)s_rl_n > hp_log.fan_ref_still * FR_RUN_K) c->warn_filter = 1; s_rl_sum = 0; s_rl_n = 0; }
+     if (c->t_rpm_max && t - c->t_rpm_max >= 60000u) c->warn_filter = 1;
++    // 초안 23 (인증 280절): H01 뒤에 문을 열었다 닫고, 회전수가 두 문턱 아래로 60초 이어지면 H01 을 풂. 회전수로만 정함 (방 온도·시간 없음, 법률 84절)
++    if (c->warn_filter && s_wf_open && in->fan_rpm < RPM_MAX - 20.0f && !(hp_log.fan_ref_still > 0.0f && in->fan_rpm > hp_log.fan_ref_still * FR_RUN_K)) { if (!s_wf_t) s_wf_t = t ? t : 1; if (t - s_wf_t >= 60000u) { c->warn_filter = 0; s_wf_open = 0; s_wf_t = 0; s_rl_sum = 0; s_rl_n = 0; } } else s_wf_t = 0;
+   } else if (c->state != ST_RUN) { s_rl_sum = 0; s_rl_n = 0; }
++  if (c->warn_filter) { s_wf_run = 1; if (c->state == ST_PAUSE_DOOR) s_wf_open = 1; } else s_wf_open = 0;
+   // ---- H09 재확인: 시작 처음 60 s 는 압축기·드럼 멈춤, 송풍만. 20~60 s 평균을 드럼 멈춤 기준과 비교
+   if (s_fchk && c->state == ST_RUN) {
+     uint32_t e = t - s_fchk_t;
+@@ -1109,7 +1114,7 @@
+   if (o->comp || o->aux_fan) { s_act = 1; s_act_t = t; }
+   s_rec_now = t;
+   // H57 세는 규칙 (인증 100절, 법률 12절). 식힘이 끝난 뒤에 셈 (H01·H09 는 식힘 끝에 나옴). 횟수만: 온도나 걸린 시간을 견주지 말 것. 거꾸로 이 횟수로 H01·H04·H09 를 켜거나 문턱을 바꾸지 말 것
+-  if (s_h07_pend && c->state != ST_COOL) { s_h07_pend = 0; if (hp_log.h07_all < 255u) hp_log.h07_all++; if (!(c->warn_filter || c->warn_lint || c->blow_only || s_hall_note) && hp_log.h07_run < 255u) hp_log.h07_run++; }
++  if (s_h07_pend && c->state != ST_COOL) { s_h07_pend = 0; if (hp_log.h07_all < 255u) hp_log.h07_all++; if (!(c->warn_filter || s_wf_run || c->warn_lint || c->blow_only || s_hall_note) && hp_log.h07_run < 255u) hp_log.h07_run++; }
+   if (c->state == ST_RUN && !s_rec_on) { s_h07_pend = 0; s_rec_on = 1; s_rec_pg = c->program; s_rec_t = t; }
+   else if (s_rec_on && c->state != ST_RUN && c->state != ST_CONFIRM && c->state != ST_PAUSE_DOOR && c->state != ST_PAUSE_TANK) {
+     s_h07_pend = c->error == ERR_TIMEOUT && c->err_detail == ERRD_NONE && !s_cyc_end && !s_hot_end && !s_timed_ms && !s_fault_cool && !s_hot;   // H05·H06·H67 로 끝난 운전과 시간 건조는 세지도 0 으로 돌리지도 않음
+diff -u -r -x __pycache__ n41_d22/hp_ctrl.h n41/hp_ctrl.h
+--- n41_d22/hp_ctrl.h	2027-01-01 21:06:11.142372695 +0000
++++ n41/hp_ctrl.h	2027-01-01 21:06:11.337692214 +0000
+@@ -179,7 +179,7 @@
+ uint8_t hp_is_timed(void);         // 1 = 시간 건조로 맞춰짐
+ uint8_t hp_more_dry(HpCtrl* c, uint8_t on);   // "더 마름". 코스를 고른 뒤 대기에서만, 기본 코스에만. 다음 hp_init 에서 풀림 (eco 와 기본 건조 정도에는 안 붙음)
+ uint8_t hp_hot_block(void);   // 1 = 방이 38 °C 를 넘어 섬세를 시작하지 않음 (H66, 안내, 고장 아님). 문을 열거나 코스를 바꾸거나 다시 시작하면 지워짐
+-uint8_t hp_hot_end(void);     // 0 아님 = 방이 더워 덜 말리고 끝냄: 1 거의 마름, 2 조금 젖음, 3 젖음 (끝 함수율 어림)
++uint8_t hp_hot_end(void); void hp_hot_keep(void);     // 0 아님 = 방이 더워 덜 말리고 끝냄: 1 거의 마름, 2 조금 젖음, 3 젖음 (끝 함수율 어림)
+ void hp_hot_ack(void);        // 덜 말랐음 안내를 봤음: 켜진 화면에서 버튼을 누르거나 문을 열 때
+ uint8_t hp_is_more_dry(void); float hp_more_min(uint8_t prog, float dry_min);
+ uint16_t hp_set_timed(HpCtrl* c, uint16_t min);   // 코스를 고른 뒤 (hp_init 뒤) 대기에서만. 0 = 자동 코스로. 반환 = 받아들인 분 (0 = 거절이나 자동). 최대 시간·끊김 상한으로 자름
+diff -u -r -x __pycache__ n41_d22/rl78_app.c n41/rl78_app.c
+--- n41_d22/rl78_app.c	2027-01-01 21:06:11.138495670 +0000
++++ n41/rl78_app.c	2027-01-01 21:06:11.340189770 +0000
+@@ -32,7 +32,7 @@
+   *id = f[8]; *why = f[1]; *hz = (float)get(f + 2) * 0.1f; *amp = (float)get(f + 4) * 0.01f; *vbus = (float)get(f + 6) * 0.1f; return 1;
+ }
+ static int seen_2s(const App* a) { return a->pw.powered && a->pw_prev && a->m.c.state != ST_RUN && a->pw_seen; }
+-void app_new_program(App* a, uint8_t program) { if (seen_2s(a)) hp_hot_ack();   /* 켜는 순간의 기본 코스 고르기로는 안 지움 */ hp_main_init(&a->m, program); a->blow_on = a->blow_low = a->blow_dead = 0; }
++void app_new_program(App* a, uint8_t program) { if (a->wf_wait) { if (a->wf_wait == 2) hp_hot_keep(); } else if (seen_2s(a)) hp_hot_ack();   /* 켜는 순간의 기본 코스 고르기로는 안 지움 */ hp_main_init(&a->m, program); a->blow_on = a->blow_low = a->blow_dead = 0; }
+ void app_init(App* a, uint8_t program) { memset(a, 0, sizeof *a); app_new_program(a, program); press_init(&a->pr, 0.0f, 0); ml_init(&a->ml); a->moist_use = 60.0f; hp_moist_link(0); safe_init(); hp_power_init(&a->pw, RG_KR); a->prev_start = 1; a->prev_door = 1; }
+ void app_touch(App* a) { a->ae_on = 0; a->fc_p = 0; }
+ void svc_r04_text(int16_t v, char s[4]) {
+@@ -55,6 +55,7 @@
+ uint8_t app_product_build(void) { return 0; }
+ #endif
+ static uint8_t end_icon(const AppOut* o, uint8_t k) { return k == C_FILTER && o->end_filter && !o->hp.warn_filter; }   // 정상으로 끝날 때마다 켜는 필터 그림 (막힘 안내가 아님)
++static void h62_seen(App* a, uint32_t dt) { a->fc_ms += dt; if (a->fc_ms >= 4900u && hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } }   // 5초를 다 보인 뒤에만 지움 (걸음 하나 여유)
+ void app_step(App* a, const AppIn* in, AppOut* out) {
+   const uint32_t t = in->t_ms;
+   // ---- 통신: 순번이 바뀐 새 묶음만 센다 (같은 값을 되풀이하는 고장도 끊김으로 봄)
+@@ -268,7 +269,7 @@
+     { const uint8_t pon = a->ae_on != 0, rest = a->m.o.state == ST_IDLE || a->m.o.state == ST_DONE; out->prot_lock = hp_log.prot_lock; out->prot_on = hp_log.prot_lock && rest && !in->st_level && (pon || a->prot_ms); out->prot_beep = a->prot_bp; a->prot_bp = 0;
+       out->hall_on = rest && !in->st_level && (pon || a->hn_rf) && hp_log.hall_bad && !out->prot_on; out->hall_beep = a->hn_bp; a->hn_bp = 0; out->aux_on = pon && hp_log.aux_bad && !out->prot_on && !out->hall_on; }
+     if (!out->powered) { a->pw_prev = 0; a->pw_seen = 0; } else { if (!a->pw_prev) { a->pw_prev = 1; a->pw_t = t; } if (t - a->pw_t >= 2000u) a->pw_seen = 1; }
+-    { const uint8_t dn = h.door_closed && h.door2; if (a->pw_seen && ((a->door_was && !dn) || in->start_btn) && (a->m.o.state == ST_DONE || a->m.o.state == ST_IDLE)) { hp_hot_ack(); if (a->ae_wet == 1) a->ae_wet = 2; } a->door_was = dn; }   // 켜진 지 2초 넘은 화면에서 문을 열거나 시작을 누름. 꺼져 있다가 문으로 켜진 때는 한 번 보임
++    { const uint8_t dn = h.door_closed && h.door2; if (a->pw_seen && ((a->door_was && !dn) || in->start_btn) && (a->m.o.state == ST_DONE || a->m.o.state == ST_IDLE)) { if (!a->wf_wait) hp_hot_ack();   /* 초안 23: H01 뒤에서 기다리는, 아직 안 보인 H05 는 안 지움 */ if (a->ae_wet == 1) a->ae_wet = 2; } a->door_was = dn; }   // 켜진 지 2초 넘은 화면에서 문을 열거나 시작을 누름. 꺼져 있다가 문으로 켜진 때는 한 번 보임
+     out->hot_block = hp_hot_block(); out->hot_end = hp_hot_end(); if (out->hot_end) out->left.show = 0;
+     // 보조 팬 고장 (E27) 인 채 끝남 (디자인·법률·서비스 12-31). 덜 마름: 방 (H05·H06) 이나 필터 (H07) 를 까닭으로 말하지 않고 E27 만. 다 마름: 5초 뒤부터 0:00 과 번갈아 한 번
+     { const uint8_t cs = a->m.o.state, act = cs == ST_RUN || cs == ST_CONFIRM || cs == ST_COOL || cs == ST_PREHEAT || cs == ST_PAUSE_DOOR || cs == ST_PAUSE_TANK, done = cs == ST_DONE || cs == ST_CREASE;
+@@ -312,6 +313,15 @@
+   // 정상 끝의 필터 그림: 늘 같게. 온도계는 먼저 끔
+   out->end_filter = (out->hp.state == ST_DONE || out->hp.state == ST_CREASE) && a->m.o.error == ERR_NONE && a->m.o.err_detail == ERRD_NONE && !out->hot_end && !out->aux_end && !in->st_level;
+   if (out->end_filter) { out->hot_slow = 0; out->hp.warn_hot = 0; }
++  // 초안 23 (인증 280절, 법률 84절): 고정 차례 H01 > H05·H06 > H07. H01 이 선 동안 나머지는 기다리고 온도계도 끔. 방 온도로 차례를 바꾸지 않음. 덜 마른 끝에서는 문을 열었다 닫으면 H01 을 본 것으로 치고 기다린 번호를 보임
++  { const uint8_t cs = out->hp.state, end = cs == ST_DONE || cs == ST_IDLE, shut = h.door_closed && h.door2, was = a->wf_wait, k = app_code(out), hot = k == C_HOT_ROOM || k == C_VENT, wet = out->hp.error == ERR_TIMEOUT && out->hp.err_detail == ERRD_NONE;
++    if (!end || !out->hp.warn_filter) a->wf_ack = a->wf_door = 0; else if (a->wf_wait && !shut) a->wf_door = 1; else if (a->wf_door && shut) { a->wf_door = 0; a->wf_ack = 1; }
++    a->wf_wait = 0;
++    if (out->hp.warn_filter && (hot || k == C_TIMEOUT) && cs != ST_FAULT) {
++      if (a->wf_ack) out->hp.warn_filter = 0;
++      else { a->wf_wait = hot ? (end && wet ? 2 : 1) : 3; out->hp.warn_hot = out->hot_slow = out->hot_end = 0; if (wet) { out->hp.error = ERR_NONE; out->left.show = 0; } } }
++    if (was && !a->wf_wait && (hot || k == C_TIMEOUT)) a->wf_bl = t ? t : 1;
++    if (a->wf_bl && t - a->wf_bl >= 500u) a->wf_bl = 0; }
+   if (a->hn_rf && t - a->hn_rf >= 5000u) a->hn_rf = 0;
+   if (a->ipm_ms && t - a->ipm_ms >= 5000u) a->ipm_ms = 0;
+   if (a->ipm_ms && hp_log.ipm_lock && !in->st_level && (out->hp.state == ST_IDLE || out->hp.state == ST_DONE) && out->hp.error == ERR_NONE) out->hp.error = ERR_IPM;
+@@ -329,17 +339,17 @@
+       else if (k) { out->hp.buzzer = 0; out->spk = k == SND_BUZ ? 0 : 2; out->buz = k != SND_SWEEP; if (k == SND_SWEEP) out->spk_hz = (uint16_t)(SND_SWEEP_LO + e * (SND_SWEEP_HI - SND_SWEEP_LO) / 2000u); }
+       s_nv->lp_cls = FIT(in->lps_fit) ? a->lp.cls : LP_NONE; s_nv->lp_ohm = a->lp.ohm; s_nv->ver[0] = a->rx_ver ? a->rx_ver : 255; s_nv->ver[1] = in->ver_panel; s_nv->ver[2] = in->ver_comm; }
+     out->ver[0] = FW_VER; out->ver[1] = a->rx_ver ? a->rx_ver : 255; out->ver[2] = in->ver_panel; out->ver[3] = in->ver_comm; }
+-  // H62 필터 확인 (서비스 번호, 디자인 LCD_REQ, 법률 80절): 다른 번호가 있으면 무엇이든 가리지 않고 다음 끝난 운전으로 미룸. 두 번 이어 밀리면 다음에 켤 때 5초
++  // H62 필터 확인 (서비스 번호, 디자인 LCD_REQ, 법률 80절): 다른 번호가 있으면 무엇이든 가리지 않고 바로 다음에 켤 때 5초 (초안 23: 미루기 한 번, 인증 280-1·법률 80-3절). 5초를 다 보이기 전에는 h62_due 를 안 지움: 꺼짐·정전·시작 뒤에도 다시
+   { const uint8_t cs = out->hp.state, act = cs == ST_RUN || cs == ST_CONFIRM || cs == ST_COOL || cs == ST_PREHEAT || cs == ST_PAUSE_DOOR || cs == ST_PAUSE_TANK, done = cs == ST_DONE || cs == ST_CREASE, blind = hp_filter_blind() && !in->st_level;
+-    hp_log.press_flt = a->pr.fault; out->fc_alt = out->fc_on = out->code_blank = 0; const uint8_t k0 = app_code(out), other = (k0 && !end_icon(out, k0)) || out->hall_alt || out->aux_alt || out->hall_on || out->aux_on;
+-    if (a->fc_run && !act && hp_log.h62_due) { if (done && blind && !other && out->powered) a->fc_t = t ? t : 1; else if (hp_log.h62_due < 3u) hp_log.h62_due++; }
++    hp_log.press_flt = a->pr.fault; out->fc_alt = out->fc_on = 0; out->code_blank = a->wf_bl != 0; const uint32_t fdt = t - a->fc_lt; a->fc_lt = t; const uint8_t k0 = app_code(out), other = (k0 && !end_icon(out, k0)) || out->hall_alt || out->aux_alt || out->hall_on || out->aux_on;
++    if (a->fc_run && !act && hp_log.h62_due) { if (done && blind && !other && out->powered) { a->fc_t = t ? t : 1; a->fc_ms = 0; } else if (hp_log.h62_due < 2u) hp_log.h62_due = 2; }
+     a->fc_run = act; const uint8_t touch = !(h.door_closed && h.door2) || in->start_btn;
+     if (a->fc_t) { const uint32_t e = t - a->fc_t;
+       if (!out->powered || e >= 900000u) { a->fc_t = 0; a->fc_late = 1; }   // 아무도 안 만진 채 꺼짐: 다음에 켤 때 한 번 더
+       else if (touch || !done || !blind) a->fc_t = 0;
+-      else if (!other) { out->fc_alt = e < 5000u || ((e - 5000u) / 3000u) & 1u ? 1 : 2; if (out->fc_alt == 2 && hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } } }
++      else if (!other) { out->fc_alt = e < 5000u || ((e - 5000u) / 3000u) & 1u ? 1 : 2; if (out->fc_alt == 2) h62_seen(a, fdt); } }
+     if (!out->powered) { a->fc_pw = 0; a->fc_p = 0; }
+-    else if (!a->fc_pw) { a->fc_pw = 1; if ((a->fc_late || hp_log.h62_due >= 3u) && blind) a->fc_p = t ? t : 1; a->fc_late = 0; }
++    else if (!a->fc_pw) { a->fc_pw = 1; if ((a->fc_late || hp_log.h62_due) && blind) { a->fc_p = t ? t : 1; a->fc_ms = 0; } a->fc_late = 0; }
+     if (a->fc_p) { const uint8_t rest = cs == ST_IDLE || cs == ST_DONE;
+       // 앞 운전의 끝 번호 (H67·E55·H07 등) 는 다시 켜도 남아 있어 H62 를 끝없이 밀어냄 → 그 번호 5초, 빈 0.5초, H62 5초, 빈 0.5초, 다시 그 번호 (번호를 고르지 않음). 멈춤·거절·물통·막기 번호는 여전히 먼저
+       const uint8_t old = other && (cs == ST_DONE || out->hot_end) && (out->hp.error == ERR_TIMEOUT || (out->hp.error == ERR_NONE && !out->hp.err_detail)) && !out->tank && !out->tank_chk && !out->prot_on && !out->ipm_fault && !out->hall_on && !out->aux_on;
+@@ -347,7 +357,7 @@
+       const uint32_t e = t - a->fc_p;
+       if (!rest || !blind || in->start_btn || e >= (old ? 11000u : 5000u)) a->fc_p = 0;
+       else if (old && ((e >= 5000u && e < 5500u) || e >= 10500u)) out->code_blank = 1;   // 번호가 바뀌는 사이 0.5초 비움 (디자인: H67 과 H62 는 끝 자리만 다름. 법률 80-2절: 두 번호를 잇지 않음)
+-      else if (!other || (old && e >= 5000u)) { out->fc_on = old ? 2 : 1; if (hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } } } }
++      else if (!other || (old && e >= 5000u)) { out->fc_on = old ? 2 : 1; h62_seen(a, fdt); } } }
+   out->code_alt = out->ipm_fault && app_code(out) == C_IPM_FAN && out->hp.state != ST_IDLE && out->hp.state != ST_DONE && out->hp.state != ST_FAULT; }
+ uint8_t app_code(const AppOut* o) {
+   if (o->hp.err_detail == C_PANEL_LOST && o->hp.error == ERR_SENSOR) return C_PANEL_LOST;   // 화면 칩이 살아난 뒤에 보임
+diff -u -r -x __pycache__ n41_d22/rl78_app.h n41/rl78_app.h
+--- n41_d22/rl78_app.h	2027-01-01 21:06:11.146649365 +0000
++++ n41/rl78_app.h	2027-01-01 21:06:11.339012866 +0000
+@@ -129,7 +129,7 @@
+ #ifndef AUX_BAD_BLOCK
+ #define AUX_BAD_BLOCK 0   // 보조 팬 고장 (E27) 인 채: 0 막지 않음, 1 예약·원격만 거절 (E26 과 같음), 2 본체 시작도 막음. 인증 판정 대기 (12-31)
+ #endif
+-typedef struct { uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_end, fc_run, fc_pw, fc_late; uint32_t fc_t, fc_p; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
++typedef struct { uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_end, fc_run, fc_pw, fc_late, wf_wait, wf_ack, wf_door; uint32_t fc_t, fc_p, fc_ms, fc_lt, wf_bl; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
+ #define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+ #define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+ //   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)
+diff -u -r -x __pycache__ n41_d22/test_h62.c n41/test_h62.c
+--- n41_d22/test_h62.c	2027-01-01 21:06:11.147432965 +0000
++++ n41/test_h62.c	2027-01-01 21:08:49.511614780 +0000
+@@ -12,7 +12,7 @@
+ #include <string.h>
+ #include <math.h>
+ #include "rx_model.h"   // 모터 모형과 RX26T 의 실제 판단 코드 (QA R45)
+-static int clog; static float ctin = 45;   // 막힌 필터: 입구가 압축기가 돌면 63.5 °C 로 감 (시정수 70초), 송풍 회전수는 상한에 붙음
++static int clog; static float ctin = 45, cmax = 63.5f;   // 막힌 필터: 입구가 압축기가 돌면 63.5 °C 로 감 (시정수 70초), 송풍 회전수는 상한에 붙음
+ static float inv(float T, int d) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if ((d ? ntc_dis_c(m) : ntc_c(m)) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
+ static int n, bad; static void ck(const char* s, uint32_t d, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (끊김 %u ms)\n", s, d); } }
+ static float ths = 55, g_m = 60, g_kpa = 101.3f; static int32_t g_raw; static uint8_t g_ack = 1; static uint8_t g_pf = 1, g_pn = 1; static float tamb = 23; static uint16_t g_delay; static uint8_t g_st, g_rem, g_arm, g_wifi, g_dloc, g_sarm; static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static int rxfirst, loose, moved, resets; static int phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
+@@ -28,7 +28,7 @@
+   int sup = !(loose && noff > 200); uint8_t e1 = sup && door && q && !in.cmp_fire, e2 = e1 && !o.safe.tst_hps && !g_hps; vf = e1 ? 15 : vf * .43f; vc = e2 ? 15 : vc * .43f;
+   float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = t; }
+   fan += ((mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0, fan, mains ? 230.f : 0.f, vf, vc, ths) && !(rxfirst && noff > 500)) in.frame = f;
+-  ctin += .05f * ((o.hp.comp ? 63.5f : 45.f) - ctin) / 70.f;
++  ctin += .05f * ((o.hp.comp ? cmax : 45.f) - ctin) / 70.f;
+   in.moist_pct = g_m; in.press_ack = g_ack; in.press_raw = ++g_raw; in.press_kpa = g_kpa; in.r_drum_in = inv(clog ? ctin : o.hp.comp ? 58 : 30, 0); in.r_fire = inv(tdo, 0); in.r_drum_out = pl_seat(NS_OUT, tdo); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? 70 : 40, 1); in.r_amb = inv(tamb, 0);
+   app_step(&a, &in, &o); if (trip) mf = M_V15; trip = 0; comp(!(rxfirst && noff > 500), mains); moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
+ static int go(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
+@@ -59,24 +59,24 @@
+   // 15분 꺼짐 뒤 한 번 더
+   ready(); ck("첫 운전 2", 0, onerun(0) > 60); watch(16u * 60000u, 1, 0); ck("꺼짐", 0, !o.powered); sawon = 0; watch(200, 0, 0); watch(10000, 0, 0); ck("켤 때 5초 한 번", 0, sawon >= 80 && sawon <= 102); watch(16u * 60000u, 1, 0); sawon = 0; watch(10000, 0, 0); ck("그다음 켤 때는 없음", 0, !sawon);
+   // 다른 번호가 남아 있으면 미룸: E47 은 기사가 지울 때까지 남음
+-  ready(); hp_log.aux_bad = 0; hp_log.hall_bad = hp_log.hall_todo = 1; { int c = 0; for (int k = 0; k < 3; k++) { a.ae_on = 0; r[k] = onerun(1); c += r[k] != 0; } ck("그만둔 운전도 세고, 밀림", 0, !c && hp_log.blind_run == 3 && hp_log.h62_due == 3); }
++  ready(); hp_log.aux_bad = 0; hp_log.hall_bad = hp_log.hall_todo = 1; { int c = 0; for (int k = 0; k < 3; k++) { a.ae_on = 0; r[k] = onerun(1); c += r[k] != 0; } ck("그만둔 운전도 세고, 밀림", 0, !c && hp_log.blind_run == 3 && hp_log.h62_due == 2); }
+   watch(20u * 60000u, 1, 0); ck("꺼짐 2", 0, !o.powered); sawon = 0; { int e47 = 0; for (int k = 0; k < 15 * 20; k++) { const int s = sawon; watch(50, 0, 0); if (app_code(&o) == C_DRUM_HALL) { e47++; if (sawon > 0) e47 = -9999; } (void)s; } ck("켤 때 E47 5초 먼저, 그 뒤 H62 5초", 0, e47 > 80 && sawon >= 80 && sawon <= 102 && hp_log.h62_due == 0); if (!(e47 > 80 && sawon >= 80)) printf("e47 %d h62 %d due %d\n", e47, sawon, hp_log.h62_due); }
+   // 인증 274절: 막힌 필터로 입구가 한도를 자꾸 넘음 → H67 로 끝남. 판정이 쉬면 (기준 없음) 그 번호에 밀린 H62 가 두 번째 뒤 켤 때 보임
+   clog = 1; ready(); { const int c = cyc(); ck("막힌 필터, 기준 없음: H67, 상한에 붙었으므로 다음 시작 재확인은 삶", 0, c == C_HEAT_CYCLING && hp_log.h09_pend == 1); }
+-  ready(); refs(2468); g_ack = 0; watch(20000, 1, 0); { int c[2] = {0}; for (int k = 0; k < 2; k++) { c[k] = cyc(); watch(200000, 1, 0); } ck("막힌 필터, 대기압 센서 고장: H67, 다음에도 같으면 E55", 0, c[0] == C_HEAT_CYCLING && c[1] == C_SHORT_CYCLE && hp_log.h62_due == 3);
++  ready(); refs(2468); g_ack = 0; watch(20000, 1, 0); { int c[2] = {0}; for (int k = 0; k < 2; k++) { c[k] = cyc(); watch(200000, 1, 0); } ck("막힌 필터, 대기압 센서 고장: H67, 다음에도 같으면 E55", 0, c[0] == C_HEAT_CYCLING && c[1] == C_SHORT_CYCLE && hp_log.h62_due == 2);
+     watch(20u * 60000u, 1, 0); ck("꺼짐 3", 0, !o.powered); sawon = 0; int seg[6] = {0}, sn = 0, was = -1, seq[6] = {0}; for (int k = 0; k < 20 * 30; k++) { watch(50, 0, 0); const int c = o.code_blank ? 0 : app_code(&o); if (c != was && sn < 6) { seq[sn++] = c; was = c; } if (sn) seg[sn - 1]++; }
+     ck("켤 때: 남은 번호 5초, 빈 0.5초, H62 5초, 빈 0.5초, 다시 그 번호", 0, sn == 5 && seq[0] == C_SHORT_CYCLE && !seq[1] && seq[2] == C_FILTER_COUNT && !seq[3] && seq[4] == C_SHORT_CYCLE && abs(seg[0] - 100) <= 2 && abs(seg[1] - 10) <= 1 && abs(seg[2] - 100) <= 2 && abs(seg[3] - 10) <= 1 && hp_log.h62_due == 0);
+-    watch(20u * 60000u, 1, 0); hp_log.h62_due = 3; watch(7000, 0, 0); { const int on = app_code(&o) == C_FILTER_COUNT; app_touch(&a); watch(50, 0, 0); ck("다른 버튼을 누르면 사라짐", 0, on && !o.fc_on && !o.code_blank && app_code(&o) == C_SHORT_CYCLE); }
++    watch(20u * 60000u, 1, 0); hp_log.h62_due = 2; watch(7000, 0, 0); { const int on = app_code(&o) == C_FILTER_COUNT; app_touch(&a); watch(50, 0, 0); ck("다른 버튼을 누르면 사라짐", 0, on && !o.fc_on && !o.code_blank && app_code(&o) == C_SHORT_CYCLE); }
+     // 조작 기판이 켤 때 기본 코스를 고르면 (대기) 남은 번호가 없어 H62 가 바로 나오고, 시작을 누르면 사라지고 그대로 돎
+-    watch(20u * 60000u, 1, 0); hp_log.h62_due = 3; watch(50, 0, 0); app_new_program(&a, PRG_COTTON); watch(1000, 0, 0); watch(1000, 1, 0); { const int on = app_code(&o) == C_FILTER_COUNT; watch(200, 1, 1); ck("H62 중에 시작을 누르면 사라짐", 0, on && !o.fc_on && !o.code_blank); watch(60000, 1, 0); ck("그 누름으로 돎", 0, o.hp.state == ST_RUN && app_code(&o) == 0); }
++    watch(20u * 60000u, 1, 0); hp_log.h62_due = 2; watch(50, 0, 0); app_new_program(&a, PRG_COTTON); watch(1000, 0, 0); watch(1000, 1, 0); { const int on = app_code(&o) == C_FILTER_COUNT; watch(200, 1, 1); ck("H62 중에 시작을 누르면 사라짐", 0, on && !o.fc_on && !o.code_blank); watch(60000, 1, 0); ck("그 누름으로 돎", 0, o.hp.state == ST_RUN && app_code(&o) == 0); }
+     // 더운 방의 덜 마른 끝 (H06) 은 기본 코스를 골라도 남음: 같은 차례
+-    hp_init(&a.m.c, PRG_COTTON); watch(20u * 60000u, 1, 0); hp_log.h62_due = 3; hp_log.hot_note = 2 | 6 << 4; watch(50, 0, 0); app_new_program(&a, PRG_COTTON); sawon = 0; watch(4000, 0, 0); { const int c0 = app_code(&o), s0 = sawon; watch(4000, 0, 0); const int c1 = app_code(&o); watch(6000, 0, 0); ck("남은 H06 뒤에도 H62", 0, c0 == C_VENT && !s0 && c1 == C_FILTER_COUNT && app_code(&o) == C_VENT); if (!(c0 == C_VENT && c1 == C_FILTER_COUNT)) printf("c0 %d c1 %d 끝 %d st %d\n", c0, c1, app_code(&o), o.hp.state); } hp_hot_ack();
++    hp_init(&a.m.c, PRG_COTTON); watch(20u * 60000u, 1, 0); hp_log.h62_due = 2; hp_log.hot_note = 2 | 6 << 4; watch(50, 0, 0); app_new_program(&a, PRG_COTTON); sawon = 0; watch(4000, 0, 0); { const int c0 = app_code(&o), s0 = sawon; watch(4000, 0, 0); const int c1 = app_code(&o); watch(6000, 0, 0); ck("남은 H06 뒤에도 H62", 0, c0 == C_VENT && !s0 && c1 == C_FILTER_COUNT && app_code(&o) == C_VENT); if (!(c0 == C_VENT && c1 == C_FILTER_COUNT)) printf("c0 %d c1 %d 끝 %d st %d\n", c0, c1, app_code(&o), o.hp.state); } hp_hot_ack();
+     hp_init(&a.m.c, PRG_COTTON); watch(2000, 1, 0);
+     watch(20u * 60000u, 1, 0); sawon = 0; watch(30000, 0, 0); ck("한 번만", 0, !sawon); } g_ack = 1; watch(30000, 1, 0);
+   // QA 조건: 안전 번호 (E31, E50, E53) 가 있으면 H62 를 끼우지 않음. 이름으로 고르지 않고 "지금 멈춘 고장이 먼저" 로 됨
+-  for (int w = 0; w < 6; w++) { const int kind = w % 3, want = kind == 0 ? C_REFC : kind == 1 ? C_FIRE : C_LOCK_BLANK; clog = 0; ready(); hp_log.h62_due = 3; hp_log.blind_run = 3; if (w >= 3) hp_log.hot_note = 2 | 6 << 4;   // w 3~5: 앞 운전의 끝 번호 (H06) 도 남은 채
++  for (int w = 0; w < 6; w++) { const int kind = w % 3, want = kind == 0 ? C_REFC : kind == 1 ? C_FIRE : C_LOCK_BLANK; clog = 0; ready(); hp_log.h62_due = 2; hp_log.blind_run = 3; if (w >= 3) hp_log.hot_note = 2 | 6 << 4;   // w 3~5: 앞 운전의 끝 번호 (H06) 도 남은 채
+     if (kind == 0) hp_log.refc = 1; else if (kind == 1) hp_log.fire_lock = 1; else hp_heat_block(1); app_new_program(&a, PRG_COTTON); a.pw_prev = a.pw_seen = 0; a.fc_pw = 0; a.fc_p = 0; sawon = 0; int wrong = 0, blank = 0; for (int k = 0; k < 20 * 30; k++) { watch(50, 1, 0); if (k > 40) { wrong += app_code(&o) != want; blank += o.code_blank; } }
+-    ck("안전 번호가 있으면 그 번호만", (uint32_t)(w * 100 + want), !wrong && !blank && !sawon && hp_log.h62_due == 3); if (wrong || sawon) printf("w %d 번호 %d 바람 %d 틀림 %d H62 %d\n", w, app_code(&o), want, wrong, sawon); hp_log.refc = hp_log.fire_lock = 0; hp_log.hot_note = 0; hp_heat_block(0); } clog = 1;
++    ck("안전 번호가 있으면 그 번호만", (uint32_t)(w * 100 + want), !wrong && !blank && !sawon && hp_log.h62_due == 2); if (wrong || sawon) printf("w %d 번호 %d 바람 %d 틀림 %d H62 %d\n", w, app_code(&o), want, wrong, sawon); hp_log.refc = hp_log.fire_lock = 0; hp_log.hot_note = 0; hp_heat_block(0); } clog = 1;
+   // 판정이 살아 있으면 그 운전에서 H01 이 켜지고 다음 시작은 H09 (가열 없이 송풍만)
+   ready(); refs(2468); { const int c = cyc(); ck("막힌 필터: H67 로 끝나고 H01 과 재확인 표시", 0, c == C_HEAT_CYCLING && a.m.c.warn_filter && hp_log.h09_pend == 1 && !hp_log.blind_run); watch(1000, 0, 0); app_new_program(&a, PRG_COTTON); watch(3000, 1, 0); watch(200, 1, 1); int cm = 0; for (int k = 0; k < 200; k++) { watch(1000, 1, 0); cm |= o.hp.comp; } ck("다음 시작: H09, 가열 없음", 0, !cm && o.hp.blow_only && app_code(&o) == C_BLOW_ONLY); } clog = 0;
+   // 서비스 단계에서는 안 보임
+@@ -85,5 +85,28 @@
+   ready(); refs(2900); g_m = 60; watch(200, 1, 1); watch(60000, 1, 0); ck("운전", 0, o.hp.state == ST_RUN); g_pn = 0; watch(40u * 60000u, 1, 0); ck("E59", 0, o.hp.state == ST_FAULT); watch(3000, 0, 0); watch(3000, 1, 0); g_pn = 1; watch(3000, 1, 0); ck("끊긴 채 여닫은 것으로는 안 풀림", 0, o.hp.state == ST_FAULT); watch(300, 1, 1); watch(3000, 1, 0); ck("시작만으로 안 풀림", 0, o.hp.state == ST_FAULT);
+   { int mv = 0; watch(2000, 0, 1); for (int k = 0; k < 100; k++) { watch(50, 1, 1); mv |= moved; } ck("누른 채 여닫으면 안 돎", 0, !mv); watch(1000, 1, 0); ck("대기", 0, o.hp.state == ST_IDLE && app_code(&o) == 0); }
+   watch(200, 1, 1); watch(60000, 1, 0); ck("문을 한 번만 여닫고 시작하면 돎", 0, o.hp.state == ST_RUN); if (o.hp.state != ST_RUN) printf("code %d\n", app_code(&o));
+-  printf("H62·E59 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
++  // ---- 초안 23. H62 미루기 한 번 (인증 280-1, 법률 80-3절)
++#define OFF() do { watch(16u * 60000u, 1, 0); } while (0)
++#define CUT() do { const HpLog k_ = hp_log; for (int z = 0; z < 20 * 300 && !resets; z++) step(0, 1, 0); hp_log = k_; resets = 0; app_set_region(&a, RG_KR); hp_heat_block(0); } while (0)
++#define FRESH() do { ready(); t += 5u * 3600000u; ready(); } while (0)   // 기계가 식고 방 온도를 새로 봄
++  clog = 1; cmax = 63.5f; FRESH(); refs(2468); g_ack = 0; watch(20000, 1, 0); { const int c = cyc(); ck("첫 운전이 H67: H62 한 번 밀림", 0, c == C_HEAT_CYCLING && hp_log.h62_due == 2); if (c != C_HEAT_CYCLING) printf("c %d due %d\n", c, hp_log.h62_due); OFF(); ck("꺼짐 4", 0, !o.powered); sawon = 0; watch(3000, 0, 0); const int c0 = app_code(&o); watch(12000, 0, 0); ck("바로 다음에 켤 때 H67 뒤 H62 5초", 0, c0 == C_HEAT_CYCLING && sawon >= 98 && sawon <= 102 && !hp_log.h62_due && hp_log.h62_n == 1); OFF(); sawon = 0; watch(15000, 0, 0); ck("그다음에는 없음", 0, !sawon); } g_ack = 1; clog = 0;
++  // 5초를 다 보이기 전에 꺼짐·정전·시작: 다음에 켤 때 다시
++  FRESH(); hp_log.h62_due = 2; hp_log.blind_run = 1; OFF(); sawon = 0; watch(2500, 0, 0); ck("2.5초만 보임: 안 지움", 0, sawon > 30 && hp_log.h62_due == 2); { resets = 0; CUT(); watch(200, 1, 0); sawon = 0; watch(9000, 0, 0); ck("정전 뒤 켤 때 다시 5초", 0, sawon >= 98 && sawon <= 102 && !hp_log.h62_due); if (sawon < 98) printf("sawon %d due %d pw %d code %d\n", sawon, hp_log.h62_due, o.powered, app_code(&o)); }
++  FRESH(); hp_log.h62_due = 2; hp_log.blind_run = 1; OFF(); watch(1000, 0, 0); watch(1500, 1, 0); { const int on = app_code(&o) == C_FILTER_COUNT; g_m = 60; watch(200, 1, 1); watch(3000, 1, 0); ck("보이는 중 시작: 사라지고 안 지움", 0, on && app_code(&o) != C_FILTER_COUNT && hp_log.h62_due == 2); }
++  // 끝 화면에서 5초를 다 보이기 전에 문을 엶: 다음에 켤 때
++  FRESH(); g_m = 60; watch(200, 1, 1); watch(60000, 1, 0); for (int k = 0; k < 5 * 3600 && o.hp.state != ST_DONE; k++) { if (g_m > 0) g_m -= .1f; watch(1000, 1, 0); } watch(2000, 1, 0); watch(2000, 0, 0); ck("끝나자마자 문을 엶: 남음", 0, o.hp.state == ST_DONE && hp_log.h62_due && hp_log.h62_n == 0); if (hp_log.h62_n || !hp_log.h62_due) printf("st %d due %d n %d run %d\n", o.hp.state, hp_log.h62_due, hp_log.h62_n, hp_log.blind_run); watch(1000, 1, 0); OFF(); sawon = 0; watch(12000, 0, 0); ck("다음에 켤 때 5초", 0, sawon >= 98 && sawon <= 102 && !hp_log.h62_due);
++  // ---- 초안 23. 차례 H01 > H05·H06 > H07 (인증 280절 시험 셋, 법률 84절, 디자인 LCD_REQ)
++#define THERM (o.hp.warn_hot || o.hot_slow)
++  tamb = 36; clog = 1; cmax = 55; FRESH(); refs(2468); g_m = 60; watch(200, 1, 1); watch(300000, 1, 0); { const int c0 = app_code(&o); watch(7u * 60000u, 1, 0); ck("36 °C + 막힘: 처음 H05, 12분 전에 H01, 온도계 끔", 0, c0 == C_HOT_ROOM && app_code(&o) == C_FILTER && o.hp.warn_filter && !THERM); if (app_code(&o) != C_FILTER) printf("c0 %d c %d st %d\n", c0, app_code(&o), o.hp.state);
++    watch(5000, 0, 0); watch(2000, 1, 0); watch(200, 1, 1); watch(5u * 60000u, 1, 0); ck("안 비우고 이어 돌림: H01 그대로", 0, o.hp.state == ST_RUN && app_code(&o) == C_FILTER && !THERM);
++    watch(5000, 0, 0); clog = 0; watch(2000, 1, 0); watch(200, 1, 1); int bl = 0, last = 0, bad5 = 0; for (int k = 0; k < 20 * 240; k++) { watch(50, 1, 0); bl += o.code_blank; const int c = app_code(&o); if (last == C_HOT_ROOM && c != C_HOT_ROOM) bad5++; last = c; } ck("비우고 이어 돌림: 0.5초 빈 뒤 H05 + 온도계", 0, o.hp.state == ST_RUN && last == C_HOT_ROOM && o.hp.warn_hot && !o.hp.warn_filter && bl >= 9 && bl <= 11 && !bad5); if (last != C_HOT_ROOM) printf("st %d c %d bl %d\n", o.hp.state, last, bl); }
++  FRESH(); refs(2900); g_m = 60; watch(200, 1, 1); { int h1 = 0, h5 = 0; for (int k = 0; k < 90 * 60; k++) { watch(1000, 1, 0); h1 += app_code(&o) == C_FILTER || o.hp.warn_filter; h5 += app_code(&o) == C_HOT_ROOM; } ck("36 °C + 깨끗: H05 만, H01 0", 0, !h1 && h5 > 5300); if (h1 || h5 <= 5300) printf("h1 %d h5 %d\n", h1, h5); }
++  // 덜 마른 끝 (최대 시간): H01 → 문을 여닫으면 H05 (23 °C 에서는 H07), 코스를 골라도 안 잃음, 15분은 그때부터
++  for (int w = 0; w < 4; w++) { const int cold = w & 1, dial = w >> 1, next = cold ? C_TIMEOUT : C_HOT_ROOM; tamb = cold ? 23 : 36; clog = 1; FRESH(); refs(2468); g_m = 60; watch(200, 1, 1); for (int k = 0; k < 9 * 3600 && o.hp.state != ST_DONE; k++) watch(1000, 1, 0); watch(3000, 1, 0);
++    ck("덜 마른 끝: H01, 온도계 끔, 0:00 없음", (uint32_t)w, o.hp.state == ST_DONE && app_code(&o) == C_FILTER && o.hp.warn_filter && !THERM && !o.end_filter && !o.left.show); if (app_code(&o) != C_FILTER) printf("w %d st %d c %d\n", w, o.hp.state, app_code(&o));
++    if (dial) { if (cold) continue; app_touch(&a); app_new_program(&a, PRG_COTTON); watch(50, 1, 0); ck("코스를 골라도 안 보인 H05 는 남음, 0.5초 빈 뒤", (uint32_t)w, o.code_blank && app_code(&o) == next); watch(1000, 1, 0); ck("H05", (uint32_t)w, !o.code_blank && app_code(&o) == next && !o.hp.warn_filter && o.hp.warn_hot); watch(3000, 1, 0); watch(1000, 0, 0); ck("보인 뒤에는 문으로 사라짐", (uint32_t)w, app_code(&o) == 0); continue; }
++    watch(10u * 60000u, 1, 0); watch(3000, 0, 0); ck("문을 연 동안 H01 그대로", (uint32_t)w, app_code(&o) == C_FILTER); watch(50, 1, 0); ck("닫으면 0.5초 빔", (uint32_t)w, o.code_blank); watch(1000, 1, 0); ck("그 뒤 기다린 번호", (uint32_t)w, !o.code_blank && app_code(&o) == next && !o.hp.warn_filter && (cold || o.hp.warn_hot)); if (app_code(&o) != next) printf("w %d c %d\n", w, app_code(&o));
++    watch(14u * 60000u, 1, 0); ck("14분 뒤에도 보임", (uint32_t)w, o.powered && app_code(&o) == next); watch(2u * 60000u, 1, 0); ck("15분 뒤 꺼짐", (uint32_t)w, !o.powered); }
++  tamb = 23; clog = 0; cmax = 63.5f;
++  printf("H62·E59·H01 차례 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
+ }

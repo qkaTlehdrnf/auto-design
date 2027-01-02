@@ -12,5 +12,5 @@ def be(open_, cut, ON, us_only):
             d=sum(c[m] for m in (('US','CA') if us_only else V.MS)); gains.append(g); r.append(g/d if d>0 else None)
     x=[a for a in r if a is not None]; return f'이득 {min(gains):.0f}~{max(gains):.0f}만, 같아지는 감소 {min(x):.0%}~{max(x):.0%}' if x else f'이득 {min(gains):.0f}~{max(gains):.0f}'
 for o in (1,0):
-    for cut in (16.7,53,75):
+    for cut in (V.t.CONF,V.t.CANDC,75):
         for nm,ON in (('2032',(4.2,11.8)),('2037',(5.0,13.4))): print('쌓기 '+('됨' if o else '없음'),'절감',cut,nm,'북미만',be(o,cut,ON,1),'| 모두',be(o,cut,ON,0))

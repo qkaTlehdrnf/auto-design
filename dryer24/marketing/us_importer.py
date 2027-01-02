@@ -3,8 +3,8 @@
 import io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     import stack_base as B, latest_levers as V, plans3 as p
-r = p.rows('US', 1399, '직접', 16.7 - V.S, 0); duty = -r['운임·관세'] - 70; pool = r['우리 손에 오는 돈'] + duty
-f1, s1 = B.unit(0, B.keep(1))[1]['US'], B.unit(0, B.ONE)[1]['US']; m1 = V.con('US', 1399, 16.7, 0)
+r = p.rows('US', 1399, '직접', V.t.CONF - V.S, 0); duty = -r['운임·관세'] - 70; pool = r['우리 손에 오는 돈'] + duty
+f1, s1 = B.unit(0, B.keep(1))[1]['US'], B.unit(0, B.ONE)[1]['US']; m1 = V.con('US', 1399, V.t.CONF, 0)
 q = V.Q[1399, 2]['US']; qf = q * B.keep(1)['US']; own = lambda n, a: a[0] + a[1] * n / 1e4   # 우리가 수입할 때 드는 미국 몫 (만 $): 고정 + 대당 수수료
 print('지금 관세', round(duty), '대수', round(q), round(qf), '한 대 더', round(m1), '1번 줄 쌓기 됨/바닥', s1, f1)
 for w in (.05, .08, .10, .15):

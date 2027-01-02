@@ -12,7 +12,7 @@ static void step(void) {
   const float tg = d && !(jam && jam()) ? (d == 1 ? 46.f : -46.f) : 0; const float dw = (tg != 0 ? 46.f / 30 : 46.f / 10); rot += tg - rot > dw ? dw : tg - rot < -dw ? -dw : tg - rot; w = belt ? rot : 0;
   const float a = th; th += fabsf(w) / 60 * .1f * 2; mi.new_edge = floorf(th) != floorf(a); if (mi.new_edge) edge = t; mi.edge_ms = edge;
   const int turn = d && fabsf(rot) > 23 && rot * tg > 0; ok_ms = turn ? ok_ms + 100 : 0; mi.motor_ok = !link ? 255 : ok_ms >= 300; mi.drive_15v = 1; mi.alone = (uint8_t)alone;
-  in.t_ms = t; in.t_drum_in = 50; in.t_cond = 50; in.t_dis = 60; in.t_hs = 50; in.v_in = 230; in.t_amb = 23; in.t_drum_out = 40; in.filter_in = 255; in.hp_switch_ok = 1; in.moist_pct = 40; in.fan_rpm = m.o.fan_pct ? 2800 : 0; in.door_closed = in.door2 = (uint8_t)door; in.start_pressed = (uint8_t)btn;
+  in.t_ms = t; in.t_drum_in = 50; in.t_cond = 50; in.t_dis = 60; in.t_hs = 50; in.v_in = 230; in.t_amb = 23; in.t_drum_out = 40; in.filter_in = 255; in.hp_switch_ok = 1; in.moist_pct = 40; in.fan_rpm = m.o.fan_pct ? 2600 : 0; in.door_closed = in.door2 = (uint8_t)door; in.start_pressed = (uint8_t)btn;
   hp_tick(&m, &in, &mi);
   if (m.o.drum_dir && !prev && att < 40) { on_at[att] = t; dirs[att++] = m.o.drum_dir; } if (!m.o.drum_dir && prev && att) off_at[att - 1] = t; prev = m.o.drum_dir;
   if (comp_p && !m.o.comp) t_off = t; comp_p = m.o.comp; if (m.o.err_detail && !t_e) t_e = t; }

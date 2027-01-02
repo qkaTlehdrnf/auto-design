@@ -1,0 +1,27 @@
+--- n41_d18/cal_link.c	2027-01-01 18:56:54.442038396 +0000
++++ n41/cal_link.c	2027-01-01 18:57:16.351280886 +0000
+@@ -28,9 +28,9 @@
+   if (l->sm) svm_pair(l->sm, l->q);                                  // 기록을 복사하기 전에 기판이 바뀌었는지부터
+   if (l->tx_on) { if (!memcmp(d, l->tx, CAL_LEN)) l->tx_on = 0; else if (l->tries >= CL_TRY) { l->tx_on = 0; l->pan_bad = 1; } }
+   load(l, f); l->res = cal_sync(f, d, &l->use);
+-  if ((l->res == CAL_COPY_TO_MAIN || l->res == CAL_COPY_TO_PANEL) && !(l->tx_on || l->pan_bad)) {   // 한쪽뿐이면 명판 번호와 견줌 (인증 267절). 두 사본의 번호가 같으면 그대로
++  if ((l->res == CAL_COPY_TO_MAIN || l->res == CAL_COPY_TO_PANEL) && !(l->tx_on || l->pan_bad)) {   // 저절로 쓰는 것은 두 사본의 번호가 같을 때와, 주 기판만 비었고 적힌 일련번호가 사본과 같을 때뿐. 조작 기판만 비었으면 중고 주 기판일 수 있어 늘 명판 확인 (인증 267·269절)
+     CalRec p; char sn[SN_LEN]; const uint32_t u = l->io && anv_sn(l->io, sn) ? cl_unit(sn) : 0u; const uint8_t both = l->res == CAL_COPY_TO_PANEL && cal_unpack(d, &p);
+-    if (!both && (u ? u != l->use.unit : l->res == CAL_COPY_TO_MAIN)) { l->res = CAL_CONFLICT; memset(&l->use, 0, sizeof l->use); } }
++    if (!both && (l->res == CAL_COPY_TO_PANEL || !u || u != l->use.unit)) { l->res = CAL_CONFLICT; memset(&l->use, 0, sizeof l->use); } }
+   if (l->res == CAL_COPY_TO_MAIN) { if (put_main(l, d)) { l->restored = 1; l->res = CAL_OK; } }   // 못 쓰면 이번에는 그 값으로 돌고 다음에 켤 때 다시
+   else if (l->res == CAL_COPY_TO_PANEL && !l->tx_on && !l->pan_bad) to_panel(l, f);
+   apply(l); return 1;
+--- n41_d18/cal_link.h	2027-01-01 18:56:54.435176363 +0000
++++ n41/cal_link.h	2027-01-01 18:56:54.539599761 +0000
+@@ -7,8 +7,8 @@
+ #include "svc_menu.h"
+ #include "svc_codes.h"
+ // 제품 번호 (인증 267절): CalRec.unit 은 명판의 일련번호를 32 비트로 접은 값 (되돌릴 수 있음, cl_unit). 공장 콘솔이 이 값으로 쓸 것
+-//   저절로 쓰는 때: 두 사본의 번호가 같음 / 한쪽이 비었고 남은 사본의 번호가 주 기판에 적힌 일련번호와 같음 / 조작 기판만 비었고 주 기판에 일련번호가 아직 없음
+-//   그 밖 (번호가 서로 다름, 새 주 기판이라 일련번호가 없음): E71. 화면에 사본마다 번호를 보이고 (cl_sn) 기사가 명판과 같은 것을 고름 (cl_pick). 맞는 것이 없으면 고르지 않고 다시 잼 (ref_meas)
++//   저절로 쓰는 때: 두 사본의 번호가 같음 / 한쪽이 비었고 남은 사본의 번호가 주 기판에 적힌 일련번호와 같음
++//   그 밖 (번호가 서로 다름, 새 주 기판이라 일련번호가 없음, 조작 기판이 비었음): E71. 조작 기판이 비었을 때는 주 기판이 중고여도 적힌 번호와 기록이 서로 맞아 코드가 못 가르므로 늘 명판 확인 (인증 269절). 화면에 사본마다 번호를 보이고 (cl_sn) 기사가 명판과 같은 것을 고름 (cl_pick). 맞는 것이 없으면 고르지 않고 다시 잼 (ref_meas)
+ //   못 잡는 것: 같은 중고 제품에서 두 기판을 함께 옮김 (번호가 서로 같음) → 기사 절차
+ #define CL_SN 13u        // 일련번호 12 글자와 끝의 0
+ #define CL_LEN (CAL_LEN + 4u)

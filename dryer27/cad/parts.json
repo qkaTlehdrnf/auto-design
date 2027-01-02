@@ -1,0 +1,6069 @@
+{
+"aux_bracket": {
+"bb": [
+526.0,
+676.0,
+720.0,
+770.0,
+21.2,
+40.0
+],
+"vol_cm3": 12.46,
+"solids": 2,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 냉연 강판 1.5",
+"module": "M3",
+"kind": "custom",
+"vol24": 12.46
+},
+"aux_condenser": {
+"bb": [
+542.9,
+675.1,
+735.0,
+772.0,
+22.7,
+240.0
+],
+"vol_cm3": 45.32,
+"solids": 81,
+"valid": true,
+"how": "늘임",
+"material": "Cu Ø7 + Al 핀 2.0",
+"module": "M3",
+"kind": "custom",
+"vol24": 36.11
+},
+"aux_duct_foam": {
+"bb": [
+562.0,
+656.0,
+734.0,
+736.0,
+48.0,
+222.0
+],
+"vol_cm3": 2.11,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "폼 PE 닫힌 기포, 자유 두께 4 (끼우면 2, 50 % 눌림; 난연 HF-1)",
+"module": "M7",
+"kind": "cots",
+"vol24": 2.11
+},
+"aux_fan_120": {
+"bb": [
+517.0,
+637.0,
+699.0,
+724.0,
+75.0,
+195.0
+],
+"vol_cm3": 113.74,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 113.74
+},
+"aux_fan_duct_box": {
+"bb": [
+515.0,
+656.0,
+726.0,
+734.0,
+48.0,
+222.0
+],
+"vol_cm3": 49.08,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP 2.0",
+"module": "M7",
+"kind": "custom",
+"vol24": 49.08
+},
+"aux_fan_shroud": {
+"bb": [
+515.0,
+656.0,
+724.0,
+732.0,
+48.0,
+222.0
+],
+"vol_cm3": 29.78,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP",
+"module": "M3",
+"kind": "custom",
+"vol24": 29.78
+},
+"aux_pclip": {
+"bb": [
+655.0,
+679.7,
+327.0,
+333.0,
+262.3,
+283.0
+],
+"vol_cm3": 0.89,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "STS304 + EPDM 라이닝",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.89
+},
+"band_control_homelip": {
+"bb": [
+149.0,
+686.0,
+-14.0,
+4.5,
+917.1,
+989.0
+],
+"vol_cm3": 108.5,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PC 검은 유리풍 (뒤 인쇄, 왼쪽 끝 뒷면 파냄 살 1.6)",
+"module": "M7",
+"kind": "custom",
+"vol24": 89.96
+},
+"band_drawer": {
+"bb": [
+2.2,
+147.0,
+-2.5,
+0.0,
+917.1,
+989.0
+],
+"vol_cm3": 18.14,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC 검은 유리풍 (뒤 인쇄) + 오른쪽 옆면 주황 줄",
+"module": "M7",
+"kind": "custom",
+"vol24": 18.14
+},
+"base_doubler_cmp": {
+"bb": [
+508.0,
+683.0,
+33.0,
+200.0,
+18.0,
+20.0
+],
+"vol_cm3": 55.57,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 냉연 강판 2.0",
+"module": "M1",
+"kind": "custom",
+"vol24": 46.81
+},
+"base_doubler_drv": {
+"bb": [
+656.0,
+683.2,
+300.0,
+506.0,
+18.5,
+20.0
+],
+"vol_cm3": 8.38,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 냉연 강판 1.5",
+"module": "M1",
+"kind": "custom",
+"vol24": 4.06
+},
+"base_pan": {
+"bb": [
+0.8,
+685.2,
+0.8,
+782.2,
+17.0,
+60.0
+],
+"vol_cm3": 748.11,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "SECC 아연도 강판 1.2",
+"module": "M1",
+"kind": "custom",
+"vol24": 567.01
+},
+"base_weldnut_141_25": {
+"bb": [
+164.5,
+173.5,
+20.5,
+29.5,
+16.5,
+20.0
+],
+"vol_cm3": 0.19,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M4 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.19
+},
+"base_weldnut_145_270": {
+"bb": [
+168.5,
+177.5,
+265.5,
+274.5,
+16.5,
+20.0
+],
+"vol_cm3": 0.19,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M4 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.19
+},
+"base_weldnut_464_500": {
+"bb": [
+517.5,
+526.5,
+631.5,
+640.5,
+16.5,
+20.0
+],
+"vol_cm3": 0.19,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 DIN 929 M4 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.19
+},
+"base_weldnut_post_527_540": {
+"bb": [
+607.5,
+618.5,
+658.5,
+669.5,
+16.0,
+20.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트 h4",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"base_weldnut_post_527_572": {
+"bb": [
+607.5,
+618.5,
+702.5,
+713.5,
+16.0,
+20.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트 h4",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"base_weldnut_post_577_505": {
+"bb": [
+657.5,
+668.5,
+623.5,
+634.5,
+16.0,
+20.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트 h4",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"base_weldnut_post_578_550": {
+"bb": [
+658.5,
+669.5,
+668.5,
+679.5,
+16.0,
+20.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트 h4",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"bearing_6204": {
+"bb": [
+319.5,
+366.5,
+730.0,
+744.0,
+557.5,
+604.5
+],
+"vol_cm3": 19.89,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M1",
+"kind": "cots",
+"vol24": 19.89
+},
+"bearing_cup_press": {
+"bb": [
+193.0,
+493.0,
+722.0,
+746.0,
+431.0,
+731.0
+],
+"vol_cm3": 145.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SPCC 냉연 강판 2.0 + 아연 니켈 도금",
+"module": "M7",
+"kind": "custom",
+"vol24": 145.5
+},
+"bearing_cup_tie": {
+"bb": [
+286.0,
+400.0,
+724.0,
+782.2,
+524.0,
+638.0
+],
+"vol_cm3": 37.72,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SPCC 냉연 강판 1.5 + 아연 니켈 도금",
+"module": "M7",
+"kind": "custom",
+"vol24": 37.72
+},
+"blank_cover": {
+"bb": [
+65.5,
+138.6,
+0.1,
+4.9,
+370.6,
+689.4
+],
+"vol_cm3": 42.54,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "ABS 흰색",
+"module": "M7",
+"kind": "custom",
+"vol24": 42.94
+},
+"bulkhead_grommet_fs": {
+"bb": [
+613.0,
+639.0,
+57.8,
+62.5,
+367.0,
+393.0
+],
+"vol_cm3": 2.1,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "V-0 실리콘 (125 °C 이상)",
+"module": "M7",
+"kind": "cots",
+"vol24": 2.1
+},
+"bus_test_points": {
+"bb": [
+88.5,
+119.5,
+214.5,
+245.5,
+32.8,
+50.0
+],
+"vol_cm3": 1.39,
+"solids": 4,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 GF V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.39
+},
+"button_opt_1": {
+"bb": [
+512.8,
+529.2,
+-3.6,
+2.0,
+941.8,
+958.2
+],
+"vol_cm3": 1.12,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC",
+"module": "M7",
+"kind": "custom",
+"vol24": 1.12
+},
+"button_opt_2": {
+"bb": [
+539.8,
+556.2,
+-3.6,
+2.0,
+941.8,
+958.2
+],
+"vol_cm3": 1.12,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC",
+"module": "M7",
+"kind": "custom",
+"vol24": 1.12
+},
+"button_opt_3": {
+"bb": [
+566.8,
+583.2,
+-3.6,
+2.0,
+941.8,
+958.2
+],
+"vol_cm3": 1.12,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC",
+"module": "M7",
+"kind": "custom",
+"vol24": 1.12
+},
+"button_power": {
+"bb": [
+280.8,
+297.2,
+-3.6,
+2.0,
+941.8,
+958.2
+],
+"vol_cm3": 1.12,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC",
+"module": "M7",
+"kind": "custom",
+"vol24": 1.12
+},
+"button_start": {
+"bb": [
+594.8,
+623.2,
+-3.6,
+2.0,
+935.8,
+964.2
+],
+"vol_cm3": 3.36,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC + 비전도 금속풍 도장",
+"module": "M7",
+"kind": "custom",
+"vol24": 3.36
+},
+"cap_clip_bar": {
+"bb": [
+568.0,
+631.0,
+288.0,
+309.0,
+168.0,
+176.0
+],
+"vol_cm3": 6.11,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "custom",
+"vol24": 6.11
+},
+"cap_clip_post": {
+"bb": [
+591.0,
+607.0,
+278.0,
+288.0,
+23.2,
+176.0
+],
+"vol_cm3": 7.56,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 전기 아연 도금 강판 1.5",
+"module": "M7",
+"kind": "custom",
+"vol24": 7.56
+},
+"cap_hat": {
+"bb": [
+566.0,
+631.0,
+300.0,
+340.0,
+23.2,
+43.0
+],
+"vol_cm3": 6.07,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 전기 아연 도금 강판 1.5",
+"module": "M7",
+"kind": "custom",
+"vol24": 6.07
+},
+"cap_hat_weldnut": {
+"bb": [
+596.5,
+605.5,
+315.5,
+324.5,
+38.0,
+41.5
+],
+"vol_cm3": 0.19,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M4 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.19
+},
+"capillary_cap": {
+"bb": [
+567.0,
+630.5,
+293.0,
+349.5,
+43.0,
+92.0
+],
+"vol_cm3": 21.57,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "유리섬유 수지 (PA66-GF30 등), 더울 때 탄성률 4,500 MPa 이상, V-2 이상, PP 불가 (인증 232-6)",
+"module": "M3",
+"kind": "custom",
+"vol24": 21.57
+},
+"capillary_foam": {
+"bb": [
+490.1,
+551.7,
+188.1,
+310.8,
+60.0,
+278.8
+],
+"vol_cm3": 41.71,
+"solids": 4,
+"valid": true,
+"how": "그대로 옮김",
+"material": "EPDM 닫힌 셀 폼 관 두께 6, 난연 HBF 이상, 이음은 겹쳐 붙이고 테이프, 밀도 150 kg/m³ 이하 (인증 236)",
+"module": "M7",
+"kind": "cots",
+"vol24": 41.78
+},
+"capillary_tube": {
+"bb": [
+498.6,
+647.3,
+196.6,
+345.0,
+51.0,
+297.4
+],
+"vol_cm3": 6.09,
+"solids": 2,
+"valid": true,
+"how": "늘임",
+"material": "Cu Ø2.0/1.4",
+"module": "M3",
+"kind": "custom",
+"vol24": 5.78
+},
+"circlip_DIN471_20": {
+"bb": [
+329.5,
+356.5,
+747.0,
+748.2,
+567.8,
+594.5
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "스프링강",
+"module": "M2",
+"kind": "cots",
+"vol24": 0.32
+},
+"cmp_clinch_m8_1": {
+"bb": [
+556.6,
+569.3,
+156.7,
+169.4,
+15.7,
+21.2
+],
+"vol_cm3": 0.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 클린치 너트 PEM S-M8-2 꼴",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.5
+},
+"cmp_clinch_m8_2": {
+"bb": [
+663.5,
+676.2,
+142.7,
+155.3,
+15.7,
+21.2
+],
+"vol_cm3": 0.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 클린치 너트 PEM S-M8-2 꼴",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.5
+},
+"cmp_clinch_m8_3": {
+"bb": [
+581.4,
+594.1,
+44.8,
+57.5,
+15.7,
+21.2
+],
+"vol_cm3": 0.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 클린치 너트 PEM S-M8-2 꼴",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.5
+},
+"cmp_grommet_1": {
+"bb": [
+549.9,
+575.9,
+150.1,
+176.1,
+23.2,
+42.5
+],
+"vol_cm3": 6.97,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "NBR 50 Shore A",
+"module": "M3",
+"kind": "cots",
+"vol24": 6.97
+},
+"cmp_grommet_2": {
+"bb": [
+656.9,
+682.9,
+136.0,
+162.0,
+23.2,
+42.5
+],
+"vol_cm3": 6.97,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "NBR 50 Shore A",
+"module": "M3",
+"kind": "cots",
+"vol24": 6.97
+},
+"cmp_grommet_3": {
+"bb": [
+574.7,
+600.7,
+38.1,
+64.1,
+23.2,
+42.5
+],
+"vol_cm3": 6.97,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "NBR 50 Shore A",
+"module": "M3",
+"kind": "cots",
+"vol24": 6.97
+},
+"cmp_sleeve_1": {
+"bb": [
+556.9,
+568.9,
+157.1,
+169.1,
+23.2,
+42.5
+],
+"vol_cm3": 0.95,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.95
+},
+"cmp_sleeve_2": {
+"bb": [
+663.9,
+675.9,
+143.0,
+155.0,
+23.2,
+42.5
+],
+"vol_cm3": 0.95,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.95
+},
+"cmp_sleeve_3": {
+"bb": [
+581.7,
+593.7,
+45.1,
+57.1,
+23.2,
+42.5
+],
+"vol_cm3": 0.95,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.95
+},
+"cmp_terminal_cover": {
+"bb": [
+661.0,
+681.0,
+93.0,
+137.0,
+140.0,
+185.0
+],
+"vol_cm3": 36.17,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PBT V0",
+"module": "M3",
+"kind": "cots",
+"vol24": 36.17
+},
+"comp_ntc_band": {
+"bb": [
+555.8,
+661.8,
+64.2,
+165.8,
+188.0,
+196.0
+],
+"vol_cm3": 1.28,
+"solids": 2,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SUS301 폭 8 x 0.5",
+"module": "M3",
+"kind": "cots",
+"vol24": 1.28
+},
+"comp_ntc_cap": {
+"bb": [
+550.0,
+555.8,
+104.0,
+126.0,
+164.0,
+200.0
+],
+"vol_cm3": 4.59,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "실리콘 스펀지 6 mm (UL 94 V-0)",
+"module": "M3",
+"kind": "cots",
+"vol24": 4.59
+},
+"comp_ntc_clip": {
+"bb": [
+556.4,
+557.0,
+108.0,
+122.0,
+170.0,
+198.0
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SUS301 판 스프링 0.6 (경화)",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.24
+},
+"comp_shell_ntc": {
+"bb": [
+557.0,
+561.0,
+108.0,
+122.0,
+168.0,
+182.0
+],
+"vol_cm3": 0.78,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.78
+},
+"compressor_R290": {
+"bb": [
+548.9,
+683.9,
+37.1,
+212.5,
+33.0,
+248.0
+],
+"vol_cm3": 1896.26,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 1896.26
+},
+"cond_rear_divider": {
+"bb": [
+178.5,
+512.5,
+316.2,
+333.2,
+34.5,
+245.0
+],
+"vol_cm3": 56.28,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-T20 (탤크 20 %)",
+"module": "M3",
+"kind": "custom",
+"vol24": 52.65
+},
+"cond_top_foam": {
+"bb": [
+202.5,
+488.5,
+220.0,
+316.0,
+220.0,
+246.5
+],
+"vol_cm3": 716.51,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "EPDM 독립기포 폼 (내열 100 C, 난연 UL94 HF-1)",
+"module": "M3",
+"kind": "cots",
+"vol24": 505.35
+},
+"condensate_pump": {
+"bb": [
+130.0,
+176.0,
+339.2,
+379.2,
+30.0,
+105.0
+],
+"vol_cm3": 83.04,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M5",
+"kind": "cots",
+"vol24": 83.04
+},
+"condenser": {
+"bb": [
+184.5,
+506.5,
+210.6,
+316.2,
+37.0,
+256.0
+],
+"vol_cm3": 357.33,
+"solids": 263,
+"valid": true,
+"how": "새로 그림",
+"material": "Cu Ø5x0.2 내면홈관 + Al 핀 0.11",
+"module": "M3",
+"kind": "custom",
+"vol24": 224.29
+},
+"controller_pcb": {
+"bb": [
+279.0,
+621.0,
+4.5,
+6.1,
+926.0,
+972.0
+],
+"vol_cm3": 25.17,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "FR4 1.6",
+"module": "M7",
+"kind": "custom",
+"vol24": 25.17
+},
+"cord_drip_hood": {
+"bb": [
+22.0,
+58.0,
+783.0,
+802.0,
+56.0,
+72.5
+],
+"vol_cm3": 2.77,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP V-0",
+"module": "M7",
+"kind": "custom",
+"vol24": 2.77
+},
+"defl_pulley": {
+"bb": [
+566.0,
+616.0,
+464.0,
+482.0,
+259.3,
+309.3
+],
+"vol_cm3": 33.31,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PA66 대전 방지 등급 (표면 저항 10^6~10^9 Ω, 12-27 전장·QA) + 6001ZZ",
+"module": "M2",
+"kind": "cots",
+"vol24": 20.35
+},
+"defl_pulley_bracket": {
+"bb": [
+564.0,
+644.0,
+463.0,
+488.0,
+270.0,
+306.3
+],
+"vol_cm3": 8.93,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 냉연 강판 3.0 + 축 Ø12 용접 + 클린치 너트 M5 둘 (S-M5-2)",
+"module": "M7",
+"kind": "custom",
+"vol24": 8.14
+},
+"dis_pclip_1": {
+"bb": [
+657.0,
+676.7,
+257.0,
+263.0,
+290.0,
+305.7
+],
+"vol_cm3": 0.54,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "STS304 + EPDM 라이닝 (공급사 장착)",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.54
+},
+"dis_pclip_2": {
+"bb": [
+657.0,
+679.7,
+613.0,
+619.0,
+262.3,
+305.7
+],
+"vol_cm3": 1.47,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "STS304 + EPDM 라이닝",
+"module": "M3",
+"kind": "cots",
+"vol24": 1.47
+},
+"door_bowl": {
+"bb": [
+110.1,
+557.3,
+-27.5,
+36.0,
+297.1,
+762.9
+],
+"vol_cm3": 622.22,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PC 투명 (UL 2158 봉쇄 판정은 QA)",
+"module": "M7",
+"kind": "custom",
+"vol24": 490.37
+},
+"door_catch": {
+"bb": [
+54.4,
+119.4,
+5.9,
+27.1,
+500.0,
+560.0
+],
+"vol_cm3": 23.71,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66",
+"module": "M6",
+"kind": "custom",
+"vol24": 23.71
+},
+"door_gasket": {
+"bb": [
+112.4,
+540.6,
+-4.0,
+0.0,
+299.4,
+760.6
+],
+"vol_cm3": 71.54,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘",
+"module": "M7",
+"kind": "custom",
+"vol24": 54.7
+},
+"door_hall": {
+"bb": [
+104.4,
+119.4,
+1.3,
+13.3,
+588.5,
+603.5
+],
+"vol_cm3": 2.12,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M6",
+"kind": "cots",
+"vol24": 2.12
+},
+"door_lens": {
+"bb": [
+89.3,
+596.7,
+-32.6,
+-29.4,
+276.3,
+783.7
+],
+"vol_cm3": 652.12,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "강화유리 3.2 (평면, 사용자 결정 12-27)",
+"module": "M7",
+"kind": "custom",
+"vol24": 510.85
+},
+"door_magnet": {
+"bb": [
+106.9,
+116.9,
+-7.5,
+-2.5,
+591.0,
+601.0
+],
+"vol_cm3": 0.39,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "NdFeB Ø10x5 인서트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.39
+},
+"door_ring": {
+"bb": [
+75.4,
+588.8,
+-29.3,
+-2.0,
+262.3,
+797.7
+],
+"vol_cm3": 244.91,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PC/ABS 먹색 원착 (칠 없음)",
+"module": "M7",
+"kind": "custom",
+"vol24": 190.86
+},
+"door_seal_soft": {
+"bb": [
+543.6,
+578.5,
+-23.7,
+5.0,
+415.3,
+644.7
+],
+"vol_cm3": 19.52,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "실리콘 스펀지",
+"module": "M7",
+"kind": "cots",
+"vol24": 19.52
+},
+"door_switch": {
+"bb": [
+69.4,
+92.4,
+13.1,
+25.1,
+522.0,
+538.0
+],
+"vol_cm3": 4.42,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M6",
+"kind": "cots",
+"vol24": 4.42
+},
+"door_trim": {
+"bb": [
+73.3,
+612.1,
+-35.9,
+-21.8,
+260.3,
+799.7
+],
+"vol_cm3": 109.83,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PC/ABS + 비전도 금속풍 도장",
+"module": "M7",
+"kind": "custom",
+"vol24": 93.8
+},
+"drain_loop_hose": {
+"bb": [
+41.0,
+104.0,
+787.0,
+795.0,
+882.0,
+918.0
+],
+"vol_cm3": 3.68,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "EPDM Ø8/5",
+"module": "M5",
+"kind": "cots",
+"vol24": 3.68
+},
+"drain_port_P": {
+"bb": [
+88.0,
+112.0,
+752.0,
+797.0,
+916.0,
+952.0
+],
+"vol_cm3": 13.89,
+"solids": 2,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M5",
+"kind": "cots",
+"vol24": 10.27
+},
+"drain_port_T": {
+"bb": [
+33.0,
+57.0,
+766.0,
+796.0,
+918.0,
+952.0
+],
+"vol_cm3": 5.74,
+"solids": 2,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M5",
+"kind": "cots",
+"vol24": 5.74
+},
+"drier_clip_1": {
+"bb": [
+633.5,
+668.0,
+266.0,
+274.0,
+283.5,
+308.5
+],
+"vol_cm3": 1.92,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SUS 띠 0.5 + EPDM 1.5 (쇼어 A 60)",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.92
+},
+"drier_clip_2": {
+"bb": [
+633.5,
+668.0,
+296.0,
+304.0,
+283.5,
+308.5
+],
+"vol_cm3": 1.92,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SUS 띠 0.5 + EPDM 1.5 (쇼어 A 60)",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.92
+},
+"drive_bracket": {
+"bb": [
+551.0,
+670.5,
+488.0,
+686.0,
+21.2,
+290.0
+],
+"vol_cm3": 113.79,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 냉연 강판 3.0",
+"module": "M2",
+"kind": "custom",
+"vol24": 111.58
+},
+"drum_belt": {
+"bb": [
+17.9,
+668.1,
+464.0,
+481.0,
+110.9,
+906.2
+],
+"vol_cm3": 168.41,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "EPDM 폴리V 대전 방지 (ISO 1813, 12-27 인증·QA)",
+"module": "M2",
+"kind": "cots",
+"vol24": 87.59
+},
+"drum_front_ring": {
+"bb": [
+22.6,
+663.4,
+95.0,
+110.0,
+260.6,
+901.4
+],
+"vol_cm3": 56.48,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "STS430 스테인리스 1.0",
+"module": "M2",
+"kind": "custom",
+"vol24": 48.8
+},
+"drum_hall_carrier": {
+"bb": [
+567.9,
+593.9,
+684.0,
+725.0,
+805.9,
+831.9
+],
+"vol_cm3": 12.49,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 GF30 V-0",
+"module": "M6",
+"kind": "custom",
+"vol24": 12.49
+},
+"drum_hall_conn": {
+"bb": [
+575.6,
+591.2,
+725.0,
+738.0,
+813.6,
+829.2
+],
+"vol_cm3": 1.56,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 (2핀 + 래치)",
+"module": "M6",
+"kind": "cots",
+"vol24": 1.56
+},
+"drum_hall_mag_holder_1": {
+"bb": [
+565.0,
+576.7,
+684.0,
+698.0,
+803.0,
+814.7
+],
+"vol_cm3": 0.34,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 GF30 (내열 150 °C)",
+"module": "M6",
+"kind": "custom",
+"vol24": 0.34
+},
+"drum_hall_mag_holder_2": {
+"bb": [
+109.3,
+121.0,
+684.0,
+698.0,
+347.3,
+359.0
+],
+"vol_cm3": 0.34,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 GF30 (내열 150 °C)",
+"module": "M6",
+"kind": "custom",
+"vol24": 0.34
+},
+"drum_hall_magnet_1": {
+"bb": [
+567.2,
+574.3,
+687.0,
+695.0,
+805.2,
+812.3
+],
+"vol_cm3": 0.13,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "NdFeB N35SH 8 x 8 x 2 니켈 도금 (150 °C, 반지름 방향 자화, 안장에 오버몰드)",
+"module": "M6",
+"kind": "cots",
+"vol24": 0.13
+},
+"drum_hall_magnet_2": {
+"bb": [
+111.7,
+118.8,
+687.0,
+695.0,
+349.7,
+356.8
+],
+"vol_cm3": 0.13,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "NdFeB N35SH 8 x 8 x 2 니켈 도금 (150 °C, 반지름 방향 자화, 안장에 오버몰드)",
+"module": "M6",
+"kind": "cots",
+"vol24": 0.13
+},
+"drum_hall_sensor": {
+"bb": [
+573.4,
+582.3,
+686.5,
+695.5,
+810.7,
+819.6
+],
+"vol_cm3": 0.34,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M6",
+"kind": "cots",
+"vol24": 0.34
+},
+"drum_hub": {
+"bb": [
+313.0,
+373.0,
+704.0,
+752.0,
+551.0,
+611.0
+],
+"vol_cm3": 35.26,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "S45C",
+"module": "M2",
+"kind": "custom",
+"vol24": 35.26
+},
+"drum_lifters_x3": {
+"bb": [
+55.7,
+630.3,
+115.0,
+681.0,
+403.1,
+901.4
+],
+"vol_cm3": 529.07,
+"solids": 9,
+"valid": true,
+"how": "새로 그림",
+"material": "PP",
+"module": "M2",
+"kind": "custom",
+"vol24": 345.43
+},
+"drum_motor": {
+"bb": [
+561.0,
+661.0,
+457.0,
+636.0,
+75.0,
+188.0
+],
+"vol_cm3": 1087.03,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "-",
+"module": "M2",
+"kind": "cots",
+"vol24": 936.28
+},
+"drum_motor_cradle": {
+"bb": [
+571.0,
+674.9,
+636.0,
+654.0,
+44.0,
+153.0
+],
+"vol_cm3": 20.89,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SAPH440 급 3.0 (판 전체 3.0, 생산기술 14:1x)",
+"module": "M2",
+"kind": "custom",
+"vol24": 20.89
+},
+"drum_motor_pulley": {
+"bb": [
+600.9,
+621.1,
+462.0,
+483.0,
+114.9,
+135.1
+],
+"vol_cm3": 5.08,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "Al",
+"module": "M2",
+"kind": "cots",
+"vol24": 3.39
+},
+"drum_rear_head": {
+"bb": [
+22.6,
+663.4,
+687.0,
+701.0,
+260.6,
+901.4
+],
+"vol_cm3": 471.28,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "STS430 스테인리스 1.2",
+"module": "M2",
+"kind": "custom",
+"vol24": 299.43
+},
+"drum_roller_1": {
+"bb": [
+103.8,
+143.8,
+98.0,
+108.0,
+299.8,
+339.8
+],
+"vol_cm3": 12.06,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 + 608ZZ",
+"module": "M2",
+"kind": "cots",
+"vol24": 12.06
+},
+"drum_roller_2": {
+"bb": [
+542.2,
+582.2,
+98.0,
+108.0,
+299.8,
+339.8
+],
+"vol_cm3": 12.06,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 + 608ZZ",
+"module": "M2",
+"kind": "cots",
+"vol24": 12.06
+},
+"drum_shell": {
+"bb": [
+22.0,
+664.0,
+96.0,
+701.0,
+260.0,
+902.0
+],
+"vol_cm3": 731.37,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "STS430 스테인리스 0.6",
+"module": "M2",
+"kind": "custom",
+"vol24": 490.91
+},
+"drum_spider": {
+"bb": [
+233.0,
+453.0,
+701.0,
+709.0,
+471.0,
+691.0
+],
+"vol_cm3": 131.4,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SPCC 냉연 강판 3.0 (아연 니켈 도금)",
+"module": "M2",
+"kind": "custom",
+"vol24": 131.4
+},
+"e50_guide": {
+"bb": [
+79.5,
+92.5,
+33.0,
+40.0,
+88.5,
+101.5
+],
+"vol_cm3": 0.07,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.07
+},
+"e50_hall_cup": {
+"bb": [
+79.0,
+93.0,
+40.3,
+44.0,
+88.0,
+102.0
+],
+"vol_cm3": 0.36,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0 + 홀 스위치 (Bop 20 mT 급, SOT-23) 수지 봉지",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.36
+},
+"e50_plunger": {
+"bb": [
+79.8,
+92.2,
+22.0,
+35.0,
+88.8,
+101.2
+],
+"vol_cm3": 1.06,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0 + NdFeB Ø3x2 오버몰드 (y32~34)",
+"module": "M7",
+"kind": "custom",
+"vol24": 1.06
+},
+"e50_speaker": {
+"bb": [
+418.0,
+468.0,
+19.0,
+34.0,
+923.0,
+973.0
+],
+"vol_cm3": 14.37,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 14.37
+},
+"e50_spk_bushing": {
+"bb": [
+481.8,
+490.2,
+37.0,
+42.5,
+955.8,
+964.2
+],
+"vol_cm3": 0.2,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "실리콘 부싱 (스피커 선 구멍 Ø6, 02:10 디자인)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.2
+},
+"e50_spk_gasket": {
+"bb": [
+389.0,
+497.0,
+15.0,
+15.8,
+921.1,
+976.0
+],
+"vol_cm3": 0.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "기포 고무 1.5 (EPDM, STEP 은 눌린 0.8)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.5
+},
+"e50_spk_lid": {
+"bb": [
+390.0,
+496.0,
+37.5,
+41.0,
+921.0,
+975.0
+],
+"vol_cm3": 12.06,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC V-0 (초음파 접합 뚜껑)",
+"module": "M7",
+"kind": "custom",
+"vol24": 12.06
+},
+"e50_spk_tub": {
+"bb": [
+382.6,
+503.4,
+1.0,
+39.0,
+914.8,
+976.0
+],
+"vol_cm3": 26.22,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC V-0",
+"module": "M7",
+"kind": "custom",
+"vol24": 26.35
+},
+"e50_spring": {
+"bb": [
+81.5,
+90.5,
+35.2,
+40.3,
+90.5,
+99.5
+],
+"vol_cm3": 0.09,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SUS304 0.7 선",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.09
+},
+"ebox": {
+"bb": [
+20.0,
+132.5,
+15.0,
+307.0,
+21.2,
+151.0
+],
+"vol_cm3": 118.86,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 아연도 강판 1.0",
+"module": "M7",
+"kind": "custom",
+"vol24": 118.86
+},
+"ebox_drip_lip": {
+"bb": [
+22.2,
+126.2,
+41.0,
+43.5,
+40.0,
+41.5
+],
+"vol_cm3": 0.39,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 1.0",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.39
+},
+"ebox_grommet_hv": {
+"bb": [
+100.5,
+127.5,
+36.5,
+43.0,
+114.5,
+141.5
+],
+"vol_cm3": 2.61,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "EPDM 60 쇼어 A (UL 94 HB 이상, 불꽃 시험 대상)",
+"module": "M7",
+"kind": "cots",
+"vol24": 2.61
+},
+"ebox_grommet_lv": {
+"bb": [
+22.5,
+49.5,
+36.5,
+43.0,
+114.5,
+141.5
+],
+"vol_cm3": 2.61,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "EPDM 60 쇼어 A (UL 94 HB 이상, 불꽃 시험 대상)",
+"module": "M7",
+"kind": "cots",
+"vol24": 2.61
+},
+"ebox_hood": {
+"bb": [
+24.2,
+128.2,
+31.0,
+40.0,
+43.0,
+77.0
+],
+"vol_cm3": 4.9,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP V-0",
+"module": "M7",
+"kind": "custom",
+"vol24": 4.9
+},
+"ebox_lid": {
+"bb": [
+19.0,
+133.5,
+39.0,
+291.0,
+130.0,
+152.0
+],
+"vol_cm3": 39.25,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 아연도 강판 1.0",
+"module": "M7",
+"kind": "custom",
+"vol24": 39.25
+},
+"ebox_strain_clamp": {
+"bb": [
+26.0,
+124.0,
+41.0,
+44.0,
+112.0,
+116.0
+],
+"vol_cm3": 0.48,
+"solids": 2,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.48
+},
+"evap_drain_wick": {
+"bb": [
+482.0,
+497.0,
+155.0,
+185.0,
+32.0,
+35.0
+],
+"vol_cm3": 1.35,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "시판 친수 소결 다공질 블록 (기공 약 50 µm 급, 눈에 띄는 색)",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.35
+},
+"evap_guard": {
+"bb": [
+196.5,
+490.6,
+138.9,
+149.8,
+59.0,
+234.5
+],
+"vol_cm3": 96.01,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "난연 PP-GF (60 °C 휨 탄성 4,500 MPa 이상, 모듈 하우징 이상 난연)",
+"module": "M7",
+"kind": "custom",
+"vol24": 91.03
+},
+"evap_in_stub": {
+"bb": [
+497.8,
+504.2,
+195.7,
+202.0,
+256.0,
+268.0
+],
+"vol_cm3": 0.17,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "Cu Ø6.35x0.8",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.17
+},
+"evap_side_foam_1": {
+"bb": [
+179.7,
+200.7,
+202.8,
+208.3,
+36.0,
+245.0
+],
+"vol_cm3": 24.14,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "EPDM 독립기포 폼 (난연 UL94 HF-1)",
+"module": "M3",
+"kind": "cots",
+"vol24": 22.65
+},
+"evap_top_foam": {
+"bb": [
+202.5,
+488.5,
+150.0,
+208.6,
+220.0,
+246.5
+],
+"vol_cm3": 425.51,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "EPDM 독립기포 폼 (난연 UL94 HF-1)",
+"module": "M3",
+"kind": "cots",
+"vol24": 381.31
+},
+"evaporator": {
+"bb": [
+182.7,
+513.5,
+140.5,
+208.8,
+37.0,
+256.0
+],
+"vol_cm3": 156.87,
+"solids": 195,
+"valid": true,
+"how": "새로 그림",
+"material": "Cu Ø5x0.2 내면홈관 (머리핀) + Al 친수 코팅 핀 0.11",
+"module": "M3",
+"kind": "custom",
+"vol24": 135.18
+},
+"evg_nut_203_229": {
+"bb": [
+227.5,
+234.5,
+148.0,
+150.4,
+226.2,
+233.2
+],
+"vol_cm3": 0.1,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SUS304 DIN 562 M4 네모 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.1
+},
+"evg_nut_203_64": {
+"bb": [
+227.5,
+234.5,
+148.0,
+150.4,
+61.2,
+68.2
+],
+"vol_cm3": 0.1,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SUS304 DIN 562 M4 네모 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.1
+},
+"evg_nut_401_229": {
+"bb": [
+455.5,
+462.5,
+148.0,
+150.4,
+226.2,
+233.2
+],
+"vol_cm3": 0.1,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SUS304 DIN 562 M4 네모 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.1
+},
+"evg_nut_401_64": {
+"bb": [
+455.5,
+462.5,
+148.0,
+150.4,
+61.2,
+68.2
+],
+"vol_cm3": 0.1,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SUS304 DIN 562 M4 네모 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.1
+},
+"fan_housing_front": {
+"bb": [
+135.3,
+498.2,
+659.0,
+664.0,
+23.5,
+264.5
+],
+"vol_cm3": 143.69,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-T20 (탤크 20 %)",
+"module": "M4",
+"kind": "custom",
+"vol24": 129.88
+},
+"fan_housing_rear": {
+"bb": [
+137.3,
+498.2,
+662.0,
+779.0,
+18.8,
+262.5
+],
+"vol_cm3": 497.17,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-T20 (탤크 20 %)",
+"module": "M4",
+"kind": "custom",
+"vol24": 374.74
+},
+"fan_impeller_FC170x80": {
+"bb": [
+168.0,
+338.0,
+665.5,
+771.0,
+63.0,
+233.0
+],
+"vol_cm3": 186.74,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-G20 대전 방지 등급 (표면 저항 10^9 Ω 이하, 인증·QA 12-27)",
+"module": "M4",
+"kind": "custom",
+"vol24": 164.71,
+"name27": "fan_impeller_FC170x105"
+},
+"fan_inlet_gasket": {
+"bb": [
+186.0,
+320.0,
+651.0,
+659.0,
+81.0,
+215.0
+],
+"vol_cm3": 25.33,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "EPDM 스펀지",
+"module": "M4",
+"kind": "custom",
+"vol24": 25.33
+},
+"fan_motor_inner": {
+"bb": [
+189.0,
+317.0,
+726.0,
+776.0,
+84.0,
+212.0
+],
+"vol_cm3": 297.21,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M4",
+"kind": "cots",
+"vol24": 297.21
+},
+"fill_channel_cover": {
+"bb": [
+83.5,
+103.5,
+300.0,
+566.0,
+987.8,
+988.6
+],
+"vol_cm3": 4.26,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP (하우징과 같은 수지, 0.8 에서 HB40 이상은 인증 확인)",
+"module": "M5",
+"kind": "custom",
+"vol24": 4.26
+},
+"filter2_lip_front": {
+"bb": [
+185.3,
+500.7,
+13.2,
+21.3,
+39.6,
+248.7
+],
+"vol_cm3": 21.48,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "TPE 쇼어 A 50 (V-2 이상)",
+"module": "M7",
+"kind": "custom",
+"vol24": 20.17
+},
+"filter2_lip_rear": {
+"bb": [
+187.0,
+499.0,
+126.0,
+135.7,
+40.0,
+246.5
+],
+"vol_cm3": 13.7,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "TPE 쇼어 A 50 (V-2 이상)",
+"module": "M7",
+"kind": "custom",
+"vol24": 12.87
+},
+"filter2_strike_1": {
+"bb": [
+222.1,
+233.9,
+0.3,
+1.1,
+222.1,
+233.9
+],
+"vol_cm3": 0.09,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "STS430 Ø11.9 x 0.8",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.09
+},
+"filter2_strike_2": {
+"bb": [
+452.1,
+463.9,
+0.3,
+1.1,
+222.1,
+233.9
+],
+"vol_cm3": 0.09,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "STS430 Ø11.9 x 0.8",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.09
+},
+"filter_drier": {
+"bb": [
+636.5,
+655.5,
+233.0,
+328.0,
+286.5,
+305.5
+],
+"vol_cm3": 26.94,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 26.94
+},
+"finger_guard": {
+"bb": [
+578.5,
+616.0,
+-27.5,
+4.7,
+426.0,
+634.0
+],
+"vol_cm3": 40.74,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66",
+"module": "M7",
+"kind": "custom",
+"vol24": 44.49
+},
+"fire_buzzer": {
+"bb": [
+437.0,
+449.0,
+6.1,
+10.9,
+931.0,
+943.0
+],
+"vol_cm3": 0.54,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M6",
+"kind": "cots",
+"vol24": 0.54
+},
+"fire_sense_conn": {
+"bb": [
+608.0,
+622.0,
+28.0,
+40.0,
+351.0,
+363.0
+],
+"vol_cm3": 2.02,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 2.02
+},
+"flap_magnet_1": {
+"bb": [
+222.0,
+234.0,
+-1.8,
+0.0,
+222.0,
+234.0
+],
+"vol_cm3": 0.2,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "페라이트 고무 자석",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.2
+},
+"flap_magnet_2": {
+"bb": [
+452.0,
+464.0,
+-1.8,
+0.0,
+222.0,
+234.0
+],
+"vol_cm3": 0.2,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "페라이트 고무 자석",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.2
+},
+"front_bulkhead": {
+"bb": [
+3.8,
+682.2,
+41.0,
+61.0,
+255.0,
+900.0
+],
+"vol_cm3": 355.92,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "SECC 아연도 강판 1.2",
+"module": "M1",
+"kind": "custom",
+"vol24": 217.91
+},
+"front_felt_foam": {
+"bb": [
+27.0,
+659.0,
+61.0,
+68.0,
+322.7,
+897.0
+],
+"vol_cm3": 162.65,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "펠트 예압 부재 (기본 STS 스프링, 대안 홈 PU 폼), 자유 약 16 / 설치 7 mm (12-28 무른 스프링 7 N)",
+"module": "M2",
+"kind": "custom",
+"vol24": 137.5
+},
+"front_felt_seal": {
+"bb": [
+27.0,
+659.0,
+68.0,
+94.5,
+321.3,
+897.0
+],
+"vol_cm3": 617.7,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "내열 아라미드 펠트",
+"module": "M2",
+"kind": "custom",
+"vol24": 532.78
+},
+"front_lip_ring": {
+"bb": [
+123.2,
+562.8,
+40.0,
+59.8,
+310.2,
+749.8
+],
+"vol_cm3": 61.11,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "STS430 스테인리스 0.8",
+"module": "M2",
+"kind": "custom",
+"vol24": 54.3
+},
+"front_panel": {
+"bb": [
+0.0,
+686.0,
+-0.0,
+13.0,
+19.0,
+982.0
+],
+"vol_cm3": 314.91,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "SECC 아연도 강판 0.8",
+"module": "M7",
+"kind": "custom",
+"vol24": 249.37
+},
+"gap_check_cover": {
+"bb": [
+680.9,
+683.8,
+137.9,
+156.1,
+353.9,
+392.1
+],
+"vol_cm3": 0.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 아연도 강판 0.8 흰 분체 도장 (뒷면 맨 금속)",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.5
+},
+"gap_cover_weldnut": {
+"bb": [
+678.7,
+682.2,
+142.0,
+152.0,
+358.0,
+368.0
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 용접 너트 M4 (돌기 3, 아연)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.24
+},
+"glass_foam": {
+"bb": [
+89.9,
+568.0,
+-29.4,
+-27.6,
+276.9,
+783.1
+],
+"vol_cm3": 10.44,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘 스펀지 3.0",
+"module": "M7",
+"kind": "cots",
+"vol24": 8.23
+},
+"glass_pads": {
+"bb": [
+115.1,
+570.9,
+-32.1,
+-29.9,
+273.1,
+786.9
+],
+"vol_cm3": 0.95,
+"solids": 6,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘 스펀지 3.2 x6",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.75
+},
+"glass_tape": {
+"bb": [
+89.9,
+596.1,
+-33.1,
+-32.6,
+276.9,
+783.1
+],
+"vol_cm3": 2.33,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "완충 띠",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.83
+},
+"harness_drive": {
+"bb": [
+110.0,
+681.5,
+18.5,
+736.0,
+28.0,
+132.0
+],
+"vol_cm3": 72.72,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "고압 구동 묶음 12선, 600 V 105 °C: 압축기 세 상 0.75 mm² x3, 드럼 모터·송풍기 세 상 0.5 mm² x6, 보호 접지 1.0 mm² x3. 세 모터 커넥터는 서로 다른 모양 (잘못 꽂기 막음; 17:0x 전장)",
+"module": "M7",
+"kind": "cots",
+"vol24": 61.56
+},
+"harness_drive_clip_1": {
+"bb": [
+572.0,
+580.0,
+17.3,
+27.7,
+26.8,
+37.2
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.24
+},
+"harness_drive_clip_2": {
+"bb": [
+652.0,
+660.0,
+17.3,
+27.7,
+26.8,
+37.2
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.24
+},
+"harness_drive_cover": {
+"bb": [
+133.5,
+544.0,
+2.0,
+29.5,
+21.2,
+38.5
+],
+"vol_cm3": 28.72,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP V-0 1.5",
+"module": "M7",
+"kind": "custom",
+"vol24": 21.88
+},
+"harness_drive_pclip": {
+"bb": [
+671.0,
+683.5,
+705.0,
+711.0,
+78.0,
+90.0
+],
+"vol_cm3": 0.28,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.28
+},
+"harness_drive_sleeve2": {
+"bb": [
+544.5,
+677.5,
+17.7,
+27.3,
+27.2,
+36.8
+],
+"vol_cm3": 2.94,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA 주름관 V-0 (긁힘 막이, 벽 0.8)",
+"module": "M7",
+"kind": "cots",
+"vol24": 2.94
+},
+"harness_drive_sleeve3": {
+"bb": [
+672.7,
+682.3,
+602.0,
+724.0,
+79.2,
+88.8
+],
+"vol_cm3": 2.7,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PA 주름관 V-0 (긁힘 막이, 벽 0.8)",
+"module": "M7",
+"kind": "cots",
+"vol24": 2.7
+},
+"harness_hv_sleeve": {
+"bb": [
+123.6,
+145.0,
+18.1,
+26.9,
+27.6,
+60.0
+],
+"vol_cm3": 0.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "난연 열수축 관 VW-1 급 (벽 0.4, 선에 조여 붙임)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.5
+},
+"harness_sensor": {
+"bb": [
+37.0,
+594.0,
+32.0,
+735.0,
+151.0,
+983.1
+],
+"vol_cm3": 68.51,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "저압 센서 묶음: 드럼 홀 3선 (5 V·신호·0 V) + 송풍기 권선 NTC 2선, 24 V 급 (송풍 회전 신호 선은 없음: 송풍기 회전은 인버터가 전류로 앎; 01-01 17:0x 전장)",
+"module": "M7",
+"kind": "cots",
+"vol24": 58.28
+},
+"harness_ui": {
+"bb": [
+9.0,
+298.0,
+16.5,
+36.0,
+103.0,
+983.0
+],
+"vol_cm3": 98.06,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 83.69
+},
+"hinge_barrel_1": {
+"bb": [
+583.4,
+611.7,
+-36.2,
+-7.8,
+428.0,
+498.7
+],
+"vol_cm3": 11.62,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 흰색 (속 솟음 홈, 안쪽 코어)",
+"module": "M7",
+"kind": "custom",
+"vol24": 11.73
+},
+"hinge_barrel_2": {
+"bb": [
+583.4,
+611.7,
+-36.2,
+-7.8,
+561.3,
+632.0
+],
+"vol_cm3": 11.62,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 흰색 (속 솟음 홈, 안쪽 코어)",
+"module": "M7",
+"kind": "custom",
+"vol24": 11.73
+},
+"hinge_bush_1": {
+"bb": [
+590.5,
+604.5,
+-29.0,
+-15.0,
+446.8,
+462.0
+],
+"vol_cm3": 0.58,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "기름 밴 소결 청동 Ø10/12 턱 Ø14 x1.25, 전체 15.25",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.58
+},
+"hinge_bush_2": {
+"bb": [
+590.5,
+604.5,
+-29.0,
+-15.0,
+598.0,
+613.2
+],
+"vol_cm3": 0.58,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "기름 밴 소결 청동 Ø10/12 턱 Ø14 x1.25, 전체 15.25",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.58
+},
+"hinge_door": {
+"bb": [
+462.9,
+606.5,
+-31.0,
+-13.0,
+320.1,
+739.9
+],
+"vol_cm3": 42.95,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "강판 3.0 420급 + 이음매 없는 강관 18/10 x12 둘 용접, 용접 뒤 전착, 한 번에 리머",
+"module": "M7",
+"kind": "custom",
+"vol24": 34.23
+},
+"hinge_fixed": {
+"bb": [
+583.7,
+614.5,
+-31.0,
+7.2,
+434.0,
+626.0
+],
+"vol_cm3": 34.99,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "형강 절단·가공 (550 MPa 급) + 도금, 눈은 바깥 18",
+"module": "M7",
+"kind": "custom",
+"vol24": 31.46
+},
+"hinge_pin": {
+"bb": [
+592.5,
+602.5,
+-27.0,
+-17.0,
+434.0,
+626.0
+],
+"vol_cm3": 14.71,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "STS304 냉간 인발 Ø10 h7 x192 (항복 500 MPa 이상 성적서), 눌림 나사 둘레 홈 폭 5 깊이 0.5 벽 30도 (±89.5), 끝 2 mm 는 Ø9.0 으로 비스듬히, 겉은 맨 쇠 (접지 길), 양 끝 M4 깊이 8",
+"module": "M7",
+"kind": "cots",
+"vol24": 3.69
+},
+"hinge_tap_1": {
+"bb": [
+566.5,
+678.0,
+1.5,
+16.6,
+416.0,
+644.0
+],
+"vol_cm3": 58.21,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 3.0 + 탭 M5",
+"module": "M7",
+"kind": "custom",
+"vol24": 50.11
+},
+"hinge_tap_2": {
+"bb": [
+7.5,
+115.5,
+4.1,
+9.2,
+416.0,
+644.0
+],
+"vol_cm3": 15.92,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 3.0 + 탭 M5 (왼쪽 경첩용 예비)",
+"module": "M7",
+"kind": "custom",
+"vol24": 9.42
+},
+"hold_cmp_terminal_cover_compressor_R290_1": {
+"bb": [
+658.5,
+664.5,
+112.0,
+118.0,
+168.0,
+174.5
+],
+"vol_cm3": 0.23,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.23
+},
+"hold_door_switch_door_catch_1": {
+"bb": [
+66.4,
+72.4,
+5.9,
+16.1,
+535.0,
+541.0
+],
+"vol_cm3": 0.37,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.37
+},
+"hold_fire_sense_conn_front_bulkhead_1": {
+"bb": [
+605.0,
+611.0,
+37.0,
+62.8,
+360.0,
+366.0
+],
+"vol_cm3": 0.93,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.93
+},
+"hold_moisture_bars_lint_housing_1": {
+"bb": [
+279.9,
+286.0,
+84.0,
+91.6,
+296.5,
+303.0
+],
+"vol_cm3": 0.3,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.3
+},
+"hold_moisture_bars_lint_housing_2": {
+"bb": [
+400.0,
+406.1,
+84.0,
+91.6,
+296.5,
+303.0
+],
+"vol_cm3": 0.3,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.3
+},
+"hold_overflow_probe_hp_module_lower_1": {
+"bb": [
+194.0,
+200.0,
+573.0,
+579.0,
+33.3,
+41.0
+],
+"vol_cm3": 0.28,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.28
+},
+"hold_power_cord_ebox_1": {
+"bb": [
+37.0,
+43.0,
+287.0,
+293.0,
+61.0,
+71.0
+],
+"vol_cm3": 0.36,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.36
+},
+"hold_power_cord_rear_panel_1": {
+"bb": [
+41.0,
+50.0,
+779.2,
+785.2,
+57.0,
+63.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"home_lip": {
+"bb": [
+147.5,
+151.0,
+-1.3,
+-0.1,
+918.5,
+968.0
+],
+"vol_cm3": 0.21,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SEBS 또는 후경화 실리콘 검정 1.2 + 아크릴 테이프 0.1 (앞 강판 쪽)",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.21
+},
+"hose_clip_1": {
+"bb": [
+54.0,
+66.0,
+470.0,
+478.0,
+21.2,
+144.2
+],
+"vol_cm3": 5.8,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M5",
+"kind": "cots",
+"vol24": 5.84
+},
+"hose_clip_2": {
+"bb": [
+54.0,
+66.0,
+726.0,
+734.0,
+21.2,
+146.8
+],
+"vol_cm3": 5.93,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M5",
+"kind": "cots",
+"vol24": 5.92
+},
+"hose_clip_3": {
+"bb": [
+6.0,
+18.0,
+722.0,
+757.0,
+330.0,
+338.0
+],
+"vol_cm3": 1.2,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M5",
+"kind": "cots",
+"vol24": 1.2
+},
+"hose_clip_4": {
+"bb": [
+6.0,
+18.0,
+722.0,
+757.0,
+520.0,
+528.0
+],
+"vol_cm3": 1.2,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M5",
+"kind": "cots",
+"vol24": 1.2
+},
+"hose_clip_5": {
+"bb": [
+6.0,
+18.0,
+722.0,
+757.0,
+740.0,
+748.0
+],
+"vol_cm3": 1.2,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M5",
+"kind": "cots",
+"vol24": 1.2
+},
+"hose_clip_6": {
+"bb": [
+6.0,
+18.0,
+722.0,
+757.0,
+936.0,
+944.0
+],
+"vol_cm3": 1.2,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M5",
+"kind": "cots",
+"vol24": 1.2
+},
+"hose_fill": {
+"bb": [
+41.0,
+92.5,
+570.5,
+766.0,
+936.0,
+986.5
+],
+"vol_cm3": 8.76,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘 Ø8/5",
+"module": "M5",
+"kind": "cots",
+"vol24": 6.62
+},
+"hose_overflow": {
+"bb": [
+3.3,
+152.8,
+384.5,
+477.8,
+86.0,
+816.7
+],
+"vol_cm3": 41.8,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘 Ø13/9",
+"module": "M7",
+"kind": "cots",
+"vol24": 55.77
+},
+"hose_overflow_clip_1": {
+"bb": [
+1.0,
+18.0,
+427.5,
+442.5,
+700.0,
+708.0
+],
+"vol_cm3": 0.73,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.73
+},
+"hose_overflow_clip_2": {
+"bb": [
+1.0,
+18.0,
+427.5,
+442.5,
+450.0,
+458.0
+],
+"vol_cm3": 0.73,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.73
+},
+"hose_overflow_clip_3": {
+"bb": [
+1.0,
+18.0,
+427.5,
+442.5,
+200.0,
+208.0
+],
+"vol_cm3": 0.73,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PA66",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.73
+},
+"hose_pump_out": {
+"bb": [
+7.9,
+157.1,
+355.2,
+755.0,
+105.0,
+982.0
+],
+"vol_cm3": 47.56,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘 Ø8/5 (굽힘 반지름 25 이상)",
+"module": "M5",
+"kind": "cots",
+"vol24": 38.84
+},
+"hp_module_lower": {
+"bb": [
+98.0,
+530.0,
+3.0,
+651.0,
+21.2,
+246.5
+],
+"vol_cm3": 2424.28,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-T20 (탤크 20 %)",
+"module": "M3",
+"kind": "custom",
+"vol24": 1779.26
+},
+"hp_module_upper": {
+"bb": [
+178.0,
+530.0,
+12.0,
+651.0,
+219.5,
+256.0
+],
+"vol_cm3": 692.08,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-T20 (탤크 20 %)",
+"module": "M3",
+"kind": "custom",
+"vol24": 529.74
+},
+"hp_pallet": {
+"bb": [
+513.0,
+680.7,
+38.0,
+748.0,
+21.2,
+289.0
+],
+"vol_cm3": 131.16,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SECC 전기 아연 도금 강판 2.0 (등뼈 1.5) (인증 233-2: 도금 없는 SPCC 는 안 됨)",
+"module": "M3",
+"kind": "custom",
+"vol24": 106.5
+},
+"hp_switch": {
+"bb": [
+641.0,
+667.8,
+656.0,
+676.0,
+290.0,
+310.0
+],
+"vol_cm3": 8.42,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 8.42
+},
+"hp_switch_clip": {
+"bb": [
+658.0,
+664.0,
+646.0,
+686.0,
+290.0,
+311.5
+],
+"vol_cm3": 0.59,
+"solids": 3,
+"valid": true,
+"how": "늘임",
+"material": "SUS301 0.5 + EPDM 안감 (CAD 는 한 덩어리)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.59
+},
+"hvc_weldnut_200": {
+"bb": [
+195.5,
+204.5,
+3.5,
+12.5,
+16.5,
+20.0
+],
+"vol_cm3": 0.19,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M4 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.19
+},
+"hvc_weldnut_400": {
+"bb": [
+481.5,
+490.5,
+3.5,
+12.5,
+16.5,
+20.0
+],
+"vol_cm3": 0.19,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M4 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.19
+},
+"ipm_duct_foam": {
+"bb": [
+26.1,
+126.3,
+127.0,
+130.0,
+72.8,
+73.3
+],
+"vol_cm3": 0.15,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "난연 폼 띠 (UL 94 HF-1) 0.5, 한쪽 떼는 테이프",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.15
+},
+"ipm_fan": {
+"bb": [
+56.2,
+96.2,
+152.0,
+162.0,
+38.8,
+78.8
+],
+"vol_cm3": 7.36,
+"solids": 2,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 7.36
+},
+"ipm_fan_duct": {
+"bb": [
+24.2,
+128.2,
+127.0,
+152.0,
+42.8,
+74.8
+],
+"vol_cm3": 12.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP V-0 (12-26 전장)",
+"module": "M7",
+"kind": "custom",
+"vol24": 12.32
+},
+"ipm_heatsink": {
+"bb": [
+26.1,
+126.3,
+70.0,
+130.0,
+44.8,
+72.8
+],
+"vol_cm3": 54.0,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "AL6063",
+"module": "M7",
+"kind": "cots",
+"vol24": 54.0
+},
+"key_mat": {
+"bb": [
+269.0,
+626.0,
+2.2,
+3.2,
+924.0,
+976.0
+],
+"vol_cm3": 13.76,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "실리콘 키 매트",
+"module": "M7",
+"kind": "custom",
+"vol24": 13.76
+},
+"kick_flap": {
+"bb": [
+0.3,
+685.7,
+-3.0,
+3.0,
+34.0,
+252.0
+],
+"vol_cm3": 380.37,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "ABS 흰색",
+"module": "M7",
+"kind": "custom",
+"vol24": 332.78
+},
+"knob": {
+"bb": [
+318.0,
+368.0,
+-22.3,
+-1.8,
+925.0,
+975.0
+],
+"vol_cm3": 21.82,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "ABS + 비전도 금속풍 도장 (QA R18)",
+"module": "M7",
+"kind": "custom",
+"vol24": 21.82
+},
+"knob_seat": {
+"bb": [
+315.9,
+370.1,
+-2.9,
+-1.0,
+922.9,
+977.1
+],
+"vol_cm3": 0.44,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "ABS",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.44
+},
+"label_copy": {
+"bb": [
+177.2,
+508.8,
+-0.2,
+0.0,
+710.0,
+788.0
+],
+"vol_cm3": 1.58,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PET 라벨 0.2 (UL 969)",
+"module": "M7",
+"kind": "custom",
+"vol24": 1.59
+},
+"label_manual": {
+"bb": [
+104.0,
+124.0,
+-0.2,
+0.0,
+85.0,
+105.0
+],
+"vol_cm3": 0.08,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PET 라벨 0.2 (UL 969)",
+"module": "M6",
+"kind": "cots",
+"vol24": 0.08
+},
+"label_rating": {
+"bb": [
+539.0,
+583.0,
+1.4,
+1.6,
+64.0,
+156.0
+],
+"vol_cm3": 0.81,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PET 라벨 0.2 (UL 969)",
+"module": "M6",
+"kind": "cots",
+"vol24": 0.81
+},
+"label_w021_rear": {
+"bb": [
+554.0,
+584.0,
+781.9,
+782.2,
+248.0,
+276.0
+],
+"vol_cm3": 0.25,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PET 라벨 0.2 (UL 969)",
+"module": "M6",
+"kind": "cots",
+"vol24": 0.25
+},
+"latch_hook": {
+"bb": [
+91.6,
+107.3,
+-19.0,
+17.0,
+513.0,
+547.0
+],
+"vol_cm3": 3.13,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66-GF30 먹색 (문 테와 같은 색)",
+"module": "M7",
+"kind": "custom",
+"vol24": 2.18
+},
+"latch_plug": {
+"bb": [
+578.6,
+586.4,
+5.0,
+7.1,
+522.1,
+537.9
+],
+"vol_cm3": 0.25,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 흰색",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.25
+},
+"leveling_foot_1": {
+"bb": [
+25.0,
+65.0,
+25.0,
+65.0,
+0.0,
+19.5
+],
+"vol_cm3": 10.96,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 + 고무",
+"module": "M1",
+"kind": "cots",
+"vol24": 10.96
+},
+"leveling_foot_2": {
+"bb": [
+621.0,
+661.0,
+25.0,
+65.0,
+0.0,
+19.5
+],
+"vol_cm3": 10.96,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 + 고무",
+"module": "M1",
+"kind": "cots",
+"vol24": 10.96
+},
+"leveling_foot_3": {
+"bb": [
+25.0,
+65.0,
+730.0,
+770.0,
+0.0,
+19.5
+],
+"vol_cm3": 10.96,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 + 고무",
+"module": "M1",
+"kind": "cots",
+"vol24": 10.96
+},
+"leveling_foot_4": {
+"bb": [
+621.0,
+661.0,
+730.0,
+770.0,
+0.0,
+19.5
+],
+"vol_cm3": 10.96,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 + 고무",
+"module": "M1",
+"kind": "cots",
+"vol24": 10.96
+},
+"lint_bridge_spring": {
+"bb": [
+181.0,
+505.0,
+85.5,
+91.0,
+265.5,
+324.8
+],
+"vol_cm3": 21.8,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "STS 17-7PH 0.2 mm 손가락 띠 (자리 표시)",
+"module": "M4",
+"kind": "custom",
+"vol24": 21.41
+},
+"lint_felt_bridge": {
+"bb": [
+178.0,
+508.0,
+91.0,
+94.5,
+265.0,
+327.5
+],
+"vol_cm3": 16.45,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "내열 아라미드 펠트",
+"module": "M4",
+"kind": "custom",
+"vol24": 15.06
+},
+"lint_filter": {
+"bb": [
+181.5,
+504.5,
+64.5,
+83.2,
+262.0,
+350.0
+],
+"vol_cm3": 115.86,
+"solids": 2,
+"valid": true,
+"how": "늘임",
+"material": "PP + STS304 #80 망 (2겹, 경첩 프레임)",
+"module": "M4",
+"kind": "custom",
+"vol24": 103.8
+},
+"lint_filter_magnet": {
+"bb": [
+181.7,
+183.3,
+72.5,
+79.5,
+291.0,
+304.0
+],
+"vol_cm3": 0.15,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "본드 페라이트 (Br 약 0.4 T 급) 1.6 x 7 x 13, 두께 방향 (x) 착자",
+"module": "M4",
+"kind": "cots",
+"vol24": 0.15
+},
+"lint_hall_sensor": {
+"bb": [
+172.5,
+178.0,
+72.0,
+80.0,
+290.0,
+305.0
+],
+"vol_cm3": 0.66,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M4",
+"kind": "cots",
+"vol24": 0.66
+},
+"lint_housing": {
+"bb": [
+163.0,
+523.0,
+58.6,
+91.0,
+252.0,
+353.0
+],
+"vol_cm3": 187.96,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP",
+"module": "M4",
+"kind": "custom",
+"vol24": 175.11
+},
+"lp_switch": {
+"bb": [
+601.0,
+621.0,
+168.8,
+222.0,
+286.0,
+307.0
+],
+"vol_cm3": 7.61,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 7.61
+},
+"main_pcb": {
+"bb": [
+24.0,
+128.5,
+44.0,
+286.0,
+31.2,
+32.8
+],
+"vol_cm3": 40.38,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "FR4 1.6",
+"module": "M7",
+"kind": "custom",
+"vol24": 40.38
+},
+"module_seal_gasket": {
+"bb": [
+178.0,
+513.0,
+12.0,
+651.0,
+245.0,
+246.5
+],
+"vol_cm3": 6.43,
+"solids": 2,
+"valid": true,
+"how": "늘임",
+"material": "EPDM",
+"module": "M3",
+"kind": "custom",
+"vol24": 5.43
+},
+"moisture_bars": {
+"bb": [
+283.0,
+403.0,
+88.6,
+90.6,
+300.0,
+306.0
+],
+"vol_cm3": 0.96,
+"solids": 2,
+"valid": true,
+"how": "그대로 옮김",
+"material": "STS304",
+"module": "M4",
+"kind": "custom",
+"vol24": 0.96
+},
+"motor_earth_bracket": {
+"bb": [
+605.0,
+617.0,
+629.0,
+637.0,
+88.0,
+132.0
+],
+"vol_cm3": 1.65,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "인청동 C5191 2.0 (주석 도금)",
+"module": "M2",
+"kind": "custom",
+"vol24": 1.65
+},
+"motor_earth_spring": {
+"bb": [
+608.0,
+614.0,
+634.0,
+635.0,
+122.0,
+128.0
+],
+"vol_cm3": 0.03,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "-",
+"module": "M2",
+"kind": "cots",
+"vol24": 0.03
+},
+"motor_post_link": {
+"bb": [
+626.0,
+666.0,
+492.0,
+639.0,
+24.2,
+27.2
+],
+"vol_cm3": 17.43,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 냉연 강판 3.0",
+"module": "M7",
+"kind": "custom",
+"vol24": 15.27
+},
+"motor_swing_collar_1": {
+"bb": [
+627.2,
+637.2,
+487.0,
+490.9,
+141.2,
+151.2
+],
+"vol_cm3": 0.21,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 (아연 도금)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.21
+},
+"motor_swing_collar_2": {
+"bb": [
+584.8,
+594.8,
+487.0,
+490.9,
+141.2,
+151.2
+],
+"vol_cm3": 0.21,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 (아연 도금)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.21
+},
+"motor_swing_collar_3": {
+"bb": [
+584.8,
+594.8,
+487.0,
+490.9,
+98.8,
+108.8
+],
+"vol_cm3": 0.21,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 (아연 도금)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.21
+},
+"motor_swing_collar_4": {
+"bb": [
+627.2,
+637.2,
+487.0,
+490.9,
+98.8,
+108.8
+],
+"vol_cm3": 0.21,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 (아연 도금)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.21
+},
+"motor_swing_damper": {
+"bb": [
+574.0,
+584.0,
+487.0,
+487.9,
+152.0,
+166.0
+],
+"vol_cm3": 0.13,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "EPDM 마찰 패드 + 판 스프링",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.13
+},
+"motor_swing_pin_rear": {
+"bb": [
+649.5,
+672.5,
+635.0,
+727.5,
+128.5,
+151.5
+],
+"vol_cm3": 33.15,
+"solids": 2,
+"valid": true,
+"how": "늘임",
+"material": "강 핀 Ø12 + 통 Ø23 (심봉, 뒤 벽에 고정)",
+"module": "M7",
+"kind": "cots",
+"vol24": 28.21
+},
+"motor_swing_plate": {
+"bb": [
+573.0,
+673.0,
+484.0,
+487.0,
+72.0,
+253.0
+],
+"vol_cm3": 27.02,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SPCC 냉연 강판 3.0",
+"module": "M7",
+"kind": "custom",
+"vol24": 27.02
+},
+"motor_swing_post": {
+"bb": [
+606.0,
+683.0,
+619.0,
+727.0,
+21.2,
+152.0
+],
+"vol_cm3": 44.46,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SAPH440 급 3.2",
+"module": "M7",
+"kind": "custom",
+"vol24": 42.34
+},
+"motor_swing_spring": {
+"bb": [
+641.0,
+681.0,
+646.0,
+720.0,
+120.0,
+160.0
+],
+"vol_cm3": 59.51,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "강선 Ø6.5 (인장 세기 1,560 MPa 이상), 바깥 38, 8.5바퀴 (률 약 21 N·m/rad; 9바퀴는 감기면 66.4 > 자리 66)",
+"module": "M7",
+"kind": "cots",
+"vol24": 39.88
+},
+"motor_swing_spring_legs": {
+"bb": [
+616.0,
+680.2,
+646.2,
+719.2,
+100.0,
+159.2
+],
+"vol_cm3": 1.44,
+"solids": 2,
+"valid": true,
+"how": "늘임",
+"material": "스프링강 Ø6.5 (스프링 다리, 코일과 한 몸)",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.44
+},
+"motor_swing_stop_ring": {
+"bb": [
+596.5,
+625.5,
+487.0,
+490.9,
+110.5,
+139.5
+],
+"vol_cm3": 1.16,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 고리 안 21.5 바깥 26 (흔들 판에 용접) + EPDM 겉 1.5 (바깥 29, 쇼어 A 70)",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.16
+},
+"motor_swing_washer": {
+"bb": [
+649.0,
+673.0,
+639.0,
+639.5,
+128.0,
+152.0
+],
+"vol_cm3": 0.17,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "POM 와셔 0.5 (바깥 24, 안 12.2)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.17
+},
+"motor_swing_wire_guard": {
+"bb": [
+639.0,
+667.0,
+655.0,
+724.0,
+108.0,
+170.0
+],
+"vol_cm3": 11.45,
+"solids": 2,
+"valid": true,
+"how": "늘임",
+"material": "PP V-0 옆 1.5 / 밑·뒤 2.0",
+"module": "M7",
+"kind": "custom",
+"vol24": 9.69
+},
+"ntc_air_in": {
+"bb": [
+445.0,
+451.0,
+765.0,
+779.0,
+417.0,
+423.0
+],
+"vol_cm3": 0.4,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.4
+},
+"ntc_air_out": {
+"bb": [
+508.0,
+520.0,
+72.0,
+78.0,
+317.0,
+323.0
+],
+"vol_cm3": 0.34,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.34
+},
+"ntc_amb": {
+"bb": [
+613.0,
+619.0,
+8.0,
+20.5,
+75.0,
+81.0
+],
+"vol_cm3": 0.35,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.35
+},
+"ntc_amb_pocket": {
+"bb": [
+590.0,
+642.0,
+5.0,
+22.0,
+62.0,
+94.0
+],
+"vol_cm3": 6.21,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP V-0 (가장 얇은 살 1.5)",
+"module": "M7",
+"kind": "custom",
+"vol24": 6.21
+},
+"ntc_cond_out": {
+"bb": [
+491.1,
+497.1,
+226.6,
+232.6,
+262.0,
+278.0
+],
+"vol_cm3": 0.45,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.45
+},
+"ntc_cond_out_tie": {
+"bb": [
+474.0,
+482.0,
+225.6,
+233.6,
+256.0,
+260.0
+],
+"vol_cm3": 0.26,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.26
+},
+"ntc_cond_out_wire": {
+"bb": [
+477.0,
+491.1,
+228.6,
+230.6,
+258.0,
+271.0
+],
+"vol_cm3": 0.08,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.08
+},
+"ntc_discharge": {
+"bb": [
+614.2,
+620.2,
+127.0,
+133.0,
+249.0,
+265.0
+],
+"vol_cm3": 0.45,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.45
+},
+"ntc_evap_in": {
+"bb": [
+491.8,
+497.8,
+195.8,
+201.8,
+257.0,
+267.0
+],
+"vol_cm3": 0.28,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.28
+},
+"ntc_evap_in_clip": {
+"bb": [
+489.8,
+505.4,
+193.8,
+203.8,
+261.0,
+265.0
+],
+"vol_cm3": 0.25,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "STS301 띠 0.3 (8자 집게)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.25
+},
+"ntc_fire": {
+"bb": [
+508.0,
+520.0,
+72.0,
+78.0,
+333.0,
+339.0
+],
+"vol_cm3": 0.34,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.34
+},
+"ntc_grommet": {
+"bb": [
+442.0,
+454.0,
+776.0,
+779.0,
+414.0,
+426.0
+],
+"vol_cm3": 0.25,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "EPDM",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.25
+},
+"ntc_suction": {
+"bb": [
+490.2,
+496.2,
+140.0,
+146.0,
+262.0,
+278.0
+],
+"vol_cm3": 0.45,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 0.45
+},
+"overflow_probe": {
+"bb": [
+187.0,
+199.0,
+570.0,
+582.0,
+38.0,
+64.0
+],
+"vol_cm3": 1.56,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "-",
+"module": "M3",
+"kind": "cots",
+"vol24": 1.56
+},
+"pal_clinch_m4_464_250": {
+"bb": [
+518.0,
+526.0,
+246.1,
+253.9,
+19.2,
+21.2
+],
+"vol_cm3": 0.08,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 클린치 너트 PEM S-M4-2 꼴",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.08
+},
+"pal_clinch_m4_464_60": {
+"bb": [
+518.0,
+526.0,
+56.0,
+64.0,
+19.2,
+21.2
+],
+"vol_cm3": 0.08,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "강 클린치 너트 PEM S-M4-2 꼴",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.08
+},
+"pal_weldnut_462_44": {
+"bb": [
+514.5,
+525.5,
+38.5,
+49.5,
+14.0,
+18.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"pal_weldnut_490_184": {
+"bb": [
+570.5,
+581.5,
+178.5,
+189.5,
+14.0,
+18.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"pal_weldnut_572_178": {
+"bb": [
+652.5,
+663.5,
+172.5,
+183.5,
+14.0,
+18.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"pal_weldnut_590_46": {
+"bb": [
+670.5,
+681.5,
+40.5,
+51.5,
+14.0,
+18.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"pal_weldnut_cap_476_276": {
+"bb": [
+556.5,
+567.5,
+270.5,
+281.5,
+16.0,
+20.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"pal_weldnut_cap_476_334": {
+"bb": [
+556.5,
+567.5,
+328.5,
+339.5,
+16.0,
+20.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"pal_weldnut_cap_540_276": {
+"bb": [
+620.5,
+631.5,
+270.5,
+281.5,
+16.0,
+20.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"pcb_components": {
+"bb": [
+31.2,
+122.2,
+88.0,
+284.0,
+32.8,
+80.0
+],
+"vol_cm3": 265.48,
+"solids": 6,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 265.48
+},
+"pcb_standoffs": {
+"bb": [
+27.2,
+123.5,
+49.0,
+283.0,
+22.2,
+34.0
+],
+"vol_cm3": 1.48,
+"solids": 6,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 V-0 x5 + 황동 x1",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.48
+},
+"pin_plug_1": {
+"bb": [
+591.5,
+603.5,
+-28.0,
+-16.0,
+428.0,
+433.6
+],
+"vol_cm3": 0.61,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "POM 흰색 Ø12 x5.6, M3 관통 (빼는 나사산)",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.61
+},
+"pin_plug_2": {
+"bb": [
+591.5,
+603.5,
+-28.0,
+-16.0,
+626.4,
+632.0
+],
+"vol_cm3": 0.61,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "POM 흰색 Ø12 x5.6, M3 관통 (빼는 나사산)",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.63
+},
+"pipe_aux_out": {
+"bb": [
+497.8,
+677.2,
+303.2,
+744.2,
+240.0,
+271.2
+],
+"vol_cm3": 13.05,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "Cu Ø6.35x0.8",
+"module": "M3",
+"kind": "custom",
+"vol24": 8.69
+},
+"pipe_discharge": {
+"bb": [
+555.8,
+674.2,
+126.8,
+758.2,
+240.0,
+303.2
+],
+"vol_cm3": 12.75,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "Cu Ø6.35x0.8",
+"module": "M3",
+"kind": "custom",
+"vol24": 10.85
+},
+"pipe_liquid": {
+"bb": [
+498.6,
+556.0,
+225.6,
+232.3,
+256.0,
+278.4
+],
+"vol_cm3": 0.72,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "Cu Ø4.76x0.75",
+"module": "M3",
+"kind": "custom",
+"vol24": 1.69
+},
+"pipe_suction": {
+"bb": [
+496.2,
+615.8,
+138.2,
+194.8,
+225.0,
+287.8
+],
+"vol_cm3": 5.43,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "Cu Ø9.52x0.8",
+"module": "M3",
+"kind": "custom",
+"vol24": 4.82
+},
+"plinth_filter_cassette": {
+"bb": [
+189.0,
+497.0,
+0.5,
+138.7,
+43.2,
+242.0
+],
+"vol_cm3": 375.16,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-T20",
+"module": "M4",
+"kind": "custom",
+"vol24": 342.36
+},
+"plinth_sponge": {
+"bb": [
+194.0,
+492.0,
+124.0,
+139.0,
+47.0,
+240.0
+],
+"vol_cm3": 862.25,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PU 스펀지 20 ppi",
+"module": "M4",
+"kind": "cots",
+"vol24": 775.4
+},
+"plug_lock_screw_bot": {
+"bb": [
+598.0,
+604.7,
+-19.1,
+-11.5,
+438.5,
+442.5
+],
+"vol_cm3": 0.08,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "M4 눌림 나사 길이 6.5 (핀 홈에 걸림, 1.5 N·m, 나일론 패치, 맨 금속)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.08
+},
+"plug_lock_screw_top": {
+"bb": [
+598.0,
+604.7,
+-19.1,
+-11.5,
+617.5,
+621.5
+],
+"vol_cm3": 0.08,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "M4 눌림 나사 길이 6.5 (핀 홈에 걸림, 1.5 N·m, 나일론 패치, 맨 금속)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.08
+},
+"power_cord": {
+"bb": [
+36.0,
+44.0,
+290.0,
+795.0,
+40.0,
+64.0
+],
+"vol_cm3": 27.24,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 20.4
+},
+"rb_corner_doubler": {
+"bb": [
+24.5,
+90.0,
+722.0,
+723.2,
+256.0,
+340.0
+],
+"vol_cm3": 6.44,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SPCC 냉연 강판 1.2",
+"module": "M1",
+"kind": "custom",
+"vol24": 6.44
+},
+"rb_grommet_T": {
+"bb": [
+34.0,
+56.0,
+716.0,
+726.0,
+929.0,
+951.0
+],
+"vol_cm3": 3.25,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "EPDM",
+"module": "M5",
+"kind": "cots",
+"vol24": 3.25
+},
+"rb_standoff_1": {
+"bb": [
+34.0,
+46.0,
+722.0,
+782.2,
+294.0,
+306.0
+],
+"vol_cm3": 5.81,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 (아연도금)",
+"module": "M1",
+"kind": "cots",
+"vol24": 5.81
+},
+"rb_standoff_2": {
+"bb": [
+134.0,
+146.0,
+722.0,
+782.2,
+264.0,
+276.0
+],
+"vol_cm3": 5.81,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 (아연도금)",
+"module": "M1",
+"kind": "cots",
+"vol24": 5.81
+},
+"rb_standoff_3": {
+"bb": [
+640.0,
+652.0,
+722.0,
+782.2,
+339.0,
+351.0
+],
+"vol_cm3": 5.81,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 (아연도금)",
+"module": "M1",
+"kind": "cots",
+"vol24": 5.81
+},
+"rbr_gus_weldnut_1_285": {
+"bb": [
+5.8,
+9.3,
+75.0,
+85.0,
+290.1,
+300.1
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "DIN 929 M4 육각 용접 너트 (탄소 0.25 % 이하)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.24
+},
+"rbr_gus_weldnut_1_318": {
+"bb": [
+5.8,
+9.3,
+75.0,
+85.0,
+323.1,
+333.1
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "DIN 929 M4 육각 용접 너트 (탄소 0.25 % 이하)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.24
+},
+"rbr_gus_weldnut_2_285": {
+"bb": [
+676.7,
+680.2,
+75.0,
+85.0,
+290.1,
+300.1
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "DIN 929 M4 육각 용접 너트 (탄소 0.25 % 이하)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.24
+},
+"rbr_gus_weldnut_2_318": {
+"bb": [
+676.7,
+680.2,
+75.0,
+85.0,
+323.1,
+333.1
+],
+"vol_cm3": 0.24,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "DIN 929 M4 육각 용접 너트 (탄소 0.25 % 이하)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.24
+},
+"rear_bulkhead": {
+"bb": [
+3.8,
+682.2,
+702.0,
+722.0,
+255.0,
+988.0
+],
+"vol_cm3": 701.44,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "SECC 아연도 강판 1.2",
+"module": "M1",
+"kind": "custom",
+"vol24": 511.32
+},
+"rear_bulkhead_leg": {
+"bb": [
+3.0,
+23.5,
+722.0,
+743.0,
+21.2,
+300.0
+],
+"vol_cm3": 17.2,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SPCC 냉연 강판 1.5",
+"module": "M1",
+"kind": "custom",
+"vol24": 17.2
+},
+"rear_duct": {
+"bb": [
+20.0,
+666.0,
+722.0,
+779.0,
+253.0,
+904.0
+],
+"vol_cm3": 1310.47,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PP-T20 (탤크 20 %) 내열 등급 (열팽창: PP 1.5e-4 -> 8e-5)",
+"module": "M4",
+"kind": "custom",
+"vol24": 1027.32
+},
+"rear_duct_foam": {
+"bb": [
+33.0,
+653.0,
+726.0,
+782.0,
+256.0,
+891.0
+],
+"vol_cm3": 1307.66,
+"solids": 2,
+"valid": true,
+"how": "새로 그림",
+"material": "난연 PE 폼 5 mm (UL 94 HF-1 이상, 사용 80 °C)",
+"module": "M4",
+"kind": "custom",
+"vol24": 1014.38
+},
+"rear_felt_foam": {
+"bb": [
+30.0,
+656.0,
+711.2,
+718.2,
+268.0,
+894.0
+],
+"vol_cm3": 201.55,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "펠트 예압 부재 (기본 STS 스프링, 대안 홈 PU 폼), 자유 약 16 / 설치 7 mm (12-28 무른 스프링 7 N)",
+"module": "M1",
+"kind": "custom",
+"vol24": 173.18
+},
+"rear_felt_seal": {
+"bb": [
+30.0,
+656.0,
+701.5,
+711.2,
+268.0,
+894.0
+],
+"vol_cm3": 279.29,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "내열 아라미드 펠트",
+"module": "M1",
+"kind": "custom",
+"vol24": 239.98
+},
+"rear_panel": {
+"bb": [
+0.0,
+686.0,
+782.2,
+783.0,
+20.0,
+969.0
+],
+"vol_cm3": 510.97,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "SECC 아연도 강판 0.8",
+"module": "M1",
+"kind": "custom",
+"vol24": 378.32
+},
+"rear_panel_stiffener": {
+"bb": [
+283.0,
+403.0,
+783.0,
+795.0,
+22.0,
+988.0
+],
+"vol_cm3": 212.58,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SECC 아연도 강판 1.6",
+"module": "M1",
+"kind": "custom",
+"vol24": 181.04
+},
+"roller_bracket_1": {
+"bb": [
+3.8,
+160.0,
+61.0,
+114.0,
+257.5,
+358.8
+],
+"vol_cm3": 40.63,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "SPCC 냉연 강판 2.0",
+"module": "M2",
+"kind": "custom",
+"vol24": 34.77
+},
+"roller_bracket_2": {
+"bb": [
+526.0,
+682.2,
+61.0,
+114.0,
+257.5,
+358.8
+],
+"vol_cm3": 40.63,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "SPCC 냉연 강판 2.0",
+"module": "M2",
+"kind": "custom",
+"vol24": 34.88
+},
+"roller_spacer_f_1": {
+"bb": [
+116.8,
+130.8,
+63.0,
+98.0,
+312.8,
+326.8
+],
+"vol_cm3": 3.16,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M2",
+"kind": "cots",
+"vol24": 3.16
+},
+"roller_spacer_f_2": {
+"bb": [
+555.2,
+569.2,
+63.0,
+98.0,
+312.8,
+326.8
+],
+"vol_cm3": 3.16,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M2",
+"kind": "cots",
+"vol24": 3.16
+},
+"roller_spacer_r_1": {
+"bb": [
+116.8,
+130.8,
+108.0,
+112.0,
+312.8,
+326.8
+],
+"vol_cm3": 0.36,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M2",
+"kind": "cots",
+"vol24": 0.36
+},
+"roller_spacer_r_2": {
+"bb": [
+555.2,
+569.2,
+108.0,
+112.0,
+312.8,
+326.8
+],
+"vol_cm3": 0.36,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M2",
+"kind": "cots",
+"vol24": 0.36
+},
+"sensor_plug": {
+"bb": [
+567.1,
+582.9,
+5.0,
+7.5,
+456.1,
+471.9
+],
+"vol_cm3": 0.5,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PA66 흰색",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.5
+},
+"serial_port": {
+"bb": [
+53.0,
+67.0,
+33.0,
+40.0,
+89.0,
+101.0
+],
+"vol_cm3": 1.18,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.18
+},
+"serial_sleeve": {
+"bb": [
+48.0,
+94.0,
+6.5,
+33.0,
+83.0,
+107.0
+],
+"vol_cm3": 4.62,
+"solids": 2,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP V-0",
+"module": "M7",
+"kind": "custom",
+"vol24": 4.62
+},
+"service_cap": {
+"bb": [
+48.5,
+93.5,
+0.5,
+4.5,
+83.5,
+106.5
+],
+"vol_cm3": 2.29,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC/ABS 흰색",
+"module": "M7",
+"kind": "custom",
+"vol24": 2.29
+},
+"side_panel_L": {
+"bb": [
+0.0,
+18.0,
+3.1,
+782.2,
+20.0,
+989.2
+],
+"vol_cm3": 634.16,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SECC 아연도 강판 0.8",
+"module": "M1",
+"kind": "custom",
+"vol24": 452.02
+},
+"side_panel_R": {
+"bb": [
+668.0,
+686.0,
+3.1,
+782.2,
+20.0,
+989.2
+],
+"vol_cm3": 634.19,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SECC 아연도 강판 0.8",
+"module": "M1",
+"kind": "custom",
+"vol24": 452.05
+},
+"siphon_return": {
+"bb": [
+2.0,
+31.0,
+432.0,
+754.0,
+237.0,
+985.0
+],
+"vol_cm3": 17.44,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘 Ø6/4",
+"module": "M5",
+"kind": "cots",
+"vol24": 12.6
+},
+"siphon_vent": {
+"bb": [
+5.0,
+19.0,
+744.0,
+758.0,
+956.0,
+976.0
+],
+"vol_cm3": 2.09,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M5",
+"kind": "cots",
+"vol24": 2.09
+},
+"spine_edge_rubber": {
+"bb": [
+671.5,
+674.5,
+606.0,
+696.0,
+75.0,
+77.0
+],
+"vol_cm3": 0.54,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "EPDM U자 고무 (모서리 보호)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.54
+},
+"sump_cover": {
+"bb": [
+98.0,
+180.9,
+319.2,
+626.0,
+46.2,
+85.2
+],
+"vol_cm3": 71.6,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "PP-T20 (탤크 20 %)",
+"module": "M3",
+"kind": "custom",
+"vol24": 50.69
+},
+"tank_full_hall": {
+"bb": [
+16.2,
+22.2,
+307.2,
+320.8,
+952.5,
+970.3
+],
+"vol_cm3": 1.45,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M5",
+"kind": "cots",
+"vol24": 1.45
+},
+"tank_housing": {
+"bb": [
+2.0,
+163.5,
+58.6,
+570.0,
+814.0,
+988.6
+],
+"vol_cm3": 564.13,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP V-0 (북미) / PP-T20",
+"module": "M5",
+"kind": "custom",
+"vol24": 564.13
+},
+"thermal_fuse": {
+"bb": [
+508.0,
+522.0,
+72.5,
+77.5,
+344.5,
+349.5
+],
+"vol_cm3": 0.27,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "-",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.27
+},
+"tie_weldnut_1": {
+"bb": [
+337.5,
+348.5,
+776.7,
+780.7,
+624.5,
+635.5
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트 h4 (도금)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"tie_weldnut_2": {
+"bb": [
+295.1,
+306.1,
+776.7,
+780.7,
+551.0,
+562.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트 h4 (도금)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"tie_weldnut_3": {
+"bb": [
+379.9,
+390.9,
+776.7,
+780.7,
+551.0,
+562.0
+],
+"vol_cm3": 0.32,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강 DIN 929 M5 용접 너트 h4 (도금)",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.32
+},
+"top_corner_foam_L": {
+"bb": [
+15.5,
+31.0,
+775.7,
+781.7,
+969.2,
+989.0
+],
+"vol_cm3": 1.84,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "UL 94 HF-1 폼 + 점착 테이프",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.84
+},
+"top_corner_foam_R": {
+"bb": [
+655.0,
+670.5,
+775.7,
+781.7,
+969.2,
+989.0
+],
+"vol_cm3": 1.84,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "UL 94 HF-1 폼 + 점착 테이프",
+"module": "M7",
+"kind": "cots",
+"vol24": 1.84
+},
+"top_hook_felt": {
+"bb": [
+669.2,
+674.2,
+14.5,
+18.5,
+988.0,
+988.4
+],
+"vol_cm3": 0.01,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PET 부직포 0.5 (눌려 0.4) 점착",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.01
+},
+"top_lock_bracket": {
+"bb": [
+0.8,
+16.8,
+21.0,
+40.0,
+956.0,
+978.0
+],
+"vol_cm3": 0.86,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 아연도 강판 1.2",
+"module": "M7",
+"kind": "custom",
+"vol24": 0.86
+},
+"top_lock_clipnut": {
+"bb": [
+6.0,
+17.3,
+20.5,
+25.2,
+962.0,
+974.0
+],
+"vol_cm3": 0.18,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "스프링강 0.5 기계식 아연 도금",
+"module": "M7",
+"kind": "cots",
+"vol24": 0.18
+},
+"top_panel": {
+"bb": [
+-0.0,
+686.0,
+-0.0,
+786.4,
+962.0,
+990.0
+],
+"vol_cm3": 442.4,
+"solids": 1,
+"valid": true,
+"how": "늘임",
+"material": "SECC 아연도 강판 0.8",
+"module": "M7",
+"kind": "custom",
+"vol24": 321.55
+},
+"top_slide_hook": {
+"bb": [
+609.0,
+674.2,
+0.8,
+44.0,
+982.6,
+988.0
+],
+"vol_cm3": 2.23,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "SECC 아연도 강판 1.2",
+"module": "M7",
+"kind": "custom",
+"vol24": 2.23
+},
+"ts_R_gasket": {
+"bb": [
+487.5,
+496.0,
+137.0,
+318.2,
+36.0,
+246.5
+],
+"vol_cm3": 25.58,
+"solids": 53,
+"valid": true,
+"how": "늘임",
+"material": "EPDM 스펀지 (독립기포, 난연 UL94 HF-1, 압축 50 %)",
+"module": "M3",
+"kind": "custom",
+"vol24": 24.39
+},
+"ui_carrier_fr": {
+"bb": [
+267.5,
+627.5,
+0.3,
+19.0,
+917.9,
+975.5
+],
+"vol_cm3": 61.7,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PC V-0",
+"module": "M7",
+"kind": "custom",
+"vol24": 61.7
+},
+"water_tank": {
+"bb": [
+20.0,
+146.3,
+-0.0,
+561.5,
+834.0,
+984.6
+],
+"vol_cm3": 680.82,
+"solids": 11,
+"valid": true,
+"how": "그대로 옮김",
+"material": "PP 옅은 먹색 반투명 (사용자 선택)",
+"module": "M5",
+"kind": "custom",
+"vol24": 680.82
+},
+"weldnut_M10_1": {
+"bb": [
+35.2,
+54.8,
+36.5,
+53.5,
+13.5,
+20.0
+],
+"vol_cm3": 1.11,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M1",
+"kind": "cots",
+"vol24": 1.11
+},
+"weldnut_M10_2": {
+"bb": [
+631.2,
+650.8,
+36.5,
+53.5,
+13.5,
+20.0
+],
+"vol_cm3": 1.11,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M1",
+"kind": "cots",
+"vol24": 1.11
+},
+"weldnut_M10_3": {
+"bb": [
+35.2,
+54.8,
+741.5,
+758.5,
+13.5,
+20.0
+],
+"vol_cm3": 1.11,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M1",
+"kind": "cots",
+"vol24": 1.11
+},
+"weldnut_M10_4": {
+"bb": [
+631.2,
+650.8,
+741.5,
+758.5,
+13.5,
+20.0
+],
+"vol_cm3": 1.11,
+"solids": 1,
+"valid": true,
+"how": "그대로 옮김",
+"material": "강",
+"module": "M1",
+"kind": "cots",
+"vol24": 1.11
+},
+"drawer_skin": {
+"bb": [
+2.2,
+147.0,
+-3.0,
+0.0,
+835.0,
+916.5
+],
+"vol_cm3": 31.1,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "PC/ABS 흰색",
+"module": "M6",
+"kind": "custom",
+"vol24": null
+},
+"ring_sleeve_x4": {
+"bb": [
+504.7,
+529.7,
+-25.0,
+-20.0,
+354.4,
+705.6
+],
+"vol_cm3": 0.56,
+"solids": 4,
+"valid": true,
+"how": "새로 그림",
+"material": "강 통 아연 도금",
+"module": "M7",
+"kind": "custom",
+"vol24": null
+},
+"door_frame": {
+"bb": [
+95.0,
+542.0,
+-27.4,
+-12.5,
+282.0,
+778.0
+],
+"vol_cm3": 70.06,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "강판 1.6 (340 MPa 급) 무광 검정 전착, 경첩판에 레이저 겹침 용접",
+"module": "M7",
+"kind": "custom",
+"vol24": null
+},
+"hinge_glass_pad": {
+"bb": [
+465.9,
+583.5,
+-29.0,
+-28.0,
+327.6,
+732.4
+],
+"vol_cm3": 5.94,
+"solids": 1,
+"valid": true,
+"how": "새로 그림",
+"material": "실리콘 고무 띠 0.9 (쇼어 A 50, 검정, 한 면 점착)",
+"module": "M7",
+"kind": "cots",
+"vol24": 5.96
+},
+"bowl_sleeve_x6": {
+"bb": [
+135.8,
+464.0,
+-23.4,
+-8.0,
+299.3,
+760.7
+],
+"vol_cm3": 1.6,
+"solids": 6,
+"valid": true,
+"how": "새로 그림",
+"material": "강 통 아연 도금 Ø6.5/4.5 x15.45 (조임 힘을 수지 대신 받음, 세탁기와 공통)",
+"module": "M7",
+"kind": "custom",
+"vol24": null
+},
+"guard_sleeve_x2": {
+"bb": [
+586.5,
+594.5,
+-3.1,
+0.0,
+438.0,
+622.0
+],
+"vol_cm3": 0.17,
+"solids": 2,
+"valid": true,
+"how": "새로 그림",
+"material": "강 통 아연 도금 Ø8/5.3 x3.1 (막이 안; 나사가 쇠를 누르고 막이는 0.1 만 눌림)",
+"module": "M7",
+"kind": "custom",
+"vol24": null
+},
+"hinge_contact_x2": {
+"bb": [
+592.0,
+603.7,
+-28.2,
+-15.8,
+463.2,
+596.8
+],
+"vol_cm3": 0.06,
+"solids": 2,
+"valid": true,
+"how": "새로 그림",
+"material": "STS301 강한 급 0.15 x 폭 5.5, 물결 다섯의 C 꼴 접점 고리 (고정 눈 안 ±61~67, Ø12 턱과 부시가 가둠): 접지 길",
+"module": "M7",
+"kind": "custom",
+"vol24": null
+}
+}

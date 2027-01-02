@@ -1,0 +1,42 @@
+diff -u -r -x __pycache__ -x '*.so' n41_d29/hp_ctrl.c n41/hp_ctrl.c
+--- n41_d29/hp_ctrl.c	2027-01-02 02:01:31.652236834 +0000
++++ n41/hp_ctrl.c	2027-01-02 02:02:43.372988730 +0000
+@@ -394,8 +394,9 @@
+ static uint32_t s_pp[PUMP_SLOW_N], s_pump_off = 0, s_bak = 0, s_sump_lo = 0; static uint8_t s_pp_i = 0, s_pp_n = 0;
+ static uint8_t s_sump2 = 255; static uint32_t s_s2_t = 0; static uint8_t s_s2_was = 0;
+ void hp_sump2(uint8_t wet) { s_sump2 = wet; }
+-static uint32_t s_pump_c = 0; uint32_t hp_pump_starts(void) { return s_pump_c; }   // 물받이 "높음" 으로 펌프를 켠 횟수. 물통이 가득인지 볼 때만 쓸 것 (법률)
+-static uint8_t pump_mark(uint32_t t) { s_pump_c++;   // 켜진 때를 적고, 너무 잦으면 1
++static uint32_t s_pump_c = 0, s_pump_q = 0; static uint8_t s_pump_w = 4; uint32_t hp_pump_starts(void) { return s_pump_q / 4u; }   // 4 = 보통 한 번 (약 51 mL). 세척할 물을 남기는 동안의 짧은 펌프는 물이 적어 3 또는 2 로 셈 (초안 30)
++// 물받이 "높음" 으로 펌프를 켠 횟수. 물통이 가득인지 볼 때만 쓸 것 (법률)
++static uint8_t pump_mark(uint32_t t) { s_pump_c++; s_pump_q += s_pump_w;   // 켜진 때를 적고, 너무 잦으면 1
+   s_pp[s_pp_i] = t; s_pp_i = (uint8_t)((s_pp_i + 1u) % PUMP_SLOW_N); if (s_pp_n < PUMP_SLOW_N) s_pp_n++;
+   return (s_pp_n >= PUMP_FAST_N && t - s_pp[(s_pp_i + PUMP_SLOW_N - PUMP_FAST_N) % PUMP_SLOW_N] <= PUMP_FAST_MS) || (s_pp_n >= PUMP_SLOW_N && t - s_pp[s_pp_i] <= PUMP_SLOW_MS);
+ }
+@@ -443,6 +444,8 @@
+ #define WS_HOLD_MS  1800000u    // 시간 건조, 최대 시간으로 끝나는 운전: 끝나기 30분 전부터
+ #define WS_TRIM_MS     1500u    // 플로트가 내려간 뒤 더 돌리는 시간 (평소 5초). 0 % 뒤에는 WS_TRIM0_MS
+ #define WS_TRIM0_MS     300u
++#define WS_TRIM_Q        3u     // 물통 횟수로 셀 몫 (4분의 몇). 1.5초: 약 35 mL = 0.69, 0.3초: 약 13 mL = 0.26 → 적게 세지 않도록 올림 (H68 은 넘침 막이)
++#define WS_TRIM0_Q       2u
+ #define WS_BAK_MS   3600000u    // 이번 운전에서 플로트가 오르내리는 것을 본 때만, 물을 남기는 동안의 예비 펌프 간격. 남기기 시작한 뒤에도 플로트가 올랐으면 (s_ws_w) 끝까지 쉼
+ #define WS_HIGH_MS     1000u    // 출렁임은 높음으로 안 봄
+ // 물 양 = 펌프 켬 시간 합 (WS_N x WS_ON_MS) x 펌프 유량. 성능 값이 오면 위 표만 고침. 값은 세 시장이 같게 둠 (양·시험 조건으로 가르지 말 것). 4분을 넘으면 빌드가 안 됨
+@@ -855,7 +858,7 @@
+     if (!on && !paused && !s_ws_late) s_ws_fl = 0; else if (in->sump_hi == 1) { if (!s_ws_fl) s_ws_fl = 1; } else if (in->sump_hi == 0 && s_ws_fl == 1) s_ws_fl = 2;
+     if (!on) { if (!paused && !s_ws_late) s_ws_hold = 0; } else if (s_ws_allow && s_ws_dr && !s_svc_test && !c->blow_only && in->sump_hi <= 1 && (c->t_dry_ok || c->state != ST_RUN || (!s_moist_open && in->moist_pct < target_pct(c->program) + WS_HOLD_PCT) || s_dry_ms + WS_HOLD_MS >= s_ws_lim)) s_ws_hold = 1; else if (!s_ws) s_ws_hold = 0;
+     if (!s_ws_svc) { if (!s_ws_hold) s_ws_w = 0; else if (in->sump_hi == 1) s_ws_w = 1; } }
+-  if (in->sump_hi == 1 && !in->tank_full && !s_wblk) { if (!s_sump_t) s_sump_t = t ? t : 1; } else { s_sump_t = 0; if (!s_sump_lo) s_sump_lo = t ? t : 1; const uint8_t more = s_ws != WS_SETTLE && in->sump_hi == 0 && !in->tank_full && !s_wblk && t - s_sump_lo < (s_ws_hold ? (c->t_dry_ok || c->state != ST_RUN ? WS_TRIM0_MS : WS_TRIM_MS) : PUMP_LVL_MS); if (!(s_sump == 1 && more)) s_sump = 0; if (!(s_sump_idle == 1 && more)) s_sump_idle = 0; }
++  if (in->sump_hi == 1 && !in->tank_full && !s_wblk) { if (!s_sump_t) s_sump_t = t ? t : 1; } else { s_sump_t = 0; if (!s_sump_lo) s_sump_lo = t ? t : 1; const uint8_t more = s_ws != WS_SETTLE && in->sump_hi == 0 && !in->tank_full && !s_wblk && t - s_sump_lo < (s_ws_hold ? (c->t_dry_ok || c->state != ST_RUN ? WS_TRIM0_MS : WS_TRIM_MS) : PUMP_LVL_MS); s_pump_w = !s_ws_hold ? 4u : c->t_dry_ok || c->state != ST_RUN ? WS_TRIM0_Q : WS_TRIM_Q; if (!(s_sump == 1 && more)) s_sump = 0; if (!(s_sump_idle == 1 && more)) s_sump_idle = 0; }
+   if (in->sump_hi == 1) s_sump_lo = 0;
+   // 넘침 쪽 2차 감지 (QA 필수 12-27): 젖으면 1초 뒤 바로 압축기 정지, 펌프 (최대 60초), 송풍 식힘, E21
+   if (s_sump2 != 1) s_s2_t = 0; else if (!s_s2_t) s_s2_t = t ? t : 1;
+diff -u -r -x __pycache__ -x '*.so' n41_d29/test_wash.c n41/test_wash.c
+--- n41_d29/test_wash.c	2027-01-02 02:01:31.651390028 +0000
++++ n41/test_wash.c	2027-01-02 02:03:28.947253903 +0000
+@@ -107,4 +107,5 @@
+       if (m == 2) { int pu = 0; for (k = 0; k < 20 * 800; k++) { one(0, 0); pu += o.hp.pump ? 50 : 0; } const int p1 = pu; for (k = 0; k < 20 * 300; k++) one(1, 0); ck("  10분 동안 문이 안 닫히면 거르고 남긴 물을 비움", 0, c1 && !r.ms && p1 >= 11000 && hp_log.wash_why == 1 && hp_log.wash_miss_n == 1); }
+       if (m == 3) { for (k = 0; k < 100; k++) one(0, 0); app_new_program(&a, PRG_COTTON); for (k = 0; k < 60; k++) one(1, 0); for (k = 0; k < 4; k++) one(1, 1); for (k = 0; k < 20 * 60; k++) one(1, 0); ck("  새 운전을 시작하면 거름", 0, o.hp.state == ST_RUN && !r.ms && hp_log.wash_miss_n == 1); }
+       if (m == 4) { for (k = 0; k < 20; k++) one(0, 0); for (k = 0; k < 20 * 60; k++) one(1, 0); const int on = o.wash_on; one(0, 0); const int off = !o.wash_valve && !o.hp.pump; for (k = 0; k < 20 * 700; k++) one(1, 0); ck("  그 세척 중 문을 열면 바로 멈추고 다시 안 씻음", 0, on && off && !o.wash_on && hp_log.wash_why == 1 && hp_log.wash_miss_n == 1); } } hp_crease(0); }
++  { uint32_t c[2]; for (int m = 0; m < 2; m++) { begin(); const uint32_t c0 = hp_pump_starts(); run_(PRG_COTTON, m ? RG_EU : RG_KR, 100); c[m] = hp_pump_starts() - c0; } if (getenv("V")) printf("물통 횟수 한국 %u 유럽 %u\n", c[0], c[1]); ck("물을 남기는 짧은 펌프를 물통 횟수 (H68) 에 부풀려 세지 않음 (10 kg)", 0, c[1] >= c[0] && c[1] <= c[0] + c[0] / 5u); }
+   printf("세척 시험 %d 개, 불합격 %d\n", n, bad); return bad != 0; }

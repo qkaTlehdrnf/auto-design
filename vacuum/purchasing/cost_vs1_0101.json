@@ -1,0 +1,60 @@
+{
+ "when": "2027-01-01T20:4xZ",
+ "by": "purchasing",
+ "basis": "cad/out/parts.json + calc/vcalc.json, 한국 28 $/h, 간접비 1.12, 견적 없음",
+ "variable_before_overhead": 84.7,
+ "variable_range": [
+  79,
+  98
+ ],
+ "variable_with_overhead": 99.9,
+ "variable_with_overhead_range": [
+  96.7,
+  103.7
+ ],
+ "purchasing_target": 93,
+ "tooling_equipment_usd": [
+  1715000,
+  2035000
+ ],
+ "tooling_mid": 1750000,
+ "amortize_years": 3,
+ "units_per_year": 80000,
+ "tool_per_unit": 7.3,
+ "cert_one_time": [
+  250000,
+  400000
+ ],
+ "lines": {
+  "cells": 15.0,
+  "bms_pack": 6.0,
+  "suction_motor_inverter": 17.0,
+  "brush_motor": 4.5,
+  "brush_roll": 2.9,
+  "injection": 10.6,
+  "hepa": 2.0,
+  "prefilter": 1.1,
+  "wand": 3.3,
+  "ui_pcb": 3.0,
+  "charger": 3.9,
+  "dock": 0.3,
+  "accessories": 1.0,
+  "small_parts": 1.5,
+  "packaging": 2.4,
+  "cell_dg_freight": 0.4,
+  "labor": 10.5,
+  "suction_motor_module": 13.5
+ },
+ "notes": "20:4x 헤드 덮개 247 g 반영, 날개 다이캐스트 불가, 셀 조건 ≥20 A 연속·≤15 mΩ",
+ "build": "15판 (v15_change.md)",
+ "module_motor_variable_with_overhead": 95.9,
+ "module_motor_range": [
+  93.2,
+  98.7
+ ],
+ "tooling_equipment_usd_module": [
+  1515000,
+  1735000
+ ],
+ "tool_per_unit_module": 6.3
+}

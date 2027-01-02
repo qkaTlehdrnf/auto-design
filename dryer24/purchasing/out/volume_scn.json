@@ -1,41 +1,41 @@
 {
- "VAR": 451.8,
+ "VAR": 450.9,
  "FIX_parts": {
   "jig": 460000,
-  "tool_parts": 2235718,
-  "cert": 353000,
-  "oh_fix_yr": 1024573
+  "tool_parts": 2240218,
+  "cert": 346000,
+  "oh_fix_yr": 1022779
  },
  "full": {
-  "10000": 670.4,
-  "15000": 606.3,
-  "20000": 574.9,
-  "30000": 543.2
+  "10000": 667.9,
+  "15000": 604.3,
+  "20000": 573.2,
+  "30000": 541.8
  },
  "cases": {
   "e4_lift1.0": {
    "units": 8910,
-   "profit_now": -2071574,
-   "be_var": 250.0,
-   "cut_needed": 201.8,
-   "full_at_units_now": 693.2,
-   "full_at_units_be": 491.5
+   "profit_now": -2004846,
+   "be_var": 253.1,
+   "cut_needed": 197.8,
+   "full_at_units_now": 690.5,
+   "full_at_units_be": 492.6
   },
   "e4_lift1.15": {
    "units": 10246,
-   "profit_now": -2102618,
-   "be_var": 271.4,
-   "cut_needed": 180.4,
-   "full_at_units_now": 666.0,
-   "full_at_units_be": 485.5
+   "profit_now": -2028475,
+   "be_var": 276.9,
+   "cut_needed": 174.1,
+   "full_at_units_now": 663.4,
+   "full_at_units_be": 489.3
   },
   "e6_lift1.0": {
    "units": 8910,
-   "profit_now": -2071574,
-   "be_var": 250.0,
-   "cut_needed": 201.8,
-   "full_at_units_now": 693.2,
-   "full_at_units_be": 491.5
+   "profit_now": -2004846,
+   "be_var": 253.1,
+   "cut_needed": 197.8,
+   "full_at_units_now": 690.5,
+   "full_at_units_be": 492.6
   }
  }
 }

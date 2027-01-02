@@ -1,0 +1,17 @@
+17kg 35C {'time_min': 268.8, 'kWh': 3.825, 'moist': 0.0, 'water_kg': 9.84, 'max_Tc': 63.0, 'max_in': 56.5, 'max_Pc': 22.51, 'max_Tdis': 80.6, 'hz_mean': 45.4, 'trips': [], 'aux_min': 269, 'maxW': 627.4181226796962, 'min_over62': 9, 'drum_W': 179, 'wall': 225}
+미국 55.7/45 {'time_min': 76.2, 'kWh': 0.88, 'moist': -3.91, 'water_kg': 1.86, 'max_Tc': 63.2, 'max_in': 57.3, 'max_Pc': 22.58, 'max_Tdis': 79.8, 'hz_mean': 46.3, 'trips': [], 'aux_min': 0, 'maxW': 602.0998407601405, 'min_over62': 7, 'drum_W': 53, 'wall': 450}
+미국 130g {'time_min': 74.0, 'kWh': 0.889, 'moist': -3.99, 'water_kg': 1.86, 'max_Tc': 62.7, 'max_in': 57.2, 'max_Pc': 22.36, 'max_Tdis': 81.3, 'hz_mean': 48.3, 'trips': [], 'aux_min': 0, 'maxW': 608.0952090513189, 'min_over62': 14, 'drum_W': 53, 'wall': 288}
+Traceback (most recent call last):
+  File "run5.py", line 2, in <module>
+    import run3,json,sys
+ModuleNotFoundError: No module named 'run3'
+Traceback (most recent call last):
+  File "run5.py", line 2, in <module>
+    import run3,json,sys
+ModuleNotFoundError: No module named 'run3'
+Traceback (most recent call last):
+  File "run5.py", line 2, in <module>
+    import run3,json,sys
+ModuleNotFoundError: No module named 'run3'
+17kg 23C {'time_min': 307.8, 'kWh': 3.799, 'moist': -0.0, 'water_kg': 9.08, 'max_Tc': 64.0, 'max_in': 58.5, 'max_Pc': 22.97, 'max_Tdis': 80.6, 'hz_mean': 36.9, 'trips': [], 'aux_min': 0, 'maxW': 605.0684338609167, 'min_over62': 44, 'drum_W': 179, 'wall': 764}
+10.5kg {'time_min': 188.8, 'kWh': 2.307, 'moist': -0.22, 'water_kg': 5.63, 'max_Tc': 63.4, 'max_in': 58.1, 'max_Pc': 22.7, 'max_Tdis': 80.2, 'hz_mean': 41.2, 'trips': [], 'aux_min': 0, 'maxW': 604.4267905454933, 'min_over62': 87, 'drum_W': 119, 'wall': 635}

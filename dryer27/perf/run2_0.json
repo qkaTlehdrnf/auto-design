@@ -1,0 +1,1 @@
+{"D DOE": {"time_min": 80.2, "energy_kWh": 0.88, "final_moist_mean_pct": -3.96, "final_moist_p95_pct": -3.15, "condensate_kg": 1.95, "Cw_pct": 92.7, "max_Tc_C": 61.1, "max_drum_in_C": 53.5, "max_Pc_bar": 21.66, "hz_mean": 50.0, "trips": [], "wall_s": 320, "drum_W": 53, "load": 4.1}}

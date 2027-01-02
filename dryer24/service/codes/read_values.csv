@@ -1,0 +1,179 @@
+번호,보이는 시장,뜻_한국어,뜻_영어,읽는법_한국어,읽는법_영어,상담 메모 (내부)
+r00,모든 시장,지금 남은 번호. 여럿이면 급한 것부터,"Codes active now, most urgent first",고장·안내 번호,fault or notice code,그 번호의 글로 답함. E31·E50 이면 메뉴가 안 열림
+r20,EU·영국,방 온도 센서와 드럼 입구 센서의 차이 (마지막으로 5 °C 를 넘었을 때),"Difference between the room and drum inlet sensors, the last time it was over 5 °C",°C. 음수면 방 센서가 낮음,°C. Negative means the room sensor reads lower,지금의 차이가 아님. 3시간 넘게 쉰 뒤 (정전으로 쉰 시간을 모를 때도) 시작할 때 5 °C 를 넘은 때만 적힘. 비었으면 적힌 적이 없는 것이고 센서가 맞다는 뜻은 아님
+r21,EU·영국,3시간 넘게 쉰 뒤 시작할 때 위 차이가 5 °C 를 넘은 횟수,Times that difference was over 5 °C at a start after more than 3 hours of rest,횟수,count,
+r22,EU·영국,r20 이 적힌 시작 앞에 쉰 시간,Rest time before the start when r20 was recorded,시간,hours,비었으면 정전으로 모름
+r27,EU·영국,고압 스위치가 열린 때의 응축 온도,Condensing temperature when the high-pressure switch opened,°C,°C,
+r29,모든 시장,마지막 운전의 가장 높은 방 온도,Highest room temperature in the last cycle,°C,°C,비었으면 모름. 넘기기 전 지우기를 했을 수 있음
+r30,모든 시장,마지막 운전이 걸린 시간,Length of the last cycle,시간:분,hours:minutes,비었으면 모름
+r31,모든 시장,마지막 운전의 코스와 끝난 까닭,Program and end reason of the last cycle,"첫 자리 코스: 0 기본, 1 기본의 건조 정도 1단계, 2 섬세, 3 셔츠, 4 수건, 5 이불, 6 급속. 끝 자리 까닭: 1 다 마름, 2 최대 시간, 3 더운 방, 4 고장이나 보호, 5 시간 건조 끝, 6 도중에 그만둠, 7 가열이 자꾸 꺼짐 (H67)","First digits, program: 0 normal, 1 normal at dryness level 1, 2 delicates, 3 shirts, 4 towels, 5 duvet, 6 quick. Last digit, reason: 1 dry, 2 time limit, 3 hot room, 4 fault or protection, 5 timed drying ended, 6 stopped by the user, 7 heating kept restarting (H67)","021 은 섬세, 다 마름. 코스 이름은 나라별 이름으로 읽음. 6 은 전원 2초로 끝낸 것도 셈 (41판 초안 33부터). 고객 잘못처럼 말하지 않음"
+r32,모든 시장,마지막 운전의 압축기 기동 횟수,Compressor starts in the last cycle,횟수,count,많으면 (한 시간에 6번 넘게) 방문으로
+r34,모든 시장,배수 호스 맞춤,Drain setting,"0 물통, 1 배수 호스","0 tank, 1 drain hose",
+r39,EU·영국,마지막 운전에서 보조 팬이 돈 시간,Auxiliary fan run time in the last cycle,분,minutes,더운 방이면 늘어남. 이 값으로 고장이라고도 아니라고도 말하지 않음
+r40,EU·영국,마지막 기사 점검의 냉매 회로 판정,Refrigerant circuit check at the last service,"0 판정함, 1 냉매량 값 없음, 2 판정하지 못함","0 completed, 1 no charge value, 2 not completed",0 은 합격이라는 뜻이 아님. 결과는 방문 기록을 봄
+r41,EU·영국,위 점검을 판정하지 못한 까닭,Why that check was not completed,"1 문이나 정지, 2 다른 번호, 3 방 온도, 4 압축기 회전수, 5 송풍 회전수, 6 기준값 없음, 7 온도 센서, 9 그 밖","1 door or stop, 2 another code, 3 room temperature, 4 compressor speed, 5 blower speed, 6 no reference value, 7 temperature sensor, 9 other",
+r42,모든 시장,방열판 팬이 멈춘 횟수,Times the heat sink fan stopped,횟수,count,값이 있으면 바로 방문
+r43,모든 시장,펌웨어 판,Firmware version,판 번호,version number,
+r44,모든 시장,보조 팬이 멈춘 횟수,Times the auxiliary fan stopped,횟수,count,값이 있으면 바로 방문
+r45,모든 시장,E34 뒤 점검으로 다시 쓰게 된 횟수,Times cleared for use after E34,횟수,count,2 이상이면 본사에 알림
+r46,모든 시장,기사가 H57 을 지운 횟수,Times a technician cleared H57,횟수,count,
+r50,EU·영국,출고 지역 번호,Region number set at the factory,"0 한국, 1 EU, 2 영국, 3 미국·캐나다, 4 호주","0 Korea, 1 EU, 2 UK, 3 US and Canada, 4 Australia",
+r52,모든 시장,드럼 점검 (E47) 기록,Drum check (E47) record,"첫 자리 1 = 지금 남음, 뒤 두 자리 = 지금까지 횟수 (99 에서 멈춤)","first digit 1 = still active, last two digits = total count (stops at 99)",첫 자리 1 이면 드럼 점검 방문
+r53,모든 시장,기사 점검 필요 (E31) 기록,Technician check needed (E31) record,"첫 자리 1 = 지금 남음, 뒤 두 자리 = 지금까지 횟수 (99 에서 멈춤)","first digit 1 = still active, last two digits = total count (stops at 99)",횟수가 있으면 누설 방문으로 접수. 누설이라는 말은 적지 않음. 000 을 이상이 없다는 뜻으로 말하지 않음
+r54,모든 시장,고압 스위치 (E35) 기록,High-pressure switch (E35) record,"첫 자리 1 = 지금 남음, 뒤 두 자리 = 지금까지 횟수 (99 에서 멈춤)","first digit 1 = still active, last two digits = total count (stops at 99)",
+r55,모든 시장,토출관 과열 (E34) 기록,Overheating (E34) record,"첫 자리 1 = 시작이 막힘, 뒤 두 자리 = E34 로 이어서 끝난 운전 수","first digit 1 = start blocked, last two digits = cycles in a row that ended with E34",지금까지의 횟수가 아님
+r56,모든 시장,압축기 몸통 과열 (E49) 기록,Compressor overheating (E49) record,"첫 자리 1 = 지금 남음, 뒤 두 자리 = 지금까지 횟수 (99 에서 멈춤)","first digit 1 = still active, last two digits = total count (stops at 99)",
+r57,모든 시장,"빨래가 안 마름 (H57, H07) 기록","Laundry not dry (H57, H07) record","첫 자리 1 = H57 이 남음, 뒤 두 자리 = 이어진 H07 수","first digit 1 = H57 active, last two digits = H07 results in a row",첫 자리 1 이면 81행
+r58,모든 시장,지금 켜진 공기 길 안내,Airflow notices active now,"더한 값: 1 = H01, 2 = H04, 4 = H09 (3 이면 H01 과 H04)","sum: 1 = H01, 2 = H04, 4 = H09 (3 means H01 and H04)",0 을 필터가 깨끗하다는 뜻으로 말하지 않음
+r80,모든 시장,방열판 팬이 마지막으로 멈춘 뒤 끝난 운전 수,Cycles since the heat sink fan last stopped,운전 수,number of cycles,
+r81,모든 시장,보조 팬이 마지막으로 멈춘 뒤 끝난 운전 수,Cycles since the auxiliary fan last stopped,운전 수,number of cycles,
+r82,호주·EU·영국,끝낸 증발기 헹굼 수,Evaporator rinses completed,횟수,count,앞면이 깨끗하다는 뜻으로 말하지 않음
+r83,호주·EU·영국,못 한 증발기 헹굼 수,Evaporator rinses missed,횟수,count,0 을 이상 없다는 뜻으로 말하지 않음. 문을 일찍 여는 집은 늘어남
+r84,호주·EU·영국,마지막으로 헹굼을 못 한 까닭,Reason the last rinse was missed,"1 문 열림, 2 전원 꺼짐, 3 밸브, 4 물 높음, 5 물통, 6 다른 번호, 7 시간 상한, 8 물이 적음, 9 고객이 버튼으로 운전을 끝냄. - 는 기록 없음","1 door opened, 2 power off, 3 valve, 4 high water level, 5 water tank, 6 other code, 7 time limit, 8 not enough water, 9 cycle ended by the user with a button. - means no record","1, 2, 8, 9 는 고장으로 보지 않음. 3 은 E80 글. 7 이 이어지면 방문"
+r85,호주·EU·영국,이어서 못 한 헹굼 수,Rinses missed in a row,횟수. 한 번 끝내면 0,"count, back to 0 after one completed rinse",크면 r84 와 함께 봄. 고객 탓으로 말하지 않음
+r86,호주·EU·영국,세척 밸브 기록 (E80),Rinse valve record (E80),"첫 자리: 1 배수 자리가 안 보임, 2 안 움직임, 3 안 돌아옴, 0 지금 없음. 뒤 두 자리: 횟수","first digit: 1 drain position not seen, 2 does not move, 3 does not return, 0 none now. Last two digits: count",뒤 두 자리가 02 이상이면 E80 이 안 보여도 방문. 메뉴 20 이 합격하면 000 이 되니 그 전에 읽음
+r87,모든 시장,가득 신호 없이 펌프가 330번 넘게 켜진 물통 수 (H68),Water tanks with more than 330 pump starts and no full signal (H68),횟수. 비우거나 지워도 남음. 기록이 없으면 안 보임,"count, kept after emptying or clearing. Not shown if there is no record",1 이상이면 배수 호스를 쓰는지 물음. 쓰면 맞춤 (P 1) 을 했는지 봄. 안 쓰면 H68 이 사라졌어도 방문 접수. 안 보이거나 0 인 것을 이상 없다는 뜻으로 말하지 않음
+r88,모든 시장,가득 신호 없이 펌프 횟수로 가득이라고 본 물통 수 (H02),"Water tanks treated as full from the pump count, with no full signal (H02)",횟수. 비우거나 지워도 남음. 기록이 없으면 안 보임,"count, kept after emptying or clearing. Not shown if there is no record","1 이상이면 가득 센서를 봐야 하므로 방문 접수. 방문 전까지는 32행의 안내 (매번 비우기, 한 번에 5 kg까지). 안 보이거나 0 인 것을 이상 없다는 뜻으로 말하지 않음"
+d01,EU·영국,응축 온도가 높아 압축기를 세운 횟수,Times the compressor was stopped for high condensing temperature,횟수,count,
+d02,EU·영국,고압 스위치가 열린 횟수,Times the high-pressure switch opened,횟수,count,
+d03,EU·영국,구동 칩이 뜨거워 압축기 속도를 낮춘 횟수,Times the compressor slowed down because the drive chip was hot,횟수,count,
+d04,EU·영국,구동 칩이 뜨거워 멈춘 횟수 (E42),Times the dryer stopped because the drive chip was hot (E42),횟수,count,
+d05,EU·영국,E50 이 나온 횟수,Number of E50 events,횟수,count,값이 있으면 그 뒤 기사 점검 기록이 있는지 봄. 없으면 14행대로 방문
+d06,EU·영국,E50 이 아직 잠겨 있음,E50 is still locked,1 = 그렇다,1 = yes,14행
+d07,EU·영국,옛 필터 기준 회전수,Old filter reference speed,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d08,EU·영국,옛 지난 운전 회전수,Old last-cycle speed,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d09,EU·영국,옛 기준 밀림,Old reference drift,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d10,EU·영국,옛 첫 운전 회전수,Old first-cycle speed,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d11,EU·영국,옛 첫 운전 합,Old first-cycle sum,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d12,EU·영국,옛 청소 뒤 운전 수,Old cycles since cleaning,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d13,EU·영국,옛 첫 운전 개수,Old first-cycle count,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d14,EU·영국,옛 시작부터 높던 운전 수,Old count of cycles with high starting speed,지금은 쓰지 않는 옛 값,"old value, no longer used",
+d15,EU·영국,옛 필터를 뺀 뒤 운전 수,Old cycles since the filter was removed,지금은 쓰지 않는 옛 값,"old value, no longer used",이 값으로 청소를 했는지 따지지 않음
+d16,EU·영국,"필터 센서가 ""빠짐"" 을 본 적 있음",The filter sensor has detected a removed filter,1 = 그렇다,1 = yes,이 값으로 청소를 했는지 따지지 않음
+d17,EU·영국,"필터 센서가 늘 ""끼움"" 으로 읽힘",The filter sensor always reads as fitted,1 = 그렇다,1 = yes,
+d18,EU·영국,전원이 끊기기 전에 압축기가 돌고 있었음,The compressor was running before power was lost,1 = 그렇다,1 = yes,
+d19,EU·영국,문 센서 둘이 어긋난 횟수,Times the two door sensors disagreed,횟수,count,
+d20,EU·영국,고압 스위치 (E35) 로 시작이 막힘,Start blocked by the high-pressure switch (E35),1 = 그렇다,1 = yes,
+d21,EU·영국,고압 스위치가 열린 때 보조 팬,Auxiliary fan when the high-pressure switch opened,"1 보통, 2 고속","1 normal, 2 high",
+d22,EU·영국,고압 스위치가 열린 때 압축기 속도,Compressor speed when the high-pressure switch opened,끝자리가 0.1 Hz,last digit is 0.1 Hz,
+d23,EU·영국,마지막 운전을 시작할 때 방 온도,Room temperature at the start of the last cycle,끝자리가 0.1 °C (253 = 25.3 °C),last digit is 0.1 °C (253 = 25.3 °C),
+d24,EU·영국,시작할 때 방이 35 °C 를 넘은 횟수 (H05),Cycles started with the room above 35 °C (H05),횟수,count,
+d25,EU·영국,도는 중에 방이 35 °C 를 넘은 횟수 (H06),Cycles in which the room rose above 35 °C (H06),횟수,count,
+d26,EU·영국,최대 시간까지 돌고 끝난 횟수 (H07),Cycles that reached the time limit (H07),횟수,count,
+d27,EU·영국,응축 온도로 5번 멈춰 끝난 운전 수 (H67),Cycles ended after 5 stops for high condensing temperature (H67),횟수,count,
+d28,EU·영국,공장이나 점검 때 잰 기준 송풍 회전수 (식힘),"Reference blower speed (cooling), set at the factory or at service",값 x 10 = 분당 회전수,value x 10 = rpm,
+d29,EU·영국,공장이나 점검 때 잰 기준 송풍 회전수 (드럼 멈춤),"Reference blower speed (drum stopped), set at the factory or at service",값 x 10 = 분당 회전수,value x 10 = rpm,
+d30,EU·영국,지난 운전 식힘 끝 1분의 송풍 회전수,"Blower speed in the last minute of cooling, last cycle",값 x 10 = 분당 회전수,value x 10 = rpm,
+d31,EU·영국,회전수가 기준보다 4 % 넘게 높은 운전이 이어진 수,Cycles in a row with blower speed 4 % or more above reference,운전 수,number of cycles,
+d32,EU·영국,회전수가 기준보다 8 % 넘게 높은 운전이 이어진 수,Cycles in a row with blower speed more than 8 % above reference,운전 수,number of cycles,
+d33,EU·영국,다음 시작 때 공기 길을 다시 잼,Airflow will be checked again at the next start,1 = 그렇다,1 = yes,
+d34,EU·영국,공기 길 안내가 나간 뒤임,An airflow notice has been shown,1 = 그렇다,1 = yes,
+d35,EU·영국,안내 뒤에도 회전수가 높던 운전 수,Cycles with high blower speed after the notice,운전 수,number of cycles,
+d36,EU·영국,H04 안내가 남아 있음,H04 notice is active,1 = 그렇다,1 = yes,
+d37,EU·영국,다음 기사 방문 때 공기 길 점검을 권함,Airflow check recommended at the next service visit,1 = 그렇다,1 = yes,방문이 잡히면 기사에게 증발기 앞면 청소를 함께 적음
+d38,EU·영국,송풍 회전수가 상한에 60초 머물러 H09 를 켬,H09 set because the blower stayed at its speed limit for 60 seconds,1 = 그렇다,1 = yes,
+d39,EU·영국,토출관 과열 멈춤이 3번 있은 운전 수,Cycles with 3 stops for high discharge temperature,횟수,count,
+d40,EU·영국,마르는 것이 느렸던 운전 수,Cycles that dried slowly,횟수,count,
+d41,EU·영국,쉬는 동안 구동 칩 온도를 못 읽은 횟수,Times the drive chip temperature could not be read at rest,횟수,count,
+d42,EU·영국,압축기가 까닭 모르게 멈춘 횟수,Times the compressor stopped for an unknown reason,횟수,count,
+d43,EU·영국,전원이 끊겨 압축기가 멈춘 횟수,Times the compressor stopped because power was lost,횟수,count,
+d44,EU·영국,압축기 멈춤 (E37) 으로 이어서 끝난 운전 수,Cycles in a row ended by compressor stops (E37),운전 수,number of cycles,
+d45,EU·영국,E37 로 시작이 막힘,Start blocked by E37,1 = 그렇다,1 = yes,
+d46,EU·영국,압축기가 과전류로 멈춘 횟수,Times the compressor stopped for overcurrent,횟수,count,기사에게 넘김. 절연을 재기 전에 압축기를 다시 돌리지 않음
+d47,EU·영국,압축기 보호 (E39) 가 남아 있음,Compressor protection (E39) is active,1 = 그렇다,1 = yes,
+d48,EU·영국,이어진 E39 수,E39 events in a row,횟수,count,
+d49,EU·영국,E39 가 나온 횟수,Number of E39 events,횟수,count,
+d50,EU·영국,이어진 E49 수,E49 events in a row,횟수,count,
+d51,EU·영국,압축기 스위치 고장 (E52) 이 남아 있음,Compressor switch fault (E52) is active,1 = 그렇다,1 = yes,
+d52,EU·영국,압축기 몸통 센서 (E51) 상태,Compressor body sensor (E51) state,"1 끊김, 2 단락, 3 몸통에서 떨어졌을 수 있음","1 open circuit, 2 short circuit, 3 may be loose",
+d53,EU·영국,마지막 운전의 압축기 몸통 최고 온도,Highest compressor body temperature in the last cycle,°C,°C,
+d54,EU·영국,마지막 E39·E49 때 압축기 몸통 온도,Compressor body temperature at the last E39 or E49,°C,°C,
+d55,EU·영국,마지막 E39·E49 때 토출관 온도,Discharge pipe temperature at the last E39 or E49,°C,°C,
+d56,EU·영국,마지막 E39·E49 때 방 온도,Room temperature at the last E39 or E49,끝자리가 0.1 °C (253 = 25.3 °C),last digit is 0.1 °C (253 = 25.3 °C),
+d57,EU·영국,"압축기 몸통 온도 오름 ÷ 토출관 온도 오름, 가장 낮은 값",Lowest ratio of compressor body to discharge pipe temperature rise,%,%,
+d58,EU·영국,위 값이 50 % 아래였던 운전 수,Cycles in which that ratio was below 50 %,운전 수,number of cycles,
+d59,EU·영국,보조 팬이 안 돎 (E27) 이 남아 있음,Auxiliary fan not running (E27) is active,1 = 그렇다,1 = yes,
+d60,EU·영국,잠금 기록을 못 읽은 채 켜진 횟수,Times the dryer started with unreadable lock records,횟수,count,
+d61,EU·영국,압축기 고장을 판정하는 중이었음,A compressor fault was being checked,1 = 그렇다,1 = yes,
+d62,EU·영국,온도 센서 자리 확인에 합격함,Temperature sensor position check passed,1 = 그렇다,1 = yes,
+d63,EU·영국,마지막 물통 멈춤 (H02) 까닭,Reason for the last tank stop (H02),"1 가득이거나 물통이 빠짐, 2 물이 물통에 안 들어감","1 tank full or removed, 2 water not reaching the tank",
+d64,EU·영국,더운 방이라 섬세를 덜 말리고 끝낸 횟수,Delicates cycles ended early because the room was hot,횟수,count,
+d65,EU·영국,가열이 자꾸 꺼져 (H67) 이어서 끝난 운전 수,Cycles in a row ended because heating kept restarting (H67),운전 수,number of cycles,
+d66,EU·영국,더운 방에서 덜 마르고 끝났다는 안내가 남아 있음,Notice active: cycle ended damp because the room was hot,"81~83 = H05, 97~99 = H06. 그 안에서 뒤로 갈수록 더 젖음 (거의 마름, 조금 젖음, 젖음)","81 to 83 = H05, 97 to 99 = H06. Within each group: almost dry, slightly damp, damp",
+d67,EU·영국,방열판 팬이 안 돎 (E26) 이 남아 있음,Heat sink fan not running (E26) is active,1 = 그렇다,1 = yes,
+d68,EU·영국,방열판 팬이 멈춘 채 과열 (E42) 되어 시작이 막힘,Start blocked: overheated (E42) with the heat sink fan stopped,1 = 그렇다,1 = yes,
+d69,EU·영국,E34 로 이어서 끝난 운전 수,Cycles in a row ended with E34,운전 수,number of cycles,
+d70,EU·영국,E34 로 시작이 막힘,Start blocked by E34,1 = 그렇다,1 = yes,
+d71,EU·영국,마지막 보호 정지가 토출관 과열 (E34),The last protective stop was high discharge temperature (E34),1 = 그렇다,1 = yes,
+d72,EU·영국,공기 길 안내 없이 이어진 H07 수,H07 results in a row without an airflow notice,횟수,count,
+d73,EU·영국,보조 팬을 기다리던 운전이 아직 안 끝남,A cycle waiting for the auxiliary fan has not ended,1 = 그렇다,1 = yes,
+d74,EU·영국,드럼 회전 신호 문제 (E47) 가 남아 있음,Drum rotation signal problem (E47) is active,1 = 그렇다,1 = yes,
+d75,EU·영국,조작부와 연결이 끊겨 끝낸 운전 수 (E59),Cycles ended because contact with the control panel was lost (E59),횟수,count,
+d76,EU·영국,최근 1번째 압축기 멈춤: 까닭,Latest compressor stop: reason,"1 순간 과전류, 2 전원 끊김, 3 회전 잃음, 4 기동 실패, 5 모터 칩 재시작, 6 안쪽 전원 상실, 7 과부하, 8 한 상 빠짐, 9 전류가 0 에 가깝게 읽힘, 10 전류 읽기 고장, 11 보호 회로가 끊음. 128 이상이면 128 을 빼고 (과전류도 있었음), 남은 값이 64 이상이면 64 를 뺌 (입력 전압도 낮았음)","1 sudden overcurrent, 2 power lost, 3 rotation lost, 4 failed to start, 5 motor chip restarted, 6 internal supply lost, 7 overload, 8 one phase missing, 9 current read near zero, 10 current reading fault, 11 stopped by the protection circuit. If 128 or more, subtract 128 (overcurrent was also present). If the rest is 64 or more, subtract 64 (supply voltage was also low)",까닭 0 은 줄이 안 나옴 (까닭 기록을 못 받음)
+d77,EU·영국,최근 1번째 압축기 멈춤: 압축기 속도,Latest compressor stop: compressor speed,Hz,Hz,
+d78,EU·영국,최근 1번째 압축기 멈춤: 가장 큰 전류,Latest compressor stop: peak current,끝자리가 0.1 A,last digit is 0.1 A,
+d79,EU·영국,최근 1번째 압축기 멈춤: 안쪽 직류 전압,Latest compressor stop: internal DC voltage,V,V,
+d80,EU·영국,최근 2번째 압축기 멈춤: 까닭,2nd latest compressor stop: reason,"1 순간 과전류, 2 전원 끊김, 3 회전 잃음, 4 기동 실패, 5 모터 칩 재시작, 6 안쪽 전원 상실, 7 과부하, 8 한 상 빠짐, 9 전류가 0 에 가깝게 읽힘, 10 전류 읽기 고장, 11 보호 회로가 끊음. 128 이상이면 128 을 빼고 (과전류도 있었음), 남은 값이 64 이상이면 64 를 뺌 (입력 전압도 낮았음)","1 sudden overcurrent, 2 power lost, 3 rotation lost, 4 failed to start, 5 motor chip restarted, 6 internal supply lost, 7 overload, 8 one phase missing, 9 current read near zero, 10 current reading fault, 11 stopped by the protection circuit. If 128 or more, subtract 128 (overcurrent was also present). If the rest is 64 or more, subtract 64 (supply voltage was also low)",까닭 0 은 줄이 안 나옴 (까닭 기록을 못 받음)
+d81,EU·영국,최근 2번째 압축기 멈춤: 압축기 속도,2nd latest compressor stop: compressor speed,Hz,Hz,
+d82,EU·영국,최근 2번째 압축기 멈춤: 가장 큰 전류,2nd latest compressor stop: peak current,끝자리가 0.1 A,last digit is 0.1 A,
+d83,EU·영국,최근 2번째 압축기 멈춤: 안쪽 직류 전압,2nd latest compressor stop: internal DC voltage,V,V,
+d84,EU·영국,최근 3번째 압축기 멈춤: 까닭,3rd latest compressor stop: reason,"1 순간 과전류, 2 전원 끊김, 3 회전 잃음, 4 기동 실패, 5 모터 칩 재시작, 6 안쪽 전원 상실, 7 과부하, 8 한 상 빠짐, 9 전류가 0 에 가깝게 읽힘, 10 전류 읽기 고장, 11 보호 회로가 끊음. 128 이상이면 128 을 빼고 (과전류도 있었음), 남은 값이 64 이상이면 64 를 뺌 (입력 전압도 낮았음)","1 sudden overcurrent, 2 power lost, 3 rotation lost, 4 failed to start, 5 motor chip restarted, 6 internal supply lost, 7 overload, 8 one phase missing, 9 current read near zero, 10 current reading fault, 11 stopped by the protection circuit. If 128 or more, subtract 128 (overcurrent was also present). If the rest is 64 or more, subtract 64 (supply voltage was also low)",까닭 0 은 줄이 안 나옴 (까닭 기록을 못 받음)
+d85,EU·영국,최근 3번째 압축기 멈춤: 압축기 속도,3rd latest compressor stop: compressor speed,Hz,Hz,
+d86,EU·영국,최근 3번째 압축기 멈춤: 가장 큰 전류,3rd latest compressor stop: peak current,끝자리가 0.1 A,last digit is 0.1 A,
+d87,EU·영국,최근 3번째 압축기 멈춤: 안쪽 직류 전압,3rd latest compressor stop: internal DC voltage,V,V,
+d88,EU·영국,최근 4번째 압축기 멈춤: 까닭,4th latest compressor stop: reason,"1 순간 과전류, 2 전원 끊김, 3 회전 잃음, 4 기동 실패, 5 모터 칩 재시작, 6 안쪽 전원 상실, 7 과부하, 8 한 상 빠짐, 9 전류가 0 에 가깝게 읽힘, 10 전류 읽기 고장, 11 보호 회로가 끊음. 128 이상이면 128 을 빼고 (과전류도 있었음), 남은 값이 64 이상이면 64 를 뺌 (입력 전압도 낮았음)","1 sudden overcurrent, 2 power lost, 3 rotation lost, 4 failed to start, 5 motor chip restarted, 6 internal supply lost, 7 overload, 8 one phase missing, 9 current read near zero, 10 current reading fault, 11 stopped by the protection circuit. If 128 or more, subtract 128 (overcurrent was also present). If the rest is 64 or more, subtract 64 (supply voltage was also low)",까닭 0 은 줄이 안 나옴 (까닭 기록을 못 받음)
+d89,EU·영국,최근 4번째 압축기 멈춤: 압축기 속도,4th latest compressor stop: compressor speed,Hz,Hz,
+d90,EU·영국,최근 4번째 압축기 멈춤: 가장 큰 전류,4th latest compressor stop: peak current,끝자리가 0.1 A,last digit is 0.1 A,
+d91,EU·영국,최근 4번째 압축기 멈춤: 안쪽 직류 전압,4th latest compressor stop: internal DC voltage,V,V,
+d92,EU·영국,최근 5번째 압축기 멈춤: 까닭,5th latest compressor stop: reason,"1 순간 과전류, 2 전원 끊김, 3 회전 잃음, 4 기동 실패, 5 모터 칩 재시작, 6 안쪽 전원 상실, 7 과부하, 8 한 상 빠짐, 9 전류가 0 에 가깝게 읽힘, 10 전류 읽기 고장, 11 보호 회로가 끊음. 128 이상이면 128 을 빼고 (과전류도 있었음), 남은 값이 64 이상이면 64 를 뺌 (입력 전압도 낮았음)","1 sudden overcurrent, 2 power lost, 3 rotation lost, 4 failed to start, 5 motor chip restarted, 6 internal supply lost, 7 overload, 8 one phase missing, 9 current read near zero, 10 current reading fault, 11 stopped by the protection circuit. If 128 or more, subtract 128 (overcurrent was also present). If the rest is 64 or more, subtract 64 (supply voltage was also low)",까닭 0 은 줄이 안 나옴 (까닭 기록을 못 받음)
+d93,EU·영국,최근 5번째 압축기 멈춤: 압축기 속도,5th latest compressor stop: compressor speed,Hz,Hz,
+d94,EU·영국,최근 5번째 압축기 멈춤: 가장 큰 전류,5th latest compressor stop: peak current,끝자리가 0.1 A,last digit is 0.1 A,
+d95,EU·영국,최근 5번째 압축기 멈춤: 안쪽 직류 전압,5th latest compressor stop: internal DC voltage,V,V,
+d96,EU·영국,대기압 센서 고장 (E48) 이 지금 남음,Air pressure sensor fault (E48) active now,1 남음. 0 이면 줄이 안 나옴,1 active. Not shown when 0,줄이 없음을 센서가 정상이라고 말하지 않음
+d97,EU·영국,필터 확인 안내 (H62) 가 나온 횟수,Number of times the filter reminder (H62) was shown,회. 0 이면 줄이 안 나옴,times. Not shown when 0,청소했는지 따지는 데 쓰지 않음
+d98,EU·영국,필터 막힘을 스스로 확인하지 못하는 동안 끝난 운전 수,Cycles finished while the dryer could not check for blocked filters,회. 0 이면 줄이 안 나옴,cycles. Not shown when 0,확인이 돌아온 뒤 첫 운전이 끝나면 0. E48·E71·E72 가운데 무엇인지는 기사가 봄
+d99,EU·영국,필터 확인 안내 (H62) 를 보일 차례,When the filter reminder (H62) will be shown next,"1 다음 운전이 끝날 때, 2 다른 번호 때문에 한 번 미뤄짐, 3 다음에 켤 때. 0 이면 줄이 안 나옴","1 when the next cycle ends, 2 postponed once because of another code, 3 at next power-on. Not shown when 0",
+L01,EU·영국,지금 남은 E31 이 나온 때,When the active E31 appeared,"2 기사 점검, 3 켜기 전, 4 운전 중. 냉매 점검에 합격하면 지워집니다","2 technician check, 3 before start, 4 during a cycle. Cleared after the refrigerant check is passed","먼저 까닭으로 말하지 않음. 물으면: ""냉매 압력이 낮았다는 기록입니다. 누설일 수도 있어 기사가 먼저 확인합니다."" / ""It is a record of low refrigerant pressure. It could be a leak, so the technician will check that first."""
+L02,EU·영국,켜기 전에 저압 스위치가 열려 E31 이 된 횟수,E31 events with the low-pressure switch open before start,횟수. 냉매 압력이 낮았다는 기록이며 누설일 수 있습니다. 이 번호가 안 나오거나 0 이어도 누설이 없었다는 뜻이 아닙니다,"Count. Records low refrigerant pressure, which can mean a leak. 0, or the item not being shown, does not mean that there was no leak","먼저 까닭으로 말하지 않음. 물으면: ""냉매 압력이 낮았다는 기록입니다. 누설일 수도 있어 기사가 먼저 확인합니다."" / ""It is a record of low refrigerant pressure. It could be a leak, so the technician will check that first."""
+L03,EU·영국,운전 중에 저압 스위치가 열려 E31 이 된 횟수,E31 events with the low-pressure switch open during a cycle,횟수. 냉매 압력이 낮았다는 기록이며 누설일 수 있습니다. 이 번호가 안 나오거나 0 이어도 누설이 없었다는 뜻이 아닙니다,"Count. Records low refrigerant pressure, which can mean a leak. 0, or the item not being shown, does not mean that there was no leak","먼저 까닭으로 말하지 않음. 물으면: ""냉매 압력이 낮았다는 기록입니다. 누설일 수도 있어 기사가 먼저 확인합니다."" / ""It is a record of low refrigerant pressure. It could be a leak, so the technician will check that first."""
+L04,EU·영국,기사 점검 중에 저압 스위치가 열린 횟수,Times the low-pressure switch opened during a technician check,횟수. 냉매 압력이 낮았다는 기록이며 누설일 수 있습니다. 이 번호가 안 나오거나 0 이어도 누설이 없었다는 뜻이 아닙니다,"Count. Records low refrigerant pressure, which can mean a leak. 0, or the item not being shown, does not mean that there was no leak","먼저 까닭으로 말하지 않음. 물으면: ""냉매 압력이 낮았다는 기록입니다. 누설일 수도 있어 기사가 먼저 확인합니다."" / ""It is a record of low refrigerant pressure. It could be a leak, so the technician will check that first."""
+L05,EU·영국,"저압 스위치가 열린 기록이 있거나, 기록을 읽지 못함","The low-pressure switch has been recorded open, or the record could not be read",1 = 그렇다. 누설일 수 있으므로 기사 점검이 필요합니다. 점검에 합격하면 지워집니다. 이 번호가 안 나오거나 0 이어도 누설이 없었다는 뜻이 아닙니다,"1 = yes. This can mean a leak, so a technician must check the dryer. Cleared after the check is passed. 0, or the item not being shown, does not mean that there was no leak","1 이면 13행 (E31) 글로. 먼저 까닭으로 말하지 않음. 물으면: ""냉매 압력이 낮았다는 기록입니다. 누설일 수도 있어 기사가 먼저 확인합니다."" / ""It is a record of low refrigerant pressure. It could be a leak, so the technician will check that first."""
+L06,EU·영국,저압 스위치 쪽 막힘,Locks related to the low-pressure switch,"2 = 선 고장 (E58), 4 = 냉매 모듈을 뗌, 6 = 둘 다","2 = wiring fault (E58), 4 = refrigerant module removed, 6 = both",
+L07,EU·영국,현장에서 출고 지역을 쓴 횟수,Times the region was written in the field,횟수,count,
+L08,EU·영국,다른 제품에서 뗀 기판이라고 고른 횟수,Times the board was marked as taken from another dryer,횟수,count,
+L10,EU·영국,현장에서 잰 공기 길 기준,Airflow reference measured in the field,"2 청소 뒤 잼, 3 송풍기를 바꾸고 잼","2 measured after cleaning, 3 measured after blower replacement",
+L11,EU·영국,현장에서 잰 송풍기 힘 보정,Blower torque correction measured in the field,1000 = 100.0 %,1000 = 100.0 %,
+L12,EU·영국,현장에서 잰 기준 회전수 (식힘),Reference blower speed measured in the field (cooling),값 x 10 = 분당 회전수,value x 10 = rpm,
+L13,EU·영국,현장에서 잰 기준 회전수 (드럼 멈춤),Reference blower speed measured in the field (drum stopped),값 x 10 = 분당 회전수,value x 10 = rpm,
+L14,EU·영국,L12 를 잴 때의 공기 밀도,Air density when L12 was measured,100 = 1.00 kg/m³,100 = 1.00 kg/m³,
+L15,EU·영국,L13 을 잴 때의 공기 밀도,Air density when L13 was measured,100 = 1.00 kg/m³,100 = 1.00 kg/m³,
+L16,EU·영국,건조기가 스스로 잰 송풍기 힘 보정,Blower torque correction measured by the dryer,1000 = 100.0 %,1000 = 100.0 %,41판 초안 17 에서는 늘 -
+L17,EU·영국,L16 을 잰 횟수,Times L16 was measured,횟수,count,41판 초안 17 에서는 늘 -
+L61,EU·영국,안전 점검 불합격 횟수: 쓰지 않음,Safety check failures: not used,횟수,count,
+L62,EU·영국,안전 점검 불합격 횟수: 문이 열렸는데 안전 전원이 켜져 있음,Safety check failures: safety supply on with the door open,횟수,count,값이 있으면 기사에게 넘김
+L63,EU·영국,안전 점검 불합격 횟수: 시작 회로가 붙음,Safety check failures: start circuit stuck,횟수,count,값이 있으면 기사에게 넘김
+L64,EU·영국,안전 점검 불합격 횟수: 시작하기 전에 안전 전원이 켜져 있음,Safety check failures: safety supply on before start,횟수,count,값이 있으면 기사에게 넘김
+L65,EU·영국,안전 점검 불합격 횟수: 시작했는데 안전 전원이 안 켜짐,Safety check failures: safety supply did not come on at start,횟수,count,값이 있으면 기사에게 넘김
+L66,EU·영국,안전 점검 불합격 횟수: 고압 스위치 회로 시험,Safety check failures: high-pressure switch circuit test,횟수,count,값이 있으면 기사에게 넘김
+L67,EU·영국,안전 점검 불합격 횟수: 화재 감지 회로 시험,Safety check failures: fire detection circuit test,횟수,count,값이 있으면 기사에게 넘김
+L68,EU·영국,안전 점검 불합격 횟수: 화재 감지 기억 회로 시험,Safety check failures: fire detection latch test,횟수,count,값이 있으면 기사에게 넘김
+L69,EU·영국,안전 점검 불합격 횟수: 운전 중 안전 전원이 끊김 (E46),Safety check failures: safety supply lost during a cycle (E46),횟수,count,값이 있으면 기사에게 넘김
+L70,EU·영국,안전 점검 불합격 횟수: 모터 칩과 연결이 끊김 (E46),Safety check failures: contact with the motor chip lost (E46),횟수,count,값이 있으면 기사에게 넘김
+L71,EU·영국,안전 점검 불합격 횟수: 화재 온도 센서 (E12),Safety check failures: fire temperature sensor (E12),횟수,count,값이 있으면 기사에게 넘김
+L72,EU·영국,안전 점검 불합격 횟수: 압축기 스위치,Safety check failures: compressor switch,횟수,count,값이 있으면 기사에게 넘김
+L73,EU·영국,안전 점검 불합격 횟수: 압축기 차단 선,Safety check failures: compressor shut-off line,횟수,count,값이 있으면 기사에게 넘김
+L74,EU·영국,안전 점검 불합격 횟수: 둘째 차단 스위치가 켜진 채,Safety check failures: second shut-off switch stuck on,횟수,count,값이 있으면 기사에게 넘김
+L75,EU·영국,안전 점검 불합격 횟수: 둘째 차단 신호가 켜진 채,Safety check failures: second shut-off signal stuck on,횟수,count,값이 있으면 기사에게 넘김
+L76,EU·영국,안전 점검 불합격 횟수: 압축기 선,Safety check failures: compressor wiring,횟수,count,값이 있으면 기사에게 넘김
+L77,EU·영국,안전 회로 선에 잡음이 든 횟수,Times noise was seen on the safety latch line,횟수,count,
+L78,EU·영국,마지막으로 불합격한 안전 점검,Last failed safety check,1~15. 값 + 61 = 그 L 번호 (5 면 L66),1 to 15. Value + 61 = the L item (5 means L66),
+L79,EU·영국,화재 감지 기억 회로 불합격,Fire detection latch failed,1 = 그렇다,1 = yes,
+L80,EU·영국,최근 안전 점검 20번의 결과 묶음,"Results of the last 20 safety checks, combined",0 이 아니면 그 안에 불합격이 있음. 홀수면 가장 최근이 불합격,not 0 means at least one failure. An odd number means the latest check failed,풀어 읽는 것은 기사 (이진수로 바꿔 1 의 수가 불합격 수). 기사가 막기를 푼 바로 뒤에도 1
+L81,EU·영국,안전 점검으로 막힌 번호,Code that locked the dryer after a safety check,"44 = E44, 45 = E45","44 = E44, 45 = E45",
+L82,EU·영국,마지막 E50 이 걸린 자리,What triggered the last E50,"1 드럼 출구가 90 °C 를 넘음, 2 화재 감지 회로가 작동함, 3 안전 전원이 끊기기 앞 10초 안이나 그때 85 °C 이상, 4 85 °C 를 넘은 뒤 전원이 끊긴 흔적, 5 드럼 출구 온도 퓨즈가 끊김, 6 화재 온도 센서 선이 끊김, 7 잠금 기록이 서로 다르거나 깨짐","1 drum outlet above 90 °C, 2 fire detection circuit triggered, 3 at least 85 °C when the safety supply was lost or within 10 seconds before, 4 power was lost after the temperature passed 85 °C, 5 drum outlet thermal fuse open, 6 fire temperature sensor open circuit, 7 lock records differ or are damaged","먼저 까닭으로 말하지 않음. 물으면 표의 뜻을 그대로 읽고, 기사가 확인한다고 말함. 14행"
+L83,EU·영국,E50 이 걸린 자리가 적힌 횟수,Times an E50 trigger was recorded,횟수,count,
+L84,EU·영국,정전 횟수,Number of power cuts,횟수,count,
+L85,EU·영국,송풍기 모터 권선 (E25),Blower motor winding (E25),"1 과열, 2 센서 끊김, 3 단락","1 overheated, 2 sensor open circuit, 3 sensor short circuit",
+L86,EU·영국,송풍기 모터 권선의 가장 높은 온도,Highest blower motor winding temperature,°C,°C,
+L87,EU·영국,송풍기 모터 권선으로 멈춘 횟수,Times the blower stopped because of its winding,횟수,count,
+L99,EU·영국,이 줄 앞에 보인 항목 수,Number of items shown before this one,개,items,빠진 것이 없는지 맞춤

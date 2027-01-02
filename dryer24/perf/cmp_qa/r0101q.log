@@ -1,0 +1,2 @@
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown: {'/mp-omqjsclg', '/mp-qjjh_6ha', '/mp-xal7sou0', '/mp-vvsyox0l', '/mp-71ykjvxn'}
+  warnings.warn(

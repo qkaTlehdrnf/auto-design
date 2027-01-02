@@ -1,0 +1,954 @@
+{
+ "drum_shell": {
+  "g": "R",
+  "mat": "sts",
+  "color": "#B9BDC1",
+  "proc": "STS430J1L 0.7, 말아 겹친 이음, 구멍 Ø3.5 피치 14 (구멍은 FEA 물성으로 환산, CAD 는 민면)",
+  "m": 5.543
+ },
+ "drum_front": {
+  "g": "R",
+  "mat": "sts",
+  "color": "#B9BDC1",
+  "proc": "STS430 0.8 프레스, 앞 입 말음",
+  "m": 0.852
+ },
+ "drum_back": {
+  "g": "R",
+  "mat": "sts",
+  "color": "#B9BDC1",
+  "proc": "STS430 0.9 프레스, 가운데 40 원뿔, 스파이더 팔 따라 눌림",
+  "m": 1.862
+ },
+ "lifter_1": {
+  "g": "R",
+  "mat": "pp",
+  "color": "#22262B",
+  "proc": "PP 사출, 24인치와 같은 걸쇠 방식, 드럼 밖에서 나사 1",
+  "m": 0.241
+ },
+ "lifter_2": {
+  "g": "R",
+  "mat": "pp",
+  "color": "#22262B",
+  "proc": "PP 사출, 24인치와 같은 걸쇠 방식, 드럼 밖에서 나사 1",
+  "m": 0.241
+ },
+ "lifter_3": {
+  "g": "R",
+  "mat": "pp",
+  "color": "#22262B",
+  "proc": "PP 사출, 24인치와 같은 걸쇠 방식, 드럼 밖에서 나사 1",
+  "m": 0.241
+ },
+ "spider": {
+  "g": "R",
+  "mat": "al",
+  "color": "#8D9298",
+  "proc": "ADC12 다이캐스트 + 전착 도장, 팔 ㄷ 단면은 뒤가 막히고 앞이 열림 -> 물 빠짐 홈 필요",
+  "m": 2.17
+ },
+ "shaft": {
+  "g": "R",
+  "mat": "steel",
+  "color": "#C9CCCF",
+  "proc": "SCM440 QT, 스파이더에 넣어 주조 (널링), 실 자리 STS 부시",
+  "m": 1.589
+ },
+ "pulley": {
+  "g": "R",
+  "mat": "al",
+  "color": "#8D9298",
+  "proc": "ADC12, 폴리 V J형 6산",
+  "m": 0.74
+ },
+ "tub_gasket": {
+  "g": "M",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "EPDM 둥근 줄 Ø4 (눌려 3.0), 낱개로 바꿈, 접착·용접 안 함",
+  "m": 0.028
+ },
+ "bearing_housing": {
+  "g": "M",
+  "mat": "al",
+  "color": "#8D9298",
+  "proc": "ADC12 인서트 (원판 Ø304 + 살 14), 수조 사출에 넣어 성형. 원판 구멍으로 수지가 맞물리게 (구멍은 금형 설계 때)",
+  "m": 3.142
+ },
+ "bearing_front": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#DADDE0",
+  "proc": "표준품 6308-2RS C3",
+  "m": 0.63
+ },
+ "bearing_rear": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#DADDE0",
+  "proc": "표준품 6307-2RS C3",
+  "m": 0.46
+ },
+ "shaft_seal": {
+  "g": "M",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "NBR 3입술 48x95x10.5 (베어링 Ø90 이 실 자리를 긁지 않고 지나가게 크게)",
+  "m": 0.068
+ },
+ "insert_motor_1": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#B08D3C",
+  "proc": "강 통 Ø8x18 (수지가 눌려 풀리지 않게)",
+  "m": 0.002
+ },
+ "insert_motor_2": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#B08D3C",
+  "proc": "강 통 Ø8x18 (수지가 눌려 풀리지 않게)",
+  "m": 0.002
+ },
+ "tub_front": {
+  "g": "M",
+  "mat": "ppgf",
+  "color": "#D9DEE3",
+  "proc": "PP-GF30 사출 (수축 여유 0.4 %)",
+  "m": 3.264
+ },
+ "tub_rear": {
+  "g": "M",
+  "mat": "ppgf",
+  "color": "#D9DEE3",
+  "proc": "PP-GF30 사출 + 알루미늄 베어링통 인서트",
+  "m": 6.477
+ },
+ "cw_front_L": {
+  "g": "M",
+  "mat": "conc",
+  "color": "#A9A59D",
+  "proc": "콘크리트 2.4, 앞 추",
+  "m": 4.493
+ },
+ "cw_front_R": {
+  "g": "M",
+  "mat": "conc",
+  "color": "#A9A59D",
+  "proc": "콘크리트 2.4, 앞 추",
+  "m": 4.908
+ },
+ "cw_top": {
+  "g": "M",
+  "mat": "conc",
+  "color": "#A9A59D",
+  "proc": "콘크리트 2.4, 위 추",
+  "m": 11.454
+ },
+ "door_gasket": {
+  "g": "B",
+  "mat": "epdm",
+  "color": "#6E7378",
+  "proc": "EPDM 60±5, 접힘 얕게, 아래 물 빠짐 구멍 3 (냄새: 고객 불만 큰 항목)",
+  "m": 0.71
+ },
+ "ntc_water": {
+  "g": "M",
+  "mat": "sts",
+  "color": "#9AA0A6",
+  "proc": "물 온도 센서 NTC (스테인리스 통 Ø6, 고무 마개로 수조 앞벽에 끼움): 히터에서 떨어뜨린 안전 저전압 센서, 전선은 아래로 늘어뜨림",
+  "m": 0.02
+ },
+ "heater": {
+  "g": "M",
+  "mat": "sts",
+  "color": "#9AA0A6",
+  "proc": "시즈 히터: 120 V 1,100 W / 220~240 V 2,000 W, 온도 퓨즈 2 (물 온도 센서는 따로)",
+  "m": 0.5
+ },
+ "nut_motor_1": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M6 용접 너트 (모터 귀 앞)",
+  "m": 0.004
+ },
+ "nut_motor_2": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M6 용접 너트 (모터 귀 앞)",
+  "m": 0.004
+ },
+ "motor": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#5E646B",
+  "proc": "BLDC 안쪽 회전자, 24인치와 같은 강판 모양 (Ø120) 에 적층 50 -> 80 mm, 연속 토크 5.5 N.m (10 kPa) , 최대 15,000 rpm",
+  "m": 5.8
+ },
+ "motor_pulley": {
+  "g": "M",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "소결강, 모터 축에 압입",
+  "m": 0.117
+ },
+ "belt": {
+  "g": "M",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "탄성 폴리 V 6PJE (늘여 끼움, 장력 부품 없음)",
+  "m": 0.09
+ },
+ "side_panel_L": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#F4F4F2",
+  "proc": "PCM 0.8, 눌림 5줄",
+  "m": 5.147
+ },
+ "side_panel_R": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#F4F4F2",
+  "proc": "PCM 0.8, 눌림 5줄",
+  "m": 5.145
+ },
+ "base_pan": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SPHC 1.4 바닥판 + 댐퍼 받침 (용접), 물 샘 감지 자리",
+  "m": 6.908
+ },
+ "foot_1": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#3A3D40",
+  "proc": "M10 조절 발 + 고무, 잠금 너트",
+  "m": 0.154
+ },
+ "foot_2": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#3A3D40",
+  "proc": "M10 조절 발 + 고무, 잠금 너트",
+  "m": 0.154
+ },
+ "foot_3": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#3A3D40",
+  "proc": "M10 조절 발 + 고무, 잠금 너트",
+  "m": 0.154
+ },
+ "foot_4": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#3A3D40",
+  "proc": "M10 조절 발 + 고무, 잠금 너트",
+  "m": 0.154
+ },
+ "rear_panel": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 0.8, 풀리 점검 겸용 (옆 10 + 아래 3 나사)",
+  "m": 4.087
+ },
+ "rail_front": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 1.2 ㄱ",
+  "m": 0.379
+ },
+ "rail_rear": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 1.2 ㄱ",
+  "m": 0.484
+ },
+ "spring_rail_L": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 2.0 옆대 (앞뒤 가로대에 용접 + 옆판 나사), 스프링 걸이 2",
+  "m": 0.609
+ },
+ "spring_rail_R": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 2.0 옆대 (앞뒤 가로대에 용접 + 옆판 나사), 스프링 걸이 2",
+  "m": 0.871
+ },
+ "spring_1": {
+  "g": "S",
+  "mat": "steel",
+  "color": "#7E848A",
+  "proc": "SWP-B Ø3.6, 평균 지름 24, 인장 스프링 7.5 N/mm (CAD 는 바깥 부피)",
+  "m": 0.33
+ },
+ "spring_2": {
+  "g": "S",
+  "mat": "steel",
+  "color": "#7E848A",
+  "proc": "SWP-B Ø3.6, 평균 지름 24, 인장 스프링 7.5 N/mm (CAD 는 바깥 부피)",
+  "m": 0.33
+ },
+ "spring_3": {
+  "g": "S",
+  "mat": "steel",
+  "color": "#7E848A",
+  "proc": "SWP-B Ø3.6, 평균 지름 24, 인장 스프링 7.5 N/mm (CAD 는 바깥 부피)",
+  "m": 0.33
+ },
+ "spring_4": {
+  "g": "S",
+  "mat": "steel",
+  "color": "#7E848A",
+  "proc": "SWP-B Ø3.6, 평균 지름 24, 인장 스프링 7.5 N/mm (CAD 는 바깥 부피)",
+  "m": 0.33
+ },
+ "damper_1": {
+  "g": "S",
+  "mat": "abs",
+  "color": "#3A3D40",
+  "proc": "빈 행정 마찰 댐퍼 110 N, ±3 mm 안은 15 N, 아래로 40 mm 에서 멈춤 고무, 핀 Ø8, 24인치와 같은 몸통",
+  "m": 0.28
+ },
+ "damper_2": {
+  "g": "S",
+  "mat": "abs",
+  "color": "#3A3D40",
+  "proc": "빈 행정 마찰 댐퍼 110 N, ±3 mm 안은 15 N, 아래로 40 mm 에서 멈춤 고무, 핀 Ø8, 24인치와 같은 몸통",
+  "m": 0.28
+ },
+ "damper_3": {
+  "g": "S",
+  "mat": "abs",
+  "color": "#3A3D40",
+  "proc": "빈 행정 마찰 댐퍼 110 N, ±3 mm 안은 15 N, 아래로 40 mm 에서 멈춤 고무, 핀 Ø8, 24인치와 같은 몸통",
+  "m": 0.28
+ },
+ "damper_4": {
+  "g": "S",
+  "mat": "abs",
+  "color": "#3A3D40",
+  "proc": "빈 행정 마찰 댐퍼 110 N, ±3 mm 안은 15 N, 아래로 40 mm 에서 멈춤 고무, 핀 Ø8, 24인치와 같은 몸통",
+  "m": 0.28
+ },
+ "front_panel": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#F4F4F2",
+  "proc": "PCM 0.8, 문 구멍 턱 말음, 경첩 자리 오목 바닥 깊이 5 (건조기와 같은 꼴)",
+  "m": 2.379
+ },
+ "kick_shield": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "안쪽 막이 판 SGCC 0.8: 아래 덮개를 떼도 마개와 작은 호스만 보임. 윗변 z160 은 앞판 아래 끝보다 38 위",
+  "m": 0.617
+ },
+ "heater_cover": {
+  "g": "M",
+  "mat": "abs",
+  "color": "#8D9298",
+  "proc": "난연 V-0 히터 단자 덮개, 전선은 아래로 나가 물 떨어짐 고리",
+  "m": 0.012
+ },
+ "kick_latch_1": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#F4F4F2",
+  "proc": "동전 걸쇠: 반의 반 바퀴 돌리면 날개가 바닥판 앞 턱 뒤로 걸림",
+  "m": 0.001
+ },
+ "kick_latch_2": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#F4F4F2",
+  "proc": "동전 걸쇠: 반의 반 바퀴 돌리면 날개가 바닥판 앞 턱 뒤로 걸림",
+  "m": 0.001
+ },
+ "kick_flap": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#F4F4F2",
+  "proc": "아래 덮개: 건조기 kick_flap 과 겉이 같음 (윗줄 z252). 앞판 앞에 겹침. 열면 거름망, 걸쇠는 동전 꼴 (인증)",
+  "m": 0.459
+ },
+ "front_strip": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#F4F4F2",
+  "proc": "PCM 0.8 아래 흰 띠: 건조기 앞판 아래와 같은 높이 (z19~33.6), 바닥판 앞 턱에 클린치",
+  "m": 0.072
+ },
+ "hose_emergency": {
+  "g": "F",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "남은 물 빼는 작은 호스 + 마개",
+  "m": 0.006
+ },
+ "top_panel": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#F4F4F2",
+  "proc": "PCM 1.2 + 안쪽 보강 3줄, 쌓기 받침 자리 x45/641 y45/750",
+  "m": 5.802
+ },
+ "stack_bracket_L1": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 2.0 모서리 받침: 쌓은 건조기 발 힘을 옆판 윗 턱과 가로대로",
+  "m": 0.072
+ },
+ "stack_bracket_R1": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 2.0 모서리 받침: 쌓은 건조기 발 힘을 옆판 윗 턱과 가로대로",
+  "m": 0.075
+ },
+ "stack_bracket_L2": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 2.0 모서리 받침: 쌓은 건조기 발 힘을 옆판 윗 턱과 가로대로",
+  "m": 0.075
+ },
+ "stack_bracket_R2": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "SGCC 2.0 모서리 받침: 쌓은 건조기 발 힘을 옆판 윗 턱과 가로대로",
+  "m": 0.075
+ },
+ "band_control": {
+  "g": "F",
+  "mat": "pc",
+  "color": "#0C0D0F",
+  "proc": "건조기와 같은 부품: 검은 띠",
+  "m": 0.13
+ },
+ "knob_seat": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#22262B",
+  "proc": "건조기와 같은 부품",
+  "m": 0.0
+ },
+ "knob": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#B9B2A8",
+  "proc": "건조기와 같은 부품: 다이얼",
+  "m": 0.023
+ },
+ "button_power": {
+  "g": "F",
+  "mat": "pc",
+  "color": "#3A3F45",
+  "proc": "건조기와 같은 부품",
+  "m": 0.001
+ },
+ "button_start": {
+  "g": "F",
+  "mat": "pc",
+  "color": "#B9B2A8",
+  "proc": "건조기와 같은 부품",
+  "m": 0.004
+ },
+ "button_opt_1": {
+  "g": "F",
+  "mat": "pc",
+  "color": "#3A3F45",
+  "proc": "건조기와 같은 부품",
+  "m": 0.001
+ },
+ "button_opt_2": {
+  "g": "F",
+  "mat": "pc",
+  "color": "#3A3F45",
+  "proc": "건조기와 같은 부품",
+  "m": 0.001
+ },
+ "button_opt_3": {
+  "g": "F",
+  "mat": "pc",
+  "color": "#3A3F45",
+  "proc": "건조기와 같은 부품",
+  "m": 0.001
+ },
+ "ui_pcb": {
+  "g": "F",
+  "mat": "pcb",
+  "color": "#1B5E3A",
+  "proc": "조작 기판 (건조기와 같은 자리)",
+  "m": 0.048
+ },
+ "ui_carrier": {
+  "g": "F",
+  "mat": "pc",
+  "color": "#22262B",
+  "proc": "건조기와 같은 부품: 조작부 받침 PC V-0",
+  "m": 0.074
+ },
+ "drawer_front": {
+  "g": "W",
+  "mat": "pc",
+  "color": "#0C0D0F",
+  "proc": "건조기와 같은 부품: 서랍 앞 띠 (손 넣는 자리는 오른쪽 띠 뒷면 파냄)",
+  "m": 0.022
+ },
+ "drawer": {
+  "g": "W",
+  "mat": "pp",
+  "color": "#4A5057",
+  "proc": "24인치와 같은 부품: 세제·유연제·예비 세제 서랍, 손 넣는 칸 깊이 29",
+  "m": 0.17
+ },
+ "dispenser_box": {
+  "g": "F",
+  "mat": "pp",
+  "color": "#DDE3E8",
+  "proc": "24인치와 같은 부품: 세제함 통",
+  "m": 0.184
+ },
+ "dispenser_lid": {
+  "g": "F",
+  "mat": "pp",
+  "color": "#DDE3E8",
+  "proc": "24인치와 같은 부품: 물 노즐 윗판",
+  "m": 0.077
+ },
+ "overflow_trough": {
+  "g": "F",
+  "mat": "pp",
+  "color": "#DDE3E8",
+  "proc": "24인치와 같은 부품: 넘침 받이",
+  "m": 0.021
+ },
+ "hose_overflow": {
+  "g": "F",
+  "mat": "pp",
+  "color": "#DDE3E8",
+  "proc": "넘침 납작 관 안 40.4 x 7.5 (24인치와 같은 단면, 길이만 다름), 바닥판 구멍을 지나 제품 앞 바닥으로",
+  "m": 0.121
+ },
+ "inlet_valves": {
+  "g": "F",
+  "mat": "pp",
+  "color": "#E2C044",
+  "proc": "온수·냉수 밸브, 하나에 공칭 7.5 L/분 이하, 번갈아 엶 (북미 3/4 GHT, 그 밖 G3/4), 역류 방지",
+  "m": 0.218
+ },
+ "hose_inlet": {
+  "g": "F",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "급수 안쪽 호스",
+  "m": 0.035
+ },
+ "hose_disp": {
+  "g": "B",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "세제함 -> 수조 주름 호스: 위 안지름 31.7, 아래 23.6",
+  "m": 0.03
+ },
+ "pcb_box": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#8D9298",
+  "proc": "난연 ABS V-0 (접점 받침 GWFI 850/GWIT 775), 뚜껑",
+  "m": 0.089
+ },
+ "pcb_main": {
+  "g": "F",
+  "mat": "pcb",
+  "color": "#1B5E3A",
+  "proc": "주 기판: 인버터 + PFC (100~127 / 220~240 V), 방열판, 24인치와 같은 기판 (모터 전류 부품만 한 단계 위)",
+  "m": 0.75
+ },
+ "pump": {
+  "g": "F",
+  "mat": "pp",
+  "color": "#3B5B8C",
+  "proc": "배수 펌프 BLDC 40 W + 앞에서 꺼내는 거름망 (마개를 누르고 한 바퀴 반 이상 돌려야 열림, 24인치와 같은 마개; 단자는 거름망 자리에서 손가락이 안 닿는 뒤쪽)",
+  "m": 0.85
+ },
+ "hose_sump": {
+  "g": "B",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "배수 주름 호스",
+  "m": 0.04
+ },
+ "hose_drain": {
+  "g": "F",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "배수 호스 (안쪽 높이 900 까지 올림: 사이펀 막이, 북미 세움 배수관 높이 확인)",
+  "m": 0.182
+ },
+ "door_lock": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#22262B",
+  "proc": "문 잠금 (자석 2중 코일, 회전 중 못 엶), 24인치와 같은 부품",
+  "m": 0.081
+ },
+ "pcb_lid": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#8D9298",
+  "proc": "기판 상자 뚜껑 V-0, 겹치는 턱 6 (윗면에 물을 부어도 안 들어가게)",
+  "m": 0.049
+ },
+ "door_lock_roof": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#22262B",
+  "proc": "문 잠금 지붕 (세제함에서 넘친 물)",
+  "m": 0.003
+ },
+ "pressure_sensor": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#22262B",
+  "proc": "수위·거품 압력 센서",
+  "m": 0.013
+ },
+ "transport_bolt_1": {
+  "g": "T",
+  "mat": "steel",
+  "color": "#C8452F",
+  "proc": "운송 볼트 M10 (쓰기 전 뺌)",
+  "m": 0.188
+ },
+ "transport_bolt_2": {
+  "g": "T",
+  "mat": "steel",
+  "color": "#C8452F",
+  "proc": "운송 볼트 M10 (쓰기 전 뺌)",
+  "m": 0.188
+ },
+ "transport_bolt_3": {
+  "g": "T",
+  "mat": "steel",
+  "color": "#C8452F",
+  "proc": "운송 볼트 M10 (쓰기 전 뺌)",
+  "m": 0.188
+ },
+ "door_ring": {
+  "g": "D",
+  "mat": "abs",
+  "color": "#B9B2A8",
+  "proc": "건조기와 같은 부품: 금속풍 도장 고리",
+  "m": 0.257
+ },
+ "door_trim": {
+  "g": "D",
+  "mat": "abs",
+  "color": "#B9B2A8",
+  "proc": "건조기와 같은 부품: 금속풍 고리 Ø539.5",
+  "m": 0.116
+ },
+ "door_lens": {
+  "g": "D",
+  "mat": "glass",
+  "color": "#0C0D0F",
+  "proc": "건조기와 같은 부품: 강화유리 3.2, Ø507",
+  "m": 1.63
+ },
+ "hinge_door": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기와 같은 부품: 경첩 문 쪽 강판 3.0",
+  "m": 0.337
+ },
+ "hinge_barrel_1": {
+  "g": "D",
+  "mat": "pa",
+  "color": "#F4F4F2",
+  "proc": "건조기와 같은 부품: 경첩 통 (흰색)",
+  "m": 0.013
+ },
+ "hinge_barrel_2": {
+  "g": "D",
+  "mat": "pa",
+  "color": "#F4F4F2",
+  "proc": "건조기와 같은 부품: 경첩 통 (흰색)",
+  "m": 0.013
+ },
+ "hinge_bush_1": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기와 같은 부품: 기름 밴 청동 부시 Ø10/12",
+  "m": 0.005
+ },
+ "hinge_bush_2": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기와 같은 부품: 소결 부시",
+  "m": 0.005
+ },
+ "pin_plug_1": {
+  "g": "D",
+  "mat": "pa",
+  "color": "#F4F4F2",
+  "proc": "건조기와 같은 부품: 핀 마개",
+  "m": 0.001
+ },
+ "pin_plug_2": {
+  "g": "D",
+  "mat": "pa",
+  "color": "#F4F4F2",
+  "proc": "건조기와 같은 부품: 핀 마개",
+  "m": 0.001
+ },
+ "plug_lock_screw_top": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#B9BDC1",
+  "proc": "건조기와 같은 부품: 핀 눌림 나사 M4",
+  "m": 0.001
+ },
+ "plug_lock_screw_bot": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#B9BDC1",
+  "proc": "건조기와 같은 부품: 핀 눌림 나사 M4",
+  "m": 0.001
+ },
+ "hinge_contact_x2": {
+  "g": "D",
+  "mat": "sts",
+  "color": "#B9BDC1",
+  "proc": "건조기와 같은 부품: 핀 둘레 접점 고리 둘: 접지 길, 고정 경첩과 한 묶음",
+  "m": 0.0
+ },
+ "hinge_pin": {
+  "g": "D",
+  "mat": "sts",
+  "color": "#B9BDC1",
+  "proc": "건조기와 같은 부품: 경첩 핀 Ø10 h7 STS304 냉간 인발",
+  "m": 0.114
+ },
+ "door_frame": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#1A1C1E",
+  "proc": "건조기와 같은 부품: 문 속 강판 테 1.6, 경첩판에 점용접 14",
+  "m": 0.55
+ },
+ "hinge_glass_pad": {
+  "g": "D",
+  "mat": "epdm",
+  "color": "#141414",
+  "proc": "건조기와 같은 부품: 경첩판 앞 검은 고무 띠 1.0, 유리가 강판에 안 닿게",
+  "m": 0.007
+ },
+ "ring_sleeve_x4": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기와 같은 부품: 고리 기둥 속 강 통 4",
+  "m": 0.004
+ },
+ "finger_guard": {
+  "g": "F",
+  "mat": "abs",
+  "color": "#F4F4F2",
+  "proc": "건조기와 같은 부품: 손끼임 막이, 경첩 구멍을 가림",
+  "m": 0.043
+ },
+ "hinge_fixed": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기와 같은 부품: 고리 뒤에 숨은 경첩 팔",
+  "m": 0.275
+ },
+ "guard_sleeve_x2": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기와 같은 부품: 막이 안 강 통 8/5.3 x 3.1, 바깥 M5 둘의 머리가 쇠에 앉음",
+  "m": 0.001
+ },
+ "door_bowl": {
+  "g": "D",
+  "mat": "glass",
+  "color": "#AFC6D2",
+  "proc": "강화 유리 그릇 5 mm, 날개 4.4 (모서리 불다듬 R1), 고무 띠를 씌워 고리 뒤에 얹음",
+  "m": 2.75
+ },
+ "glass_seal": {
+  "g": "D",
+  "mat": "epdm",
+  "color": "#3A3D40",
+  "proc": "유리 둘레 ㄷ 꼴 EPDM 50~60도: 앞뒤 한 줄씩 비스듬한 입술 (반지름 약 226, 두께 0.6, 편 높이 1.6, 그림은 0.8 자리에 누운 모양). 합 400~850 N, 나사 하나 50~110 N (생산기술)",
+  "m": 0.019
+ },
+ "door_inner": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#22262B",
+  "proc": "유리 누름 테: 아연 도금 강판 1.5 (340 급) + 검은 전착, 생산기술이 고친 꼴 (나사 자리마다 벽에 폭 9.4 창, 안쪽 굽힘 R1.5). 버 0.05 이하, 모서리 R0.2",
+  "m": 0.489
+ },
+ "bowl_sleeve_x6": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기와 같은 부품: 강 통 여섯 6.5/4.5 x 15.45, 유리 나사의 조임을 쇠끼리 받음",
+  "m": 0.013
+ },
+ "glass_rest": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "유리 받침: 고리가 잘린 경첩 쪽에서 유리 날개를 강판 (1.6) 과 통 둘 (6.5/4.5) 로 경첩판에 바로 받침",
+  "m": 0.054
+ },
+ "hinge_tap": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#8D9298",
+  "proc": "건조기 hinge_tap_1 에서 문 구멍 쪽만 깎음",
+  "m": 0.441
+ },
+ "earth_tab": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#B9BDC1",
+  "proc": "문 접지 단자 6.3 (누름 테에 점용접 둘): 물결 와셔와 따로 가는 둘째 접지 길",
+  "m": 0.001
+ },
+ "earth_nut": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#B9BDC1",
+  "proc": "문 접지선 본체 쪽 M4 용접 너트 (앞판 오목 바닥 뒤)",
+  "m": 0.002
+ },
+ "door_hook": {
+  "g": "D",
+  "mat": "steel",
+  "color": "#B9BDC1",
+  "proc": "잠금 걸쇠 강판 3.0 꺾음: 강판 테에 나사 둘 (건조기 걸쇠 자리), 창에 잠금 핀",
+  "m": 0.016
+ },
+ "nut_base_L80": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_base_L280": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_base_L520": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_base_L720": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_rail_L290": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_rail_L500": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_rail_L700": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_base_R80": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_base_R280": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_base_R520": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_base_R720": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_rail_R290": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_rail_R500": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ },
+ "nut_rail_R700": {
+  "g": "F",
+  "mat": "steel",
+  "color": "#AEB4BA",
+  "proc": "M4 클린치 너트",
+  "m": 0.001
+ }
+}

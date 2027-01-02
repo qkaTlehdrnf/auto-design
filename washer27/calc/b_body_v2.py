@@ -1,0 +1,251 @@
+# ================= R 회전체 (Y_DB 기준으로 씀)
+t=T_DR; B=Y_DB
+add('drum_shell',rev([(R_DR,Y_DF),(R_DR+t,Y_DF),(R_DR+t,Y_DE),(R_DR,Y_DE)]),'R','sts',STEEL,'STS430J1L 0.7, 말아 겹친 이음, 구멍 Ø3.5 피치 14 (구멍은 FEA 물성으로 환산, CAD 는 민면)')
+add('drum_front',rev([(R_DO,Y_DF+6),(R_DO+t,Y_DF-8),(R_DO+8,Y_DF-8),(R_DO+18,Y_DF-.8),(R_DR,Y_DF-.8),(R_DR,Y_DF),(R_DO+17.5,Y_DF),(R_DO+7.5,Y_DF-7.2),(R_DO+1.5,Y_DF-7.2),(R_DO+.8,Y_DF+6)]),'R','sts',STEEL,'STS430 0.8 프레스, 앞 입 말음')
+add('drum_back',rev([(0,B-CONE),(95,B-CONE),(200,B),(R_DR,B),(R_DR,B+.9),(199.8,B+.9),(94.8,B-CONE+.9),(0,B-CONE+.9)]),'R','sts',STEEL,'STS430 0.9 프레스, 가운데 40 원뿔, 스파이더 팔 따라 눌림')
+for i in range(3):
+    a=90+120*i
+    l=cq.Workplane('XZ',origin=(CX,Y_DF+14,CZ)).polyline([(R_DR-.1,-46),(R_DR-44,-15),(R_DR-51,0),(R_DR-44,15),(R_DR-.1,46)]).close().extrude(-(B-Y_DF-28)).val()
+    l=l.intersect(yc(R_DR-.05,0,900)).cut(cq.Workplane('XZ',origin=(CX,Y_DF+17,CZ)).polyline([(R_DR+2,-42),(R_DR-41,-13),(R_DR-48,0),(R_DR-41,13),(R_DR+2,42)]).close().extrude(-(B-Y_DF-34)).val())
+    add(f'lifter_{i+1}',l.rotate(V(CX,0,CZ),V(CX,1,CZ),-a),'R','pp',INK,'PP 사출, 24인치와 같은 걸쇠 방식, 드럼 밖에서 나사 1')
+HB=B+1.5   # 스파이더 허브 뒤
+def arm():
+    front=[(24,B-CONE+1.2),(95,B-CONE+1.2),(200,B+1.2),(R_DR-.2,B+1.2)]; back=[(R_DR-.2,Y_DE-1),(110,B+6.5),(66,HB),(24,HB)]
+    full=cq.Workplane('XY',origin=(0,0,-25)).polyline(front+back).close().extrude(50).val()
+    inner=[(44,B-60),(R_DR-30,B-60),(R_DR-30,B+4),(R_DR-48,B+10.5),(110,B-2.5),(66,HB-9),(44,HB-9)]   # 웹 9, 끝은 비스듬히 (모서리 응력)
+    return full.cut(cq.Workplane('XY',origin=(0,0,-17)).polyline(inner).close().extrude(34).val()).intersect(cyl(R_DR-.3,(0,0,0),(0,900,0)))
+SPA=[30,150,270]
+arms=[arm().rotate(V(0,0,0),V(0,1,0),-a).translate(V(CX,0,CZ)) for a in SPA]
+hub=rev([(0,B-CONE+1.2),(44,B-CONE+1.2),(44,HB),(32,HB+2),(0,HB+2)])
+Y1,Y2=BF['y0'],BR['y0']
+shaft=U(yc(22,B-CONE+4,HB+2),yc(24,HB+2,Y1-.2),yc(BF['d']/2,Y1-.2,Y2-9),yc(BR['d']/2,Y2-9,Y2+BR['B']+4),yc(12.47,Y2+BR['B']+4,Y2+BR['B']+12)).cut(yc(4.4,Y2+BR['B']-22,Y2+BR['B']+12))
+sp=U(hub,*arms).cut(rev([(0,B-70),(R_DR,B-70),(R_DR,B+1.2),(199.6,B+1.2),(94.6,B-CONE+1.2),(0,B-CONE+1.2)])).cut(yc(22,B-CONE+4,HB+4))
+for a in SPA:
+    for dz in (-14,14):
+        y=B+13; c=cq.Solid.makeCylinder(2.75,30,V(R_DR-26,y,dz),V(1,0,0)).rotate(V(0,0,0),V(0,1,0),-a).translate(V(CX,0,CZ)); sp=sp.cut(c)
+        rr=math.radians(a); qx=R_DR+t
+        pt=(CX+qx*math.cos(rr)-dz*math.sin(rr),y,CZ+qx*math.sin(rr)+dz*math.cos(rr))
+        screw(f'scr_spider_{a}_{"a" if dz<0 else "b"}','M6x25 STS A2-70, 알루미늄 탭 물림 19 + 절연 와셔',pt,(-math.cos(rr),0,-math.sin(rr)),6,20,['drum_shell'],'spider','R',hd=13,hh=3)
+add('spider',sp,'R','al',GREY,'ADC12 다이캐스트 + 전착 도장, 팔 ㄷ 단면은 뒤가 막히고 앞이 열림 -> 물 빠짐 홈 필요')
+add('shaft',shaft,'R','steel','#C9CCCF','SCM440 QT, 스파이더에 넣어 주조 (널링), 실 자리 STS 부시')
+PH=Y2+BR['B']+4.5
+pul=U(yt(PUL_R,PUL_R-9,Y_BELT-9,Y_BELT+9),yt(32,12.5,PH,PH+13).cut(yc(14.5,PH+8,PH+14)),*[box(24,PUL_R-5,PH+1,Y_BELT+9,-12,12).rotate(V(0,0,0),V(0,1,0),-k*60).translate(V(CX,0,CZ)) for k in range(6)])
+add('pulley',pul,'R','al',GREY,'ADC12, 폴리 V J형 6산')
+screw('scr_pulley','M10x30 10.9 + 접시 와셔, 나사 고정제',(CX,PH+8,CZ),(0,-1,0),10,26,['pulley'],'shaft','R',hd=26,hh=6)
+# ================= M 매달린 묶음
+S=Y_TS; TT=R_TB+T_TB; FL=R_TB+16
+tf=rev([(R_TO,Y_TF-14),(R_TO+4,Y_TF-14),(R_TO+4,Y_TF),(TT,Y_TF),(TT,S-6),(FL,S-6),(FL,S),(R_TB,S),(R_TB,Y_TF+3.2),(R_TO,Y_TF+3.2)])
+SX0,SX1,SZ=CX-95,CX+95,CZ-334
+YSE=B-45   # 히터통 뒤 끝
+ZT=CZ-240
+sump_o=box(SX0,SX1,Y_TF+2,S,SZ,ZT); sump_i=box(SX0+3,SX1-3,Y_TF+5,S+1,SZ+3,ZT+10)
+tf=U(tf,sump_o.cut(yc(R_TB+1,0,900))).cut(sump_i.cut(yc(R_TB-1,0,900)))
+HZ=SZ+19
+tf=tf.cut(box(CX-48,CX+48,Y_TF-1,Y_TF+6,HZ-9.5,HZ+9.5))
+DX,DZ=CX-170,CZ+250   # 세제 들어오는 관 (왼쪽 위)
+tf=U(tf,cyl(15,(DX,230,DZ),(DX-8,230,DZ+24)).cut(yc(R_TB+1,0,900))).cut(cyl(12.3,(DX+12,230,DZ-36),(DX-8.5,230,DZ+25.5)))
+OX,OY=CX+40,150.0        # 배수구
+tf=U(tf,cyl(21,(OX,OY,SZ-24),(OX,OY,SZ+1))).cut(cyl(18,(OX,OY,SZ-25),(OX,OY,SZ+5)))
+HO,HE=66.0,BR['y0']+BR['B']+1.5    # 수조 뒤 허브 반지름, 끝
+yo=lambda r: B+16.5+(r-HO)*(Y_TR+4-B-16.5)/(TT-HO)   # 수조 뒤벽 바깥 면
+RIN=152.0    # 인서트 원판 반지름: 뒤벽 기울기 강성 (탈수 회전수와 공진하지 않게)
+wall=[(R_TB,S),(FL,S),(FL,S+6),(TT,S+6),(TT,Y_TR+4),(HO,Y_SEAL[0]+10),(HO,HE),(46,HE),(46,Y_SEAL[0]-.5),(HO,Y_SEAL[0]-.5),(R_TB,Y_TR)]
+tr=rev(wall)
+ribs=[]
+for k in range(28):      # 살 28개: 인서트 둘레 (r 152)~수조 벽 사이가 가장 무른 곳이라 여기를 두 배로
+    a=360/28*(k+1)
+    r=cq.Workplane('XY',origin=(0,0,-2.2)).polyline([(RIN,yo(RIN)-1.5),(R_TB+2.5,Y_TR+2),(R_TB+2.5,Y_TR+48),(170,B+92),(RIN,B+92)]).close().extrude(4.4).val()
+    ribs.append(r.rotate(V(0,0,0),V(0,1,0),-a).translate(V(CX,0,CZ)))
+ribs+=[yt(172,168,B+25,B+86),yt(TT,R_TB-.2,Y_TR+2,Y_TR+26),yt(238,234.5,B+35,Y_TR+44)]
+sump_r=box(SX0,SX1,S,YSE,SZ,ZT).cut(yc(R_TB+1,0,900)); SR_I=box(SX0+3,SX1-3,S-1,YSE-3,SZ+3,ZT+10).cut(yc(R_TB-1,0,900))
+tr=U(tr,*ribs,sump_r).cut(SR_I)
+BA=[15,33,51,69,90,111,129,147,165,183,204,226,314,336,357]
+for a in BA:
+    x,z=pol(R_TB+9.5,a); tr=tr.cut(yc(2.1,S-1,S+15,x,z)); tr=U(tr,yt(6.2,2.1,S+5,S+17,x,z)); tf=tf.cut(yc(2.8,S-7,S+1,x,z))
+    screw(f'scr_tub_{a}','PT5x20 (PP-GF30 보스, 물림 14)',(x,S-6,z),(0,1,0),5,20,['tub_front'],'tub_rear','M',hd=10,hh=3)
+for sx in (SX0-7,SX1+7):
+    z=SZ+30
+    tf=U(tf,box(sx-8,sx+8,S-6,S,z-8,z+8)).cut(yc(2.8,S-7,S+1,sx,z)); tr=U(tr,box(sx-8,sx+8,S,S+18,z-8,z+8)).cut(yc(2.1,S-1,S+15,sx,z))
+    screw(f'scr_tub_s{int(sx)}','PT5x20 (물림 14)',(sx,S-6,z),(0,1,0),5,20,['tub_front'],'tub_rear','M',hd=10,hh=3)
+tf=tf.cut(sump_i.cut(yc(R_TB-1,0,900))); tr=tr.cut(SR_I)
+# 베어링 하우징 (알루미늄 인서트)
+Rf,Rr=BF['D']/2,BR['D']/2; HEI=HE-2
+bh=rev([(0,Y1),(51,Y1),(55,Y1+4),(55,HEI),(0,HEI)]).cut(yc(Rf,Y1-1,Y1+BF['B']+.2)).cut(yc(Rr,Y2,HEI+1)).cut(yc(36,Y1,HEI))
+bh=U(bh,rev([(54,yo(54)-3.5),(RIN,yo(RIN)-3.5),(RIN,yo(RIN)+1.8),(54,yo(54)+2.5)]),*[cq.Workplane('XY',origin=(0,0,-2.2)).polyline([(53,yo(54)-1),(RIN,yo(RIN)-1),(RIN,B+80),(66,B+92),(53,B+92)]).close().extrude(4.4).val().rotate(V(0,0,0),V(0,1,0),-360/14*(k+.5)).translate(V(CX,0,CZ)) for k in range(14)])
+tr=tr.cut(bh).cut(yc(49,Y1,HEI)); tr=max(tr.Solids(),key=lambda q:q.Volume()).cut(yc(40.5,HEI-1,HE+2)).cut(yc(Rf,Y_SEAL[0]-2,Y1+.01)).cut(yc(34,Y_SEAL[0]-5,Y1)); tr=max(tr.Solids(),key=lambda q:q.Volume())   # 인서트 바깥 허브 둘레의 떨어진 수지 통은 뺌
+add('bearing_housing',bh,'M','al',GREY,'ADC12 인서트 (원판 Ø304 + 살 14), 수조 사출에 넣어 성형. 원판 구멍으로 수지가 맞물리게 (구멍은 금형 설계 때)')
+add('bearing_front',yt(Rf,BF['d']/2,Y1,Y1+BF['B']),'M','steel','#DADDE0','표준품 6308-2RS C3',mass=.63)
+add('bearing_rear',yt(Rr,BR['d']/2,Y2,Y2+BR['B']),'M','steel','#DADDE0','표준품 6307-2RS C3',mass=.46)
+add('shaft_seal',yt(Rf-.1,24.2,*Y_SEAL),'M','epdm',RUB,'NBR 3입술 48x90x10.5')
+def lug(a,y,r0=R_TB+1,r1=R_LUG,w=8,rh=4.1):
+    x0,z0=pol(r0,a);x1,z1=pol(r1,a); l=box(0,r1-r0+8,y-w,y+w,-11,11).rotate(V(0,0,0),V(0,1,0),-a).translate(V(x0,0,z0))
+    return l.cut(cyl(rh,(x1,y-w-1,z1),(x1,y+w+1,z1)))
+SPT=[];SPB=[];DMT=[];DMB=[]
+for a in (A_SP,180-A_SP):
+    for y in Y_SP:
+        l=lug(a,y); x,z=pol(R_LUG,a); SPT.append((x,y,z)); SPB.append((CX+(X_HOOK if a<90 else -X_HOOK),y,Z_HOOK))
+        if y<S: tf=U(tf,l)
+        else: tr=U(tr,l)
+for a in A_DM:
+    for y in Y_DM:
+        l=lug(a,y); x,z=pol(R_LUG,a); DMT.append((x,y,z)); DMB.append((x+(-DX_DM if a<270 else DX_DM),y,52.0))
+        if y<S: tf=U(tf,l).cut(sump_i.cut(yc(R_TB-1,0,900)))
+        else: tr=U(tr,l).cut(SR_I)
+MX,MZ=MOT; YM1=Y_BELT-20; YM0=YM1-128; YE=Y_TR-16    # 모터 몸통 앞뒤, 귀가 닿는 면
+mb=[]
+for dx,dz in ((-85.2,13.6),(16.4,84.8)):
+    px,pz=MX+dx,MZ+dz; mb.append((px,pz)); dd=V(px-CX,0,pz-CZ); q=dd.normalized()*(R_TB+1.5)
+    tr=U(tr,cyl(10,(CX+q.x,YE,CZ+q.z),(CX+q.x,Y_TR+2,CZ+q.z)),yc(10,YE,Y_TR+2,px,pz),box(-10,10,YE,Y_TR+2,0,(dd-q).Length).rotate(V(0,0,0),V(0,1,0),math.degrees(math.atan2(px-(CX+q.x),pz-(CZ+q.z)))).translate(V(CX+q.x,0,CZ+q.z)))
+tr=tr.cut(yt(R_TB-.03,215,S-1,Y_TR-14))   # 안쪽으로 나온 귀만 지움. 원통으로 자르면 허브 앞 벽까지 잘림 (있었던 잘못)
+for px,pz in mb: tr=tr.cut(yc(4.0,YE-1,YE+19,px,pz))
+for i,(px,pz) in enumerate(mb): add(f'insert_motor_{i+1}',yt(3.98,2.6,YE+.2,YE+18,px,pz),'M','steel','#B08D3C','황동 인서트 M6x18')
+# 운송 볼트 자리 3
+TBX=[pol(238,40),pol(238,140),pol(238,218)]; TBX.append(pol(238,-35)) if False else None
+for x,z in TBX: tr=U(tr,yc(12,Y_TR-.5,Y_TR+42,x,z)).cut(yc(5.0,Y_TR+10,Y_TR+60,x,z)).cut(yc(11,Y_TR+42,Y_TR+60,x,z))
+add('tub_front',tf,'M','ppgf',TUBC,'PP-GF30 사출 (수축 여유 0.4 %)'); add('tub_rear',tr,'M','ppgf',TUBC,'PP-GF30 사출 + 알루미늄 베어링통 인서트')
+def ringsec(a0,a1,r0,r1,y0,y1):
+    n=28; pts=[pol(r1,a0+(a1-a0)*i/n) for i in range(n+1)]+[pol(r0,a1-(a1-a0)*i/n) for i in range(n+1)]
+    return prism_xz(pts,y0,y1)
+CWR=(R_TO+20,R_TB-3); CWY=(Y_TF-42,Y_TF-.5); CB=Y_TF-26
+for nm,a0,a1 in (('L',99,261),('R',-81,81)):
+    c=ringsec(a0,a1,*CWR,*CWY)
+    c=c.cut(box(CX-60,CX+60,0,90,SZ-10,HZ+45)).cut(box(56,162,0,60,CZ-66,CZ+56))
+    for a in ((118,157,205,242) if nm=='L' else (-62,0,62)):
+        x,z=pol(255,a); c=c.cut(yc(4.2,0,Y_TF,x,z)).cut(yc(9.3,CB-.3,Y_TF,x,z))
+        P.setdefault('_',0); 
+        P['tub_front']['s']=U(P['tub_front']['s'],yc(8.5,CB,Y_TF+1,x,z)).cut(yc(2.6,CB-1,Y_TF-1.5,x,z))
+        screw(f'scr_cwf_{nm}{a}','PT6x37 + 와셔 (물림 21)',(x,CWY[0],z),(0,1,0),6,37,[f'cw_front_{nm}'],'tub_front','M',hd=17,hh=4)
+    add(f'cw_front_{nm}',c,'M','conc',CONC,'콘크리트 2.4, 앞 추')
+P.pop('_',None)
+CW=(CX-113,CX+113,CWT_Y0,CWT_Y1); ZCT=CZ+CWT_H
+ct=box(*CW,CZ+220,ZCT).cut(yc(FL+5,0,900))
+add('cw_top',ct,'M','conc',CONC,'콘크리트 2.4, 위 추')
+G=R_TO
+add('door_gasket',rev([(G-4,10),(G+20,10),(G+20,13),(G+1,13),(G+1,28),(G+12,34),(G+12,50),(G+6,58),(G+6,Y_TF-10),(G+4.1,Y_TF-10),(G+4.1,Y_TF-14.1),(G-2,Y_TF-14.1),(G-2,54),(G+9,47),(G+9,37),(G-2,31),(G-4,28)]),'B','epdm','#6E7378','EPDM 60±5, 접힘 얕게, 아래 물 빠짐 구멍 3 (냄새: 고객 불만 큰 항목)')
+add('heater',U(cyl(4,(CX-38,Y_TF+2,HZ),(CX-38,B-62,HZ)),cyl(4,(CX+38,Y_TF+2,HZ),(CX+38,B-62,HZ)),box(CX-42,CX+42,B-66,B-58,HZ-4,HZ+4),box(CX-47.5,CX+47.5,Y_TF-3.5,Y_TF+3,HZ-9,HZ+9)),'M','sts','#9AA0A6','시즈 히터: 120 V 1,100 W / 220~240 V 2,000 W, 온도 퓨즈 2, NTC 일체',mass=.5)
+mot=U(yc(60,YM0,YM1,MX,MZ),yc(8,YM1,Y_BELT-16,MX,MZ)); ears=[]
+for px,pz in mb:
+    dd=V(px-MX,0,pz-MZ); ears.append(box(-11,11,YE-13,YE-.3,40,dd.Length+10).rotate(V(0,0,0),V(0,1,0),math.degrees(math.atan2(dd.x,dd.z))).translate(V(MX,0,MZ)))
+mot=U(mot,*ears)
+for px,pz in mb: mot=mot.cut(yc(3.4,YE-20,YE+2,px,pz)); screw(f'scr_motor_{int(px)}','M6x30 + 황동 인서트 (물림 16.5)',(px,YE-13,pz),(0,1,0),6,30,['motor'],f'insert_motor_{mb.index((px,pz))+1}','M',hd=13,hh=4)
+add('motor',mot,'M','steel','#5E646B','BLDC 안쪽 회전자, 24인치와 같은 강판 모양 (Ø120) 에 적층 50 -> 80 mm, 연속 토크 5.5 N.m (10 kPa) , 최대 15,000 rpm',mass=5.8)
+add('motor_pulley',yc(MP_R,Y_BELT-16,Y_BELT+10,MX,MZ),'M','steel',GREY,'소결강, 모터 축에 압입')
+d=math.hypot(MX-CX,MZ-CZ); ux,uz=(MX-CX)/d,(MZ-CZ)/d
+def beltloop(o):
+    r1,r2=PUL_R+o,MP_R+o; th=math.acos((r1-r2)/d); pts=[]; base=math.atan2(uz,ux)
+    for i in range(61): a=base+th+(2*math.pi-2*th)*i/60; pts.append((CX+r1*math.cos(a),CZ+r1*math.sin(a)))
+    for i in range(21): a=base-th+2*th*i/20; pts.append((MX+r2*math.cos(a),MZ+r2*math.sin(a)))
+    return pts
+add('belt',prism_xz(beltloop(4.0),Y_BELT-7,Y_BELT+7).cut(prism_xz(beltloop(.25),Y_BELT-8,Y_BELT+8)),'M','epdm',RUB,'탄성 폴리 V 6PJE (늘여 끼움, 장력 부품 없음)')
+BELT_L=sum(math.dist(a,b) for a,b in zip(beltloop(0),beltloop(0)[1:]+beltloop(0)[:1]))
+# ================= F 고정: 외장
+tk=0.8; DI=D-1.5; ZP=H-4
+sl=U(box(0,tk,1.5,DI,22,ZP),box(0,14,1.5,1.5+tk,22,H-82),box(0,14,DI-.8,DI,22,ZP),box(0,14,1.5,DI,ZP-.8,ZP))
+for y in (160,300,440,580,700): sl=U(sl,box(.8,1.6,y-1,y+1,80,900))
+srr=sl.mirror('YZ',V(CX,0,0))
+add('side_panel_L',sl,'F','steel',WHITE,'PCM 0.8, 눌림 5줄'); add('side_panel_R',srr,'F','steel',WHITE,'PCM 0.8, 눌림 5줄')
+base=box(1,W-1,3,D-3,20,46).cut(box(2.4,W-2.4,4.4,D-4.4,21.4,47))
+FX,FY=(45.0,W-45),(45.0,D-45)
+for fx in FX:
+    for fy in FY: base=base.cut(cyl(5.2,(fx,fy,10),(fx,fy,30)))
+for (x0,y,z0) in DMB: base=U(base,box(x0-15,x0+15,y-19,y-16.5,21,64),box(x0-15,x0+15,y+16.5,y+19,21,64)).cut(cyl(4.1,(x0,y-20,z0),(x0,y+20,z0)))
+add('base_pan',base,'F','steel',GREY,'SPHC 1.4 바닥판 + 댐퍼 받침 (용접), 물 샘 감지 자리')
+for i,(fx,fy) in enumerate([(a,b) for b in FY for a in FX]): add(f'foot_{i+1}',U(cyl(22,(fx,fy,0),(fx,fy,10)),cyl(5,(fx,fy,10),(fx,fy,38)),cyl(9,(fx,fy,21.5),(fx,fy,27)),cyl(9,(fx,fy,13),(fx,fy,19.8))),'F','steel',RUB,'M10 조절 발 + 고무, 잠금 너트')
+rp=box(1,W-1,DI+.1,DI+.9,48,ZP-1)
+add('rear_panel',rp,'F','steel',GREY,'SGCC 0.8, 풀리 점검 겸용 (나사 10)')
+add('rail_front',U(box(15,W-15,16,44,ZP-7.2,ZP-6),box(160,W-15,16,17.2,ZP-50,ZP-6)),'F','steel',GREY,'SGCC 1.2 ㄱ')
+add('rail_rear',U(box(15,W-15,D-25,D-23.8,ZP-64,ZP-6),box(15,W-15,D-52,D-23.8,ZP-7.2,ZP-6)),'F','steel',GREY,'SGCC 1.2 ㄱ')
+for s in 'LR':
+    sg=-1 if s=='L' else 1; x0=CX+sg*(W/2-1.9); xh=CX+sg*X_HOOK; y0,y1=(270 if s=='L' else 45),D-26
+    f=lambda a,b,*r: box(min(a,b),max(a,b),*r)
+    bar=U(f(x0,x0-sg*2,y0,y1,Z_HOOK-11,ZP-8),f(x0,x0-sg*33,y0,y1,Z_HOOK-11,Z_HOOK-9),*[box(xh-9,xh+9,y-4,y+4,Z_HOOK-9,Z_HOOK+8) for y in Y_SP])
+    for y in Y_SP: bar=bar.cut(cyl(3,(xh-20,y,Z_HOOK),(xh+20,y,Z_HOOK))).cut(box(xh-14*1,xh+14,y-15,y-4.0,Z_HOOK-12,Z_HOOK-8) if False else cyl(1,(xh,y,0),(xh,y,1)))
+    add(f'spring_rail_{s}',bar,'F','steel',GREY,'SGCC 2.0 옆대 (앞뒤 가로대에 용접 + 옆판 나사), 스프링 걸이 2')
+for i,(a_,b_) in enumerate(zip(SPB,SPT)):
+    u=(V(*b_)-V(*a_)).normalized(); add(f'spring_{i+1}',cyl(14,(V(*a_)+u*16).toTuple(),(V(*b_)-u*15).toTuple()),'S','steel','#7E848A','SWP-B Ø3.6, 평균 지름 24, 인장 스프링 7.5 N/mm (CAD 는 바깥 부피)',mass=.33)
+for i,(a_,b_) in enumerate(zip(DMB,DMT)):
+    a_,b_=V(*a_),V(*b_); u=(b_-a_).normalized(); Lg=(b_-a_).Length
+    s=U(cyl(13,(a_+u*9).toTuple(),(a_+u*(Lg*.6)).toTuple()),cyl(7,(a_+u*(Lg*.55)).toTuple(),(b_-u*15).toTuple()),cyl(11,(a_.x,a_.y-15,a_.z),(a_.x,a_.y+15,a_.z)))
+    add(f'damper_{i+1}',s,'S','abs',RUB,f'빈 행정 마찰 댐퍼 {F_DMP:.0f} N, ±3 mm 안은 15 N, 핀 Ø8, 24인치와 같은 몸통',mass=.28)
+RH=G+25
+fp=U(box(.5,W-.5,0,tk,70,912).cut(yc(RH,-5,5)),yt(RH,RH-.8,0,9))
+add('front_panel',fp,'F','steel',WHITE,'PCM 0.8, 문 구멍 턱 말음')
+kk=box(2,W-2,-1.2,1.3,22,69.4).cut(box(526,646,-2,3,28,64)); add('kick_plate',kk,'F','abs',WHITE,'ABS 아래 덮개'); add('filter_door',box(526.6,645.4,-1.2,1.3,28.6,63.4),'F','abs',WHITE,'배수 필터 문 (동전 잠금)')
+tp=U(box(0,W,0,D-.6,H-1.2,H),box(0,1.2,0,D-.6,H-3.6,H),box(W-1.2,W,0,D-.6,H-3.6,H),*[box(CX-240,CX+240,y-10,y+10,H-4,H-1.2) for y in (200,400,600)])
+add('top_panel',tp,'F','steel',WHITE,'PCM 1.2 + 안쪽 보강 3줄, 쌓기 받침 자리 x45/641 y45/750')
+for i,(fx,y0,y1) in enumerate([(a,c,d_) for c,d_ in ((18,43),(D-51,D-26)) for a in FX]): add(f'stack_bracket_{i+1}',U(box(fx-30,fx+30,y0,y1+ (29 if i<2 else 0)-(25 if i>1 else 0)*0,H-3,H-1.4),box(fx-30,fx+30,y0,y0+1.6,H-9.9,H-2),box(fx-30,fx+30,y1-1.6,y1,H-9.9,H-2)),'F','steel',GREY,'SGCC 1.6 모자 받침: 쌓은 건조기 발의 힘을 가로대로')
+Z0,Z1=914.0,H-4
+add('band_control',box(162,W-1.8,-3,0,Z0,Z1),'F','glass',GLASS,'D2 와 같은 검은 유리 띠 (강화 3 mm)')
+add('ui_pcb',box(250,574,4,9,925,972),'F','pcb','#1B5E3A','조작 기판 (24인치 세탁기·건조기와 공통)')
+add('ui_carrier',box(163,W-3,0.2,3.6,915,Z1-1).cut(box(246,578,-1,4,922,976)),'F','abs',INK,'ABS 받침')
+add('drawer_front',box(1.8,160,-3,0,Z0,Z1),'W','glass',GLASS,'세제 서랍 앞 (띠와 이어짐)')
+dr=box(10,152,0.2,232,917,968).cut(box(12,82,3,228,919.5,970)).cut(box(84.5,150,3,110,919.5,970)).cut(box(84.5,150,112.5,228,919.5,970)); add('drawer',dr,'W','pp','#E8ECEF','세제·유연제·예비 세제 서랍 (24인치와 같은 통, 폭만 +13)')
+dh=box(6,156,4,262,911.5,974).cut(box(8.5,153.5,3,240,914,976)).cut(box(8.5,153.5,241,259,914,976)).cut(box(20,130,239,243,914,926)); dh=U(dh,cyl(15,(80,249,890),(80,249,912.5))).cut(cyl(12.4,(80,249,888),(80,249,916))); add('dispenser_box',dh,'F','pp','#DDE3E8','세제함 통')
+add('dispenser_lid',box(20,156,46,262,974.3,976.5),'F','pp','#DDE3E8','물 노즐 윗판')
+add('inlet_valves',U(box(60,150,690,740,925,960),*[cyl(13,(x,740,942),(x,808,942)) for x in (77,131)]),'F','pp','#E2C044','온수·냉수 밸브 (북미 3/4 GHT, 그 밖 G3/4), 역류 방지')
+def holed(n,*c): 
+    for q in c: P[n]['s']=P[n]['s'].cut(q)
+holed('rear_panel',box(55,155,D-10,D+5,920,965)); holed('rail_rear',box(55,155,D-60,D-20,919,966))
+add('hose_inlet',sweep([(95,689.5,945),(95,600,952),(90,400,955),(84,290,945),(84,262.6,945)],6,4),'F','epdm',RUB,'급수 안쪽 호스')
+add('hose_disp',sweep([(80,249,887.5),(80,249,872),(95,244,848),(135,233,825),(DX-13.5,230,DZ+40),(DX-9,230,DZ+26.9)],14,11.8),'B','epdm',RUB,'세제함 -> 수조 호스 (주름)')
+add('pcb_box',box(516,646,590,742,893,936).cut(box(518,644,592,740,895,938)),'F','abs',GREY,'난연 ABS V-0 (접점 받침 GWFI 850/GWIT 775), 뚜껑'); add('pcb_main',box(522,640,598,734,899,928),'F','pcb','#1B5E3A','주 기판: 인버터 + PFC (100~127 / 220~240 V), 방열판, 24인치와 같은 기판 (모터 전류 부품만 한 단계 위)',mass=.75)
+add('pump',U(cyl(8,(646,120,83),(658,120,83)),box(532,646,36,150,58,108),cyl(20,(586,3.2,83),(586,36,83)),cyl(13,(532,110,90),(513,110,90))).cut(box(516,656,30,160,40,57)),'F','pp','#3B5B8C','배수 펌프 BLDC 40 W + 손 닿는 필터',mass=.85)
+add('hose_sump',sweep([(OX,OY,SZ-25),(OX+2,OY-1,SZ-45),(OX+28,138,SZ-72),(OX+62,120,98),(488,110.5,90.5),(509.5,110,90)],14.5,12.2),'B','epdm',RUB,'배수 주름 호스')
+add('hose_drain',sweep([(658.3,120,83),(663,120,83),(669,128,83),(670,190,84),(669,450,86),(668,700,92),(667,757,140),(667,759,400),(667,759,780),(655,775,880),(650,808,900)],9,7),'F','epdm',RUB,'배수 호스 (안쪽 높이 900 까지 올림: 사이펀 막이, 북미 세움 배수관 높이 확인)')
+holed('rear_panel',cyl(14,(650,780,900),(650,800,900)),cyl(14,(652,780,893),(652,800,893))); holed('rail_rear',cyl(1,(0,0,0),(0,1,0)))
+LX=CX-255+14
+add('door_lock',box(LX-8,LX+22,2,38,CZ-30,CZ+30).cut(box(LX-4,LX+12,0,12,CZ-10,CZ+10)),'F','abs',INK,'문 잠금 (자석 2중 코일, 회전 중 못 엶), 24인치와 같은 부품')
+add('pressure_sensor',box(190,220,700,720,940,960),'F','abs',INK,'수위·거품 압력 센서')
+for i,(x,z) in enumerate(TBX):
+    add(f'transport_bolt_{i+1}',U(cyl(4.7,(x,Y_TR+13,z),(x,D+8,z)),cyl(11,(x,D+.6,z),(x,D+9,z)),cyl(9,(x,Y_TR+42.3,z),(x,DI-.5,z))),'T','steel','#C8452F','운송 볼트 M10 (쓰기 전 뺌)'); holed('rear_panel',yc(10.5,D-10,D+5,x,z))
+# ================= D 문
+RD=255.0
+add('door_ring',rev([(G-6,-30),(RD,-30),(RD,-2),(RD-6,-2),(RD-6,-24),(G-6,-24)]),'D','abs',INK,'먹색 ABS + 얇은 금속풍 테')
+add('door_lens',rev([(0,-34),(RD-2,-34),(RD-2,-30.1),(0,-30.1)]),'D','glass',GLASS,'검은 강화유리 3.9 (가운데 들여다보는 창 Ø330)')
+add('door_bowl',rev([(0,66),(135,66),(163,53),(176,10),(181,-8),(212,-8),(212,-23.9),(206,-23.9),(206,-13),(175,-13),(171,8),(159,49),(133,61),(0,61)]),'D','glass','#AFC6D2','강화 유리 그릇 5 mm')
+add('door_inner',rev([(181.5,-7.9),(RD-6.5,-7.9),(RD-6.5,-5),(181.5,-5)]),'D','abs',INK,'안쪽 테, 나사 8, 살짝 열림 자석 걸이 (냄새)')
+add('door_hinge',U(box(CX+RD-16,CX+RD+16,-7,-.2,CZ-65,CZ+65)).cut(yc(RD+.6,-10,0)),'F','steel',GREY,'오른쪽 경첩, 앞판 뒤 보강판에 M5 4')
+add('door_hook',U(box(LX,LX+8,-1.9,8,CZ-4,CZ+4)),'D','steel',STEEL,'잠금 걸쇠')
+holed('front_panel',box(LX-4,LX+12,-2,3,CZ-10,CZ+10))
+add('hinge_plate',box(CX+RD-18,CX+RD+18,1.0,3.0,CZ-75,CZ+75).cut(yc(RH+2,0,5)),'F','steel',GREY,'경첩 뒤 보강판 2.0 (앞판에 점용접 6)')
+for dz in (-45,-15,15,45):
+    x=CX+RD+9; screw(f'scr_hinge_{dz}','M5x10 (보강판 버링 탭 물림 4)',(x,-7,CZ+dz),(0,1,0),5,13,['door_hinge','front_panel'],'hinge_plate','F',hd=9,hh=.1) if False else None
+for s,x,ax in (('L',0,1),('R',W,-1)):
+    for nn,dx,ys,z in (('base',2.45,(80,280,520,720),34),('rail',3.95,(290,500,700),Z_HOOK+18)):
+        for y in ys: add(f'nut_{nn}_{s}{y}',cyl(4,(x+ax*dx,y,z),(x+ax*(dx+4),y,z)).cut(cyl(1.7,(x+ax*(dx-1),y,z),(x+ax*(dx+5),y,z))),'F','steel','#AEB4BA','M4 클린치 너트')
+    for y in (80,280,520,720): screw(f'scr_base_{s}{y}','M4x8 T20 + 바닥판 클린치 너트',(x,y,34),(ax,0,0),4,8,[f'side_panel_{s}','base_pan'],f'nut_base_{s}{y}','F',hd=8,hh=1.5)
+    for y in (290,500,700): screw(f'scr_rail_{s}{y}','M4x8 T20 + 옆대 클린치 너트',(x,y,Z_HOOK+18),(ax,0,0),4,8,[f'side_panel_{s}',f'spring_rail_{s}'],f'nut_rail_{s}{y}','F',hd=8,hh=1.5)
+for x in (7,W-7):
+    for z in (130,350,570,790,940):
+        n='side_panel_'+('L' if x<300 else 'R'); P[n]['s']=U(P[n]['s'],yc(3.4,DI-3.3,DI-.4,x,z)).cut(yc(1.75,DI-5,DI+1,x,z)); screw(f'scr_rear_{int(x)}_{z}','ST4.2x9.5 (옆판 버링 높이 3.3)',(x,DI+.9,z),(0,-1,0),4.2,9.5,['rear_panel'],'side_panel_'+('L' if x<300 else 'R'),'F',hd=8,hh=2)
+ya,yb=CWT_Y0+26,CWT_Y1-26
+for i,(x,y) in enumerate([(CX-92,ya),(CX+92,ya),(CX-92,yb),(CX+92,yb)]):
+    zr=CZ+math.sqrt((R_TB+1)**2-(x-CX)**2); zt=CZ+360
+    bs=cyl(9,(x,y,zr-3),(x,y,zt)).cut(yc(R_TB+.5,0,900))
+    P['cw_top']['s']=P['cw_top']['s'].cut(cyl(9.6,(x,y,zr-5),(x,y,zt+.3))).cut(cyl(4.2,(x,y,600),(x,y,1000))).cut(cyl(11,(x,y,zt+22),(x,y,1000)))
+    P['tub_front']['s']=U(P['tub_front']['s'],bs).cut(cyl(2.6,(x,y,zt-24),(x,y,1000)))
+    screw(f'scr_cwt_{i}','PT6x45 + 와셔 (물림 22)',(x,y,zt+22),(0,0,-1),6,44,['cw_top'],'tub_front','M',hd=18,hh=4)
+def finalize():
+    for s in SCR:
+        for c in s['clamp']:
+            if c in ('motor','tub_front','cw_top','cw_front_L','cw_front_R'): continue
+            a=V(*s['ax']);p=V(*s['p']); P[c]['s']=P[c]['s'].cut(cq.Solid.makeCylinder(s['d']/2+.3,s['L'],p-a*.01,a))
+    for k,v in P.items():
+        assert v['s'].isValid(),k
+        if v['mass0'] is None: v['m']=v['s'].Volume()*RHO[v['mat']]
+finalize()
+if __name__=='__main__':
+    print('parts',len(P),'screws',len(SCR),'belt L',round(BELT_L,1))
+    print('덩어리 1 아님:',[(k,len(v['s'].Solids())) for k,v in P.items() if len(v['s'].Solids())!=1])
+    g={}
+    for k,v in P.items(): g[v['g']]=g.get(v['g'],0)+v['m']
+    print('질량',{k:round(v,1) for k,v in g.items()},'합(운송볼트 빼고)',round(sum(v for k,v in g.items() if k!='T')+sum(s['s'].Volume()*7.85e-6 for s in SCR),1))
+    import shutil; shutil.rmtree(H0+'/cad/parts',ignore_errors=True); os.makedirs(H0+'/cad/parts')
+    A=cq.Assembly(name='W27')
+    for k,v in P.items():
+        cq.exporters.export(cq.Workplane(obj=v['s']),f'{H0}/cad/parts/{k}.step'); A.add(cq.Workplane(obj=v['s']),name=k,color=cq.Color(*[int(v['color'][i:i+2],16)/255 for i in (1,3,5)]))
+    for s in SCR: A.add(cq.Workplane(obj=s['s']),name=s['name'],color=cq.Color(.3,.3,.3)); cq.exporters.export(cq.Workplane(obj=s['s']),f'{H0}/cad/parts/{s["name"]}.step')
+    A.export(H0+'/cad/W27_assembly.step')
+    json.dump({k:dict(g=v['g'],mat=v['mat'],color=v['color'],proc=v['proc'],m=round(v['m'],3)) for k,v in P.items()},open(f'{H0}/cad/parts.json','w'),ensure_ascii=False,indent=1)
+    json.dump([{k:v for k,v in s.items() if k!='s'} for s in SCR],open(f'{H0}/cad/screws.json','w'),ensure_ascii=False,indent=1)
+    json.dump(dict(SPT=SPT,SPB=SPB,DMT=DMT,DMB=DMB,belt_L=BELT_L,mb=mb,TBX=TBX,YM=[YM0,YM1],HE=HE),open(f'{H0}/cad/geo.json','w'),indent=1)

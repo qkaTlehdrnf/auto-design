@@ -1,0 +1,455 @@
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/app_nv.c n41/app_nv.c
+--- n41_d17/app_nv.c	2027-01-01 18:06:43.752758920 +0000
++++ n41/app_nv.c	2027-01-01 18:39:24.877456989 +0000
+@@ -115,6 +115,7 @@
+ static uint32_t pair_m(const NvIo* io) { uint8_t f[PLOCK_LEN]; PLock p; if (nv_load(io, NV_PLOCK, 1, f, sizeof f) != NV_OK) return 0; plock_unpack(f, &p); return p.pair == 0xFFFFFFFFu ? 0u : p.pair; }   // 플래시에 정말 있는 값
+ static uint8_t paired(const AppNv* a) { const uint32_t m = pair_m(a->io); return m && a->pair_seen && a->pair_p == m; }
+ uint8_t (*anv_log_hook)(const char* line, char out[64]) = 0;
++uint8_t (*anv_cal_hook)(const char* line, uint8_t factory, uint8_t still, char out[64]) = 0;
+ uint8_t anv_serial(AppNv* a, uint32_t t, uint8_t det, int ch, uint32_t rnd, char out[64]) {
+   static const char* SN[] = {"OK", "BLANK", "BAD"}; out[0] = 0; s_a = a;
+   if (!det) { a->det = 0; a->n = 0; a->over = 0; a->lk.nonce_on = 0; return 0; }
+@@ -134,6 +135,7 @@
+   if (!strcmp(l, "LPS?")) { static const char* LN[] = {"NONE", "CLOSED", "OPEN", "CUT", "SHORT", "BAD"}; const uint8_t k = a->lp_cls > LP_BAD ? LP_NONE : a->lp_cls;
+     return (uint8_t)(k == LP_NONE || k == LP_CUT ? sprintf(out, "LPS %s -\r\n", LN[k]) : sprintf(out, "LPS %s %lu\r\n", LN[k], (unsigned long)a->lp_ohm)); }
+   if (!strncmp(l, "LOG", 3) && anv_log_hook) { const uint8_t k = anv_log_hook(l, out); if (k) return k; }   // 서비스 파일 (read_menu.c). 읽기만, 허가 없이
++  if (!strncmp(l, "CAL", 3) && anv_cal_hook) { const uint8_t k = anv_cal_hook(l, lk_factory_mark(&a->lk), a->still, out); if (k) return k; }
+   if (!strcmp(l, "VERS?")) { int k = sprintf(out, "VERS M%u", (unsigned)FW_VER); for (int i = 0; i < 3; i++) k += a->ver[i] == 0 ? sprintf(out + k, " %c-", "RPC"[i]) : a->ver[i] == 255 ? sprintf(out + k, " %c?", "RPC"[i]) : sprintf(out + k, " %c%u", "RPC"[i], a->ver[i]); return (uint8_t)(k + sprintf(out + k, "\r\n")); }
+   if (!strncmp(l, "SND", 3)) {
+     if (!strcmp(l, "SND?")) { NvBoard b; const uint8_t has = nv_load(a->io, NV_BOARD, 1, &b, sizeof b) == NV_OK && snd_ok(&b); return (uint8_t)sprintf(out, has ? "SND %u\r\n" : "SND %u DEF\r\n", a->snd_hz); }
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/app_nv.h n41/app_nv.h
+--- n41_d17/app_nv.h	2027-01-01 18:06:43.752805922 +0000
++++ n41/app_nv.h	2027-01-01 18:39:24.876914244 +0000
+@@ -55,5 +55,6 @@
+ uint8_t anv_wipe(AppNv* a);   // 지금의 hp_log 를 두 벌 모두에 써서 앞의 값이 남지 않게 함. 1 = 되읽어 확인. 모터가 선 때만 부를 것
+ uint8_t anv_cause(const AppNv* a, uint8_t code);   // 서비스 화면에서 코드 뒤에 보일 까닭 (c01~). 0 = 보이지 않음. 25 권선, 31 누설, 50 화재, 53 잠금 기록 (1 새 기판, 7 풀기 순서 대기, 8 출고 지역 없음, 9 출고 지역과 전원 전압이 안 맞음; 8·9 는 잠금이 정상일 때만)
+ extern uint8_t (*anv_log_hook)(const char* line, char out[64]);   // 하드웨어 코드가 rm_serial 을 이어 줌. LOG? -> "LOG 31 V41", LOG <순번> -> "LOG 0 r00 E47"
++extern uint8_t (*anv_cal_hook)(const char* line, uint8_t factory, uint8_t still, char out[64]);   // 하드웨어 코드가 cl_console 을 이어 줌 (초안 18)
+ uint8_t anv_serial(AppNv* a, uint32_t t, uint8_t detect, int ch, uint32_t rnd, char out[64]);
+ #endif
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/app_view.c n41/app_view.c
+--- n41_d17/app_view.c	2027-01-01 18:06:43.757311925 +0000
++++ n41/app_view.c	2027-01-01 18:27:12.093619599 +0000
+@@ -3,7 +3,7 @@
+ #include <string.h>
+ static uint16_t u16(uint32_t x) { return x > 65535u ? 65535u : (uint16_t)x; }
+ // 끝난 뒤 E47·E27 은 화면에서만 끝 화면과 3초씩 번갈음. 앱 값은 그동안 그 번호 그대로 (법률 64-3: 번갈면 15분에 약 300번 보냄)
+-static int vcode(const AppOut* o) { AppOut z = *o; if (z.hall_alt) z.hall_alt = 2; if (z.aux_alt) z.aux_alt = 2; return app_code(&z); }
++static int vcode(const AppOut* o) { AppOut z = *o; if (z.hall_alt) z.hall_alt = 2; if (z.aux_alt) z.aux_alt = 2; if (z.fc_alt) z.fc_alt = 2; return app_code(&z); }
+ void app_view_a(const App* a, const AppOut* o, uint8_t door, uint32_t t, AppViewA* v) {
+   memset(v, 0, sizeof *v); const uint8_t s = o->hp.state;
+   v->state = s == ST_IDLE ? AV_IDLE : s == ST_DONE || s == ST_CREASE ? AV_DONE : s == ST_RUN || s == ST_COOL || s == ST_PREHEAT || s == ST_CONFIRM ? AV_RUN : AV_STOP;
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/cal_link.c n41/cal_link.c
+--- n41_d17/cal_link.c	1970-01-01 00:00:00.000000000 +0000
++++ n41/cal_link.c	2027-01-01 18:39:24.877881551 +0000
+@@ -0,0 +1,80 @@
++#include "cal_link.h"
++#include "blow_cmd.h"
++#include "app_nv.h"
++#include "serial_no.h"
++#include <stdio.h>
++#include <string.h>
++#include <math.h>
++static uint32_t num(const char* s, int n) { uint32_t v = 0; while (n--) v = v * 10u + (uint32_t)(*s++ - '0'); return v; }
++uint32_t cl_unit(const char* s) { return sn_valid(s) ? ((((s[0] == 'X') * 100u + num(s + 2, 2)) * 54u + num(s + 4, 2)) * 5u + num(s + 6, 1)) * 10000u + num(s + 7, 4) : 0u; }   // 해 100 x 주 54 x 지역 5 x 순번 10,000. 공장이 늘면 앞에 더함 (32 비트에 7 곳까지)
++uint8_t cl_unit_sn(uint32_t u, char o[CL_SN]) {
++  static const char A[] = "0123456789ACDEFGHJKLMNPRTUVWXYZ"; const uint32_t q = u % 10000u, r = u / 10000u % 5u, w = u / 50000u % 54u, y = u / 2700000u % 100u, x = u / 270000000u;
++  o[0] = 0; if (x > 1u) return 0;
++  const uint32_t v[9] = { y / 10u, y % 10u, w / 10u, w % 10u, r, q / 1000u, q / 100u % 10u, q / 10u % 10u, q % 10u }; o[0] = x ? 'X' : 'D'; o[1] = 'K'; for (int i = 0; i < 9; i++) o[2 + i] = (char)('0' + v[i]); o[12] = 0;
++  for (const char* p = A; *p; p++) { o[11] = *p; if (sn_valid(o)) return 1; }
++  o[0] = 0; return 0; }
++static uint8_t load(const CalLink* l, uint8_t f[CAL_LEN]) { if (l->io && nv_load(l->io, NV_CAL, 1, f, CAL_LEN) == NV_OK) return 1; memset(f, 0xFF, CAL_LEN); return 0; }
++static void apply(CalLink* l) {   // 필터 판정의 기준. 값이 없거나 다르면 0 = 판정을 쉼. 같으면 안 건드림 (hp_factory_ref 는 횟수를 지움)
++  const uint8_t ok = l->use.kind != 0u && l->use.kind != CAL_PENDING; const float c = ok ? l->use.ref_cool : 0.0f, s = ok ? l->use.ref_still : 0.0f;
++  if (!(fabsf(hp_log.fan_ref_cool - c) < .5f && fabsf(hp_log.fan_ref_still - s) < .5f)) hp_factory_ref(c, s); }
++void cl_init(CalLink* l, const NvIo* io, SvcMenu* sm) { uint8_t f[CAL_LEN]; memset(l, 0, sizeof *l); l->io = io; l->sm = sm; l->waiting = 1; load(l, f); l->res = cal_sync(f, 0, &l->use); }
++uint8_t cl_waiting(const CalLink* l) { return l->waiting; }
++static uint8_t put_main(CalLink* l, const uint8_t f[CAL_LEN]) { uint8_t b[CAL_LEN]; l->main_bad = !(l->io && nv_save(l->io, NV_CAL, 1, f, CAL_LEN) && load(l, b) && !memcmp(b, f, CAL_LEN)); return !l->main_bad; }
++static void to_panel(CalLink* l, const uint8_t f[CAL_LEN]) { memcpy(l->tx, f, CAL_LEN); l->tx_on = 1; l->tries = 0; l->pan_bad = 0; }
++uint8_t cl_rx(CalLink* l, const uint8_t d[CL_LEN], uint8_t idle) {
++  uint8_t f[CAL_LEN]; if (!l->waiting || !idle) return 0;
++  l->q = (uint32_t)d[32] | (uint32_t)d[33] << 8 | (uint32_t)d[34] << 16 | (uint32_t)d[35] << 24; memcpy(l->pan, d, CAL_LEN); l->have = 1; l->waiting = 0;
++  if (l->ask == 1u) l->ask = 2;
++  if (l->sm) svm_pair(l->sm, l->q);                                  // 기록을 복사하기 전에 기판이 바뀌었는지부터
++  if (l->tx_on) { if (!memcmp(d, l->tx, CAL_LEN)) l->tx_on = 0; else if (l->tries >= CL_TRY) { l->tx_on = 0; l->pan_bad = 1; } }
++  load(l, f); l->res = cal_sync(f, d, &l->use);
++  if ((l->res == CAL_COPY_TO_MAIN || l->res == CAL_COPY_TO_PANEL) && !(l->tx_on || l->pan_bad)) {   // 한쪽뿐이면 명판 번호와 견줌 (인증 267절). 두 사본의 번호가 같으면 그대로
++    CalRec p; char sn[SN_LEN]; const uint32_t u = l->io && anv_sn(l->io, sn) ? cl_unit(sn) : 0u; const uint8_t both = l->res == CAL_COPY_TO_PANEL && cal_unpack(d, &p);
++    if (!both && (u ? u != l->use.unit : l->res == CAL_COPY_TO_MAIN)) { l->res = CAL_CONFLICT; memset(&l->use, 0, sizeof l->use); } }
++  if (l->res == CAL_COPY_TO_MAIN) { if (put_main(l, d)) { l->restored = 1; l->res = CAL_OK; } }   // 못 쓰면 이번에는 그 값으로 돌고 다음에 켤 때 다시
++  else if (l->res == CAL_COPY_TO_PANEL && !l->tx_on && !l->pan_bad) to_panel(l, f);
++  apply(l); return 1;
++}
++uint8_t cl_tx(CalLink* l, uint32_t pair_wr, uint8_t out[CL_LEN]) {
++  if (!l->have || l->waiting) return 0;                              // 아직 못 읽었거나, 쓴 것을 되읽는 중
++  const uint8_t pw = pair_wr != 0u && pair_wr != l->q; if (!l->tx_on && !pw) return 0;
++  const uint32_t q = pair_wr ? pair_wr : l->q; memcpy(out, l->tx_on ? l->tx : l->pan, CAL_LEN);
++  for (int i = 0; i < 4; i++) out[32 + i] = (uint8_t)(q >> (8 * i));
++  if (l->tx_on && l->tries < 255u) l->tries++;
++  l->waiting = 1; return 1;
++}
++uint8_t cl_pick(CalLink* l, uint8_t which) {
++  uint8_t f[CAL_LEN], o[CAL_LEN]; if (!l->have || l->waiting || l->res != CAL_CONFLICT) return 0;
++  load(l, f); if (!cal_choose(which, f, l->pan, o) || !put_main(l, o)) return 0;
++  cal_unpack(o, &l->use); l->res = CAL_COPY_TO_PANEL; l->restored = which == 2; to_panel(l, o); apply(l); return 1;
++}
++uint8_t cl_sn(const CalLink* l, uint8_t which, char o[CL_SN]) { uint8_t f[CAL_LEN]; CalRec r; o[0] = 0; if (which == 1) load(l, f); else if (which == 2 && l->have) memcpy(f, l->pan, CAL_LEN); else return 0; return cal_unpack(f, &r) && cl_unit_sn(r.unit, o); }
++uint8_t cl_write(CalLink* l, const CalRec* r) {
++  uint8_t f[CAL_LEN]; CalRec c; if (l->waiting) return 0;
++  cal_pack(f, r); if (!cal_unpack(f, &c) || !put_main(l, f)) return 0;
++  l->use = c; l->res = CAL_COPY_TO_PANEL; l->restored = 0; to_panel(l, f); apply(l); return 1;
++}
++void cl_codes(const CalLink* l, SvcIn* s, float ke, uint8_t runs) {
++  s->cal_differ = l->res == CAL_CONFLICT;
++  s->cal_none = !s->cal_differ && l->have && (l->use.kind == 0u || l->use.kind == CAL_PENDING || cal_flow_suspect(&l->use, l->restored, ke, runs, BLOW_Q_SET)); }
++static uint8_t nums(const char* s, uint16_t* v, uint8_t n) { for (uint8_t i = 0; i < n; i++) { uint32_t x = 0; uint8_t d = 0; if (*s++ != ' ') return 0; while (*s >= '0' && *s <= '9' && d < 5u) { x = x * 10u + (uint32_t)(*s++ - '0'); d++; } if (!d || x > 65535u) return 0; v[i] = (uint16_t)x; } return *s == 0; }
++static uint8_t show(char* o, char w, const uint8_t f[CAL_LEN]) { CalRec r; char sn[CL_SN]; if (!cal_unpack(f, &r)) return (uint8_t)sprintf(o, "CAL %c EMPTY\r\n", w); if (!cl_unit_sn(r.unit, sn)) strcpy(sn, "-");
++  const float g = r.kind == CAL_FACTORY ? r.flow_gain : r.ke_gain;
++  return (uint8_t)sprintf(o, "CAL %c %u %u %s %u %u %u %u %u %02X%02X\r\n", w, r.kind, r.seq, sn, (unsigned)(g * 1e4f + .5f), (unsigned)(r.ref_cool * 10.f + .5f), (unsigned)(r.ref_still * 10.f + .5f), (unsigned)(r.rho_cool * 1e4f + .5f), (unsigned)(r.rho_still * 1e4f + .5f), f[31], f[30]); }
++uint8_t cl_console(CalLink* l, const char* s, uint8_t fac, uint8_t still, char o[64]) {
++  uint8_t f[CAL_LEN], e = 0; if (strncmp(s, "CAL ", 4)) return 0;
++  s += 4;
++  if (!strcmp(s, "M?")) { load(l, f); return show(o, 'M', f); }
++  if (!strcmp(s, "P?")) {   // 늘 새로 읽음: 주 기판이 가진 값으로 답하지 않음
++    if (!still) return (uint8_t)sprintf(o, "ERR 4\r\n");
++    if (l->ask == 2u && !l->waiting && !l->tx_on) { l->ask = 0; return show(o, 'P', l->pan); }
++    if (!l->waiting && !l->tx_on) { l->ask = 1; l->waiting = 1; } else if (!l->ask) l->ask = 1;
++    return (uint8_t)sprintf(o, "CAL P WAIT\r\n"); }
++  if (!fac) e = 1; else if (!still) e = 4;
++  else if (s[0] == 'G') e = nums(s + 1, l->st, 3) ? 0 : 9; else if (s[0] == 'R') e = nums(s + 1, l->st + 3, 2) ? 0 : 9;
++  else if (!strcmp(s, "WM")) { char sn[SN_LEN]; const uint32_t u = anv_sn(l->io, sn) ? cl_unit(sn) : 0u; CalRec r, old; load(l, f); const uint16_t q = cal_unpack(f, &old) && old.unit == u ? old.seq : 0;
++    memset(&r, 0, sizeof r); r.kind = CAL_FACTORY; r.seq = (uint16_t)(q + 1u); r.unit = u; r.flow_gain = (float)l->st[0] * 1e-4f; r.rho_cool = (float)l->st[1] * 1e-4f; r.rho_still = (float)l->st[2] * 1e-4f; r.ref_cool = (float)l->st[3] * .1f; r.ref_still = (float)l->st[4] * .1f;
++    cal_pack(f, &r); if (!u) e = 8; else if (!cal_unpack(f, &r)) e = 5; else if (!put_main(l, f)) e = 6; else { l->use = r; l->res = CAL_COPY_TO_PANEL; l->restored = 0; apply(l); } }
++  else if (!strcmp(s, "WP")) { CalRec r; if (!load(l, f) || !cal_unpack(f, &r)) e = 8; else if (!l->have) e = 6; else to_panel(l, f); }
++  else e = 9;
++  return (uint8_t)(e ? sprintf(o, "ERR %u\r\n", e) : sprintf(o, "OK\r\n")); }
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/cal_link.h n41/cal_link.h
+--- n41_d17/cal_link.h	1970-01-01 00:00:00.000000000 +0000
++++ n41/cal_link.h	2027-01-01 18:39:24.877723304 +0000
+@@ -0,0 +1,32 @@
++// 풍량 보정 기록과 짝 표식을 조작 기판과 맞추는 주 기판 쪽 (41판 초안 18). 기판 하나만 바꾸면 남은 기판에서 저절로 되살아남: 공구·열쇠·서버 없음 (인증 254-5)
++// 부르는 차례: svm_init 뒤 cl_init → PanelCtx.cal_waiting = cl_waiting() → 조작 기판의 PC_CAL_COPY (36 바이트: 기록 32 + 짝 표식 4, 작은 자리 먼저) 를 panel_cmd_ok 가 받으면 cl_rx → 매 주기 cl_tx 가 1 이면 그 36 바이트를 조작 기판에 쓰게 하고 다시 읽힘
++// 짝 표식 판정이 먼저, 기록 복사가 나중 (preheat_lock.h). 기록이 되살아나도 냉매 점검과 예열 금지는 그대로 남음
++#ifndef CAL_LINK_H
++#define CAL_LINK_H
++#include "cal_store.h"
++#include "svc_menu.h"
++#include "svc_codes.h"
++// 제품 번호 (인증 267절): CalRec.unit 은 명판의 일련번호를 32 비트로 접은 값 (되돌릴 수 있음, cl_unit). 공장 콘솔이 이 값으로 쓸 것
++//   저절로 쓰는 때: 두 사본의 번호가 같음 / 한쪽이 비었고 남은 사본의 번호가 주 기판에 적힌 일련번호와 같음 / 조작 기판만 비었고 주 기판에 일련번호가 아직 없음
++//   그 밖 (번호가 서로 다름, 새 주 기판이라 일련번호가 없음): E71. 화면에 사본마다 번호를 보이고 (cl_sn) 기사가 명판과 같은 것을 고름 (cl_pick). 맞는 것이 없으면 고르지 않고 다시 잼 (ref_meas)
++//   못 잡는 것: 같은 중고 제품에서 두 기판을 함께 옮김 (번호가 서로 같음) → 기사 절차
++#define CL_SN 13u        // 일련번호 12 글자와 끝의 0
++#define CL_LEN (CAL_LEN + 4u)
++#define CL_TRY 3u        // 조작 기판에 이만큼 써도 되읽은 값이 다르면 그만둠 (주 기판 값으로 돎)
++typedef struct { const NvIo* io; SvcMenu* sm; CalRec use; uint8_t res, waiting, have, tx_on, tries, restored, pan_bad, main_bad; uint32_t q; uint8_t pan[CAL_LEN], tx[CAL_LEN]; uint8_t ask; uint16_t st[5]; } CalLink;   // res: cal_sync 의 답, use: 지금 쓰는 기록 (kind 0 = 없음), restored: 이번에 켠 뒤 조작 기판에서 되살림 (cal_flow_suspect 에)
++void    cl_init(CalLink* l, const NvIo* io, SvcMenu* sm);
++uint8_t cl_waiting(const CalLink* l);
++uint8_t cl_rx(CalLink* l, const uint8_t d[CL_LEN], uint8_t idle);               // 1 = 받음. 운전 중에는 안 받음 (기준을 도중에 바꾸지 않음)
++uint8_t cl_tx(CalLink* l, uint32_t pair_wr, uint8_t out[CL_LEN]);               // 1 = 조작 기판에 쓸 것이 있음. pair_wr = SvmOut.pair_wr
++uint8_t cl_pick(CalLink* l, uint8_t which);                                     // 두 기판의 제품 번호가 다를 때 기사가 고름 (SI_CAL_PICK_MAIN 1, SI_CAL_PICK_PANEL 2). 대기 중, 서비스 버튼 단계에서만 부를 것
++uint8_t cl_write(CalLink* l, const CalRec* r);                                  // 현장에서 다시 잰 값 (cal_field) 이나 송풍기 교체 (cal_blower_changed): 주 기판 먼저, 되읽은 뒤 조작 기판
++uint32_t cl_unit(const char* sn);                                               // 일련번호 -> 번호. 0 = 번호 규칙에 안 맞음
++uint8_t cl_unit_sn(uint32_t unit, char out[CL_SN]);                             // 번호 -> 일련번호. 0 = 일련번호에서 나온 값이 아님
++uint8_t cl_sn(const CalLink* l, uint8_t which, char out[CL_SN]);                // 고르기 화면: 1 주 기판, 2 조작 기판 사본의 일련번호. 0 = 비었음 ("-")
++// 시리얼 (생산기술 01-01, 공장 시험 끝). 쓰기는 공장 허가 안에서, 기계가 멈춘 때만. 읽기는 허가 없이
++//   "CAL G 10430 10800 10700" 풍량 계수, 식힘·드럼 멈춤 공기 밀도 (모두 x 10,000)   "CAL R 20300 24680" 기준 회전수 (x 10)   둘을 모은 뒤
++//   "CAL WM" 주 기판에 쓰고 되읽음 (제품 번호는 적힌 일련번호에서)   "CAL WP" 주 기판의 기록을 조작 기판에 씀   "CAL M?" 주 기판 데이터 플래시에서, "CAL P?" 조작 기판에서 새로 읽어 답함 (첫 답은 "CAL P WAIT", 다시 물음)
++//   답: CAL M <종류> <차례> <일련번호> <계수> <식힘> <멈춤> <밀도> <밀도> <CRC>. 비었으면 "CAL M EMPTY". ERR 1 허가 없음, 4 도는 중, 5 값이 범위 밖, 6 못 씀, 8 일련번호 없음, 9 모르는 글
++uint8_t cl_console(CalLink* l, const char* line, uint8_t factory, uint8_t still, char out[64]);
++void    cl_codes(const CalLink* l, SvcIn* s, float ke_measured, uint8_t ke_runs);   // 서비스 화면의 E71 (두 기판이 다름)·E72 (값 없음, 또는 되살린 계수가 의심스러움). 다시 재거나 고르면 사라짐
++#endif
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/codes.h n41/codes.h
+--- n41_d17/codes.h	2027-01-01 18:06:43.752986646 +0000
++++ n41/codes.h	2027-01-01 18:27:12.576145138 +0000
+@@ -13,6 +13,7 @@
+   C_BLOW_ONLY = 9,   // H09 막힘이 심함 (식힘 송풍 끝 1분의 회전수가 공장 기준보다 15 % 넘게 높고, 다음 시작 처음 60초에 다시 재어도 높음). 가열하지 않고 송풍만. 시작 때 재어 풀림 문턱 아래면 바로 가열. 시작 문턱은 시험으로 정함
+   C_DOOR_CHECK = 60,   // H60 문이 닫혔는지 확인하지 못함 (홀 센서가 닫힘에 붙어 열림을 못 본 때 포함)
+   C_COLD_ROOM = 61,   // H61 시작할 때 온도 센서 하나라도 5 °C 미만이거나, 추위 뒤 펌프 확인에서 물을 못 옮기거나, 첫 30분 안에 바닥 물받이 수위가 높음 (펌프가 아직 얼어 있음). 센서는 정상
++  C_FILTER_COUNT = 62,   // H62 공기 길 판정 (H01·H09) 이 쉬는 동안 (공장 풍량 계수 없음 E72, 기판 값이 서로 다름 E71, 대기압 센서 고장 E48) 끝난 운전을 세어 10번마다 한 번. 첫 번째는 쉬기 시작한 뒤 처음 끝난 운전. 횟수로만 켜고, 필터를 뺀 기록, 건조 시간, 온도, 기동 횟수, 회전수는 쓰지 않음 (EP2333149, 법률 80절). 판정이 다시 켜지면 횟수를 0 으로 하고 안 나옴. H01·H04·H09 와 함께 나오지 않음. 다른 번호가 하나라도 있으면 그것이 무엇이든 미루고 (번호를 골라 가르지 않음) 다음 끝난 운전에 보임. 횟수는 그대로 셈. 두 번 이어 밀리면 다음에 켤 때 5초 보임 (인증 263·265절, 인증의 H62 판정 대기)
+   C_NTC_AIR_IN = 10,   // E10 드럼 입구 공기 온도 센서 고장
+   C_NTC_AIR_OUT = 11,   // E11 드럼 출구 공기 온도 센서 고장
+   C_NTC_FIRE = 12,   // E12 화재 감지 온도 센서 고장
+@@ -61,7 +62,7 @@
+   C_REPAIR_CHECK = 56,   // E56 냉매 모듈을 바꾼 뒤 냉매 점검에 합격하지 않은 채 시작을 누름 (E31 이 없었던 때만. E31 이 있었으면 늘 E31 이 먼저). 전원을 꺼도 남음. 번호는 서비스가 정함 (12-28), 전장 36판 뒤 펌웨어 대기
+   C_NOT_DRY = 57,   // H57 최대 운전 시간까지 다 마르지 않음 (H07) 이 되풀이됨: 필터 안내 (H01·H09) 가 없던 H07 이 두 번이면, H01·H09 가 섞여 있으면 H07 이 모두 세 번째에 켜짐. H04 가 나온 운전은 셈. 시간 건조와 H05·H06·H67·물통 안내가 나온 운전은 세지도 0 으로 돌리지도 않음 (인증 100절, 법률 12절). 이때는 H57 만 보이고 H01·H09 는 함께 보이지 않음. 다음 시작은 막지 않음. 다 마르고 끝난 운전 한 번이나 기사가 지우면 0 (기사가 지운 것은 기록에 남김). 필터 그림과 F 글자 없음 (법률 11절). 펌웨어 40판 (인증 98절, 디자인 12-31)
+   C_LPS_WIRING = 58,   // E58 저압 스위치의 선 끊김 (1 MΩ 이상), 합선 (100 Ω 아래), 또는 닫힘 (2.0~2.4 kΩ) 도 열림 (11.5~13 kΩ) 도 아닌 값. 저항은 직렬 2.2 kΩ + 나란히 10 kΩ. 누설인지 가를 수 없어 압축기를 켜지 않음. 운전 중이면 압축기만 끄고 식힘 송풍을 끝까지 돌린 뒤 막음 (인증 163절). 저압 스위치가 열린 기록이 한 번이라도 있으면 이 번호 대신 E31 (법률 44-5절). 보이는 순서: E50, E31, E58 (인증 159·186절)
+-  C_PANEL_LOST = 59,   // E59 주 기판이 조작 기판의 소식을 못 받음. 3초면 새 시작과 예약을 막고 시작을 누를 때 거절음, 10초면 도는 운전의 압축기를 끄고 식힌 뒤 멈춤 (인증 241절, 41판 초안 16). 끊긴 동안에는 화면이 꺼지거나 멈춰 번호가 안 보이고, 조작 기판이 돌아온 뒤에 보임. 8초쯤의 끊김은 이어 돎. E50, E31, E58 이 먼저. 멈춘 뒤에는 전원을 뽑았다 꽂아야 다시 시작됨 (전장 소스로 PC 시험)
++  C_PANEL_LOST = 59,   // E59 주 기판이 조작 기판의 소식을 못 받음. 3초면 새 시작과 예약을 막고 시작을 누를 때 거절음, 10초면 도는 운전의 압축기를 끄고 식힌 뒤 멈춤 (인증 241절, 41판 초안 16). 끊긴 동안에는 화면이 꺼지거나 멈춰 번호가 안 보이고, 조작 기판이 돌아온 뒤에 보임. 8초쯤의 끊김은 이어 돎. E50, E31, E58 이 먼저. 소식이 돌아온 뒤 문을 열었다 닫으면 대기로 가고 시작은 새로 누름. 끊긴 채 문을 여닫으면 안 풀림 (41판 초안 17). 안내 글은 초안 18 부터: 초안 17 은 문으로 푼 첫 시작이 H60 으로 거절되어 문을 한 번 더 여닫아야 함 (인증 262-1). 그 전 판에서는 사용 금지
+   C_POWER_HOT = 63,   // H63 정전으로 멈출 때 드럼 출구가 50 °C 를 넘었음. 식힘 없이 멈춰 빨래에 열이 남음 (기름 묻은 빨래는 스스로 데워질 수 있음, QA 12-27 KST). 문을 열면 사라짐
+   C_NTC_WAIT = 64,   // H64 서비스 모드를 끝냈거나 주 기판을 바꾼 뒤, 제품이 고르게 식어 온도 센서 확인이 끝날 때까지 (서비스 모드에서는 E54 c05). 시작하면 송풍만 돌고 확인되면 같은 운전에서 가열로 이어짐 (압축기 70 °C 에서 약 15분, 계산값. 시제품 확인 전). 전원이 이어진 채 24시간 안에 확인 안 되면 E54 (전장 fw_patch26). QA 조건 (12-27): H64 가 기다려 주는 것은 권선 센서 확인뿐. 드럼 입구·출구 센서가 확인되지 않으면 가열로 넘어가지 않고 출구가 30 K 넘게 낮게 읽히면 바로 E54. 약 15분은 시제품에서 재기 전에는 인쇄 설명서에 넣지 않음 (인증 12-27 조건부 합격)
+   C_WIND_COOL = 65,   // H65 시작을 눌렀을 때 송풍기 권선이 110 °C 이상. 고장이 아니라 식는 중이며 105 °C 아래로 식으면 사라짐. 30분에도 안 식으면 E25 (인증 12-27, 전장 fw_patch27. 끊김·단락은 기다리지 않고 바로 E25)
+@@ -90,6 +91,7 @@
+   { 9, "H09", "필터 1 (보풀) 을 비우세요. 그래도 나오면 필터 2 (바닥) 를 청소하세요", "Empty the lint filter (1). If it repeats, clean the lower filter (2)" },
+   { 60, "H60", "문을 활짝 열었다 닫아 주세요", "Open the door fully and close it" },
+   { 61, "H61", "너무 추워 시작 못 함. 5 °C 이상에서 쓰고 물통의 얼음을 확인하세요", "Too cold to start. Use above 5 °C (41 °F). Check the water tank for ice" },
++  { 62, "H62", "필터 두 개를 확인해 주세요", "Check both filters" },
+   { 10, "E10", "멈췄습니다. 타는 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no burning smell or smoke, take laundry out" },
+   { 11, "E11", "서비스에 연락해 주세요", "Contact service" },
+   { 12, "E12", "멈췄습니다. 타는 냄새·연기 없으면 빨래를 꺼내세요", "Stopped. If no burning smell or smoke, take laundry out" },
+@@ -153,7 +155,7 @@
+   { 74, "E74", "방전 경고. 전압을 재고 작업하세요", "Discharge warning. Measure voltage before work" },
+   { 75, "E75", "코일·스펀지 점검", "Check coil and sponge filter" },
+ };
+-enum { CODE_TEXT_N = 73 };
++enum { CODE_TEXT_N = 74 };
+ 
+ // 펌웨어 상태 -> 화면 코드 하나. error 1~5 는 안에서만 쓰는 번호이며 화면에 내지 않는다. 0 = 표시 없음, 255 = 표에 없는 조합 (시험에서 불합격)
+ // hot: 0 없음, C_HOT_ROOM, C_VENT. fault = ST_FAULT, tank = 물통 일시정지 (1 가득·막힘, 2 물통 빠짐), door = 문 일시정지, lint = 운전 중 warn_lint (운전 끝 알림은 코드 없이 문구만)
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/hil_hp.py n41/hil_hp.py
+--- n41_d17/hil_hp.py	2027-01-01 18:06:43.754204927 +0000
++++ n41/hil_hp.py	2027-01-01 18:18:23.619440783 +0000
+@@ -45,7 +45,6 @@
+                    int(not hp_switch_stuck and not (s and s["Pc"] >= 26.0)), int(1.5 <= t < 5 or (door_open and door_open[1] * 60 + 30 <= t < door_open[1] * 60 + 33) or (empty_at_min is not None and empty_at_min * 60 + 30 <= t < empty_at_min * 60 + 33)), min(2830.0, rpm_k * 2540.0 * (1 + 0.45 * lint ** 4.2 + 0.10 * lint * min(1.0, t / 3600.0))), 255, (0 if ((removed_before and t < 1.0) or (reed_drop_at and t >= reed_drop_at * 60)) else filter_in))   # 41판 초안 16: 상한 2,830, 깨끗 2,540 (fan_cap100.py). 12-25: 정풍량 팬 회전수 어림 (시작 필터 상태 + 운전 중 쌓임; 80 % 에서 3,300 -> 3,520 rpm)
+         lib.hp_step(C.byref(ctrl), C.byref(hin), C.byref(o))
+         if o.warn_filter and _tw[0] is None: _tw[0] = round(t / 60, 1)
+-        if ctrl.rpm_cap: _tw[1] = max(_tw[1], o.comp_hz)
+         if t < 600 and ctrl.warn_lint: _tw[2] = 1
+         if o.comp: _tw[3] = 1
+         st = STATES[o.state]
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/hp_ctrl.c n41/hp_ctrl.c
+--- n41_d17/hp_ctrl.c	2027-01-01 18:06:43.756440141 +0000
++++ n41/hp_ctrl.c	2027-01-01 18:27:42.737923419 +0000
+@@ -17,12 +17,11 @@
+ #define TC_TARGET   64.0f     // 응축 온도 목표 상한
+ #define HZ_RAMP     0.5f      // Hz/s 가감속
+ #define RPM_WARN_K  1.15f     // 12-25 성능·QA: 깨끗한 필터 기준 회전수보다 15 % 넘게 오르면 "필터 청소"
+-#define RPM_CAP      (s_rpm_max - 60.0f)   // 이 위면 압축기 45 Hz 상한 (린트 약 73 % 부터). 41판 초안 16: 3,400 -> 상한 - 60
+-#define RPM_HZ_CAP  45.0f
++// 41판 초안 18: 송풍 회전수가 높을 때 압축기를 45 Hz 로 낮추던 규칙을 없앰 (12-25 에 열 때문에 둔 것; 막힌 필터의 시간만 17 % 늘림, 법률 78절). 열은 응축 62·64·66 °C, 방 온도 상한, 고압 스위치가 지킴. 송풍·전류·냉매 온도의 기울기로 압축기를 낮추는 규칙을 다시 넣지 말 것
+ #define RPM_LEARN_MS 180000u  // 기동 3~5분 회전수 최저값 = 이번 운전 필터 상태
+ #define RPM_BOOK_MS  300000u  // 5분에 운전 1회로 기록
+ #define RPM_CLEAN_K  0.92f    // 지난 운전보다 8 % 넘게 떨어지면 청소로 봄 -> 기준 다시 잡음 (위로도)
+-#define RPM_MAX      s_rpm_max    // 송풍 상한 (해수면 2,830, 축 100 W; 옛 3,600). 60 s 붙어 있으면 막힘: 필터 청소 알림 + 45 Hz
++#define RPM_MAX      s_rpm_max    // 송풍 상한 (해수면 2,830, 축 100 W; 옛 3,600). 60 s 붙어 있으면 막힘: 필터 청소 알림
+ static float s_rpm_max = 2830.0f;  // 매 번 in->rpm_max 에서. 기압으로만 고친 값
+ #define RPM_SPONGE_N 3u       // 기동 직후부터 +15 % 인 운전이 3회 이어지면 스펀지 청소 (첫 10회 평균은 서비스 기록만)
+ // (12-26 법률·QA: 필터를 뺀 기록은 판정에 쓰지 않음) #define LINT_WARN_N  2u       // 12-25 QA (나): 필터를 마지막으로 뺀 뒤 운전 2회면 기동 때 경고
+@@ -219,7 +218,12 @@
+ static uint8_t s_hall_note = 0; void hp_hall_note(uint8_t on) { s_hall_note = on; }
+ static uint8_t s_h07_pend = 0;   // H07 로 끝나 식는 중
+ uint8_t hp_h57(void) { return hp_log.h07_run >= H57_CLEAN_N || hp_log.h07_all >= H57_ALL_N; }
+-static void run_rec(uint8_t why, uint32_t t) { const uint32_t m = (t - s_rec_t) / 60000u; s_rec_on = 0; hp_log.fan_held = 0; hp_log.last_aux_min = (uint16_t)((s_aux_sum + 59999u) / 60000u); hp_log.last_min = m > 65535u ? 65535u : (uint16_t)m; hp_log.last_end = (uint8_t)(s_rec_pg * 10u + why); if (hp_log.ipm_ago < 65535u) hp_log.ipm_ago++; if (hp_log.aux_stop_n && hp_log.aux_ago < 65535u) hp_log.aux_ago++; hp_log.last_starts = s_starts; if (why == 1u) hp_log.prot_run = hp_log.prot_dis = hp_log.h07_run = hp_log.h07_all = 0;   /* 다 마르고 끝난 운전이 사이에 있으면 처음부터 */ if (why == 7u) { if (hp_log.cyc_end_n < 255u) hp_log.cyc_end_n++; } else if (why != 6u && why != 4u) hp_log.cyc_end_n = 0; }   // 서비스 r30, r31
++static uint8_t s_press_bad = 0;   // 기압 센서 고장 (해수면 값) 이면 H01·H09 쉼
++uint8_t hp_filter_blind(void) { return s_press_bad || !(hp_log.fan_ref_cool > 0.0f) || !(hp_log.fan_ref_still > 0.0f); }
++// H62 (서비스·인증 263·265절, 법률 80절): 판정이 쉬는 동안 처음 끝난 운전에 한 번, 그 뒤 10번마다. 끝난 운전 수만 셈: 온도·시간·기동 횟수·회전수·필터를 뺀 기록을 더하지 말 것
++#define H62_EVERY 10u
++static void blind_rec(void) { if (s_svc_test) return; if (!hp_filter_blind()) { hp_log.blind_run = 0; hp_log.h62_due = 0; return; } if (hp_log.blind_run < 65535u) hp_log.blind_run++; if (hp_log.blind_run % H62_EVERY == 1u && !hp_log.h62_due) hp_log.h62_due = 1; }
++static void run_rec(uint8_t why, uint32_t t) { blind_rec(); const uint32_t m = (t - s_rec_t) / 60000u; s_rec_on = 0; hp_log.fan_held = 0; hp_log.last_aux_min = (uint16_t)((s_aux_sum + 59999u) / 60000u); hp_log.last_min = m > 65535u ? 65535u : (uint16_t)m; hp_log.last_end = (uint8_t)(s_rec_pg * 10u + why); if (hp_log.ipm_ago < 65535u) hp_log.ipm_ago++; if (hp_log.aux_stop_n && hp_log.aux_ago < 65535u) hp_log.aux_ago++; hp_log.last_starts = s_starts; if (why == 1u) hp_log.prot_run = hp_log.prot_dis = hp_log.h07_run = hp_log.h07_all = 0;   /* 다 마르고 끝난 운전이 사이에 있으면 처음부터 */ if (why == 7u) { if (hp_log.cyc_end_n < 255u) hp_log.cyc_end_n++; } else if (why != 6u && why != 4u) hp_log.cyc_end_n = 0; }   // 서비스 r30, r31
+ void hp_wipe_last(void) { hp_log.amb_max = NAN; hp_log.last_min = hp_log.last_aux_min = 0; hp_log.last_end = hp_log.last_starts = 0; s_cr_set = 0; }
+ uint8_t hp_hot_block(void) { return s_hot_blk; }
+ void hp_hot_ack(void) { if (hp_log.hot_note) { hp_log.hot_note = 0; s_hot_end = 0; s_hot = 0; } }
+@@ -317,7 +321,6 @@
+ /* 12-26 인증·QA (IEC 60335-2-11 20.104, 문 구멍 200 mm·드럼 60 L 초과): 문이 열렸거나 물통으로 멈춘 뒤에는
+    문이 닫힌 다음 "새로" 누른 시작 버튼으로만 다시 돈다. 붙은 버튼은 새 누름이 아님 (에지).
+    정전 복귀 (hp_init), 고장 뒤, 예약·원격 시작도 이 에지를 거쳐야 함 (hp_region 은 start 를 직접 RUN 으로 넣지 말 것). */
+-static uint8_t s_press_bad = 0;   // 기압 센서 고장 (해수면 값) 이면 H01·H09 쉼
+ static float s_cb_sum[6]; static uint16_t s_cb_n[6]; static uint8_t s_cb_i; static uint32_t s_cb_t;   // 식힘 송풍 회전수 10 s 칸 6개 (끝 1분)
+ static float s_rl_sum; static uint32_t s_rl_n, s_rl_t;   // 운전 중 10분 평균
+ static uint8_t s_fchk, s_slow_log; static uint32_t s_fchk_t; static float s_fchk_sum; static uint16_t s_fchk_n, s_fchk_max;    // H09 시작 재확인
+@@ -864,8 +867,7 @@
+   if (c->state == ST_RUN && s_dry_ms >= slow_chk && in->moist_pct > SLOW_MOIST_PCT && !s_slow_log && !s_moist_open) { s_slow_log = 1; if (hp_log.svc_slow_n < 65535u) hp_log.svc_slow_n++; }   // QA 12-26: 느린 진행은 서비스 기록만
+   // ---- 송풍기 회전수: 운전 중 안전망만 (막힘 판정은 식힘 끝 filter_judge, 12-26 줄 270~284 옛 학습 지움)
+   if (c->state == ST_RUN && in->fan_rpm > 500.0f && !s_fchk && !s_pb) {
+-    c->rpm_cap = (in->fan_rpm > RPM_CAP) ? 1 : (in->fan_rpm < RPM_CAP - 100.0f ? 0 : c->rpm_cap);
+-    if (in->fan_rpm >= RPM_MAX - 20.0f) { if (c->t_rpm_max == 0) c->t_rpm_max = t; if (t - c->t_rpm_max >= 60000u && !hp_log.h09_pend && !s_press_bad) { hp_log.h09_pend = 1; hp_log.h09_max = 1; } c->rpm_cap = 1; }   // QA 12-26: 최고 회전수 60 s 는 다음 시작 재확인 (H09 쪽). 빨래양·전류로 보정 안 함 (법률)
++    if (in->fan_rpm >= RPM_MAX - 20.0f) { if (c->t_rpm_max == 0) c->t_rpm_max = t; if (t - c->t_rpm_max >= 60000u && !hp_log.h09_pend && !s_press_bad) { hp_log.h09_pend = 1; hp_log.h09_max = 1; } }   // QA 12-26: 최고 회전수 60 s 는 다음 시작 재확인 (H09 쪽). 빨래양·전류로 보정 안 함 (법률)
+     else c->t_rpm_max = 0;
+   }
+   if (c->state == ST_RUN && !s_fchk && !s_pb && !s_press_bad && in->fan_rpm > 500.0f && s_dry_ms >= FR_RUN_MS) {
+@@ -882,7 +884,7 @@
+       float m = s_fchk_n ? s_fchk_sum / (float)s_fchk_n : 0.0f;
+       uint8_t stuck = s_fchk_n && s_fchk_max * 10u >= s_fchk_n * 9u;                                // 최고 회전수에 붙음 (기준과 무관한 절대 신호, 표본 90 % 이상)
+       uint8_t hi = stuck || (hp_log.fan_ref_still > 0.0f && m > hp_log.fan_ref_still * FR_REL_K);     // 비율 판정은 기준이 있을 때만
+-      if (m <= 0.0f || s_press_bad) { }   // 기압 센서 고장: 상한과 풍량이 해수면 값이라 고지대에서 헛 H09 가 남 -> 판정 쉼 (45 Hz 상한은 남음)
++      if (m <= 0.0f || s_press_bad) { }   // 기압 센서 고장: 상한과 풍량이 해수면 값이라 고지대에서 헛 H09 가 남 -> 판정 쉼
+                                                                               // 회전수 모름: 그대로 두고 다음에 다시
+       else if (!hi) { hp_log.h09_pend = 0; hp_log.h09_max = 0; c->blow_only = 0; }                    // 풀림: 그대로 건조
+       else c->blow_only = 1;                                                                          // 아직 높음: 이번 운전 송풍만 (H09), 다음 시작 때 다시
+@@ -911,7 +913,6 @@
+     const float in_ctl = c->t_in_limit - 3.0f - (c->program == PRG_DELICATE ? DEL_CTL_DN : 0.0f);   // 섬세: 한도 45 는 그대로, 감속은 DEL_CTL_DN 만큼 일찍
+     if (in->t_drum_in > in_ctl) { float w2 = base - (in->t_drum_in - in_ctl) * 8.0f; if (w2 < want_hz) want_hz = w2; }
+     if (!isnan(in->t_hs) && in->t_hs > 95.0f) { want_hz = HZ_MIN; if (c->hz > HZ_MIN + 1.0f) hp_log.ipm_derate++; }   // QA 12-23: IPM 케이스 95 C 넘으면 감속
+-    if (c->rpm_cap && want_hz > RPM_HZ_CAP) want_hz = RPM_HZ_CAP;   // 12-25: 필터 막힘 팬 3,400 rpm 초과
+     if (isnan(in->v_in) || in->v_in < V_LOW_ON) s_v_low = 1; else if (in->v_in > V_LOW_OFF) s_v_low = 0;
+     { float vl = hp_param.hz_vlow > 0.0f ? hp_param.hz_vlow : SKIP_LO; if (s_v_low && want_hz > vl) want_hz = vl; }
+     if (isnan(in->t_amb)) {   // QA 12-26: 실내 NTC 고장이면 더운 방으로 봄, 오류 번호만 남기고 계속
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/hp_ctrl.h n41/hp_ctrl.h
+--- n41_d17/hp_ctrl.h	2027-01-01 18:06:43.756684799 +0000
++++ n41/hp_ctrl.h	2027-01-01 18:27:12.088086518 +0000
+@@ -111,7 +111,7 @@
+   uint16_t coil_n; uint8_t cool_hi_n, h09_pend, warned, after_n, h04, coil_check;
+   uint8_t h09_max; uint16_t svc_dis3_n, svc_slow_n; uint16_t svc_ipm_nan; uint16_t comp_lost_n, comp_lost_pwr_n; uint8_t comp_end_run, comp_lock, comp_rec_i; CompRec comp_rec[5]; uint16_t comp_oc_n; uint8_t comp_trip, comp_trip_run; uint16_t comp_trip_n;
+   uint8_t shell_hot, shell_hot_run; uint16_t shell_hot_n; uint8_t comp_sw, shell_why; float shell_max, trip_shell, trip_dis, trip_amb; uint8_t shell_ratio; uint16_t shell_low_n;
+-  uint8_t refc, aux_bad; uint16_t refc_n, nv_bad_n; uint8_t comp_sus; uint8_t ntc_ok; uint8_t tank_why; float amb_gap; uint16_t amb_gap_n, amb_gap_rest; uint16_t hot_end_n, last_min; uint8_t last_end, last_starts, cyc_end_n, hot_note; uint16_t last_aux_min; uint8_t refrig_res, refrig_why, ipm_bad, ipm_lock; uint16_t ipm_stop_n, ipm_ago; uint16_t aux_stop_n, aux_ago; uint8_t prot_run, prot_lock, prot_dis, h07_run, h07_all; uint16_t prot_clr_n, h57_clr_n; uint8_t fan_held; uint8_t hall_bad, hall_todo; uint16_t hall_n; uint16_t pan_n; } HpLog;   // pan_n (초안 16): 운전 중 조작 기판 소식이 끊겨 끝낸 횟수
++  uint8_t refc, aux_bad; uint16_t refc_n, nv_bad_n; uint8_t comp_sus; uint8_t ntc_ok; uint8_t tank_why; float amb_gap; uint16_t amb_gap_n, amb_gap_rest; uint16_t hot_end_n, last_min; uint8_t last_end, last_starts, cyc_end_n, hot_note; uint16_t last_aux_min; uint8_t refrig_res, refrig_why, ipm_bad, ipm_lock; uint16_t ipm_stop_n, ipm_ago; uint16_t aux_stop_n, aux_ago; uint8_t prot_run, prot_lock, prot_dis, h07_run, h07_all; uint16_t prot_clr_n, h57_clr_n; uint8_t fan_held; uint8_t hall_bad, hall_todo; uint16_t hall_n; uint16_t pan_n; uint16_t blind_run, h62_n; uint8_t h62_due, press_flt; } HpLog;   // 초안 18: blind_run 필터 판정이 쉬는 동안 끝난 운전 수, h62_due H62 를 보일 차례 (1, 밀릴 때마다 +1, 3 이면 다음에 켤 때), h62_n 보인 횟수, press_flt 대기압 센서 고장이 지금 남음   // pan_n (초안 16): 운전 중 조작 기판 소식이 끊겨 끝낸 횟수
+         // hall_todo: E47 뒤 기사가 아직 안 봄. 정상 운전으로 hall_bad 가 저절로 지워져도 남고 기사만 지움 (법률 63절: 앱의 점검 안내). hall_bad 0 + hall_todo 1 = 저절로 지워짐
+ //   // hall_bad: E47 이 남아 있음 (드럼 신호가 절반인 운전이 있었음. 41판 초안 13), hall_n: 그 횟수 (지우지 않음)   // fan_held: 앞 운전의 남은 열일까 봐 보조 팬을 기다린 운전이 아직 안 끝남. 정전 뒤 다시 켜면 1 로 되살아나 기다림이 두 번 붙지 않음 (인증 104절)   // prot_run: E34 로 끝난 운전이 이어진 횟수, prot_lock: 두 번 이어져 새 시작을 막음 (기사 점검 합격이면 풀림). prot_dis: 마지막 보호 정지가 토출 (E34). prot_clr_n: 막힘을 푼 횟수 (r45). h57_clr_n: 기사가 H57 을 지운 횟수 (r46). h07_run: 필터 안내 없는 H07 이 이어진 횟수, h07_all: 섞어서 모두 (다 마른 운전이 있으면 둘 다 0)   // aux_*: 보조 팬이 멈춘 횟수와 그 뒤 끝난 운전 횟수 (r44, r42 와 같은 뜻). 새 칸은 늘 맨 끝에
+         // ipm_lock: 방열팬이 멈춘 채 E42 까지 감 -> 새 시작 막음 (인증 67절). ipm_stop_n: 팬이 멈춘 횟수, ipm_ago: 마지막으로 멈춘 뒤 끝난 운전 횟수 (r42)
+@@ -125,6 +125,7 @@
+ uint32_t hp_pump_starts(void);      // tank_sense.c 가 물통 확인 (H68) 에만 씀
+ void hp_service_clear_fire(void);
+ void hp_comp_rep_check(void);      // 되풀이 횟수가 한도면 가열 잠금. 켤 때 app_nv 도 부름 (횟수만 쓰이고 잠금 전에 꺼진 경우)
++uint8_t hp_filter_blind(void);   // 1 = 필터 막힘 판정이 쉼: 기준 회전수 없음 (E71, E72) 이나 대기압 센서 고장 (E48)
+ void hp_factory_ref(float rpm_cool, float rpm_still);   // 12-26: 공장·서비스 기준 측정 (식힘 송풍 60 %, 드럼 멈춤 송풍 100 %). 판정 횟수를 모두 처음부터
+ int hp_service_clear_hps(uint8_t switch_closed);   // 서비스 모드: 스위치를 손으로 복귀한 뒤 (닫힘) 에만 잠금을 풂. 풀어도 압축기는 새 시작 누름 전에는 안 돎   // 서비스 모드 (점검 후) 에서만 부름
+ extern HpLog hp_log;
+@@ -138,7 +139,7 @@
+   float t_in_limit;
+   uint32_t t_confirm, t_resume; uint8_t confirm_n, soft_hp, warm_done, ipm_fan;
+   uint8_t err_detail;
+-  uint32_t t_rpm_hi; uint8_t rpm_cap, rpm_booked, warn_sponge, warn_lint, blow_only; float rpm_run_min; uint32_t t_rpm_max;   // 12-25: 필터 막힘 (팬 +15 % 60 s -> 청소 표시, 3,400 rpm 넘으면 압축기 45 Hz 상한)
++  uint32_t t_rpm_hi; uint8_t rpm_cap, rpm_booked, warn_sponge, warn_lint, blow_only; float rpm_run_min; uint32_t t_rpm_max;   // 12-25: 필터 막힘 (팬 +15 % 60 s -> 청소 표시). rpm_cap: 초안 18 부터 안 씀 (늘 0), 파이썬 모의가 자리를 따라 적어 남김
+ } HpCtrl;
+ 
+ void hp_init(HpCtrl* c, uint8_t program);
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/read_fields.h n41/read_fields.h
+--- n41_d17/read_fields.h	2027-01-01 18:06:43.757231262 +0000
++++ n41/read_fields.h	2027-01-01 18:27:12.091041029 +0000
+@@ -105,6 +105,10 @@
+   X(HP, 0, hall_n, RT_U16, RK_R)   /* r52 */ \
+   X(HP, 75, pan_n, RT_U16, RK_D) \
+   X(HP, 76, comp_rec, RT_REC, RK_D)   /* d76~d95: 가장 최근이 d76~d79, 한 번에 네 칸 (까닭, Hz, 전류 0.1 A, 버스 V) */ \
++  X(HP, 96, press_flt, RT_U8, RK_D) \
++  X(HP, 97, h62_n, RT_U16, RK_D) \
++  X(HP, 98, blind_run, RT_U16, RK_D) \
++  X(HP, 99, h62_due, RT_U8, RK_D) \
+   X(LP, 1, lock, RT_U8, RK_L) \
+   X(LP, 2, n_pre, RT_U8, RK_L) \
+   X(LP, 3, n_run, RT_U8, RK_L) \
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/ref_meas.c n41/ref_meas.c
+--- n41_d17/ref_meas.c	1970-01-01 00:00:00.000000000 +0000
++++ n41/ref_meas.c	2027-01-01 18:21:29.583675383 +0000
+@@ -0,0 +1,38 @@
++#include "ref_meas.h"
++#include <string.h>
++#include <math.h>
++#define KE_RUN_MS 20000u
++#define KE_WAIT_MS 30000u
++#define COOL_SET_MS 30000u
++#define STILL_SET_MS 45000u
++#define AVG_MS 15000u
++static float rho(const RfIn* in) { return in->kpa * 1000.0f / (287.05f * (in->t_air + 273.15f)); }
++static void go(RefMeas* r, uint8_t st, uint32_t t) { r->st = st; r->t0 = t; r->sum = 0; r->n = 0; r->half = 0; }
++static void fail(RefMeas* r, uint8_t why, RfOut* o) { r->st = RF_FAIL; r->why = why; o->end = 1; o->fan_pct = 0; o->drum = 0; }
++void rf_init(RefMeas* r) { memset(r, 0, sizeof *r); }
++static void done(RefMeas* r, const RfIn* in, float still, RfOut* o) {
++  CalRec x; if (!(still >= RF_STILL_LO && still <= RF_STILL_HI && r->rc < still)) { fail(r, RFW_RANGE, o); return; }
++  if (r->was.kind == CAL_FACTORY) { x = r->was; x.seq++; x.ref_cool = r->rc; x.ref_still = still; x.rho_cool = r->dc; x.rho_still = rho(in); }   // 공장 풍량 계수는 그대로, 회전수 기준만 새로
++  else if (!cal_field(&x, r->was.unit ? r->was.unit : in->unit, r->was.seq, r->ke, 1, r->rc, r->dc, still, rho(in), r->was.kind == CAL_PENDING || r->was.kind == CAL_FIELD_BLOWER)) { fail(r, RFW_RANGE, o); return; }
++  r->rec = x; r->st = RF_OK; r->why = RFW_NONE; o->end = 1; }
++void rf_step(RefMeas* r, const RfIn* in, const CalRec* use, RfOut* o) {
++  memset(o, 0, sizeof *o); if (!in->on) { r->st = RF_IDLE; return; }
++  if (r->st == RF_OK || r->st == RF_FAIL) return;                    // 다음 차례를 기다림
++  const uint32_t t = in->t_ms;
++  if (r->st == RF_IDLE) { rf_init(r); r->was = *use; r->ke0 = in->ke_runs;
++    if (!r->was.unit && (in->unit == 0u || in->unit == 0xFFFFFFFFu)) { fail(r, RFW_UNIT, o); return; }
++    go(r, use->kind == CAL_FACTORY ? RF_COOL : RF_KE_RUN, t); }
++  if (!in->door_ok) { r->st = RF_IDLE; return; }                     // svc_menu 도 이 항목을 내림
++  if (!in->press_ok) { fail(r, RFW_PRESS, o); return; }
++  if (isnan(in->t_air) || in->t_air < -10.0f || in->t_air > 80.0f) { fail(r, RFW_TEMP, o); return; }
++  const uint32_t d = t - r->t0; o->ke = r->ke;
++  if (r->st == RF_KE_RUN) { o->fan_pct = 100.0f; if (d >= KE_RUN_MS) { o->fan_pct = 0; go(r, RF_KE_WAIT, t); } return; }
++  if (r->st == RF_KE_WAIT) { if (in->ke_runs != r->ke0 && in->ke_gain >= .85f && in->ke_gain <= 1.15f) { r->ke = o->ke = in->ke_gain; go(r, RF_COOL, t); } else if (d >= KE_WAIT_MS) fail(r, RFW_KE, o); return; }
++  const uint8_t cool = r->st == RF_COOL; const uint32_t set = cool ? COOL_SET_MS : STILL_SET_MS;
++  o->fan_pct = cool ? RF_COOL_PCT : 100.0f; o->drum = cool; if (d < set) return;
++  r->sum += in->rpm; r->n++; if (d < set + AVG_MS * (cool && r->half ? 2u : 1u)) return;
++  const float m = (float)(r->sum / r->n); r->sum = 0; r->n = 0;
++  if (!cool) { done(r, in, m, o); if (o->end) o->fan_pct = 0; return; }
++  if (!r->half) { r->c1 = m; r->half = 1; return; }
++  if (!(fabsf(m - r->c1) <= RF_SAME * r->c1)) { if (++r->try_n >= 3u) { fail(r, RFW_UNSTEADY, o); return; } go(r, RF_COOL, t); return; }
++  r->rc = (m + r->c1) * .5f; r->dc = rho(in); go(r, RF_STILL, t); }
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/ref_meas.h n41/ref_meas.h
+--- n41_d17/ref_meas.h	1970-01-01 00:00:00.000000000 +0000
++++ n41/ref_meas.h	2027-01-01 18:21:29.581810202 +0000
+@@ -0,0 +1,19 @@
++// 서비스 메뉴 "기준 회전수" (SI_REF_MEASURE): 송풍기나 두 기판을 바꾼 뒤, 또는 필터·증발기를 청소한 뒤 현장에서 다시 잼 (41판 초안 18, 법률 79절, 인증 254-5)
++// 필요한 것: 본체 버튼과 T20 마개 안 서비스 버튼뿐. 공구·열쇠·서버 없음. 기사는 먼저 필터·스펀지·증발기를 청소하고 드럼을 비우고 문을 닫음
++// 차례: (공장 계수가 없을 때만) 송풍 20초 → 끄고 모터 칩이 토크 상수를 잴 때까지 → 식힘 송풍 60 % + 드럼, 30초 안정 뒤 15초 평균 두 번 (차이 2 % 이하) → 드럼 멈춤 100 % 45초 안정 뒤 15초 평균 → 끝. 약 2분 반~3분
++// 도중에 문·정지·다음 차례면 아무것도 쓰지 않음. 토크 상수를 재려고 건조 운전을 끊지 않음 (점검 메뉴에서만)
++#ifndef REF_MEAS_H
++#define REF_MEAS_H
++#include "cal_store.h"
++#define RF_COOL_PCT  60.0f      // hp_ctrl 의 식힘 송풍과 같아야 함
++#define RF_STILL_LO  2270.0f    // 드럼 멈춤 회전수가 깨끗한 새 제품 2,468 의 ±8 % 안일 것 (잠정, 시제품 10대로 정함). 막힌 채로 재면 그 값이 기준이 되어 필터 안내가 늦어지므로 거절
++#define RF_STILL_HI  2665.0f
++#define RF_SAME      0.02f
++enum { RF_IDLE = 0, RF_KE_RUN, RF_KE_WAIT, RF_COOL, RF_STILL, RF_OK, RF_FAIL };
++enum { RFW_NONE = 0, RFW_KE, RFW_UNSTEADY, RFW_RANGE, RFW_PRESS, RFW_TEMP, RFW_UNIT };   // 못 잰 까닭: 토크 상수를 못 받음, 회전수가 흔들림, 범위 밖 (막힘·송풍기), 대기압 센서, 공기 온도 센서, 제품 번호 없음
++typedef struct { uint32_t t_ms; uint8_t on, door_ok, press_ok; float rpm, kpa, t_air, ke_gain; uint16_t ke_runs; uint32_t unit; } RfIn;   // on: svc_menu 의 item 이 SI_REF_MEASURE 인 동안 1. ke_*: 모터 칩이 잰 값과 횟수 (KeMeas)
++typedef struct { uint8_t st, why, try_n, half; uint32_t t0; double sum; uint32_t n; uint16_t ke0; float ke, c1, rc, dc; CalRec was, rec; } RefMeas;
++typedef struct { float fan_pct, ke; uint8_t drum, end; } RfOut;                 // ke: 0 이 아니면 재는 동안 모터 칩에 보낼 토크 상수 배율. end: 이번 주기에 끝남 (st 가 RF_OK 면 rec 를 cl_write 로 씀)
++void rf_init(RefMeas* r);
++void rf_step(RefMeas* r, const RfIn* in, const CalRec* use, RfOut* o);          // use: CalLink.use
++#endif
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/rl78_app.c n41/rl78_app.c
+--- n41_d17/rl78_app.c	2027-01-01 18:06:43.756020876 +0000
++++ n41/rl78_app.c	2027-01-01 18:28:34.450265254 +0000
+@@ -54,6 +54,7 @@
+ #define FIT(x) (x)
+ uint8_t app_product_build(void) { return 0; }
+ #endif
++static uint8_t end_icon(const AppOut* o, uint8_t k) { return k == C_FILTER && o->end_filter && !o->hp.warn_filter; }   // 정상으로 끝날 때마다 켜는 필터 그림 (막힘 안내가 아님)
+ void app_step(App* a, const AppIn* in, AppOut* out) {
+   const uint32_t t = in->t_ms;
+   // ---- 통신: 순번이 바뀐 새 묶음만 센다 (같은 값을 되풀이하는 고장도 끊김으로 봄)
+@@ -143,8 +144,8 @@
+     // 조작 기판 소식 (인증 241-3). 새 시작·예약을 막고, 돌던 운전은 압축기를 끄고 식힌 뒤 멈춤. E31·E50 소리와 문 차단은 주 기판에만 있어 그대로
+     a->pan_end = 0; if (FIT(in->panel_fit)) { if (in->panel_new) { a->pan_ok = 1; a->pan_t = t; } const uint8_t lost = !a->pan_ok || t - a->pan_t >= PANEL_LOST_MS, p = in->start_btn != 0; a->pan_lost = lost; a->pan_beep = lost && p && !a->pan_p; a->pan_p = p;
+       if (lost) { h.start_pressed = 0; s.go = s.hold = 0; a->pw.delay_on = 0; a->pw.t_delay_end = 0; if (a->pan_ok && t - a->pan_t >= PANEL_END_MS) { const uint16_t n0 = hp_log.pan_n; hp_panel_lost(&a->m.c, t); a->pan_end = hp_log.pan_n != n0; } }
+-      // E59 로 멈춘 뒤: 소식이 돌아온 채로 문을 열었다 닫으면 대기로. 시작은 새로 눌러야 함 (인증 254절)
+-      if (a->m.c.state != ST_FAULT || a->m.c.err_detail != C_PANEL_LOST) a->pan_open = 0; else if (!h.door_closed || !h.door2) a->pan_open = 1; else if (a->pan_open && !lost) { h.start_pressed = 0; s.go = s.hold = 0; if (hp_panel_back(&a->m.c)) a->pan_open = 0; } }
++      // E59 로 멈춘 뒤: 소식이 돌아온 채로 문 두 채널이 열린 것을 본 때 대기로 (인증 262-1: 닫힐 때 풀면 안전 층이 그 문 열림을 못 봐 첫 시작이 H60 으로 거절됨). 시작은 문을 닫고 새로 눌러야 함
++      if (!lost && a->m.c.state == ST_FAULT && a->m.c.err_detail == C_PANEL_LOST && !h.door_closed && !h.door2) { h.start_pressed = 0; s.go = s.hold = 0; hp_panel_back(&a->m.c); } }
+     else a->pan_lost = a->pan_beep = 0;
+     if (hp_body_only()) s.go = s.hold = 0; }   /* 인증·QA 12-27 (60335-1 22.10): 본체 누름만 E39·E49 를 풂 */
+   // E39 가 남은 채 예약·원격을 누르고 시작을 누르면, 예약이 거절됐으므로 바로 돌지 않게 그 누름 한 번을 버림 (다음 누름은 운전)
+@@ -328,6 +329,21 @@
+       else if (k) { out->hp.buzzer = 0; out->spk = k == SND_BUZ ? 0 : 2; out->buz = k != SND_SWEEP; if (k == SND_SWEEP) out->spk_hz = (uint16_t)(SND_SWEEP_LO + e * (SND_SWEEP_HI - SND_SWEEP_LO) / 2000u); }
+       s_nv->lp_cls = FIT(in->lps_fit) ? a->lp.cls : LP_NONE; s_nv->lp_ohm = a->lp.ohm; s_nv->ver[0] = a->rx_ver ? a->rx_ver : 255; s_nv->ver[1] = in->ver_panel; s_nv->ver[2] = in->ver_comm; }
+     out->ver[0] = FW_VER; out->ver[1] = a->rx_ver ? a->rx_ver : 255; out->ver[2] = in->ver_panel; out->ver[3] = in->ver_comm; }
++  // H62 필터 확인 (서비스 번호, 디자인 LCD_REQ, 법률 80절): 다른 번호가 있으면 무엇이든 가리지 않고 다음 끝난 운전으로 미룸. 두 번 이어 밀리면 다음에 켤 때 5초
++  { const uint8_t cs = out->hp.state, act = cs == ST_RUN || cs == ST_CONFIRM || cs == ST_COOL || cs == ST_PREHEAT || cs == ST_PAUSE_DOOR || cs == ST_PAUSE_TANK, done = cs == ST_DONE || cs == ST_CREASE, blind = hp_filter_blind() && !in->st_level;
++    hp_log.press_flt = a->pr.fault; out->fc_alt = out->fc_on = 0; const uint8_t k0 = app_code(out), other = (k0 && !end_icon(out, k0)) || out->hall_alt || out->aux_alt || out->hall_on || out->aux_on;
++    if (a->fc_run && !act && hp_log.h62_due) { if (done && blind && !other && out->powered) a->fc_t = t ? t : 1; else if (hp_log.h62_due < 3u) hp_log.h62_due++; }
++    a->fc_run = act; const uint8_t touch = !(h.door_closed && h.door2) || in->start_btn;
++    if (a->fc_t) { const uint32_t e = t - a->fc_t;
++      if (!out->powered || e >= 900000u) { a->fc_t = 0; a->fc_late = 1; }   // 아무도 안 만진 채 꺼짐: 다음에 켤 때 한 번 더
++      else if (touch || !done || !blind) a->fc_t = 0;
++      else if (!other) { out->fc_alt = e < 5000u || ((e - 5000u) / 3000u) & 1u ? 1 : 2; if (out->fc_alt == 2 && hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } } }
++    if (!out->powered) { a->fc_pw = 0; a->fc_p = 0; }
++    else if (!a->fc_pw) { a->fc_pw = 1; if ((a->fc_late || hp_log.h62_due >= 3u) && blind) a->fc_p = t ? t : 1; a->fc_late = 0; }
++    if (a->fc_p) { const uint8_t rest = cs == ST_IDLE || cs == ST_DONE;
++      if (a->ae_on && other && rest) a->fc_p = t ? t : 1;                // 켤 때 5초 번호 (E34, E47, E27) 가 먼저
++      if (!rest || !blind || in->start_btn || t - a->fc_p >= 5000u) a->fc_p = 0;
++      else if (!other) { out->fc_on = 1; if (hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } } } }
+   out->code_alt = out->ipm_fault && app_code(out) == C_IPM_FAN && out->hp.state != ST_IDLE && out->hp.state != ST_DONE && out->hp.state != ST_FAULT; }
+ uint8_t app_code(const AppOut* o) {
+   if (o->hp.err_detail == C_PANEL_LOST && o->hp.error == ERR_SENSOR) return C_PANEL_LOST;   // 화면 칩이 살아난 뒤에 보임
+@@ -340,4 +356,5 @@
+   if (o->prot_on && o->hp.state != ST_FAULT && (!k || k == C_FILTER || k == C_COIL || k == C_TIMEOUT)) return C_DIS_OVERHEAT;   // E34 막기. 지금 멈춘 고장과 문·물통 안내가 먼저
+   if ((o->hall_alt == 2 || (o->hall_on && o->hp.state != ST_FAULT)) && (!k || k == C_FILTER || k == C_COIL || (o->hall_alt == 2 && k == C_TIMEOUT))) return C_DRUM_HALL;   // 차례: 멈춘 고장, 막기, H57, E47, E27 (인증 229-3)
+   if ((o->aux_alt == 2 || (o->aux_on && o->hp.state != ST_FAULT)) && (!k || k == C_FILTER || k == C_COIL)) return C_AUX_FAN;   // 멈춤·거절 번호가 먼저. 필터·코일 안내는 5초 동안 양보
++  if ((o->fc_alt == 2 || o->fc_on) && (!k || end_icon(o, k)) && !o->ipm_fault) return C_FILTER_COUNT;   // H62 는 맨 끝
+   return k ? k : o->ipm_fault && !o->aux_alt ? C_IPM_FAN : 0; }
+diff -u -r -x 'test_*' -x ext -x '*.csv' -x '*.json' -x __pycache__ -x '*.so' -x gen_read_items.py -N n41_d17/rl78_app.h n41/rl78_app.h
+--- n41_d17/rl78_app.h	2027-01-01 18:06:43.757371288 +0000
++++ n41/rl78_app.h	2027-01-01 18:27:12.092394330 +0000
+@@ -113,6 +113,8 @@
+   uint8_t prot_beep; /* 1 = 이번 주기에 거절 소리 한 번 (시작·예약을 누른 때만) */
+   uint8_t dry2;      /* 최대 시간까지 안 마른 운전이 두 번 이어짐 (H07 두 번, 막지 않음). 1 = 두 번째 운전의 끝 화면, 2 = 켤 때 5초, 3 = 그 밖 (앱에만). 1 과 2 에서는 hp.error·err_detail 이 H57 을 가리킴 */
+   uint8_t end_filter; /* 1 = 정상으로 끝난 화면: 0:00 과 함께 필터 그림을 깜박임 없이. 끝난 까닭이 정상이면 늘 같음: 코스·걸린 시간·방 온도·기동 횟수로 가르지 말 것 (법률, EP2333149). 이때 온도계는 끔 */
++  uint8_t fc_alt;    /* H62 필터 확인 (초안 18, LCD_REQ): 다 마른 끝 화면에서 1 = 지금 0:00 을, 2 = 지금 H62 를 보일 차례. 필터 그림은 이것 때문에 켜지도 끄지도 말 것. 소리·깜박임 없음 */
++  uint8_t fc_on;     /* 1 = 켠 뒤 5초 H62 (못 보고 꺼졌거나 두 번 이어 밀린 때 한 번만). 켤 때 5초 번호가 따로 있으면 그것이 끝난 뒤 */
+   uint8_t aux_on;    /* 1 = 화면이 켜진 뒤 5초, E27 을 깜박임 없이 (인증 82절, 고칠 때까지 켤 때마다). 코스 그림·시작 표시·조작은 평소대로 */
+   uint8_t aux_beep;  /* 1 = 이번 주기에 짧은 소리 한 번 (H05 와 같은 소리, 끝 음악 대신) */
+   uint8_t aux_end;   /* 1 = 보조 팬이 고장 난 채 덜 마르고 끝남. E27 만 깜박임 없이 (H05·H06·H07·H67 대신), 0:00 과 온도계·필터 그림 끔. 사라지고 다시 보이는 규칙은 hot_end 와 같음 */
+@@ -126,7 +128,7 @@
+ #ifndef AUX_BAD_BLOCK
+ #define AUX_BAD_BLOCK 0   // 보조 팬 고장 (E27) 인 채: 0 막지 않음, 1 예약·원격만 거절 (E26 과 같음), 2 본체 시작도 막음. 인증 판정 대기 (12-31)
+ #endif
+-typedef struct { uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_open, pan_end; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
++typedef struct { uint32_t pan_t; uint8_t pan_ok, pan_p, pan_lost, pan_beep, pan_end, fc_run, fc_pw, fc_late; uint32_t fc_t, fc_p; uint8_t region_ok, ae_run, ae_wet, alone; uint32_t ae_t, hn_t, hn_rf, ae_on, at_ms, prot_ms; uint8_t prot_bp, prot_p, d2_seen, clr_p, hn_end, hclr_p, hn_p, hn_bp; uint8_t at_st, at_was, at_bad; NtcMix mix; uint32_t wait_ms, off_ms; uint8_t wait_on, wait_long, pass, mix_last; uint32_t io_ms, chk_ms; uint8_t prev_lv, tst_fire_prev; uint8_t prev_ref; uint32_t ref_ms, ipm_ms; AuxMon ax, ipm; float shell_c; uint8_t trip_deny;   /* E39: 거절된 예약·원격 뒤의 시작 누름 버리기 */ HpMain m; RxStat rx; uint32_t rx_ms, blow_on_ms, blow_low_ms; uint32_t in_low_ms, refc_ms; uint8_t in_low, rx_any, blow_on, blow_low, blow_dead; uint16_t bad_frames; Press pr; uint32_t pr_ms; MoistLink ml; float moist_use; uint32_t ml_ms; uint8_t ml_hold; HpPower pw; uint8_t region, prev_start, prev_door;  FireSound fsnd; TimeLeft tl; Flip fl; uint32_t pw_t; uint8_t pw_prev, pw_seen, door_was; uint8_t tk, sb_prev; LowPress lp; uint8_t lp_on, rx_ver, rg_new, rg_mis; uint32_t rg_ms; } App;   // pw_t: 화면이 켜진 때   // moist_use: 건조 제어에 넘긴 수분
+ #define MOIST_SETTLE_MS 200u   // 연결 시험 결과가 온 뒤 이 동안의 수분 값은 버림 (법률 12-26)
+ #define MOIST_HOLD_MAX  1500u  // 결과가 안 와도 이만큼 뒤에는 다시 읽음
+ //   // pr.save_req 가 1 이면 pr.saved 를 EEPROM 에. press_fault = E48 (자가 점검에서만 표시)

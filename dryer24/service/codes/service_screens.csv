@@ -1,0 +1,25 @@
+﻿자리,때,화면_한국어,화면_영어,기사가 할 일
+메뉴 8·9 (E71),고르기 전,명판과 같은 일련번호를 고르세요. 제품에 적힌 일련번호가 명판과 다르면 그것부터 고치세요. 같은 쪽이 없으면 누르지 말고 메뉴 10 으로 다시 재세요.,"If the stored product serial number does not match the rating label, correct it first. Then choose the serial number that matches the label. If neither matches, do not choose: measure again with menu 10.",명판을 직접 봄. 열두 글자를 모두 견줌. 새 조작 기판을 달면 늘 나옴. 일련번호를 고치면 다시 켜지 않아도 다시 견줌 (초안 20). 메뉴 7 은 거치지 않음
+메뉴 8 (E71),줄,주 기판: {일련번호 또는 -},Main board: {SERIAL or -},
+메뉴 9 (E71),줄,조작 기판: {일련번호 또는 -},Control panel board: {SERIAL or -},
+메뉴 8·9 (E71),누르기 직전,{일련번호}. 명판과 같습니까? 같으면 한 번 더 누르세요.,"{SERIAL}. Same as the rating label? If so, press again.","""-"" 인 쪽은 고를 수 없어야 함"
+메뉴 8·9 (E71),고르기 거절,"이 번호는 제품에 적힌 일련번호와 다릅니다. 저장하지 않았습니다. 적힌 일련번호를 명판과 견주고, 다르면 먼저 고치세요.",This number does not match the stored product serial number. Nothing was saved. Compare the stored number with the rating label and correct it first if it differs.,"적힌 일련번호가 명판과 같으면 이 쪽은 다른 제품의 값임. 반대쪽을 보고, 그쪽도 다르면 메뉴 10 (초안 20, cl_pick 0)"
+메뉴 8·9 (E71),저장됨,저장했습니다. 이 번호와 명판을 한 사진에 찍으세요. 플러그를 뽑고 1분 뒤 다시 꽂아 E71 이 없는지 보세요.,"Saved. Take one photo showing both this number and the rating label. Unplug, wait 1 minute, plug back in and check that E71 is gone.",
+메뉴 7,고르기 전,송풍기를 바꿨습니까? 옛 풍량 기준을 지웁니다. 이어서 메뉴 10 으로 다시 재세요.,Was the blower replaced? This deletes the old airflow baseline. Then measure again with menu 10.,송풍기를 안 바꿨으면 고르지 않음
+메뉴 10,시작 전,"필터 1, 필터 2, 증발기 앞면을 청소하고 필터를 다시 넣으세요. 드럼을 비우고 문을 닫으세요. 약 3분 걸립니다.","Clean filter 1, filter 2 and the front of the evaporator, then put the filters back. Empty the drum and close the door. Takes about 3 minutes.",청소하지 않고 재면 막힌 상태가 기준이 됨
+메뉴 10,재는 중,재는 중입니다. 문을 열지 마세요. {남은 시간},Measuring. Do not open the door. {TIME LEFT},
+메뉴 10,끝,쟀습니다. E72 가 없는지 보세요.,Done. Check that E72 is gone.,"플러그를 뽑았다 꽂은 뒤에도 E71, E72 가 없는 것을 봄"
+메뉴 10,문을 열었거나 정지,멈췄습니다. 저장하지 않았습니다. 처음부터 다시 하세요.,Stopped. Nothing was saved. Start again.,그 전 값이 남아 있음
+메뉴 10,거절 1 (RFW_KE),모터 값을 못 받았습니다. 저장하지 않았습니다.,No motor data. Nothing was saved.,한 번 더. 또 나오면 송풍기 커넥터와 주 기판을 봄
+메뉴 10,거절 2 (RFW_UNSTEADY),회전수가 흔들립니다. 저장하지 않았습니다.,Blower speed is not steady. Nothing was saved.,"문과 필터가 끝까지 닫혔는지, 배기 쪽이 흔들리는 물건에 가리지 않는지 보고 한 번 더"
+메뉴 10,거절 3 (RFW_RANGE),회전수가 범위 밖입니다. 저장하지 않았습니다.,Blower speed is out of range. Nothing was saved.,"높으면 막힘: 필터 둘, 증발기 앞면, 덕트를 봄. 낮으면 새는 곳: 덮개, 문 고무, 필터가 빠졌는지 봄. 깨끗한데 또 나오면 송풍기가 맞는 품번인지 봄. 범위 값은 시제품 10대로 정함"
+메뉴 10,거절 4 (RFW_PRESS),대기압 센서 고장입니다 (E48). 먼저 고치세요.,Air pressure sensor fault (E48). Repair it first.,E48 순서
+메뉴 10,거절 5 (RFW_TEMP),공기 온도 센서 고장입니다. 먼저 고치세요.,Air temperature sensor fault. Repair it first.,메뉴 5 로 어느 센서인지 봄
+메뉴 10,거절 6 (RFW_UNIT),일련번호가 없습니다. 먼저 명판대로 넣으세요.,No serial number. Enter it from the rating label first.,시리얼로 두 번 넣음 (E53 순서)
+메뉴 21,시작 전,문을 닫으세요. 증발기 앞면을 한 번 헹굽니다. 3~4분 걸립니다.,Close the door. This rinses the front of the evaporator once. Takes 3 to 4 minutes.,전기함 덮개가 닫혔는지 봄 (153행)
+메뉴 20·21,결과 1,끝났습니다. 물이 앞면에 고르게 닿았는지 눈으로 보세요.,Done. Check by eye that water reached the whole front.,메뉴 20 은 앞 문장만. 합격은 차례가 끝났다는 뜻
+메뉴 20·21,결과 2,밸브가 움직이지 않습니다.,The valve does not move.,"E80 순서. 커넥터, 코일 전원, 밸브"
+메뉴 20·21,결과 3,밸브가 배수 자리로 돌아오지 않습니다.,The valve does not return to the drain position.,밸브 교체 (152행)
+메뉴 20·21,결과 4,"할 수 없습니다. 문, 물통, 바닥 물, 다른 번호를 보세요.","Cannot run. Check the door, the water tank, the water level and other codes.",E31·E50 이면 그 절차부터. 메뉴 21 은 물을 5분 기다린 뒤에도 이 결과
+메뉴 21,결과 5,"물이 적어 기다립니다. 깨끗한 물을 50 mL 씩, 5초 쉬며 부으세요 (모두 300 mL 까지). 돌기 시작하면 그만 부으세요.","Waiting: not enough water. Add clean water 50 mL at a time, waiting 5 seconds each time (300 mL in total at most). Stop when the rinse starts.",153행의 자리와 양
+메뉴 20·21,결과 7,도는 중입니다. 안에 손을 넣지 마세요.,Running. Keep your hands out.,

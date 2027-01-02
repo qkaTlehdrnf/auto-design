@@ -1,0 +1,33 @@
+--- n41_d20/rl78_app.c	2027-01-01 19:20:16.163146645 +0000
++++ n41/rl78_app.c	2027-01-01 19:22:17.837129889 +0000
+@@ -341,12 +341,16 @@
+     if (!out->powered) { a->fc_pw = 0; a->fc_p = 0; }
+     else if (!a->fc_pw) { a->fc_pw = 1; if ((a->fc_late || hp_log.h62_due >= 3u) && blind) a->fc_p = t ? t : 1; a->fc_late = 0; }
+     if (a->fc_p) { const uint8_t rest = cs == ST_IDLE || cs == ST_DONE;
+-      if (a->ae_on && other && rest) a->fc_p = t ? t : 1;                // 켤 때 5초 번호 (E34, E47, E27) 가 먼저
+-      if (!rest || !blind || in->start_btn || t - a->fc_p >= 5000u) a->fc_p = 0;
+-      else if (!other) { out->fc_on = 1; if (hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } } } }
++      // 앞 운전의 끝 번호 (H67·E55·H07 등) 는 다시 켜도 남아 있어 H62 를 끝없이 밀어냄 → 그 번호 5초 뒤에 H62 5초, 그리고 다시 그 번호 (번호를 고르지 않음). 멈춤·거절·물통·막기 번호는 여전히 먼저
++      const uint8_t old = other && cs == ST_DONE && (out->hp.error == ERR_TIMEOUT || (out->hp.error == ERR_NONE && !out->hp.err_detail)) && !out->tank && !out->tank_chk && !out->prot_on && !out->ipm_fault && !out->hall_on && !out->aux_on;
++      if (a->ae_on && other && rest && !old) a->fc_p = t ? t : 1;                // 켤 때 5초 번호 (E34, E47, E27) 가 먼저
++      const uint32_t e = t - a->fc_p;
++      if (!rest || !blind || in->start_btn || e >= (old ? 10000u : 5000u)) a->fc_p = 0;
++      else if (!other || (old && e >= 5000u)) { out->fc_on = old ? 2 : 1; if (hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } } } }
+   out->code_alt = out->ipm_fault && app_code(out) == C_IPM_FAN && out->hp.state != ST_IDLE && out->hp.state != ST_DONE && out->hp.state != ST_FAULT; }
+ uint8_t app_code(const AppOut* o) {
+   if (o->hp.err_detail == C_PANEL_LOST && o->hp.error == ERR_SENSOR) return C_PANEL_LOST;   // 화면 칩이 살아난 뒤에 보임
++  if (o->fc_on == 2) return C_FILTER_COUNT;   // 켠 뒤 앞 운전의 끝 번호 5초 다음 한 번. 고장·거절·물통이 있으면 2 가 안 됨
+   if (o->hall_end && o->hp.state != ST_FAULT && (o->hp.error == ERR_NONE || o->hp.error == ERR_TIMEOUT)) return C_DRUM_HALL;   // 식는 중이나 끝난 뒤에 난 고장 (E31, E50) 이 먼저
+   if (o->aux_end) return C_AUX_FAN;   // 방이 더운 탓으로 말하지 않음: 팬은 회전 신호로 확인된 고장
+   // H68 은 멈춘 까닭이거나 (TANK_CHK_STOP), 다른 안내가 없을 때의 안내. 고장과 물통 뺌·가득이 먼저
+--- n41_d20/rl78_app.h	2027-01-01 19:20:16.169110852 +0000
++++ n41/rl78_app.h	2027-01-01 19:20:16.233589552 +0000
+@@ -114,7 +114,7 @@
+   uint8_t dry2;      /* 최대 시간까지 안 마른 운전이 두 번 이어짐 (H07 두 번, 막지 않음). 1 = 두 번째 운전의 끝 화면, 2 = 켤 때 5초, 3 = 그 밖 (앱에만). 1 과 2 에서는 hp.error·err_detail 이 H57 을 가리킴 */
+   uint8_t end_filter; /* 1 = 정상으로 끝난 화면: 0:00 과 함께 필터 그림을 깜박임 없이. 끝난 까닭이 정상이면 늘 같음: 코스·걸린 시간·방 온도·기동 횟수로 가르지 말 것 (법률, EP2333149). 이때 온도계는 끔 */
+   uint8_t fc_alt;    /* H62 필터 확인 (초안 18, LCD_REQ): 다 마른 끝 화면에서 1 = 지금 0:00 을, 2 = 지금 H62 를 보일 차례. 필터 그림은 이것 때문에 켜지도 끄지도 말 것. 소리·깜박임 없음 */
+-  uint8_t fc_on;     /* 1 = 켠 뒤 5초 H62 (못 보고 꺼졌거나 두 번 이어 밀린 때 한 번만). 켤 때 5초 번호가 따로 있으면 그것이 끝난 뒤 */
++  uint8_t fc_on;     /* 1, 2 = 켠 뒤 5초 H62 (2: 앞 운전의 끝 번호를 5초 보인 뒤라 그 번호 대신) (못 보고 꺼졌거나 두 번 이어 밀린 때 한 번만). 켤 때 5초 번호가 따로 있으면 그것이 끝난 뒤 */
+   uint8_t aux_on;    /* 1 = 화면이 켜진 뒤 5초, E27 을 깜박임 없이 (인증 82절, 고칠 때까지 켤 때마다). 코스 그림·시작 표시·조작은 평소대로 */
+   uint8_t aux_beep;  /* 1 = 이번 주기에 짧은 소리 한 번 (H05 와 같은 소리, 끝 음악 대신) */
+   uint8_t aux_end;   /* 1 = 보조 팬이 고장 난 채 덜 마르고 끝남. E27 만 깜박임 없이 (H05·H06·H07·H67 대신), 0:00 과 온도계·필터 그림 끔. 사라지고 다시 보이는 규칙은 hot_end 와 같음 */

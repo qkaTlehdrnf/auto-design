@@ -1,0 +1,40 @@
+diff -u -r -x __pycache__ n41_d26/hp_ctrl.c n41/hp_ctrl.c
+--- n41_d26/hp_ctrl.c	2027-01-02 00:56:50.654290076 +0000
++++ n41/hp_ctrl.c	2027-01-02 01:03:23.500778824 +0000
+@@ -488,7 +488,7 @@
+ uint8_t hp_more_dry(HpCtrl* c, uint8_t on) {   // hp_set_timed 처럼 코스를 고른 뒤 대기에서만. 기본 코스에만. 반환 = 지금 값
+   if (on <= 1u && c->state == ST_IDLE) s_vdry = on && c->program == PRG_COTTON && !s_timed_ms; return s_vdry; }
+ uint8_t hp_is_more_dry(void) { return s_vdry; }
+-void hp_more_off(void) { s_vdry = 0; }
++void hp_more_off(void) { s_vdry = 0; s_timed_ms = 0; }   // 꺼질 때: 마름 정도와 시간 건조를 출하 값으로. s_timed_chk (끝난 뒤 확인 표시) 는 전처럼 둠
+ float hp_more_min(uint8_t prog, float dry_min) {   // 0 % 뒤 더 말리는 분. 전극이 끊겼으면 (E19) 안 더함
+   const float m = s_moist_open ? 0.0f : s_na && prog == PRG_COTTON ? (s_vdry ? NA_V_ADD_MIN + NA_V_K * dry_min : NA_ADD_MIN + NA_K * dry_min) : s_vdry ? VDRY_ADD_MIN + VDRY_K * dry_min : crs(prog)->more_k * dry_min; return m > MORE_MAX_MIN ? MORE_MAX_MIN : m; }
+ uint8_t hp_is_timed(void) { return s_timed_ms != 0; }
+diff -u -r -x __pycache__ n41_d26/rl78_app.c n41/rl78_app.c
+--- n41_d26/rl78_app.c	2027-01-02 00:56:50.643452493 +0000
++++ n41/rl78_app.c	2027-01-02 00:56:50.735444040 +0000
+@@ -261,7 +261,7 @@
+     if (!hp_timed_min()) { q.more_add = hp_more_min(pg, 0); q.more_k = (hp_more_min(pg, 100) - q.more_add) / 100.0f; if (hp_is_more_dry()) { q.full_min = 295; q.cls1 = 115; q.cls2 = 220; }
+       if (hp_is_na() && pg == PRG_COTTON) { const uint8_t v = hp_is_more_dry(); q.full_min = v ? 285 : 275; q.cls1 = v ? 125 : 115; q.cls2 = v ? 220 : 210; } }   // 북미 (초안 25): 모두 성능이 확인한 값 (가장 바짝은 올림)   // 더 마름 시작 값 (디자인 LCD_REQ)
+     // 추운 방의 처음 시간: 켜진 대기에서 코스를 고른 뒤 처음 읽은 방 온도로 한 번. 다른 코스를 고르거나 꺼질 때까지 그대로 (예약을 기다리는 동안도)
+-    if (!out->powered && a->pw_prev && (a->m.o.state == ST_IDLE || a->m.o.state == ST_DONE) && !a->pw.delay_on) hp_more_off();   // 화면이 꺼지는 순간 마름 정도도 보통으로 (인증 292-1절). 코스는 조작 기판이 켤 때 다시 보냄
++    if (!out->powered && a->pw_prev && (a->m.o.state == ST_IDLE || a->m.o.state == ST_DONE) && !a->pw.delay_on) hp_more_off();   // 화면이 꺼지는 순간 마름 정도는 보통으로, 시간 건조는 풀림 (인증 292-1·292-2절). 코스는 조작 기판이 켤 때 다시 보냄
+     if (!out->powered && a->m.o.state == ST_IDLE && !a->pw.delay_on) a->cold_set = 0; else if (!a->cold_set && (a->m.o.state != ST_IDLE || !isnan(h.t_amb))) { a->cold_set = 1; a->cold_lv = a->m.o.state == ST_IDLE ? tl_cold_lv(h.t_amb) : 0; }
+     { const uint16_t add = hp_timed_min() || !a->cold_set ? 0 : tl_cold_add(pg, a->cold_lv); q.full_min = (uint16_t)(q.full_min + add); out->start_min = hp_timed_min() ? hp_timed_min() : q.full_min; }
+     q.hot_min = hp_timed_min() ? 0u : hp_del_hot(&a->m.c); q.held_wait = !hp_timed_min() && a->m.c.program == PRG_DELICATE && hp_fan_wait(t); q.held_min = hp_timed_min() ? 0u : hp_del_held(&a->m.c); out->left = tl_step(&a->tl, &q);
+diff -u -r -x __pycache__ n41_d26/test_h62.c n41/test_h62.c
+--- n41_d26/test_h62.c	2027-01-02 00:56:50.655232591 +0000
++++ n41/test_h62.c	2027-01-02 00:56:50.735753209 +0000
+@@ -136,6 +136,12 @@
+       if (r4 != 2) printf("끝난 뒤: 도는 중 %d 정도 %d, 끝 %d, 꺼짐 %d, 다시 켬 정도 %d, 시작 누름 뒤 상태 %d 정도 %d\n", r0, r1, r2, !r3, r4, o.hp.state, o.dry_lv);
+       ck("가장 바짝으로 끝낸 뒤 꺼졌다 켜면 보통", 0, r0 == ST_RUN && r1 == 3 && r2 == 3 && !r3 && r4 == 2); }
+     { g_m = 60; FRESH(); app_set_region(&a, RG_NA); watch(1000, 0, 0); watch(1000, 1, 0); app_new_program(&a, PRG_COTTON); app_more_dry(&a, 1); watch(1000, 1, 0); g_dloc = 1; g_delay = 120; watch(50, 1, 0); g_dloc = 0; watch(200, 1, 1); int lo = 0; for (int q = 0; q < 200 * 60 && o.hp.state != ST_RUN; q++) { watch(1000, 1, 0); if (o.dry_lv != 3) lo++; } ck("예약을 기다리는 동안은 고른 값 그대로", 0, o.hp.state == ST_RUN && !lo && o.dry_lv == 3); }
++    /* 인증 292-2절: 시간 건조도 꺼지면 풀림. 켜진 동안·예약 중은 그대로 */
++    { g_m = 60; FRESH(); app_set_region(&a, RG_NA); watch(1000, 0, 0); watch(1000, 1, 0); app_new_program(&a, PRG_COTTON); const int m = app_set_timed(&a, 30); watch(600000, 1, 0); const int s0 = o.start_min, l0 = o.dry_lv, p0 = o.powered; for (int q = 0; q < 3600 && o.powered; q++) watch(1000, 1, 0); watch(60000, 1, 0); const int p1 = o.powered; watch(1000, 0, 0); watch(2000, 1, 0);
++      ck("시간 건조를 고른 채 꺼졌다 켜면 풀림", 0, m == 30 && s0 == 30 && l0 == 0 && p0 && !p1 && o.powered && !hp_is_timed() && o.start_min == 275 && o.dry_lv == 2);
++      app_set_timed(&a, 30); watch(1000, 1, 0); watch(200, 1, 1); watch(60000, 1, 0); const int r0 = o.hp.state, r1 = hp_is_timed(); int q = 0; for (; q < 200 * 60 && o.hp.state != ST_DONE; q++) watch(1000, 1, 0); const int e = o.hp.error; for (int k = 0; k < 7200 && o.powered; k++) watch(1000, 1, 0); watch(60000, 1, 0); const int r3 = o.powered; watch(1000, 0, 0); watch(3000, 1, 0);
++      ck("시간 건조를 끝낸 뒤 꺼졌다 켜도 풀림", 0, r0 == ST_RUN && r1 && q > 20 * 60 && q < 60 * 60 && !e && !r3 && !hp_is_timed() && o.dry_lv == 2); }
++    { g_m = 60; FRESH(); app_set_region(&a, RG_NA); watch(1000, 0, 0); watch(1000, 1, 0); app_new_program(&a, PRG_COTTON); app_set_timed(&a, 30); watch(1000, 1, 0); g_dloc = 1; g_delay = 120; watch(50, 1, 0); g_dloc = 0; watch(200, 1, 1); int lo = 0; for (int q = 0; q < 200 * 60 && o.hp.state != ST_RUN; q++) { watch(1000, 1, 0); if (!hp_is_timed()) lo++; } ck("예약을 기다리는 동안은 시간 건조 그대로", 0, o.hp.state == ST_RUN && !lo && hp_is_timed()); }
+     FRESH(); app_set_region(&a, RG_NA); app_init(&a, PRG_COTTON); ck("지역을 다시 받기 전에는 북미 식 아님", 0, !hp_is_na()); }
+   printf("H62·E59·H01 차례 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
+ }

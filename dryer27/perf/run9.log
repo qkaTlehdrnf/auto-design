@@ -1,0 +1,32 @@
+순서 바꿈
+순서 바꿈
+순서 바꿈
+순서 바꿈
+미국 응축기 핀 1.5 {'time_min': 72.4, 'kWh': 0.866, 'moist': -3.98, 'max_Tc': 61.2, 'max_in': 57.5, 'hz_mean': 48.6, 'trips': [], 'min_over62': 0, 'aux_min': 0, 'maxW': 603.1372187389867}
+미국 기준 {'time_min': 77.4, 'kWh': 0.884, 'moist': -3.92, 'max_Tc': 62.3, 'max_in': 56.7, 'hz_mean': 45.8, 'trips': [], 'min_over62': 2, 'aux_min': 0, 'maxW': 601.1219429054726}
+순서 바꿈
+순서 바꿈
+미국 핀 1.5 + 55.7 Hz {'time_min': 72.2, 'kWh': 0.869, 'moist': -4.03, 'max_Tc': 63.4, 'max_in': 58.3, 'hz_mean': 48.8, 'trips': [], 'min_over62': 3, 'aux_min': 0, 'maxW': 624.2061135602522}
+순서 바꿈
+미국 데운 뒤도 55.7 Hz {'time_min': 76.8, 'kWh': 0.886, 'moist': -4.03, 'max_Tc': 63.6, 'max_in': 57.1, 'hz_mean': 46.4, 'trips': [], 'min_over62': 5, 'aux_min': 0, 'maxW': 638.7663090696141}
+순서 바꿈
+순서 바꿈
+순서 바꿈
+순서 바꿈
+미국 풍량 390 {'time_min': 71.8, 'kWh': 0.899, 'moist': -3.98, 'max_Tc': 62.0, 'max_in': 56.5, 'hz_mean': 48.3, 'trips': [], 'min_over62': 0, 'aux_min': 0, 'maxW': 596.2081119221968}
+순서 바꿈
+미국 기준 센서 +1.5 {'time_min': 78.7, 'kWh': 0.881, 'moist': -3.92, 'max_Tc': 60.6, 'max_in': 55.0, 'hz_mean': 45.0, 'trips': [], 'min_over62': 0, 'aux_min': 0, 'maxW': 576.7469082727685}
+순서 바꿈
+미국 핀 1.5 + 55.7 Hz 센서 +1.5 {'time_min': 74.8, 'kWh': 0.861, 'moist': -4.04, 'max_Tc': 61.8, 'max_in': 57.4, 'hz_mean': 46.9, 'trips': [], 'min_over62': 0, 'aux_min': 0, 'maxW': 616.6603454229052}
+미국 핀 1.5 송풍 160 {'time_min': 72.8, 'kWh': 0.864, 'moist': -4.02, 'max_Tc': 61.2, 'max_in': 57.5, 'hz_mean': 48.4, 'trips': [], 'min_over62': 0, 'aux_min': 0, 'maxW': 602.4314554379501}
+순서 바꿈
+미국 핀 1.5 송풍 160 센서 +1.5 {'time_min': 76.7, 'kWh': 0.857, 'moist': -3.9, 'max_Tc': 60.7, 'max_in': 56.7, 'hz_mean': 45.8, 'trips': [], 'min_over62': 0, 'aux_min': 0, 'maxW': 585.1310947743489}
+순서 바꿈
+미국 공기 새기 절반 1 % {'time_min': 78.3, 'kWh': 0.884, 'moist': -3.92, 'max_Tc': 62.6, 'max_in': 56.8, 'hz_mean': 44.1, 'trips': [], 'min_over62': 1, 'aux_min': 0, 'maxW': 593.1918413503929}
+17kg 기준 {'time_min': 312.1, 'kWh': 3.867, 'moist': 0.1, 'max_Tc': 63.0, 'max_in': 58.0, 'hz_mean': 37.2, 'trips': [], 'min_over62': 31, 'aux_min': 0, 'maxW': 594.1660420355208}
+17kg 35C 핀 1.5 송풍 160 {'time_min': 272.8, 'kWh': 3.823, 'moist': 0.04, 'max_Tc': 60.6, 'max_in': 56.2, 'hz_mean': 45.4, 'trips': [], 'min_over62': 0, 'aux_min': 273, 'maxW': 605.7461059209613}
+순서 바꿈
+미국 기준 센서 +1.5 {'time_min': 78.7, 'kWh': 0.881, 'moist': -3.92, 'max_Tc': 60.6, 'max_in': 55.0, 'hz_mean': 45.0, 'trips': [], 'min_over62': 0, 'aux_min': 0, 'maxW': 576.7469082727685}
+17kg 핀 1.5 {'time_min': 291.9, 'kWh': 3.76, 'moist': -0.02, 'max_Tc': 62.4, 'max_in': 59.6, 'hz_mean': 39.2, 'trips': [], 'min_over62': 44, 'aux_min': 0, 'maxW': 599.9611525760333}
+17kg 핀 1.5 송풍 160 {'time_min': 294.7, 'kWh': 3.758, 'moist': 0.01, 'max_Tc': 62.4, 'max_in': 59.6, 'hz_mean': 39.1, 'trips': [], 'min_over62': 41, 'aux_min': 0, 'maxW': 598.2514793304429}
+17kg 기준 {'time_min': 312.1, 'kWh': 3.867, 'moist': 0.1, 'max_Tc': 63.0, 'max_in': 58.0, 'hz_mean': 37.2, 'trips': [], 'min_over62': 31, 'aux_min': 0, 'maxW': 594.1660420355208}

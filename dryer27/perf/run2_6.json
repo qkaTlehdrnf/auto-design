@@ -1,0 +1,1 @@
+{"D 10kg": {"time_min": 179.2, "energy_kWh": 2.207, "final_moist_mean_pct": -0.22, "final_moist_p95_pct": 10.36, "condensate_kg": 5.57, "Cw_pct": 92.6, "max_Tc_C": 61.1, "max_drum_in_C": 54.8, "max_Pc_bar": 21.66, "hz_mean": 47.5, "trips": [], "wall_s": 448, "drum_W": 114, "load": 10.0}}

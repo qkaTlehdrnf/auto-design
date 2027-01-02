@@ -1,0 +1,8 @@
+정적 간섭 0
+흔들림 간섭 1 자세 14
+  cw_front_L [('door_lock', 100)]
+도는 부품 거리 <6
+  ('pulley', 'tub_rear') 4.0
+  ('drum_shell', 'tub_rear') 5.8
+물림 1d 미만 (판금 나사 빼고) [('scr_base_L280', 4.0, 1.0), ('scr_base_L520', 4.0, 1.0), ('scr_base_L720', 4.0, 1.0), ('scr_base_L80', 4.0, 1.0), ('scr_base_R280', 4.0, 1.0), ('scr_base_R520', 4.0, 1.0), ('scr_base_R720', 4.0, 1.0), ('scr_base_R80', 4.0, 1.0), ('scr_rail_L290', 4.0, 1.0), ('scr_rail_L500', 4.0, 1.0), ('scr_rail_L700', 4.0, 1.0), ('scr_rail_R290', 4.0, 1.0), ('scr_rail_R500', 4.0, 1.0), ('scr_rail_R700', 4.0, 1.0), ('scr_rear_679_130', 3.3, 0.79), ('scr_rear_679_350', 3.3, 0.79), ('scr_rear_679_570', 3.3, 0.79), ('scr_rear_679_790', 3.3, 0.79), ('scr_rear_679_940', 3.3, 0.79), ('scr_rear_7_130', 3.3, 0.79), ('scr_rear_7_350', 3.3, 0.79), ('scr_rear_7_570', 3.3, 0.79), ('scr_rear_7_790', 3.3, 0.79), ('scr_rear_7_940', 3.3, 0.79)]
+물림 대표 {'scr_spider_270_a': 18.6, 'scr_spider_150_a': 18.7, 'scr_tub_111': 14.0, 'scr_cwf_L205': 21.0, 'scr_tub_183': 14.0, 'scr_base_L280': 4.0, 'scr_base_L720': 4.0, 'scr_tub_s241': 14.0, 'scr_cwt_3': 22.0, 'scr_rear_679_350': 3.3}

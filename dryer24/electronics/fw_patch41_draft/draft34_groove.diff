@@ -1,0 +1,607 @@
+diff -ruN -x __pycache__ -x '*.so' n41_d33/app_nv.c n41/app_nv.c
+--- n41_d33/app_nv.c	2027-01-02 03:50:20.986232206 +0000
++++ n41/app_nv.c	2027-01-02 04:18:29.110276459 +0000
+@@ -189,7 +189,9 @@
+   if (!strcmp(l, "PAIR?")) { char p[9] = "--------"; if (a->pair_seen) sprintf(p, "%08lX", (unsigned long)a->pair_p); return (uint8_t)sprintf(out, "PAIR M%08lX P%s %s\r\n", (unsigned long)pair_m(a->io), p, paired(a) ? "OK" : "NO"); }
+   if (!strcmp(l, "PAIR")) { if (!lk_factory_mark(&a->lk)) return (uint8_t)sprintf(out, "ERR 1\r\n"); if (!a->still) return (uint8_t)sprintf(out, "ERR 4\r\n"); a->pair_rq = 1; return (uint8_t)sprintf(out, "OK\r\n"); }
+   if (!strncmp(l, "TANK", 4)) {   // 물통 홀 맞춤: 물통을 뺀 채 TANK Z, 기준 통을 넣고 TANK S, TANK? 로 다시 읽기 (mT x 100). 공장 허가 안에서만
+-    if (!strcmp(l, "TANK?")) { const TankView v = tk_view(); return (uint8_t)sprintf(out, "TANK %u %d %d C%u\r\n", v.st, (int)(v.b1 * 100), (int)(v.b2 * 100), v.cal); }
++    if (!strcmp(l, "TANK?")) { const TankView v = tk_view();
++      if (TANK_GROOVE) { uint16_t n; const uint8_t g = tk_groove_st(&n); return (uint8_t)sprintf(out, "TANK %u %d %d C%u G%u %u\r\n", v.st, (int)(v.b1 * 100), (int)(v.b2 * 100), v.cal, g, n); }   // 시제품: G 0 마름, 1 젖음, 2 선 끊김, 뒤는 5초 이어 젖은 횟수
++      return (uint8_t)sprintf(out, "TANK %u %d %d C%u\r\n", v.st, (int)(v.b1 * 100), (int)(v.b2 * 100), v.cal); }
+     if (l[4] == ' ' && l[5] && !l[6]) { const int q = lk_factory_mark(&a->lk) ? tk_cal(l[5]) : 1; return (uint8_t)(q ? sprintf(out, "ERR %d\r\n", q) : sprintf(out, "OK\r\n")); }
+     return (uint8_t)sprintf(out, "ERR 9\r\n"); }
+   if (!strcmp(l, "SHIP?")) return ship_show(a, out);
+diff -ruN -x __pycache__ -x '*.so' n41_d33/ext/qa/qa_r57.c n41/ext/qa/qa_r57.c
+--- n41_d33/ext/qa/qa_r57.c	1970-01-01 00:00:00.000000000 +0000
++++ n41/ext/qa/qa_r57.c	2027-01-02 04:53:06.132047571 +0000
+@@ -0,0 +1,39 @@
++// QA R57 (2027-01-02): protective stops must hold with the cause present through wait, start x3, door, power cycle; locks vs start paths.
++#include "harness.inc"
++static int qcm, qpm, qpl, qmv; static uint32_t qtw;   // comp ms, pump ms, pump ms after 65 s from cause, any heat/drum motion
++static void obs(int k, int d, int b) { while (k--) { one(d, b); if (o.hp.comp) qcm += 50; if (o.hp.pump) { qpm += 50; if (t - qtw > 65000u) qpl += 50; } } }
++static void pwrcycle(void) { for (int k = 0; k < 20 * 40; k++) step(0, 1, 0); }   // mains off 40 s (control supply dies)
++static void startx3(int d) { for (int i = 0; i < 3; i++) { obs(4, d, 1); obs(20 * 20, d, 0); } }
++static void clear_cause(int c) { if (c == 1) g_tank = 0; if (c == 2) g_s2 = 0; if (c == 3) { g_sump = 0; g_lvl = 1; } }
++static void set_cause(int c) { if (c == 1) g_tank = 1; if (c == 2) g_s2 = 1; if (c == 3) { g_sump = 1; g_lvl = 0; } }
++static const char* nm[] = {"", "tank full (H02)", "overflow wet (E21)", "sump float stuck high"};
++int main(void) {
++  for (int c = 1; c <= 3; c++) {
++    begin(); start_(RG_EU, 20, 30); ck("running before cause", 0, o.hp.state == ST_RUN && o.hp.comp);
++    set_cause(c); qtw = t; qcm = qpm = qpl = 0; obs(20 * 30, 1, 0);
++    const uint8_t s1 = o.hp.state; const int stopped = !o.hp.comp; char b[160];
++    snprintf(b, sizeof b, "%s: compressor off within 30 s (state %d, code %d)", nm[c], s1, app_code(&o)); ck(b, 0, stopped);
++    qcm = 0; obs(20 * 60, 1, 0); snprintf(b, sizeof b, "%s: hold 60 s, no compressor", nm[c]); ck(b, qcm, !qcm);
++    qcm = 0; startx3(1); snprintf(b, sizeof b, "%s: start x3, no compressor, state %d", nm[c], o.hp.state); ck(b, qcm, !qcm);
++    qcm = 0; obs(40, 0, 0); obs(40, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); snprintf(b, sizeof b, "%s: door open/close + start, no compressor", nm[c]); ck(b, qcm, !qcm);
++    pwrcycle(); qcm = 0; obs(20 * 5, 1, 0); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 60, 1, 0);
++    snprintf(b, sizeof b, "%s: power cycle + start, no compressor (state %d code %d)", nm[c], o.hp.state, app_code(&o)); ck(b, qcm, !qcm);
++    if (c == 1) { snprintf(b, sizeof b, "%s: pump never after stop (pump ms %d)", nm[c], qpm); ck(b, qpm, qpm <= 1000); }
++    if (c == 2) { snprintf(b, sizeof b, "%s: pump off after 65 s (late pump ms %d)", nm[c], qpl); ck(b, qpl, !qpl); }
++    clear_cause(c); if (c == 2) pwrcycle(); obs(40, 0, 0); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 600, 1, 0);
++    snprintf(b, sizeof b, "%s: after clearing cause, normal start works (state %d)", nm[c], o.hp.state); ck(b, 0, o.hp.state == ST_RUN);
++  }
++  // latched locks: fire (drum outlet 90 C for 10 s, then normal temp) and E31 set in log before start
++  for (int c = 0; c < 3; c++) { begin(); if (c == 2) { hp_log.refc = 1; app_set_region(&a, RG_EU); obs(20, 0, 0); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); obs(4, 1, 1); qcm = 0; obs(20 * 120, 1, 0); }
++    else { start_(RG_EU, 20, 30); qcm = 0; if (c == 1) hp_log.fire_lock = 1; else { tdo = 90; obs(20 * 10, 1, 0); tdo = 40; } obs(20 * 30, 1, 0); }
++    int p[4]; p[0] = qcm; qcm = 0; startx3(1); p[1] = qcm; qcm = 0; obs(40, 0, 0); obs(40, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); p[2] = qcm; qcm = 0; pwrcycle(); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 120, 1, 0); p[3] = qcm;
++    char b[200]; snprintf(b, sizeof b, "%s: compressor ms after stop / start x3 / door / power cycle = %d %d %d %d (lock %d state %d code %d)", c == 0 ? "fire (drum out 90 C)" : c == 1 ? "fire_lock set in log mid-run" : "E31 latched", p[0] > 30000 ? p[0] : 0, p[1], p[2], p[3], hp_log.fire_lock, o.hp.state, app_code(&o));
++    ck(b, 0, !p[1] && !p[2] && !p[3] && (c != 1 || p[0] <= 1000)); }
++  // child lock: each start path
++  { begin(); app_set_region(&a, RG_EU); obs(20, 0, 0); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); g_lock = 2; obs(2, 1, 0); qcm = 0; qmv = 0;
++    for (int i = 0; i < 3; i++) { obs(4, 1, 1); obs(20 * 10, 1, 0); } ck("lock: panel/main-board start x3 does not start", 0, o.hp.state == ST_IDLE && !qcm);
++    obs(40, 0, 0); obs(40, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); ck("lock: door open/close + start does not start", 0, o.hp.state == ST_IDLE);
++    pwrcycle(); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); ck("lock survives power cycle, start refused", 0, o.hp.state == ST_IDLE && o.lock_on);
++    g_rem = 1; obs(1, 1, 0); obs(20 * 30, 1, 0); printf("info: lock + remote request -> state %d\n", o.hp.state);
++    g_lock = 1; obs(2, 1, 0); printf("info: after unlock lock_on %d state %d code %d\n", o.lock_on, o.hp.state, app_code(&o)); obs(40, 0, 0); app_new_program(&a, PRG_COTTON); obs(60, 1, 0); obs(4, 1, 1); obs(20 * 30, 1, 0); ck("unlock + door + start runs", 0, o.hp.state == ST_RUN); }
++  printf("QA R57: %d, fail %d\n", n, bad); return bad != 0; }
+diff -ruN -x __pycache__ -x '*.so' n41_d33/ext/qa/qa_r57_tank.c n41/ext/qa/qa_r57_tank.c
+--- n41_d33/ext/qa/qa_r57_tank.c	1970-01-01 00:00:00.000000000 +0000
++++ n41/ext/qa/qa_r57_tank.c	2027-01-02 04:12:31.826239607 +0000
+@@ -0,0 +1,14 @@
++#include "tank_h.inc"
++static int pm_, cm_; static void ob(float s) { for (int k = 0; k < s * 20; k++) { go(.05f); pm_ += o.hp.pump; cm_ += o.hp.comp; } }
++static void pressb(void) { st = 1; ob(.3f); st = 0; ob(.3f); }
++static void probe(const char* nm) { char b[200]; pm_ = cm_ = 0; smp = 1; ob(60); snprintf(b, sizeof b, "R57 %s: hold 60 s with sump high: no pump/comp (pump %d comp %d, state %d code %u)", nm, pm_, cm_, o.hp.state, app_code(&o)); ck(b, !pm_ && !cm_);
++  pm_ = cm_ = 0; for (int i = 0; i < 3; i++) { pressb(); ob(20); } snprintf(b, sizeof b, "R57 %s: start x3: no pump/comp (pump %d comp %d, state %d)", nm, pm_, cm_, o.hp.state); ck(b, !pm_ && !cm_);
++  pm_ = cm_ = 0; D = 0; ob(2); D = 1; ob(2); pressb(); ob(30); snprintf(b, sizeof b, "R57 %s: door + start: no pump/comp (pump %d comp %d)", nm, pm_, cm_); ck(b, !pm_ && !cm_);
++  power(); pm_ = cm_ = 0; smp = 1; pressb(); ob(60); snprintf(b, sizeof b, "R57 %s: power cycle + start: no pump/comp (pump %d comp %d, state %d code %u tank %d)", nm, pm_, cm_, o.hp.state, app_code(&o), o.tank); ck(b, !pm_ && !cm_);
++  smp = 0; g_fix1 = -1; out_ = 1; ob(3); out_ = 0; zm = 812; f1 = 0; ob(3); pressb(); ob(60); snprintf(b, sizeof b, "R57 %s: tank emptied + reinserted + start: runs (state %d code %u)", nm, o.hp.state, app_code(&o)); ck(b, run_()); }
++int main(void) {
++  begin(); zm = 820; go(3); pumps(14); ck("count H02: magnet stuck low, 14 pumps -> full", o.tank == 1 || o.hp.state == ST_PAUSE_TANK); probe("count H02 (magnet stuck)");
++  begin(); zm = 818.6; go(3); f1 = 3; { int k = 0; while (run_() && k < 40) { zm += 1.0; pumps(1); k++; } printf("upper hall stuck mid: stopped after %d pumps, zm %.1f\n", k, zm); } ck("upper hall stuck mid: stops before overflow (z<834.5)", !run_() && zm < 834.5); probe("upper hall stuck");
++  for (double z0 = 819.0; z0 < 825.0; z0 += 1.5) { begin(); zm = 812; go(2); for (double z = 812; z < z0; z += 1) { zm = z; pumps(1); } g_fix1 = V1(zm); int k = 0; while (run_() && k < 40) { zm += 1.0; pumps(1); k++; } char b[160]; snprintf(b, sizeof b, "upper hall frozen at value from z%.1f: stopped after %d pumps at z%.1f (code %u)", z0, k, zm, app_code(&o)); ck(b, !run_() && zm < 834.5); probe("upper hall frozen"); }
++  begin(); zm = 826.2; go(2); ck("normal full H02", o.hp.state == ST_PAUSE_TANK); probe("normal full");
++  printf("QA R57 tank: %d, fail %d\n", n, bad); return bad != 0; }
+diff -ruN -x __pycache__ -x '*.so' n41_d33/ext/qa/run_qa_r57.sh n41/ext/qa/run_qa_r57.sh
+--- n41_d33/ext/qa/run_qa_r57.sh	1970-01-01 00:00:00.000000000 +0000
++++ n41/ext/qa/run_qa_r57.sh	2027-01-02 04:15:41.388865039 +0000
+@@ -0,0 +1,8 @@
++#!/bin/bash
++# QA R57 tests. Run from the firmware source folder (n41): bash ext/qa/run_qa_r57.sh
++set -e; Q=$(dirname "$0")
++L="hp_main.c hp_safety.c hp_ctrl.c drum_hall.c ntc_conv.c ntc_mix.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c press.c blow_cmd.c moist_link.c hp_region.c"
++rc=0
++gcc -O1 -DHP_10KG -I. -o /tmp/qa_r57 $Q/qa_r57.c read_menu.c cal_store.c panel_cmd.c selftest_gate.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c $L -lm && /tmp/qa_r57 | tail -1 || rc=1
++for d in "" "-DTANK_CHK_STOP=1"; do gcc -O1 -DHP_10KG $d -I. -o /tmp/qa_r57_tank $Q/qa_r57_tank.c panel_cmd.c selftest_gate.c $L -lm && /tmp/qa_r57_tank | tail -1 || rc=1; done
++exit $rc
+diff -ruN -x __pycache__ -x '*.so' n41_d33/harness.inc n41/harness.inc
+--- n41_d33/harness.inc	1970-01-01 00:00:00.000000000 +0000
++++ n41/harness.inc	2027-01-02 04:12:31.888733103 +0000
+@@ -0,0 +1,60 @@
++// 운전 끝내기 시험과 QA R57 시험 (ext/qa/qa_r57.c) 이 함께 쓰는 모형. 고치면 둘 다 돌릴 것
++#include "rl78_app.h"
++#include "ntc_plant.h"
++#include "ntc_conv.h"
++#include "codes.h"
++#include "hp_region.h"
++#include "panel_cmd.h"
++#include "read_menu.h"
++#include <stdlib.h>
++#include <stddef.h>
++#include <stdio.h>
++#include <string.h>
++#include <math.h>
++#include "rx_model.h"   // 모터 모형과 RX26T 의 실제 판단 코드 (QA R45)
++static int clog; static float ctin = 45, cmax = 63.5f;   // 막힌 필터: 입구가 압축기가 돌면 63.5 °C 로 감 (시정수 70초), 송풍 회전수는 상한에 붙음
++static float inv(float T, int d) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if ((d ? ntc_dis_c(m) : ntc_c(m)) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
++static int n, bad; static void ck(const char* s, uint32_t d, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (끊김 %u ms)\n", s, d); } }
++static uint8_t g_pwr, g_lock; static float ths = 55, g_m = 60, g_kpa = 101.3f; static int32_t g_raw; static uint8_t g_ack = 1; static uint8_t g_pf = 1, g_pn = 1; static float tamb = 23; static uint16_t g_delay; static uint8_t g_st, g_rem, g_arm, g_wifi, g_dloc, g_sarm; static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static int rxfirst, loose, moved, resets; static int phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
++static void comp(int alive, int mains) { int r = 0; if (!alive) rx_reset(); else r = rx_50ms(o.hp.comp ? o.hp.comp_hz : 0, mains ? 230.f : 0.f, vc, sqrtf(2 * E / 660e-6f), 1);
++  if (r && !phys) { if (t_off && t - t_off < 180000u) early++; t_run = t; } if (!r && phys) { t_off = t ? t : 1; stops++; } phys = r; }
++#include "cal_store.h"
++static uint8_t EE[0x2000], g_hps; static void er(uint16_t x, void* p, uint16_t n) { memcpy(p, EE + x, n); } static uint8_t ee(uint16_t x) { memset(EE + (x & 0xFF00), 0xFF, 256); return 1; } static uint8_t ew(uint16_t x, const void* p, uint16_t n) { memcpy(EE + x, p, n); return 1; } const NvIo CIO = { er, ee, ew };
++static float g_tin = 58; static uint8_t g_fit = 1, g_svc, g_sump, g_s2, g_tank, g_mode; static uint32_t v_t; static uint8_t v_p;   // g_mode: 밸브 0 정상, 1 배수 자리에 붙음, 2 노즐 자리에 붙음 (켠 뒤), 3 홀 선 끊김, 4 노즐 자리에서 힘이 풀림, 5 두 번 만에 돌아옴
++static int pulls; static uint8_t hall(void) { const uint8_t v = o.wash_valve; if (v != v_p) { v_p = v; v_t = t; pulls += v; } static uint8_t st2; const int ok = t - v_t >= 300u;
++  if (g_mode == 1) return 1; if (g_mode == 3) return 0; if (g_mode == 2) { if (v) st2 = 1; return !st2; } st2 = 0; if (g_mode == 4) return !(v && ok && t - v_t < 30000u); if (g_mode == 5) return !(v || pulls < 2) || !pulls; return v ? !ok : ok; }
++static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; in.delay_min = g_delay; in.pwr_cmd = g_pwr; g_pwr = 0; in.lock_cmd = g_lock; g_lock = 0; in.panel_fit = g_pf; in.panel_new = g_pn; in.st_level = g_st; in.remote_req = g_rem; in.arm_remote_btn = g_arm; in.wifi_set = g_wifi; in.delay_local = g_dloc; in.arm_sched_btn = g_sarm; g_sarm = 0; g_delay = 0; g_rem = 0; g_arm = 0; g_wifi = 0; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
++  noff = mains ? 0 : noff + 50; int run = vf > 10 && (o.hp.fan_pct || o.hp.drum_dir); if (mains) E = Emax; else E -= (run && E > Em ? 700.f : 4.f) * .05f; if (E < 0) E = 0;
++  if (E < Eo && !mains) { app_init(&a, PRG_COTTON); memset(&o, 0, sizeof o); q = 0; vf = vc = w = 0; resets++; comp(0, 0); t += 50; return; }   // 제어 전원도 꺼짐
++  int mot = vf > 10 && E > Em && !(rxfirst && noff > 500); in.door_a = in.door_b = (uint8_t)door; in.start_btn = (uint8_t)btn; in.wash_fit = g_fit; in.wash_drain = hall(); in.svc_wash = g_svc; in.sump_hi = g_sump; in.sump2 = g_s2; in.tank_full = g_tank; in.hp_switch_ok = !g_hps; in.filter_in = 255;
++  in.cmp_fire = o.safe.tst_fire; tfire = in.cmp_fire ? tfire + 50 : 0; if (!door || o.safe.latch_clr || tfire >= 1200) q = 0; else if (btn && !pb) q = 1; pb = (uint8_t)btn; in.latch_q = q;
++  int sup = !(loose && noff > 200); uint8_t e1 = sup && door && q && !in.cmp_fire, e2 = e1 && !o.safe.tst_hps && !g_hps; vf = e1 ? 15 : vf * .43f; vc = e2 ? 15 : vc * .43f;
++  float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = t; }
++  fan += ((mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0, fan, mains ? 230.f : 0.f, vf, vc, ths) && !(rxfirst && noff > 500)) in.frame = f;
++  ctin += .05f * ((o.hp.comp ? cmax : 45.f) - ctin) / 70.f;
++  in.moist_pct = g_m; in.press_ack = g_ack; in.press_raw = ++g_raw; in.press_kpa = g_kpa; in.r_drum_in = inv(clog ? ctin : o.hp.comp ? g_tin : 30, 0); in.r_fire = inv(tdo, 0); in.r_drum_out = pl_seat(NS_OUT, tdo); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? 70 : 40, 1); in.r_amb = inv(tamb, 0);
++  app_step(&a, &in, &o); if (trip) mf = M_V15; trip = 0; comp(!(rxfirst && noff > 500), mains); moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
++static int go_(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
++
++static float lv, g_kg = 5; static int stuck; static float rate(void) { const float v = .05f / g_kg; return (v > .05f ? .05f : v) * (g_m > 12 ? 1 : (g_m + 1) / 13); }   // %/s: 물 0.5 mL/s (1 kg 아래는 0.05 %/s), 끝 12 % 는 느려짐
++static int g_lvl = 1;
++static void begin(void) { memset(&a, 0, sizeof a); memset(&o, 0, sizeof o); memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); w = th = fan = vf = vc = 0; q = pb = 0; noff = tfire = 0; E = 47; resets = 0; rx_reset(); mf = M_OK; phys = early = stops = 0; t_off = 0; tdo = 30; app_init(&a, PRG_COTTON); g_sump = g_s2 = g_tank = g_svc = g_mode = g_st = 0; g_fit = 1; tamb = 23; clog = 0; pulls = 0; lv = 0; g_lvl = 1; t += 5 * 3600000u; }
++typedef struct { int ms, pump, bad, fan_w, e80, tail, other, left0, up, drain; uint8_t st; } R; static R r; static int hook; static uint32_t hook_at;   // pump: 밸브가 노즐 쪽일 때 펌프 ms, bad: 세척 중 송풍·드럼·압축기·히터가 켜짐
++static uint32_t wet_hi;   // 물받이: 0 = 펌프 멈춤 수위, 60 mL = 플로트 높음 (52 아래에서 내려감), 나오는 물은 마르는 속도에 비례
++static void sump(void) { if (!g_lvl) return; if (o.hp.comp && g_m > 0 && !stuck) lv += rate() * g_kg * .5f; if (stuck && o.hp.comp) lv += .02f; if (o.hp.pump && !o.wash_valve) lv -= .9f; if (lv < 0) lv = 0; if (lv > 60) g_sump = 1; else if (lv < 52) g_sump = 0; if (g_sump) { wet_hi += 50; } }
++static void one(int d, int b) { sump(); const int l0 = o.left.show ? o.left.min : -1; const uint8_t w0 = o.wash_on; step(1, d, b); if (o.wash_on) { r.ms += 50; if (o.hp.fan_pct || o.hp.drum_dir || o.hp.comp) r.bad++; if (o.wash_valve && o.hp.pump) r.pump += 50; if (!o.wash_valve && o.hp.pump) r.drain += 50; if (!w0) r.left0 = l0; if (w0 && l0 >= 0 && o.left.show && o.left.min > l0) r.up++; } else if (o.wash_valve) r.other++; if (app_code(&o) == 80) r.e80++; }
++static int run_(int prg, int rg, int rate10) { app_set_region(&a, (uint8_t)rg); for (int k = 0; k < 20; k++) one(0, 0); app_new_program(&a, (uint8_t)prg); g_m = 60; memset(&r, 0, sizeof r); for (int k = 0; k < 60; k++) one(1, 0); for (int k = 0; k < 4; k++) one(1, 1);
++  const uint32_t t0 = t; for (int k = 0; k < 8 * 72000 && o.hp.state != ST_DONE && o.hp.state != ST_FAULT; k++) { if (!(k % 20) && g_m > 0) { stuck = !rate10; if (!stuck) { g_kg = rate10 * .1f; g_m -= rate(); } } int d = 1;
++    if (hook && (hook >= 10 ? o.hp.state == ST_COOL && !o.wash_on : r.ms >= (int)hook_at)) { if (hook == 1) d = 0; if (hook == 2) { g_sump = 1; g_lvl = 0; } if (hook == 3) g_tank = 1; if (hook == 4) hp_log.refc = 1; if (hook == 5) hp_log.fire_lock = 1; if (hook == 6) g_s2 = 1; if (hook == 7) { r.st = o.hp.state; return (int)((t - t0) / 60000); } if (hook == 13) g_tank = 1; if (hook == 14) g_mode = 3; }
++    one(d, 0); if (hook && hook < 10 && r.ms > (int)hook_at + 1000 && hook != 1 && o.hp.pump && o.wash_valve) r.tail++; }
++  r.st = o.hp.state; return (int)((t - t0) / 60000); }
++#define RUN(p, g, rt) (begin(), run_(p, g, rt))
++#define HOOK(h, at, g) do { hook = h; hook_at = at; RUN(PRG_COTTON, g, 30); hook = 0; } while (0)
++static void show(const char* s) { if (getenv("V")) printf("%s: %d ms, 뿌림 %d, 비움 %d, 도는 것 %d, 상태 %d, 한 %u 못 %u 까닭 %u 밸브 %u 남음 %d 늘 %d 뒤 %d\n", s, r.ms, r.pump, r.drain, r.bad, r.st, hp_log.wash_ok_n, hp_log.wash_miss_n, hp_log.wash_why, hp_log.wash_bad, r.left0, r.up, r.tail); }
++static int beeps, ans, maxl, offat, lastshow, buz, comp_ms, zero, dash, early_d;   // 끝내기를 누른 뒤
++static uint32_t te;
++static void fol(int k, int d, int b) { while (k--) { one(d, b); beeps += o.end_beep; if (o.end_ans) ans = o.end_ans; if (o.hp.comp) comp_ms = (int)(t - te);
++  if (o.end_dash) { dash |= 1 << o.end_dash; if (o.left.show) zero++; if (t - te < 179000) early_d = 1; } if (o.left.show || o.end_dash) { if (o.left.show && !o.left.min) zero++; if (o.left.show && o.left.min > maxl) maxl = o.left.min; if (fan > 101 || w > 3) lastshow = 1; } else if (o.hp.state == ST_DONE && o.powered && (fan >= 101 || w > 3)) lastshow = -1; buz += o.hp.buzzer; if (!o.powered && !offat) offat = (int)(t - te); } }
++static void start_(int rg, int mins, int rate10) { app_set_region(&a, (uint8_t)rg); for (int k = 0; k < 20; k++) one(0, 0); app_new_program(&a, PRG_COTTON); g_m = 60; memset(&r, 0, sizeof r); for (int k = 0; k < 60; k++) one(1, 0); for (int k = 0; k < 4; k++) one(1, 1); stuck = 0; g_kg = rate10 * .1f;
++  for (int k = 0; k < mins * 1200; k++) { if (!(k % 20) && g_m > 0) g_m -= rate(); one(1, 0); } }
++static void press(void) { beeps = ans = maxl = offat = buz = comp_ms = zero = dash = early_d = 0; lastshow = 0; te = t; g_pwr = 3; fol(1, 1, 0); }
+diff -ruN -x __pycache__ -x '*.so' n41_d33/hp_ctrl.c n41/hp_ctrl.c
+--- n41_d33/hp_ctrl.c	2027-01-02 03:50:20.989560382 +0000
++++ n41/hp_ctrl.c	2027-01-02 04:12:31.891865626 +0000
+@@ -921,6 +921,7 @@
+       }
+     }
+   }
++  if (hp_log.fire_lock && c->error != ERR_FIRE && c->state != ST_IDLE && c->state != ST_DONE && c->state != ST_FAULT) { c->state = ST_FAULT; c->error = ERR_FIRE; }   // 초안 34: 판정 없이 잠금만 켜진 채 도는 길은 없지만 (QA 확인), 메모리가 깨져도 바로 섬
+   if (c->error != ERR_FIRE && !isnan(in->t_drum_out) && in->t_drum_out > FIRE_C) {   // 인증 12-26: 전원이 있으면 모든 상태 (대기·고장 정지·정전 복귀 뒤 포함) 감시
+     c->state = ST_FAULT; c->error = ERR_FIRE; hp_log.fire_trips++; hp_log.fire_lock = 1;   // 잠금 (EEPROM): 서비스 점검 뒤 hp_service_clear_fire 로만 풀림
+   }
+diff -ruN -x __pycache__ -x '*.so' n41_d33/rl78_app.c n41/rl78_app.c
+--- n41_d33/rl78_app.c	2027-01-02 03:50:20.988703440 +0000
++++ n41/rl78_app.c	2027-01-02 04:18:29.109949462 +0000
+@@ -83,6 +83,7 @@
+   // ---- 물통 (33판): 가득·뺌·고장은 모두 hp_ctrl 에 "가득" 으로 (펌프와 압축기가 멈춤). 화면만 다름
+   uint8_t chk = 0, sbe = in->start_btn && !a->sb_prev; a->sb_prev = in->start_btn ? 1 : 0;
+   if (FIT(in->tank_fit)) {
++    if (TANK_GROOVE) tk_groove(t, in->groove_v);
+     a->tk = tk_step(t, in->tank_v1, in->tank_v2, hp_pump_starts()); h.tank_full = a->tk != TK_OK;
+     // 배수 호스 맞춤: 운전 중이 아니고 문이 닫혀 있을 때. H68 로 멈춘 동안도 됨. 건조 동작은 두 맞춤에서 같음 (인증)
+     const uint8_t idle = still || (a->m.c.state == ST_PAUSE_TANK && a->tk == TK_OK && tk_view().chk);
+diff -ruN -x __pycache__ -x '*.so' n41_d33/rl78_app.h n41/rl78_app.h
+--- n41_d33/rl78_app.h	2027-01-02 03:50:20.989736408 +0000
++++ n41/rl78_app.h	2027-01-02 04:18:29.109489532 +0000
+@@ -90,6 +90,7 @@
+   float drum_nm;                                               // 드럼 토크 - 빈 드럼 토크 (N·m). 0 이하 = 모름 (RX26T 상전류 묶음을 잇기 전). 남은 시간 표시에만 씀
+   uint8_t wash_fit, wash_drain;                                // 초안 28 세척 밸브: 밸브 커넥터 자리가 판에 있음 (제품은 늘 1), 홀 신호 1 = 배수 자리 (빈 커넥터와 끊긴 선은 0 으로 읽힐 것)
+   uint8_t svc_wash;                                            // 1 = 서비스 항목 20, 2 = 21 의 차례 (svc_menu 가 넣음)
++  float groove_v;                                              // 초안 34, 시제품만 (TANK_GROOVE): 물통 골 출구 전극, 5 V 에 대한 비율
+   uint8_t panel_fit, panel_new;                                // 조작 기판: 판에 있음 (제품은 늘 1), 지난 호출 뒤 CRC 가 맞는 묶음이 왔음
+ } AppIn;
+ #ifndef AMB_FIX_C
+diff -ruN -x __pycache__ -x '*.so' n41_d33/tank_h.inc n41/tank_h.inc
+--- n41_d33/tank_h.inc	1970-01-01 00:00:00.000000000 +0000
++++ n41/tank_h.inc	2027-01-02 04:18:47.150874830 +0000
+@@ -0,0 +1,123 @@
++// 물통 시험과 QA R57 물통 시험 (ext/qa/qa_r57_tank.c) 이 함께 쓰는 모형과 시험. g_fix1: 위 홀 값을 붙듦 (0 아래면 안 씀)
++// 33판 물통: 아날로그 홀 둘의 판정 (센서 고장, 공차), H68·H69, 배수 호스 맞춤, 저장과 정전, 공장 맞춤. 자석 모형은 electronics/sensor/two_hall.py 와 같은 면 자극 적분
++#ifndef YB
++#define YB 5.0   // 홀 둘을 5 mm 뒤로 (CAD 는 설계가 확정할 것)
++#endif
++#include "rl78_app.h"
++#include "codes.h"
++#include "ntc_conv.h"
++#include "panel_cmd.h"
++#include "selftest_gate.h"
++#include <stdio.h>
++#include <string.h>
++#include <math.h>
++static int n, bad; static void ck(const char* s, int ok) { n++; if (!ok) bad++; printf("%s %s\n", ok ? "합격" : "불합격", s); }
++// ---- 자석: 10x8x5, 위아래 자화, 강판 z849.2 거울상
++static double yb = YB * .001;   // 홀 둘을 뒤로 옮긴 거리 + 통이 덜 들어간 거리
++static double Bx(double Br, double x, double dz) { double B = 0; for (int i = 0; i < 12; i++) for (int j = 0; j < 12; j++) { const double X = ((i + .5) / 12 - .5) * .010, Y = ((j + .5) / 12 - .5) * .008; for (int k = -1; k <= 1; k += 2) { const double rx = x + .005 - X, ry = yb - Y, rz = dz - k * .0025; B += k * Br * .8e-4 / 144 / 12.566370614 * rx / pow(rx * rx + ry * ry + rz * rz, 1.5); } } return B * 1e3; }
++static double Fz(double Br, double gap, double zm, double zs) { return Bx(Br, gap * 1e-3, (zs - zm) * 1e-3) + Bx(Br, gap * 1e-3, (zs - (2 * 849.2 - zm)) * 1e-3); }
++static double br = 1.176, gap = 9.5, off1, off2, drift1, drift2; static int out_, f1, f2;   // f: 1 단락 0 V, 2 끊김 (당김 저항으로 5 V), 3 가운데에 멈춤
++static float volt(double B, double off, double dr, int f) { return f == 1 ? 0.0f : f == 2 ? 1.0f : f == 3 ? 0.5f : (float)(0.5 + (B + off + dr) / 50.0); }
++static float g_fix1 = -1; static float V1(double z) { if (g_fix1 >= 0) return g_fix1; return volt(out_ ? 0 : Fz(br, gap, z, 825.2), off1, drift1, f1); }
++static float V2(double z) { return volt(out_ ? 0 : Fz(br, gap, z, 817.2), off2, drift2, f2); }
++// ---- 플래시
++static uint8_t F[NV_SIZE]; static int writes, erases;
++static void rd(uint16_t a, void* p, uint16_t m) { memcpy(p, F + a, m); }
++static uint8_t er(uint16_t a) { erases++; memset(F + a, 0xFF, NV_BLOCK); return 1; }
++static uint8_t wr(uint16_t a, const void* p, uint16_t m) { writes++; for (uint16_t i = 0; i < m; i++) F[a + i] &= ((const uint8_t*)p)[i]; return 1; }
++static const NvIo IO = {rd, er, wr};
++static uint32_t T = 1000, P;
++static uint8_t sec(double z, double s) { uint8_t r = 0; for (int k = 0; k < s * 20; k++) { T += 50; r = tk_step(T, V1(z), V2(z), P); tk_nv(0); } return r; }
++static int cal(double z) { int e; tk_boot(&IO); out_ = 1; sec(0, .1); e = tk_cal('Z'); out_ = 0; sec(z, .1); return e ? e : tk_cal('S'); }
++static void part1(void) {
++  memset(F, 0xFF, sizeof F); tk_boot(&IO); ck("공장 값이 없으면 어디서든 가득으로 멈춤", sec(812, 3) == TK_BAD && sec(820, 3) == TK_BAD);
++  off1 = .6; off2 = -.6; out_ = 0; sec(825.2, .1); ck("0 점: 물통이 있으면 거절", tk_cal('Z') == 3); ck("  기준 통: 0 점 없이는 거절", tk_cal('S') == 4);
++  out_ = 1; sec(0, .1); ck("  물통을 빼면 0 점 저장", !tk_cal('Z')); ck("  문턱을 맞추기 전에는 아직 고장", sec(0, 2) == TK_BAD); out_ = 0; sec(812, .1); ck("  보통 통 (자석이 낮음) 은 거절", tk_cal('S') == 5); br = -br; sec(825.2, .1); ck("  자석이 뒤집힌 통은 거절", tk_cal('S') == 5); br = -br;
++  sec(825.2, .1); ck("  기준 통이면 저장", !tk_cal('S')); tk_boot(&IO); ck("  전원을 껐다 켜도 남음", sec(812, 1) == TK_OK);
++  // 플로트 전 행정 x 공차: 뺌으로 읽히는 자리 없음, 가득은 한 자리에서
++  double lo = 1e9, hi = -1e9; int e = 0; const double B[] = {1.0, 1.176, 1.3}, G[] = {9.0, 9.5, 10.0}, D[] = {-.5, 0, .5};
++  for (int b = 0; b < 3; b++) for (int g = 0; g < 3; g++) for (int d = 0; d < 9; d++) { br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); br = B[b]; gap = G[g]; drift1 = D[d % 3]; drift2 = D[d / 3]; sec(810, 1); double at = 0;
++    for (double z = 809.0; z < 828; z += .05) { P += fmod(z, 1.0) < .05; const uint8_t r = sec(z, 1.1); if (r == TK_FULL && at == 0) at = z; if (r == TK_OUT || r == TK_BAD || (at > 0 && r != TK_FULL) || (r == TK_FULL && z < 824)) e++; }
++    if (at < lo) lo = at; if (at > hi) hi = at; out_ = 1; if (sec(0, 2) != TK_OUT) e++; out_ = 0; }
++  printf("  공차 81 조합: 가득이 되는 자석 자리 %.2f~%.2f (맞춘 자리 825.2)\n", lo, hi); ck("공차 81 조합: 뺌·고장으로 잘못 읽는 자리 없음, 뺌은 늘 뺌", !e); ck("  가득 자리의 폭 ±0.4 mm 안", hi - 825.2 < .4 && 825.2 - lo < .4);
++  br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2);
++  // 덜 끼움
++  { static const double E[] = {0, .5, 1, 1.5, 3, 5, 6, 7, 8, 10, 14, 20}; for (int k = 0; k < 10; k++) { int in_ = 0, tot = 0; for (int b = 0; b < 4; b++) for (int g = 0; g < 4; g++) for (int d = 0; d < 9; d++) { yb = (YB + (E[k] == 1.5 ? .6 : 0)) * .001; br = 1.176; drift1 = drift2 = 0; gap = g & 1 ? 10 : 9; cal(825.2); /* 1.5 = 하우징·센서 0.6 (맞출 때도 있음) + 통 수축 0.5 + 플로트 0.4 */ br = b < 1 ? 1.0 : b < 2 ? 1.1 : b < 3 ? 1.2 : 1.29; gap += g & 2 ? .3 : -.3; drift1 = D[d % 3]; drift2 = D[d / 3]; yb = (YB + E[k]) * .001; for (double z = 810; z < 825; z += 2) { tk_boot(&IO); tot++; in_ += sec(z, .1) != TK_OUT; } }
++      printf("  %.1f mm 덜 끼움: \"있음\" 으로 읽힘 %d / %d\n", E[k], in_, tot); if (E[k] <= 1.5) ck("    끝까지 끼움 (앞뒤 흩어짐 1.5 안) 이면 늘 있음", in_ == tot); if (E[k] >= 8) ck("    8 mm 넘게 덜 끼우면 늘 뺌", !in_); } yb = YB * .001; br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); }
++  // 센서 고장: 어느 자리에서든, 고장이 난 뒤 차오르는 동안 "안 참" 으로 넘어가지 않을 것
++  int miss = 0; for (int w = 0; w < 6; w++) for (double z0 = 810; z0 < 825.0; z0 += 1.5) { f1 = f2 = 0; out_ = 1; sec(0, 2); out_ = 0; for (double z = 810; z <= z0; z += .5) { sec(z, 1.1); P += fmod(z, 1) == 0; } if (w < 3) f1 = w + 1; else f2 = w - 2;
++    int stop = 0; for (double z = z0; z < 836 && !stop; z += 1.0) { P++; stop = sec(z > 827 ? 827 : z, 2) != TK_OK; if (stop && z > 834.5) stop = 0; } if (!stop) { miss++; printf("  놓침: 센서 %d 고장 %d, z %.1f 부터\n", w / 3 + 1, w % 3 + 1, z0); } }
++  f1 = f2 = 0; ck("센서 하나가 단락·끊김·가운데 멈춤, 11 자리: 모두 넘치기 전에 멈춤", !miss);
++  { int c = 0; for (int w = 0; w < 6; w++) { if (w < 3) f1 = w + 1; else f2 = w - 2; if (w != 2 && w != 5) { sec(812, 2); c += sec(812, 2) == TK_BAD; } else { sec(812, 2); c += w == 2 ? sec(812, 2) == TK_BAD : 1; } f1 = f2 = 0; sec(812, 2); } ck("  빈 통에서 선 고장은 바로 고장", c == 6); }
++  const double b0 = br; br = 0; ck("자석이 없는 물통은 뺌 (시작 안 함)", sec(812, 2) == TK_OUT); br = b0 * .35; { int g = 0; for (double z = 810; z < 827 && !g; z += .5) { P += fmod(z, 1) == 0; g = sec(z, 2) != TK_OK; } ck("자석이 약한 (35 %) 물통도 천장 전에 멈춤", g); } br = b0; sec(812, 2);
++  // 위 홀 멈춤을 펌프 횟수로 (QA 2027-01-02): 자석이 1 mm 오르는 데 55 mL
++  { double worst = 0; int late = 0, cn = 0, tot = 0; tk_count_hit(); for (int q = 0; q < 3; q++) for (double z0 = 818.6; z0 < 824.6; z0 += .5) { const double ml = q == 0 ? 43 : q == 1 ? 54 : 65; f1 = 0; out_ = 1; sec(0, 2); out_ = 0; sec(812, 2); for (double z = 812; z < z0; z += .5) sec(z, 1.1); drift1 = 0; const float v = V1(z0); const double d0 = drift1; (void)d0; int k = 0; uint8_t r_ = TK_OK; double z = z0;
++      while (r_ == TK_OK && k < 60) { z += ml / 55; k++; P++; for (int j = 0; j < 40; j++) { T += 50; r_ = tk_step(T, v, V2(z > 827 ? 827 : z), P); } } const double l = (z - 818.4) * 55; if (l > worst) worst = l; late += l > 870; tot++; cn += tk_count_hit(); } printf("  위 홀이 값에 멈춤: 아래 홀을 지난 뒤 가장 많이 보낸 물 %.0f mL (넘치기까지 약 870)\n", worst); ck("위 홀이 어느 값에 멈춰도 넘치기 앞에 멈춤", !late); printf("  그 가운데 횟수로 가득 (r88) %d / %d\n", cn, tot); ck("  r88: 횟수로 가득이라 본 물통을 물통마다 한 번 셈", cn > tot / 2 && cn <= tot);
++    int f = 0, mx = 0; const double B2[] = {1.0, 1.176, 1.3}, G2[] = {9.0, 9.5, 10.0}; for (int b = 0; b < 3; b++) for (int g = 0; g < 3; g++) for (int e_ = -1; e_ < 2; e_++) { br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); br = B2[b]; gap = G2[g]; drift1 = drift2 = .5 * e_; out_ = 1; sec(0, 2); out_ = 0; sec(810, 2); int k = 0, on = 0; double z = 814; for (; z < 827 && sec(z, 2) == TK_OK; z += 19. / 55) { P++; if (V2(z) < .5 - 3 / 50.) k++; } if (z < 824.5) f++; if (k > mx) mx = k; }
++    printf("  물이 가장 적게 늘 때 (한 번 19 mL): 가득까지 %d번\n", mx); ck("  r88: 세기로 가득인 정상 물통은 안 셈", !tk_count_hit() || TANK_CHK_STOP); ck("  헛 멈춤 없음 (자석·틈·0점 27 조합)", !f || TANK_CHK_STOP); br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); sec(812, 2); }
++  ck("짧은 흔들림 0.5초는 무시", (sec(826.5, .5), sec(812, .2)) == TK_OK);
++}
++static App a; static AppIn in; static AppOut o; static AppNv nv; static double zm = 812; static uint8_t D = 1, st, hc, smp, lv; static uint8_t dl; static int saved; static int beeps, calr; static char cc;
++static float inv(float T0) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if (ntc_c(m) > T0) lo = m; else hi = m; } return (lo + hi) / 2; }
++static uint8_t FR[LINK_LEN], sq, q, pb; static float th, vf, vc; static uint32_t tf;   // 안전 래치와 15 V 두 줄 (test_appnv.c 의 회로 모형과 같은 규칙)
++static float g_gr = .5f; static int afit; static void go(float s) { for (int k = 0; k < s * 20; k++) { T += 50; memset(&in, 0, sizeof in); in.t_ms = T; in.door_a = in.door_b = D; in.start_btn = st; in.hp_switch_ok = 1; in.filter_in = 255; in.r_drum_in = in.r_fire = in.r_drum_out = in.r_cond = in.r_amb = inv(25); in.r_dis = 0.5f; in.moist_pct = 40; in.sump_hi = smp; in.sump2 = 2; in.aux_fit = afit; in.st_level = lv;
++  in.groove_v = g_gr; in.tank_fit = 1; in.tank_v1 = V1(zm); in.tank_v2 = V2(zm); in.hose_cmd = hc; hc = 0; in.dial = dl; dl = 0; in.tank_cal = cc; cc = 0; const float w = o.hp.drum_dir ? 46.f : 0; const float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = T; }
++  if (k % 2 == 0) { RxStat r = { ++sq, w > 0 ? RXF_DRUM_TURN : 0, 230, vf, vc, 45, o.hp.fan_pct ? 28.f * o.hp.fan_pct : 0 }; link_pack(FR, &r); in.frame = FR; }
++  in.cmp_fire = o.safe.tst_fire; tf = in.cmp_fire ? tf + 50 : 0; if (!D || o.safe.latch_clr || tf >= 1200) q = 0; else if (st && !pb) q = 1; pb = st; in.latch_q = q;
++  { const int e1 = D && q && !in.cmp_fire && !o.safe.tst_wind; vf = e1 ? 15 : vf * .43f; vc = e1 && !o.safe.tst_hps ? 15 : vc * .43f; }
++  app_step(&a, &in, &o); beeps += o.hose_beep; saved += o.hose_saved; if (o.tank_cal_r) calr = o.tank_cal_r; } }
++static void press(void) { st = 1; go(.3f); st = 0; go(.3f); }
++static void pumps(int k) { for (int i = 0; i < k; i++) { smp = 1; go(3); smp = 0; go(40); } }
++static void power(void) { memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); memset(&a, 0, sizeof a); memset(&o, 0, sizeof o); tk_boot(&IO); hp_heat_block(0); hp_log.ntc_ok = 1; app_init(&a, PRG_COTTON); app_set_region(&a, RG_EU); app_new_program(&a, PRG_COTTON); D = 0; go(1); D = 1; go(2); }
++static void begin(void) { memset(F, 0xFF, sizeof F); D = 1; zm = 812; out_ = f1 = f2 = 0; cal(825.2); power(); a.m.c.program = PRG_COTTON; press(); go(60); }
++static int run_(void) { return o.hp.state == ST_RUN; }
++static void part2(void) {
++  begin(); printf("  상태 %d 오류 %d/%d 코드 %u\n", o.hp.state, o.hp.error, o.hp.err_detail, app_code(&o)); ck("시작하고 돎", run_() && !app_code(&o)); if (!run_()) return;
++  out_ = 1; go(2); ck("운전 중 물통을 뺌: 멈춤, H69", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK_OUT); smp = 1; go(30); ck("  물받이가 높아도 펌프 안 돎", !o.hp.pump); smp = 0; out_ = 0; go(3); ck("  끼워도 저절로는 안 돎", !run_()); press(); go(2); ck("  새로 누르면 이어 돎", run_());
++  zm = 826.2; go(2); ck("가득: H02", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK); zm = 812; go(2); press(); go(2); f1 = 1; go(2); ck("선 단락: H02 로 멈춤", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK); f1 = 0; go(2); press(); go(2); ck("  고치면 이어 돎", run_());
++  // 네 경우: 배수 호스 x 가득 센서
++  begin(); pumps(TANK_CHK_N - 2); const uint16_t c0 = tk_view().n; ck("펌프 횟수를 셈, 129번까지 안내 없음", run_() && !o.tank_chk && c0 >= TANK_CHK_N - 3); pumps(4); printf("  횟수 %u, 상태 %d, 코드 %u\n", tk_view().n, o.hp.state, app_code(&o));
++  ck("맞춤 없음 + 가득 신호가 안 나옴: H68", o.tank_chk && (TANK_CHK_STOP ? app_code(&o) == C_TANK_CHECK && o.hp.state == ST_PAUSE_TANK && !o.hp.comp && !o.hp.pump : run_() && !app_code(&o)));
++  if (TANK_CHK_STOP) { go(600); ck("  10분 뒤에도 보임, 저절로 안 돎", app_code(&o) == C_TANK_CHECK && !run_()); press(); }
++  else { power(); int a_ = 0, b_ = 0; for (int k = 0; k < 40; k++) { go(.1f); a_ += app_code(&o) == C_TANK_CHECK; } go(4); for (int k = 0; k < 40; k++) { go(.1f); b_ += app_code(&o) == C_TANK_CHECK; } ck("  안내만: 도는 동안 안 보이고, 다음에 켤 때 5초", a_ >= 15 && !b_ && o.tank_chk); press(); go(2); ck("  5초 보인 뒤 시작하면 지워짐", run_() && !o.tank_chk); go(60);
++    begin(); pumps(TANK_CHK_N + 2); ck("  도는 중에 생긴 안내", run_() && o.tank_chk && !app_code(&o)); power(); press(); go(5); ck("  5초를 못 보이고 시작: 안 지워짐 (법률 96절)", run_() && o.tank_chk); power(); go(6); press(); go(5); ck("  다음에 켤 때 다시 5초 보이고, 그 뒤 시작으로 지워짐", run_() && !o.tank_chk); tk_pick(1); pumps(0);
++    begin(); pumps(TANK_CHK_N + 2); power(); afit = 1; hp_log.aux_bad = 1; a.pw_prev = 0; a.tc_pw = 0; a.tc_t = 0; { int f = 0, n68 = 0, n27 = 0, mix = 0; for (int q = 0; q < 260; q++) { go(.05f); const int c = app_code(&o); if (!f && c) f = c; n68 += c == C_TANK_CHECK; n27 += c == C_AUX_FAN; if (c == C_TANK_CHECK && n27) mix++; } printf("  켤 때 첫 번호 %d, H68 %.1f초, E27 %.1f초\n", f, n68 / 20.f, n27 / 20.f); ck("  켤 때 H68 5초 다음 E27 5초 (디자인)", f == C_TANK_CHECK && n68 >= 95 && n68 <= 105 && n27 >= 90 && n27 <= 105 && !mix); } afit = 0; hp_log.aux_bad = 0; press(); go(60); }
++  go(2); ck("  시작을 누르면 이어 돎", run_() && !app_code(&o)); pumps(20); ck("  같은 물통에서 다시 안 멈춤", run_() && !o.tank_chk);
++  zm = 826.2; go(2); ck("  그 뒤에도 가득이면 멈춤 (H02)", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK); out_ = 1; go(2); out_ = 0; zm = 812; go(2); ck("  물통을 비우면 0 부터", tk_view().n == 0);
++  begin(); pumps(100); zm = 826.2; go(2); ck("맞춤 없음 + 정상: H68 보다 먼저 H02", app_code(&o) == C_TANK && !o.tank_chk);
++  begin(); hc = 2; go(1); ck("운전 중에는 맞춤이 안 바뀜", !o.hose && !beeps && !o.hose_ok);
++  power(); ck("대기: 바꿀 수 있음", o.hose_ok); beeps = 0; hc = 2; go(1); ck("  배수 호스로 바뀜, 알림 한 번", o.hose && beeps == 1); hc = 2; go(1); ck("  같은 값이면 알림 없음", beeps == 1); D = 0; go(1); hc = 1; go(1); ck("  문이 열려 있으면 안 됨", o.hose == 1); lv = STL_GENERAL; hc = 1; go(1); ck("  서비스 모드면 문이 열려도 됨", !o.hose); hc = 2; go(1); lv = 0; go(1); D = 1; go(1);
++  power(); ck("  정전 뒤에도 남음", o.hose == 1); press(); go(60); pumps(TANK_CHK_N + 30); ck("배수 호스 + 가득 신호 없음: H68 안 나옴", run_() && !o.tank_chk && o.hose);
++  smp = 1; go(80); ck("  맞춤 중에도 물이 안 빠지면 H02", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK && !o.hp.comp); smp = 0;
++  begin(); go(1); power(); hc = 2; go(1); press(); go(60); ck("배수 호스로 돎", run_() && o.hose); in.sump2 = 0; zm = 826.2; go(2); ck("배수 호스 + 가득 신호: 멈춤 (H02), 맞춤이 저절로 풀림", app_code(&o) == C_TANK && !o.hose && o.hp.state == ST_PAUSE_TANK); go(1); power(); ck("  풀린 것도 남음", !o.hose);
++  begin(); power(); hc = 2; go(1); out_ = 1; go(2); out_ = 0; go(2); ck("물통을 뺐다 끼우기만 하면 맞춤은 그대로", o.hose);
++  // 저장: 정전으로 적게 세는 양, 지우기는 대기에서만
++  // 횟수로 가득이 된 뒤 저절로 안 풀림. 자석을 내리지 않고 (통을 안 비우고) 끼운 채로는 그대로
++  begin(); zm = 820; go(3); pumps(12); go(120); ck("위 홀 멈춤으로 가득: 2분 뒤에도 가득", tk_view().st == TK_FULL); press(); go(5); { const uint32_t p0 = hp_pump_starts(); pumps(6); ck("  시작을 눌러도 안 이어지고 펌프가 물을 더 안 보냄", tk_view().st == TK_FULL && o.hp.state != ST_RUN && hp_pump_starts() == p0); }
++  // QA R57: 까닭을 둔 채 60초, 시작 3번, 전원 껐다 켬, 문 열고 닫음. 그동안 펌프·압축기가 안 돎
++  { const uint32_t p0 = hp_pump_starts(); int mv = 0; for (int w = 0; w < 4; w++) { for (int k = 0; k < 60; k++) { go(1); mv |= o.hp.comp || o.hp.pump; } for (int k = 0; k < 3; k++) { press(); go(5); mv |= o.hp.comp || o.hp.pump; }
++      if (w == 0) { D = 0; go(4); D = 1; go(4); } if (w == 1) { zm = 820; power(); } if (w == 2) { power(); go(2); } } ck("  60초·시작 3번·문·전원 껐다 켬 두 번 뒤에도 가득, 펌프·압축기 안 돎", !mv && tk_view().st == TK_FULL); (void)p0; }
++  tk_boot(&IO); zm = 812; power(); go(3); ck("  전원이 꺼진 동안 비웠으면 켤 때 바로 풀림", tk_view().st == TK_OK); power(); ck("    다시 켜도 풀린 채", tk_view().st == TK_OK && tk_view().n < 600);
++  // 버튼 잠금이 전원을 꺼도 남음, 못 읽으면 잠긴 것으로
++  begin(); tk_lock(1); go(1); power(); ck("버튼 잠금: 정전 뒤에도 남음", tk_locked() && o.lock_on); { int c = 0; press(); for (int k = 0; k < 30; k++) { go(1); c |= o.hp.state != ST_IDLE; } ck("  켠 뒤 시작도 안 됨", !c); } tk_lock(0); go(1); power(); ck("  풀면 풀린 채 남음", !tk_locked());
++  tk_lock(1); go(1); memset(F + 0x1C00, 0x12, 200); power(); ck("  기록이 깨지면 잠긴 것으로", tk_locked()); tk_lock(0); go(1); power(); ck("  풀 수 있고 그 뒤로 풀린 채", !tk_locked()); tk_lock(1); ck("  공장 지우기로 풀림", tk_factory_wipe() && !tk_locked() && tk_clean());
++  begin(); zm = 820; go(3); { const uint16_t c0 = hp_log.tk_cnt_n; pumps(14); ck("앱 전체: 자석이 안 오르는데 펌프만 돌면 가득, r88 한 번", o.tank == 1 && hp_log.tk_cnt_n == c0 + 1); D = 0; out_ = 1; go(4); out_ = 0; zm = 812; D = 1; go(4); ck("  물통을 비워도 r88 은 남음", tk_view().st == TK_OK && hp_log.tk_cnt_n == c0 + 1); zm = 827; go(4); ck("  세기로 가득이면 r88 그대로", tk_view().st == TK_FULL && hp_log.tk_cnt_n == c0 + 1); }
++  begin(); erases = writes = 0; pumps(57); const int e0 = erases; go(1); power(); ck("57번에서 정전: 55번부터 이어 셈 (11번보다 적게 잃음)", tk_view().n == 55 && !e0);
++  { int e = 0; memset(F, 0xFF, sizeof F); cal(825.2); for (int k = 0; k < 3000; k++) { P += 10; sec(812, .1); if (tk_view().n >= 600) { out_ = 1; sec(0, 1.2); out_ = 0; sec(812, 1.2); } tk_nv(k % 20 == 0); if (k % 97 == 0) { const uint16_t was = tk_view().n; const uint8_t h = tk_view().hose; tk_boot(&IO); e += tk_view().n != (was > 340 ? 330 : was / 11 * 11) || tk_view().hose != h; } } ck("3,000번 덧붙이며 아무 때나 껐다 켜도 값이 맞음", !e); }
++  // 서비스에서 다시 맞추기 (기준 통 없음)
++  begin(); memset(F, 0xFF, sizeof F); power(); ck("새 주 기판 (기준값 없음): H02 로 시작 안 함", app_code(&o) == C_TANK && !tk_view().cal); cc = 'Z'; go(1); ck("  서비스 모드가 아니면 안 받음", !calr); lv = STL_REFRIG; cc = 'Z'; go(1); ck("  물통이 끼워져 있으면 0 점 거절", calr == 3); out_ = 1; go(1); cc = 'Z'; go(1); ck("  물통을 빼고 0 점", calr == 1); cc = 'E'; go(1); ck("  물통 없이 빈 통 확인은 거절", calr == 5); out_ = 0; go(1); cc = 'E'; go(1); lv = 0; go(2); ck("  빈 물통을 끼우고 확인: 됨", calr == 1 && tk_view().cal && o.tank == 0);
++  { double lo = 1e9, hi = 0; for (int b = 0; b < 3; b++) for (int g = 0; g < 3; g++) { br = 1.0 + .15 * b; gap = 9.0 + .5 * g; out_ = 1; sec(0, 2); out_ = 0; double z = 812; while (z < 828 && sec(z, 1.1) == TK_OK) { z += .05; P += fmod(z, 1) < .05; } if (z < lo) lo = z; if (z > hi) hi = z; } br = 1.176; gap = 9.5; printf("  서비스 맞춤: 가득 자석 자리 %.2f~%.2f\n", lo, hi); ck("  가득이 늦어지지 않음 (825.3 아래), 1 mm 넘게 이르지 않음", hi < 825.3 && lo > 824.2); }
++  power(); ck("  정전 뒤에도 남음", tk_view().cal);
++  // 두 맞춤의 건조 동작과 화면이 같은지
++  { static uint32_t h[2]; for (int j = 0; j < 2; j++) { begin(); power(); if (j) { hc = 2; go(1); } else go(1); T = (T / 1000000u + 2u) * 1000000u; go(1); press(); uint32_t x = 5381; for (int k = 0; k < 3000; k++) { go(1); x = x * 33u ^ (uint32_t)(o.hp.comp_hz * 10) ^ (uint32_t)o.hp.fan_pct << 10 ^ (uint32_t)(o.hp.drum_dir & 3) << 18 ^ (uint32_t)o.hp.aux_fan << 20 ^ (uint32_t)o.hp.state << 24; } h[j] = x; } ck("맞춤 0·1 에서 회전수·송풍·드럼·상태가 50분 동안 같음 (인증)", h[0] == h[1]); }
++  // 초안 31: 첫 전원 때 물통 / 배수 호스 고르기 (디자인 LCD_REQ, 인증 300-1절)
++#define NEWB do { memset(F, 0xFF, sizeof F); D = 1; zm = 812; out_ = f1 = f2 = 0; lv = 0; cal(825.2); nv.io = &IO; app_set_nv(&nv); nv.rg = RG_EU; nv.lk.st = NV_OK; nv.lk.ok = 0xA5; nv.lk.ok_n = 0x5A; nv.lk.have.prov = nv.lk.want.prov = 1; power(); go(8); saved = 0; } while (0)
++  NEWB; if (o.hose_ask != 1) printf("  묻기 %d 번호 %u 켜짐 %d 상태 %d 고름 %d\n", o.hose_ask, app_code(&o), o.powered, o.hp.state, tk_view().pick); ck("첫 전원: 두 그림을 번갈아 물음, 시작은 안 막음", o.hose_ask == 1 && !tk_view().pick); go(60); ck("  가만히 두면 저장 안 함", o.hose_ask == 1 && !saved); power(); go(1); ck("  껐다 켜면 다시 물음", o.hose_ask == 1);
++  dl = 1; go(.1f); const int a1 = o.hose_ask; dl = 1; go(.1f); const int a2 = o.hose_ask; dl = 3; go(.1f); ck("  다이얼: 첫 칸은 호스, 그다음은 오감", a1 == 3 && a2 == 2 && o.hose_ask == 3); go(2.5f); const int b1 = o.hose_ask; go(1); ck("  3초 두면 저장, 확정 소리 한 번", b1 == 3 && !o.hose_ask && saved == 1 && o.hose && tk_view().pick); power(); go(1); ck("  정전 뒤 다시 안 물음, 호스 그대로", !o.hose_ask && o.hose);
++  NEWB; press(); go(5); ck("  안 고르고 시작: P 0 으로 저장하고 그 누름으로 돎", run_() && !o.hose && tk_view().pick && saved == 1 && !o.hose_ask); power(); go(1); ck("  물통을 고른 것도 정전 뒤 남음", !o.hose_ask && !o.hose);
++  NEWB; dl = 1; go(1); press(); go(5); ck("  돌린 뒤 바로 시작: 보이던 호스로 저장하고 돎", run_() && o.hose && tk_view().pick);
++  NEWB; out_ = 1; go(3); dl = 1; go(4); ck("  번호 (H69) 가 있으면 번호만, 고르기는 쉼", !o.hose_ask && app_code(&o) == C_TANK_OUT && !saved); out_ = 0; go(3); ck("  번호가 없어지면 다시 물음", o.hose_ask == 1);
++  NEWB; hc = 2; go(1); ck("  5초 누르는 맞춤으로 골라도 끝", !o.hose_ask && o.hose && tk_view().pick); app_set_nv(0);
++  // 명령 문지기
++  { uint8_t d1 = 1, d2 = 2; PanelCtx i = {1, 0, 0, STL_NONE, 8, 0, 0, 1}, r = i, h = i, s = i; r.idle = r.hose_ok = 0; h.held = 1; s.st_level = STL_GENERAL; s.hose_ok = 0; ck("PC_HOSE: 대기와 서비스 모드만, 운전 중·기다림 중·이상한 값은 거절", panel_cmd_ok(&i, PC_HOSE, &d1, 1) && panel_cmd_ok(&s, PC_HOSE, &d1, 1) && !panel_cmd_ok(&r, PC_HOSE, &d1, 1) && !panel_cmd_ok(&h, PC_HOSE, &d1, 1) && !panel_cmd_ok(&i, PC_HOSE, &d2, 1) && !panel_cmd_ok(&i, PC_HOSE, &d1, 2)); }
++}
+diff -ruN -x __pycache__ -x '*.so' n41_d33/tank_sense.c n41/tank_sense.c
+--- n41_d33/tank_sense.c	2027-01-02 03:50:20.988582185 +0000
++++ n41/tank_sense.c	2027-01-02 04:18:29.109015570 +0000
+@@ -5,6 +5,14 @@
+ #define TK_LOG_OFF 0x1C00u   // 256 B 둘. 2 바이트씩 덧붙임 (지우기 없음, 2 ms 아래): 값과 값 ^ 0x55. 값의 뜻은 tk_boot
+ static const NvIo* s_io; static TankCal s_c; static float s_v1, s_v2, s_b1, s_b2; static uint8_t s_st, s_cand, s_on, s_seen, s_hose, s_pick, s_ack, s_up_on, s_jump; static uint32_t s_t, s_p, s_have_p; static uint16_t s_n, s_up; static uint8_t s_hit, s_cnt, s_cntd, s_lat, s_key; static float s_ur; static uint16_t s_un;
+ static uint8_t s_lv, s_lb; static uint16_t s_li;
++static uint8_t s_gr, s_gs, s_gc; static uint16_t s_gn; static uint32_t s_gt;   // 골 전극 (시제품): 붙듦, 지금 값, 횟수, 젖기 시작한 때. 저장 안 함: 전원을 껐다 켜면 다시 5초를 봄
++void tk_groove(uint32_t t, float v) {
++  const uint8_t g = !(v <= 0.9f) ? GR_OPEN : v < 0.25f ? GR_WET : GR_DRY;   // NAN 도 끊김
++  if (g != GR_WET) s_gc = 0;
++  else if (s_gs != GR_WET) { s_gt = t; s_gc = 0; }
++  else if (!s_gc && t - s_gt >= GR_HOLD_MS) { s_gc = 1; if (s_gn < 65535u) s_gn++; if (TANK_GROOVE == 2) s_gr = 1; }
++  s_gs = g; }
++uint8_t tk_groove_st(uint16_t* n) { *n = s_gn; return s_gs; }
+ static uint8_t cal_ok(void) { return s_c.mark == TK_MARK && fabsf(s_c.z1 - 0.5f) <= 0.03f && fabsf(s_c.z2 - 0.5f) <= 0.03f && fabsf(s_c.thr) <= 3.0f && s_c.k >= 0.84f && s_c.k <= 1.16f; }
+ // 끝까지 끼웠을 때의 세기에 견준 비율. 두 값의 비가 플로트 높이를 말해 주므로, 그 높이에서 약하면 자석이 앞쪽에 있는 것 = 덜 끼움
+ static float seat(float b1, float b2) {
+@@ -17,7 +25,7 @@
+     for (unsigned j = 0; j < sizeof b; j += 2) if (b[j] != 0xFF || b[j + 1] != 0xFF) { len = (uint16_t)(i + j + 2u); if ((b[j] ^ 0x55u) == b[j + 1]) { *v = b[j]; *ok = 1; } } }
+   return len; }
+ void tk_boot(const NvIo* io) {
+-  s_hit = s_cnt = s_cntd = s_lat = 0; s_io = io; memset(&s_c, 0, sizeof s_c); s_st = TK_BAD; s_cand = 255; s_on = s_seen = s_jump = s_hose = s_pick = s_ack = s_up_on = 0; s_n = s_up = 0; s_have_p = 0; s_p = 0; s_lv = s_lb = 0; s_li = 0; s_b1 = s_b2 = 0; s_v1 = s_v2 = 0;
++  s_gr = s_gc = 0; s_gs = GR_NONE; s_gn = 0; s_gt = 0; s_hit = s_cnt = s_cntd = s_lat = 0; s_io = io; memset(&s_c, 0, sizeof s_c); s_st = TK_BAD; s_cand = 255; s_on = s_seen = s_jump = s_hose = s_pick = s_ack = s_up_on = 0; s_n = s_up = 0; s_have_p = 0; s_p = 0; s_lv = s_lb = 0; s_li = 0; s_b1 = s_b2 = 0; s_v1 = s_v2 = 0;
+   if (!io) return;
+   if (nv_load(io, NV_TANK, 1, &s_c, sizeof s_c) != NV_OK) memset(&s_c, 0, sizeof s_c);
+   uint8_t v[2], g[2]; const uint16_t a = log_len(0, &v[0], &g[0]), b = log_len(1, &v[1], &g[1]);
+@@ -60,7 +68,8 @@
+   if (s_st == TK_OK && s_b2 >= TK_IN_MT) { if (s_b1 >= TK_SEEN_MT) s_seen = 1; }
+   { const uint8_t on = s_st == TK_OK && s_b2 < -TK_IN_MT; if (!on || !s_up_on || s_b1 <= s_ur - TK_STUCK_MT) { s_ur = s_b1; s_un = 0; } }
+   s_up_on = s_st == TK_OK && s_b2 < -TK_IN_MT; if (!s_up_on && s_b2 > TK_IN_MT) s_up = 0;
+-  return s_st;
++  if (s_st == TK_OUT) s_gr = 0;   // 골 전극: 물통을 뺄 때까지 붙듦 (멈추면 마르므로 저절로 풀면 다시 넘침)
++  return s_st == TK_OK && s_gr ? TK_FULL : s_st;
+ }
+ void tk_nv(uint8_t still) {
+   if (!s_io) return;
+diff -ruN -x __pycache__ -x '*.so' n41_d33/tank_sense.h n41/tank_sense.h
+--- n41_d33/tank_sense.h	2027-01-02 03:50:20.988507957 +0000
++++ n41/tank_sense.h	2027-01-02 04:18:29.108117267 +0000
+@@ -48,5 +48,12 @@
+ void tk_pick(uint8_t v);                                          // 1 = 물통 / 배수 호스를 골랐음 (첫 전원 때 다시 안 물음), 0 = 안 고름 (공장 지우기, CLr)
+ uint8_t tk_hose(uint8_t on);                                     // 배수 호스 맞춤. 1 = 바뀜
+ int tk_cal(char c);                                              // 'Z' 물통 뺀 채 0 점, 그다음 'S' 공장 기준 통 (자석 z825.2) 또는 'E' 서비스에서 빈 물통. 0 = 됨, 그 밖은 까닭
++#ifndef TANK_GROOVE
++#define TANK_GROOVE 0          // 초안 34, **시제품에서만** (인증 307절): 물통 하우징 골 출구 앞의 물 전극. 0 = 안 읽음 (제품), 1 = 읽고 세기만 (넘침 시험을 전극 끈 채), 2 = 5초 이어 젖으면 가득 (H02) 으로 멈춤
++#endif
++#define GR_HOLD_MS  5000u
++enum { GR_DRY = 0, GR_WET, GR_OPEN, GR_NONE };                   // 젖음에는 선 단락도 들어감. OPEN = 선 끊김 (끝 저항 470 k 이 안 보임): 멈추지 않고 TANK? 에 보임
++void tk_groove(uint32_t t, float v);                             // tk_step 앞, 50 ms 마다. v: 5 V 에 대한 비율 (당김 470 k, 끝 저항 470 k, 바닥 물 전극과 같은 문턱)
++uint8_t tk_groove_st(uint16_t* n);                               // GR_*, n = 전원을 켠 뒤 5초 이어 젖은 횟수
+ TankView tk_view(void);
+ #endif
+diff -ruN -x __pycache__ -x '*.so' n41_d33/test_all.sh n41/test_all.sh
+--- n41_d33/test_all.sh	2027-01-02 03:50:20.989760233 +0000
++++ n41/test_all.sh	2027-01-02 04:18:47.151459377 +0000
+@@ -64,6 +64,11 @@
+ ct "필터 확인 H62, E59 를 푼 첫 시작 (초안 18)" "-DHP_10KG" test_h62.c read_menu.c cal_store.c panel_cmd.c selftest_gate.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "증발기 자동 세척 (초안 28)" "-DHP_10KG" test_wash.c read_menu.c cal_store.c panel_cmd.c selftest_gate.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "전원 2초로 끝내기 (초안 33)" "-DHP_10KG" test_end.c read_menu.c cal_store.c panel_cmd.c selftest_gate.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "QA R57: 보호 멈춤과 잠금" "-DHP_10KG" ext/qa/qa_r57.c read_menu.c cal_store.c panel_cmd.c selftest_gate.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
++ct "QA R57 물통" "-DHP_10KG" ext/qa/qa_r57_tank.c panel_cmd.c selftest_gate.c $L
++ct "QA R57 물통 (H68 멈춤)" "-DHP_10KG -DTANK_CHK_STOP=1" ext/qa/qa_r57_tank.c panel_cmd.c selftest_gate.c $L
++ct "물통 골 전극 (시제품, 세기만)" "-DHP_10KG -DTANK_GROOVE=1" test_groove.c panel_cmd.c selftest_gate.c $L
++ct "물통 골 전극 (시제품, 멈춤)" "-DHP_10KG -DTANK_GROOVE=2" test_groove.c panel_cmd.c selftest_gate.c $L
+ ct "공장 보정값: 기판·송풍기 교체, 다시 재기 (초안 18)" "-DHP_10KG" test_cal_link.c cal_link.c cal_store.c ref_meas.c panel_cmd.c svc_codes.c svc_menu.c selftest_gate.c preheat_lock.c hp_diag.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "압축기 보호 E39·E49·E51·E52" "-DHP_10KG -DHP_RADIO=1" test_trip.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+ ct "제품 빌드에서 점검 건너뛰기 막기" "-DHP_10KG -DHP_PRODUCT" test_trip.c rl78_app.c tank_sense.c time_left.c aux_mon.c app_nv.c preheat_lock.c low_press.c pump_test.c cmac.c nv_lock.c nv_map.c wifi_gate.c ntc_conv.c ntc_mix.c press.c moist_link.c blow_cmd.c hp_main.c hp_safety.c drum_hall.c hp_ctrl.c comp_sup.c comp_guard.c comp_prot.c sd_sense.c rx_status.c hp_region.c
+diff -ruN -x __pycache__ -x '*.so' n41_d33/test_end.c n41/test_end.c
+--- n41_d33/test_end.c	2027-01-02 03:50:20.989777926 +0000
++++ n41/test_end.c	2027-01-02 04:12:31.889084559 +0000
+@@ -1,63 +1,5 @@
+ // 초안 33: 전원 2초로 운전 끝내기 (서비스·디자인 LCD_REQ·인증 306절). 모형은 test_wash.c 의 것
+-#include "rl78_app.h"
+-#include "ntc_plant.h"
+-#include "ntc_conv.h"
+-#include "codes.h"
+-#include "hp_region.h"
+-#include "panel_cmd.h"
+-#include "read_menu.h"
+-#include <stdlib.h>
+-#include <stddef.h>
+-#include <stdio.h>
+-#include <string.h>
+-#include <math.h>
+-#include "rx_model.h"   // 모터 모형과 RX26T 의 실제 판단 코드 (QA R45)
+-static int clog; static float ctin = 45, cmax = 63.5f;   // 막힌 필터: 입구가 압축기가 돌면 63.5 °C 로 감 (시정수 70초), 송풍 회전수는 상한에 붙음
+-static float inv(float T, int d) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if ((d ? ntc_dis_c(m) : ntc_c(m)) > T) lo = m; else hi = m; } return (lo + hi) / 2; }
+-static int n, bad; static void ck(const char* s, uint32_t d, int ok) { n++; if (!ok) { bad++; printf("불합격 %s (끊김 %u ms)\n", s, d); } }
+-static uint8_t g_pwr, g_lock; static float ths = 55, g_m = 60, g_kpa = 101.3f; static int32_t g_raw; static uint8_t g_ack = 1; static uint8_t g_pf = 1, g_pn = 1; static float tamb = 23; static uint16_t g_delay; static uint8_t g_st, g_rem, g_arm, g_wifi, g_dloc, g_sarm; static App a; static AppOut o; static float w, th, fan, vf, vc, E; static uint8_t q, pb, sq; static uint32_t t, tfire, noff; static int rxfirst, loose, moved, resets; static int phys, early, stops, trip; static uint32_t t_off, t_run; static float tdo = 35;
+-static void comp(int alive, int mains) { int r = 0; if (!alive) rx_reset(); else r = rx_50ms(o.hp.comp ? o.hp.comp_hz : 0, mains ? 230.f : 0.f, vc, sqrtf(2 * E / 660e-6f), 1);
+-  if (r && !phys) { if (t_off && t - t_off < 180000u) early++; t_run = t; } if (!r && phys) { t_off = t ? t : 1; stops++; } phys = r; }
+-#include "cal_store.h"
+-static uint8_t EE[0x2000], g_hps; static void er(uint16_t x, void* p, uint16_t n) { memcpy(p, EE + x, n); } static uint8_t ee(uint16_t x) { memset(EE + (x & 0xFF00), 0xFF, 256); return 1; } static uint8_t ew(uint16_t x, const void* p, uint16_t n) { memcpy(EE + x, p, n); return 1; } const NvIo CIO = { er, ee, ew };
+-static float g_tin = 58; static uint8_t g_fit = 1, g_svc, g_sump, g_s2, g_tank, g_mode; static uint32_t v_t; static uint8_t v_p;   // g_mode: 밸브 0 정상, 1 배수 자리에 붙음, 2 노즐 자리에 붙음 (켠 뒤), 3 홀 선 끊김, 4 노즐 자리에서 힘이 풀림, 5 두 번 만에 돌아옴
+-static int pulls; static uint8_t hall(void) { const uint8_t v = o.wash_valve; if (v != v_p) { v_p = v; v_t = t; pulls += v; } static uint8_t st2; const int ok = t - v_t >= 300u;
+-  if (g_mode == 1) return 1; if (g_mode == 3) return 0; if (g_mode == 2) { if (v) st2 = 1; return !st2; } st2 = 0; if (g_mode == 4) return !(v && ok && t - v_t < 30000u); if (g_mode == 5) return !(v || pulls < 2) || !pulls; return v ? !ok : ok; }
+-static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; in.delay_min = g_delay; in.pwr_cmd = g_pwr; g_pwr = 0; in.lock_cmd = g_lock; g_lock = 0; in.panel_fit = g_pf; in.panel_new = g_pn; in.st_level = g_st; in.remote_req = g_rem; in.arm_remote_btn = g_arm; in.wifi_set = g_wifi; in.delay_local = g_dloc; in.arm_sched_btn = g_sarm; g_sarm = 0; g_delay = 0; g_rem = 0; g_arm = 0; g_wifi = 0; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
+-  noff = mains ? 0 : noff + 50; int run = vf > 10 && (o.hp.fan_pct || o.hp.drum_dir); if (mains) E = Emax; else E -= (run && E > Em ? 700.f : 4.f) * .05f; if (E < 0) E = 0;
+-  if (E < Eo && !mains) { app_init(&a, PRG_COTTON); memset(&o, 0, sizeof o); q = 0; vf = vc = w = 0; resets++; comp(0, 0); t += 50; return; }   // 제어 전원도 꺼짐
+-  int mot = vf > 10 && E > Em && !(rxfirst && noff > 500); in.door_a = in.door_b = (uint8_t)door; in.start_btn = (uint8_t)btn; in.wash_fit = g_fit; in.wash_drain = hall(); in.svc_wash = g_svc; in.sump_hi = g_sump; in.sump2 = g_s2; in.tank_full = g_tank; in.hp_switch_ok = !g_hps; in.filter_in = 255;
+-  in.cmp_fire = o.safe.tst_fire; tfire = in.cmp_fire ? tfire + 50 : 0; if (!door || o.safe.latch_clr || tfire >= 1200) q = 0; else if (btn && !pb) q = 1; pb = (uint8_t)btn; in.latch_q = q;
+-  int sup = !(loose && noff > 200); uint8_t e1 = sup && door && q && !in.cmp_fire, e2 = e1 && !o.safe.tst_hps && !g_hps; vf = e1 ? 15 : vf * .43f; vc = e2 ? 15 : vc * .43f;
+-  float tg = mot && o.hp.drum_dir ? 46.f : 0; w += tg - w > 2.3f ? 2.3f : tg - w < -2.3f ? -2.3f : tg - w; float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = t; }
+-  fan += ((mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0) - fan) * .03f; if (rx_frame(f, &sq, t, o.hp.comp ? o.hp.comp_hz : 0, tg, w, mot ? (clog ? 28.3f : 25.f) * o.hp.fan_pct : 0, fan, mains ? 230.f : 0.f, vf, vc, ths) && !(rxfirst && noff > 500)) in.frame = f;
+-  ctin += .05f * ((o.hp.comp ? cmax : 45.f) - ctin) / 70.f;
+-  in.moist_pct = g_m; in.press_ack = g_ack; in.press_raw = ++g_raw; in.press_kpa = g_kpa; in.r_drum_in = inv(clog ? ctin : o.hp.comp ? g_tin : 30, 0); in.r_fire = inv(tdo, 0); in.r_drum_out = pl_seat(NS_OUT, tdo); in.r_cond = inv(o.hp.comp ? 50 : 30, 0); in.r_dis = inv(o.hp.comp ? 70 : 40, 1); in.r_amb = inv(tamb, 0);
+-  app_step(&a, &in, &o); if (trip) mf = M_V15; trip = 0; comp(!(rxfirst && noff > 500), mains); moved = (o.hp.comp || o.hp.fan_pct || o.hp.drum_dir) && vf > 10; t += 50; }
+-static int go_(uint32_t ms, int m, int d, int b) { int mv = 0; for (uint32_t k = 0; k < ms; k += 50) { step(m, d, b); mv |= moved; } return mv; }
+-
+-static float lv, g_kg = 5; static int stuck; static float rate(void) { const float v = .05f / g_kg; return (v > .05f ? .05f : v) * (g_m > 12 ? 1 : (g_m + 1) / 13); }   // %/s: 물 0.5 mL/s (1 kg 아래는 0.05 %/s), 끝 12 % 는 느려짐
+-static int g_lvl = 1;
+-static void begin(void) { memset(&a, 0, sizeof a); memset(&o, 0, sizeof o); memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); w = th = fan = vf = vc = 0; q = pb = 0; noff = tfire = 0; E = 47; resets = 0; rx_reset(); mf = M_OK; phys = early = stops = 0; t_off = 0; tdo = 30; app_init(&a, PRG_COTTON); g_sump = g_s2 = g_tank = g_svc = g_mode = g_st = 0; g_fit = 1; tamb = 23; clog = 0; pulls = 0; lv = 0; g_lvl = 1; t += 5 * 3600000u; }
+-typedef struct { int ms, pump, bad, fan_w, e80, tail, other, left0, up, drain; uint8_t st; } R; static R r; static int hook; static uint32_t hook_at;   // pump: 밸브가 노즐 쪽일 때 펌프 ms, bad: 세척 중 송풍·드럼·압축기·히터가 켜짐
+-static uint32_t wet_hi;   // 물받이: 0 = 펌프 멈춤 수위, 60 mL = 플로트 높음 (52 아래에서 내려감), 나오는 물은 마르는 속도에 비례
+-static void sump(void) { if (!g_lvl) return; if (o.hp.comp && g_m > 0 && !stuck) lv += rate() * g_kg * .5f; if (stuck && o.hp.comp) lv += .02f; if (o.hp.pump && !o.wash_valve) lv -= .9f; if (lv < 0) lv = 0; if (lv > 60) g_sump = 1; else if (lv < 52) g_sump = 0; if (g_sump) { wet_hi += 50; } }
+-static void one(int d, int b) { sump(); const int l0 = o.left.show ? o.left.min : -1; const uint8_t w0 = o.wash_on; step(1, d, b); if (o.wash_on) { r.ms += 50; if (o.hp.fan_pct || o.hp.drum_dir || o.hp.comp) r.bad++; if (o.wash_valve && o.hp.pump) r.pump += 50; if (!o.wash_valve && o.hp.pump) r.drain += 50; if (!w0) r.left0 = l0; if (w0 && l0 >= 0 && o.left.show && o.left.min > l0) r.up++; } else if (o.wash_valve) r.other++; if (app_code(&o) == 80) r.e80++; }
+-static int run_(int prg, int rg, int rate10) { app_set_region(&a, (uint8_t)rg); for (int k = 0; k < 20; k++) one(0, 0); app_new_program(&a, (uint8_t)prg); g_m = 60; memset(&r, 0, sizeof r); for (int k = 0; k < 60; k++) one(1, 0); for (int k = 0; k < 4; k++) one(1, 1);
+-  const uint32_t t0 = t; for (int k = 0; k < 8 * 72000 && o.hp.state != ST_DONE && o.hp.state != ST_FAULT; k++) { if (!(k % 20) && g_m > 0) { stuck = !rate10; if (!stuck) { g_kg = rate10 * .1f; g_m -= rate(); } } int d = 1;
+-    if (hook && (hook >= 10 ? o.hp.state == ST_COOL && !o.wash_on : r.ms >= (int)hook_at)) { if (hook == 1) d = 0; if (hook == 2) { g_sump = 1; g_lvl = 0; } if (hook == 3) g_tank = 1; if (hook == 4) hp_log.refc = 1; if (hook == 5) hp_log.fire_lock = 1; if (hook == 6) g_s2 = 1; if (hook == 7) { r.st = o.hp.state; return (int)((t - t0) / 60000); } if (hook == 13) g_tank = 1; if (hook == 14) g_mode = 3; }
+-    one(d, 0); if (hook && hook < 10 && r.ms > (int)hook_at + 1000 && hook != 1 && o.hp.pump && o.wash_valve) r.tail++; }
+-  r.st = o.hp.state; return (int)((t - t0) / 60000); }
+-#define RUN(p, g, rt) (begin(), run_(p, g, rt))
+-#define HOOK(h, at, g) do { hook = h; hook_at = at; RUN(PRG_COTTON, g, 30); hook = 0; } while (0)
+-static void show(const char* s) { if (getenv("V")) printf("%s: %d ms, 뿌림 %d, 비움 %d, 도는 것 %d, 상태 %d, 한 %u 못 %u 까닭 %u 밸브 %u 남음 %d 늘 %d 뒤 %d\n", s, r.ms, r.pump, r.drain, r.bad, r.st, hp_log.wash_ok_n, hp_log.wash_miss_n, hp_log.wash_why, hp_log.wash_bad, r.left0, r.up, r.tail); }
+-static int beeps, ans, maxl, offat, lastshow, buz, comp_ms, zero, dash, early_d;   // 끝내기를 누른 뒤
+-static uint32_t te;
+-static void fol(int k, int d, int b) { while (k--) { one(d, b); beeps += o.end_beep; if (o.end_ans) ans = o.end_ans; if (o.hp.comp) comp_ms = (int)(t - te);
+-  if (o.end_dash) { dash |= 1 << o.end_dash; if (o.left.show) zero++; if (t - te < 179000) early_d = 1; } if (o.left.show || o.end_dash) { if (o.left.show && !o.left.min) zero++; if (o.left.show && o.left.min > maxl) maxl = o.left.min; if (fan > 101 || w > 3) lastshow = 1; } else if (o.hp.state == ST_DONE && o.powered && (fan >= 101 || w > 3)) lastshow = -1; buz += o.hp.buzzer; if (!o.powered && !offat) offat = (int)(t - te); } }
+-static void start_(int rg, int mins, int rate10) { app_set_region(&a, (uint8_t)rg); for (int k = 0; k < 20; k++) one(0, 0); app_new_program(&a, PRG_COTTON); g_m = 60; memset(&r, 0, sizeof r); for (int k = 0; k < 60; k++) one(1, 0); for (int k = 0; k < 4; k++) one(1, 1); stuck = 0; g_kg = rate10 * .1f;
+-  for (int k = 0; k < mins * 1200; k++) { if (!(k % 20) && g_m > 0) g_m -= rate(); one(1, 0); } }
+-static void press(void) { beeps = ans = maxl = offat = buz = comp_ms = zero = dash = early_d = 0; lastshow = 0; te = t; g_pwr = 3; fol(1, 1, 0); }
++#include "harness.inc"
+ int main(void) {
+   // 보통 운전 20분째
+   begin(); start_(RG_EU, 20, 30); hp_log.comp_end_run = 1; hp_log.comp_trip_run = 1; hp_log.blind_run = 7; hp_log.h07_run = hp_log.h07_all = 2; ck("20분째 압축기가 돎", 0, o.hp.state == ST_RUN && o.hp.comp);
+@@ -103,6 +45,8 @@
+   { int c = 0; fol(40, 0, 0); fol(40, 1, 0); fol(10, 1, 1); g_lock = 1; fol(10, 1, 1); for (int k = 0; k < 800; k++) { fol(1, 1, 0); c |= o.hp.state != ST_IDLE; } ck("  시작을 누른 채 풀어도 안 돎", 0, !c && !o.lock_on); }
+   g_lock = 1; fol(40, 0, 0); fol(40, 1, 0); fol(4, 1, 1); fol(600, 1, 0); ck("  풀고 누르면 돎", 0, !o.lock_on && o.hp.state == ST_RUN); g_lock = 2; fol(40, 0, 0); fol(40, 1, 0); fol(4, 1, 1); fol(400, 1, 0); ck("  잠긴 채 문을 열었다 닫고 시작: 이어 돌지 않음", 0, o.hp.state == ST_PAUSE_DOOR); g_lock = 1;
+   begin(); app_set_region(&a, RG_EU); fol(20, 0, 0); app_new_program(&a, PRG_COTTON); fol(60, 1, 0); g_dloc = 1; g_delay = 5; fol(1, 1, 0); g_delay = 0; fol(4, 1, 1); g_lock = 2; fol(20 * 400, 1, 0); ck("  예약한 뒤 잠가도 예약은 시작됨", 0, o.hp.state == ST_RUN); g_lock = 1; fol(1, 1, 0);
++  // 초안 34: 고장 상태 없이 화재 잠금만 켜진 경우 (메모리 깨짐 대비)
++  begin(); start_(RG_EU, 20, 30); hp_log.fire_lock = 1; fol(2, 1, 0); ck("운전 중 화재 잠금이 보이면 바로 E50, 압축기·드럼 끔", 0, o.hp.state == ST_FAULT && app_code(&o) == 50 && !o.hp.comp && !o.hp.drum_dir); fol(20 * 60, 1, 0); ck("  1분 뒤에도", 0, o.hp.state == ST_FAULT && !o.hp.comp);
+   // 명령 목록
+   { PanelCtx x; memset(&x, 0, sizeof x); uint8_t d = 2; ck("PC_POWER 2: 운전 중에만", 0, panel_cmd_ok(&x, PC_POWER, &d, 1)); x.idle = 1; ck("  대기 거절", 0, !panel_cmd_ok(&x, PC_POWER, &d, 1)); x.idle = 0; x.st_level = 1; ck("  서비스 메뉴 거절", 0, !panel_cmd_ok(&x, PC_POWER, &d, 1)); x.st_level = 0; d = 3; ck("  3 은 없음", 0, !panel_cmd_ok(&x, PC_POWER, &d, 1)); d = 0; ck("  0 은 운전 중 거절", 0, !panel_cmd_ok(&x, PC_POWER, &d, 1)); }
+   printf("운전 끝내기 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }
+diff -ruN -x __pycache__ -x '*.so' n41_d33/test_groove.c n41/test_groove.c
+--- n41_d33/test_groove.c	1970-01-01 00:00:00.000000000 +0000
++++ n41/test_groove.c	2027-01-02 04:19:11.009770505 +0000
+@@ -0,0 +1,19 @@
++// 물통 골 출구 전극 (시제품만, 초안 34, 인증 307절). TANK_GROOVE 1 (세기만) 과 2 (멈춤) 로 따로 빌드. 가득 센서는 "안 참" 에 붙인 채 봄
++#include "tank_h.inc"
++static int pm_, cm_; static void ob(float s) { for (int i = 0; i < s * 20; i++) { go(.05f); pm_ += o.hp.pump; cm_ += o.hp.comp; } }
++static int G(uint16_t* k) { return tk_groove_st(k); }
++int main(void) { uint16_t k; const int S = TANK_GROOVE == 2;
++  begin(); ob(120); ck("마른 채 2분: 그대로 돎", run_() && G(&k) == GR_DRY && !k);
++  g_gr = .15f; ob(4.5f); g_gr = .5f; ob(1); g_gr = .15f; ob(4.5f); g_gr = .5f; ob(1); ck("젖음 4.5초씩 두 번은 안 셈", run_() && G(&k) == GR_DRY && !k);
++  g_gr = .34f; ob(60); ck("결로 막 (1.7 V) 은 마름으로 봄", run_() && G(&k) == GR_DRY && !k);
++  g_gr = 1; ob(20); ck("선 끊김: 안 멈추고 2 로 보임", run_() && G(&k) == GR_OPEN && !k); g_gr = NAN; ob(1); ck("  값 없음도 2", run_() && G(&k) == GR_OPEN); g_gr = .5f; ob(1);
++  smp = 1; ob(1.5f); g_gr = .15f; ob(4.7f); ck("젖은 지 5초 전", run_()); ob(.6f); ck(S ? "5초 이어 젖음: H02, 압축기와 펌프 끔" : "5초 이어 젖음: 세기만 하고 돎", S ? o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK && !o.hp.comp && !o.hp.pump : run_()); ck("  한 번 셈", G(&k) == GR_WET && k == 1);
++  if (S) {
++    pm_ = cm_ = 0; ob(60); ck("  물받이가 높아도 60초 동안 펌프·압축기 안 돎", !pm_ && !cm_ && G(&k) == GR_WET && k == 1);
++    smp = 0; g_gr = .5f; ob(10); ck("  전극이 말라도 저절로 안 풀림", o.tank == 1); pm_ = cm_ = 0; for (int i = 0; i < 3; i++) { press(); ob(5); } ck("  시작 세 번에도 안 돎", !pm_ && !cm_);
++    D = 0; ob(2); D = 1; ob(2); press(); ob(20); ck("  문을 열었다 닫고 시작해도 안 돎", !pm_ && !cm_);
++    out_ = 1; ob(3); out_ = 0; smp = 0; ob(3); press(); ob(60); ck("물통을 빼서 비우고 끼우면 돎", run_());
++    g_gr = .15f; ob(6); ck("다시 젖으면 다시 H02", app_code(&o) == C_TANK); out_ = 1; ob(3); out_ = 0; ob(6); ck("  젖은 채 다시 끼우면 5초 뒤 다시 가득", o.tank == 1);
++    power(); ob(6); ck("  전원을 껐다 켜도 젖어 있으면 5초 뒤 가득", o.tank == 1); g_gr = .02f; power(); ob(6); ck("선 단락은 젖음과 같음", o.tank == 1);
++  } else { smp = 0; ob(120); ck("  젖은 채 2분 더: 안 멈춤", run_()); ck("  횟수 1", G(&k) == GR_WET && k == 1); g_gr = .5f; ob(1); g_gr = .15f; ob(6); G(&k); ck("  말랐다 다시 젖으면 2", k == 2); }
++  printf("물통 골 전극 시험 (%s) %d, 불합격 %d\n", S ? "멈춤" : "세기만", n, bad); return bad != 0; }
+diff -ruN -x __pycache__ -x '*.so' n41_d33/test_tank33.c n41/test_tank33.c
+--- n41_d33/test_tank33.c	2027-01-02 03:50:20.989191401 +0000
++++ n41/test_tank33.c	2027-01-02 04:12:31.890063800 +0000
+@@ -1,123 +1,2 @@
+-// 33판 물통: 아날로그 홀 둘의 판정 (센서 고장, 공차), H68·H69, 배수 호스 맞춤, 저장과 정전, 공장 맞춤. 자석 모형은 electronics/sensor/two_hall.py 와 같은 면 자극 적분
+-#ifndef YB
+-#define YB 5.0   // 홀 둘을 5 mm 뒤로 (CAD 는 설계가 확정할 것)
+-#endif
+-#include "rl78_app.h"
+-#include "codes.h"
+-#include "ntc_conv.h"
+-#include "panel_cmd.h"
+-#include "selftest_gate.h"
+-#include <stdio.h>
+-#include <string.h>
+-#include <math.h>
+-static int n, bad; static void ck(const char* s, int ok) { n++; if (!ok) bad++; printf("%s %s\n", ok ? "합격" : "불합격", s); }
+-// ---- 자석: 10x8x5, 위아래 자화, 강판 z849.2 거울상
+-static double yb = YB * .001;   // 홀 둘을 뒤로 옮긴 거리 + 통이 덜 들어간 거리
+-static double Bx(double Br, double x, double dz) { double B = 0; for (int i = 0; i < 12; i++) for (int j = 0; j < 12; j++) { const double X = ((i + .5) / 12 - .5) * .010, Y = ((j + .5) / 12 - .5) * .008; for (int k = -1; k <= 1; k += 2) { const double rx = x + .005 - X, ry = yb - Y, rz = dz - k * .0025; B += k * Br * .8e-4 / 144 / 12.566370614 * rx / pow(rx * rx + ry * ry + rz * rz, 1.5); } } return B * 1e3; }
+-static double Fz(double Br, double gap, double zm, double zs) { return Bx(Br, gap * 1e-3, (zs - zm) * 1e-3) + Bx(Br, gap * 1e-3, (zs - (2 * 849.2 - zm)) * 1e-3); }
+-static double br = 1.176, gap = 9.5, off1, off2, drift1, drift2; static int out_, f1, f2;   // f: 1 단락 0 V, 2 끊김 (당김 저항으로 5 V), 3 가운데에 멈춤
+-static float volt(double B, double off, double dr, int f) { return f == 1 ? 0.0f : f == 2 ? 1.0f : f == 3 ? 0.5f : (float)(0.5 + (B + off + dr) / 50.0); }
+-static float V1(double z) { return volt(out_ ? 0 : Fz(br, gap, z, 825.2), off1, drift1, f1); }
+-static float V2(double z) { return volt(out_ ? 0 : Fz(br, gap, z, 817.2), off2, drift2, f2); }
+-// ---- 플래시
+-static uint8_t F[NV_SIZE]; static int writes, erases;
+-static void rd(uint16_t a, void* p, uint16_t m) { memcpy(p, F + a, m); }
+-static uint8_t er(uint16_t a) { erases++; memset(F + a, 0xFF, NV_BLOCK); return 1; }
+-static uint8_t wr(uint16_t a, const void* p, uint16_t m) { writes++; for (uint16_t i = 0; i < m; i++) F[a + i] &= ((const uint8_t*)p)[i]; return 1; }
+-static const NvIo IO = {rd, er, wr};
+-static uint32_t T = 1000, P;
+-static uint8_t sec(double z, double s) { uint8_t r = 0; for (int k = 0; k < s * 20; k++) { T += 50; r = tk_step(T, V1(z), V2(z), P); tk_nv(0); } return r; }
+-static int cal(double z) { int e; tk_boot(&IO); out_ = 1; sec(0, .1); e = tk_cal('Z'); out_ = 0; sec(z, .1); return e ? e : tk_cal('S'); }
+-static void part1(void) {
+-  memset(F, 0xFF, sizeof F); tk_boot(&IO); ck("공장 값이 없으면 어디서든 가득으로 멈춤", sec(812, 3) == TK_BAD && sec(820, 3) == TK_BAD);
+-  off1 = .6; off2 = -.6; out_ = 0; sec(825.2, .1); ck("0 점: 물통이 있으면 거절", tk_cal('Z') == 3); ck("  기준 통: 0 점 없이는 거절", tk_cal('S') == 4);
+-  out_ = 1; sec(0, .1); ck("  물통을 빼면 0 점 저장", !tk_cal('Z')); ck("  문턱을 맞추기 전에는 아직 고장", sec(0, 2) == TK_BAD); out_ = 0; sec(812, .1); ck("  보통 통 (자석이 낮음) 은 거절", tk_cal('S') == 5); br = -br; sec(825.2, .1); ck("  자석이 뒤집힌 통은 거절", tk_cal('S') == 5); br = -br;
+-  sec(825.2, .1); ck("  기준 통이면 저장", !tk_cal('S')); tk_boot(&IO); ck("  전원을 껐다 켜도 남음", sec(812, 1) == TK_OK);
+-  // 플로트 전 행정 x 공차: 뺌으로 읽히는 자리 없음, 가득은 한 자리에서
+-  double lo = 1e9, hi = -1e9; int e = 0; const double B[] = {1.0, 1.176, 1.3}, G[] = {9.0, 9.5, 10.0}, D[] = {-.5, 0, .5};
+-  for (int b = 0; b < 3; b++) for (int g = 0; g < 3; g++) for (int d = 0; d < 9; d++) { br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); br = B[b]; gap = G[g]; drift1 = D[d % 3]; drift2 = D[d / 3]; sec(810, 1); double at = 0;
+-    for (double z = 809.0; z < 828; z += .05) { P += fmod(z, 1.0) < .05; const uint8_t r = sec(z, 1.1); if (r == TK_FULL && at == 0) at = z; if (r == TK_OUT || r == TK_BAD || (at > 0 && r != TK_FULL) || (r == TK_FULL && z < 824)) e++; }
+-    if (at < lo) lo = at; if (at > hi) hi = at; out_ = 1; if (sec(0, 2) != TK_OUT) e++; out_ = 0; }
+-  printf("  공차 81 조합: 가득이 되는 자석 자리 %.2f~%.2f (맞춘 자리 825.2)\n", lo, hi); ck("공차 81 조합: 뺌·고장으로 잘못 읽는 자리 없음, 뺌은 늘 뺌", !e); ck("  가득 자리의 폭 ±0.4 mm 안", hi - 825.2 < .4 && 825.2 - lo < .4);
+-  br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2);
+-  // 덜 끼움
+-  { static const double E[] = {0, .5, 1, 1.5, 3, 5, 6, 7, 8, 10, 14, 20}; for (int k = 0; k < 10; k++) { int in_ = 0, tot = 0; for (int b = 0; b < 4; b++) for (int g = 0; g < 4; g++) for (int d = 0; d < 9; d++) { yb = (YB + (E[k] == 1.5 ? .6 : 0)) * .001; br = 1.176; drift1 = drift2 = 0; gap = g & 1 ? 10 : 9; cal(825.2); /* 1.5 = 하우징·센서 0.6 (맞출 때도 있음) + 통 수축 0.5 + 플로트 0.4 */ br = b < 1 ? 1.0 : b < 2 ? 1.1 : b < 3 ? 1.2 : 1.29; gap += g & 2 ? .3 : -.3; drift1 = D[d % 3]; drift2 = D[d / 3]; yb = (YB + E[k]) * .001; for (double z = 810; z < 825; z += 2) { tk_boot(&IO); tot++; in_ += sec(z, .1) != TK_OUT; } }
+-      printf("  %.1f mm 덜 끼움: \"있음\" 으로 읽힘 %d / %d\n", E[k], in_, tot); if (E[k] <= 1.5) ck("    끝까지 끼움 (앞뒤 흩어짐 1.5 안) 이면 늘 있음", in_ == tot); if (E[k] >= 8) ck("    8 mm 넘게 덜 끼우면 늘 뺌", !in_); } yb = YB * .001; br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); }
+-  // 센서 고장: 어느 자리에서든, 고장이 난 뒤 차오르는 동안 "안 참" 으로 넘어가지 않을 것
+-  int miss = 0; for (int w = 0; w < 6; w++) for (double z0 = 810; z0 < 825.0; z0 += 1.5) { f1 = f2 = 0; out_ = 1; sec(0, 2); out_ = 0; for (double z = 810; z <= z0; z += .5) { sec(z, 1.1); P += fmod(z, 1) == 0; } if (w < 3) f1 = w + 1; else f2 = w - 2;
+-    int stop = 0; for (double z = z0; z < 836 && !stop; z += 1.0) { P++; stop = sec(z > 827 ? 827 : z, 2) != TK_OK; if (stop && z > 834.5) stop = 0; } if (!stop) { miss++; printf("  놓침: 센서 %d 고장 %d, z %.1f 부터\n", w / 3 + 1, w % 3 + 1, z0); } }
+-  f1 = f2 = 0; ck("센서 하나가 단락·끊김·가운데 멈춤, 11 자리: 모두 넘치기 전에 멈춤", !miss);
+-  { int c = 0; for (int w = 0; w < 6; w++) { if (w < 3) f1 = w + 1; else f2 = w - 2; if (w != 2 && w != 5) { sec(812, 2); c += sec(812, 2) == TK_BAD; } else { sec(812, 2); c += w == 2 ? sec(812, 2) == TK_BAD : 1; } f1 = f2 = 0; sec(812, 2); } ck("  빈 통에서 선 고장은 바로 고장", c == 6); }
+-  const double b0 = br; br = 0; ck("자석이 없는 물통은 뺌 (시작 안 함)", sec(812, 2) == TK_OUT); br = b0 * .35; { int g = 0; for (double z = 810; z < 827 && !g; z += .5) { P += fmod(z, 1) == 0; g = sec(z, 2) != TK_OK; } ck("자석이 약한 (35 %) 물통도 천장 전에 멈춤", g); } br = b0; sec(812, 2);
+-  // 위 홀 멈춤을 펌프 횟수로 (QA 2027-01-02): 자석이 1 mm 오르는 데 55 mL
+-  { double worst = 0; int late = 0, cn = 0, tot = 0; tk_count_hit(); for (int q = 0; q < 3; q++) for (double z0 = 818.6; z0 < 824.6; z0 += .5) { const double ml = q == 0 ? 43 : q == 1 ? 54 : 65; f1 = 0; out_ = 1; sec(0, 2); out_ = 0; sec(812, 2); for (double z = 812; z < z0; z += .5) sec(z, 1.1); drift1 = 0; const float v = V1(z0); const double d0 = drift1; (void)d0; int k = 0; uint8_t r_ = TK_OK; double z = z0;
+-      while (r_ == TK_OK && k < 60) { z += ml / 55; k++; P++; for (int j = 0; j < 40; j++) { T += 50; r_ = tk_step(T, v, V2(z > 827 ? 827 : z), P); } } const double l = (z - 818.4) * 55; if (l > worst) worst = l; late += l > 870; tot++; cn += tk_count_hit(); } printf("  위 홀이 값에 멈춤: 아래 홀을 지난 뒤 가장 많이 보낸 물 %.0f mL (넘치기까지 약 870)\n", worst); ck("위 홀이 어느 값에 멈춰도 넘치기 앞에 멈춤", !late); printf("  그 가운데 횟수로 가득 (r88) %d / %d\n", cn, tot); ck("  r88: 횟수로 가득이라 본 물통을 물통마다 한 번 셈", cn > tot / 2 && cn <= tot);
+-    int f = 0, mx = 0; const double B2[] = {1.0, 1.176, 1.3}, G2[] = {9.0, 9.5, 10.0}; for (int b = 0; b < 3; b++) for (int g = 0; g < 3; g++) for (int e_ = -1; e_ < 2; e_++) { br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); br = B2[b]; gap = G2[g]; drift1 = drift2 = .5 * e_; out_ = 1; sec(0, 2); out_ = 0; sec(810, 2); int k = 0, on = 0; double z = 814; for (; z < 827 && sec(z, 2) == TK_OK; z += 19. / 55) { P++; if (V2(z) < .5 - 3 / 50.) k++; } if (z < 824.5) f++; if (k > mx) mx = k; }
+-    printf("  물이 가장 적게 늘 때 (한 번 19 mL): 가득까지 %d번\n", mx); ck("  r88: 세기로 가득인 정상 물통은 안 셈", !tk_count_hit() || TANK_CHK_STOP); ck("  헛 멈춤 없음 (자석·틈·0점 27 조합)", !f || TANK_CHK_STOP); br = 1.176; gap = 9.5; drift1 = drift2 = 0; cal(825.2); sec(812, 2); }
+-  ck("짧은 흔들림 0.5초는 무시", (sec(826.5, .5), sec(812, .2)) == TK_OK);
+-}
+-static App a; static AppIn in; static AppOut o; static AppNv nv; static double zm = 812; static uint8_t D = 1, st, hc, smp, lv; static uint8_t dl; static int saved; static int beeps, calr; static char cc;
+-static float inv(float T0) { float lo = 0.011f, hi = 0.969f; for (int i = 0; i < 40; i++) { float m = (lo + hi) / 2; if (ntc_c(m) > T0) lo = m; else hi = m; } return (lo + hi) / 2; }
+-static uint8_t FR[LINK_LEN], sq, q, pb; static float th, vf, vc; static uint32_t tf;   // 안전 래치와 15 V 두 줄 (test_appnv.c 의 회로 모형과 같은 규칙)
+-static int afit; static void go(float s) { for (int k = 0; k < s * 20; k++) { T += 50; memset(&in, 0, sizeof in); in.t_ms = T; in.door_a = in.door_b = D; in.start_btn = st; in.hp_switch_ok = 1; in.filter_in = 255; in.r_drum_in = in.r_fire = in.r_drum_out = in.r_cond = in.r_amb = inv(25); in.r_dis = 0.5f; in.moist_pct = 40; in.sump_hi = smp; in.sump2 = 2; in.aux_fit = afit; in.st_level = lv;
+-  in.tank_fit = 1; in.tank_v1 = V1(zm); in.tank_v2 = V2(zm); in.hose_cmd = hc; hc = 0; in.dial = dl; dl = 0; in.tank_cal = cc; cc = 0; const float w = o.hp.drum_dir ? 46.f : 0; const float p = th; th += w / 60.f * .05f * 2.f; if (floorf(th) != floorf(p)) { in.hall_new = 1; in.hall_ms = T; }
+-  if (k % 2 == 0) { RxStat r = { ++sq, w > 0 ? RXF_DRUM_TURN : 0, 230, vf, vc, 45, o.hp.fan_pct ? 28.f * o.hp.fan_pct : 0 }; link_pack(FR, &r); in.frame = FR; }
+-  in.cmp_fire = o.safe.tst_fire; tf = in.cmp_fire ? tf + 50 : 0; if (!D || o.safe.latch_clr || tf >= 1200) q = 0; else if (st && !pb) q = 1; pb = st; in.latch_q = q;
+-  { const int e1 = D && q && !in.cmp_fire && !o.safe.tst_wind; vf = e1 ? 15 : vf * .43f; vc = e1 && !o.safe.tst_hps ? 15 : vc * .43f; }
+-  app_step(&a, &in, &o); beeps += o.hose_beep; saved += o.hose_saved; if (o.tank_cal_r) calr = o.tank_cal_r; } }
+-static void press(void) { st = 1; go(.3f); st = 0; go(.3f); }
+-static void pumps(int k) { for (int i = 0; i < k; i++) { smp = 1; go(3); smp = 0; go(40); } }
+-static void power(void) { memset(&hp_log, 0, sizeof hp_log); memset(&safe_log, 0, sizeof safe_log); memset(&a, 0, sizeof a); memset(&o, 0, sizeof o); tk_boot(&IO); hp_heat_block(0); hp_log.ntc_ok = 1; app_init(&a, PRG_COTTON); app_set_region(&a, RG_EU); app_new_program(&a, PRG_COTTON); D = 0; go(1); D = 1; go(2); }
+-static void begin(void) { memset(F, 0xFF, sizeof F); D = 1; zm = 812; out_ = f1 = f2 = 0; cal(825.2); power(); a.m.c.program = PRG_COTTON; press(); go(60); }
+-static int run_(void) { return o.hp.state == ST_RUN; }
+-static void part2(void) {
+-  begin(); printf("  상태 %d 오류 %d/%d 코드 %u\n", o.hp.state, o.hp.error, o.hp.err_detail, app_code(&o)); ck("시작하고 돎", run_() && !app_code(&o)); if (!run_()) return;
+-  out_ = 1; go(2); ck("운전 중 물통을 뺌: 멈춤, H69", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK_OUT); smp = 1; go(30); ck("  물받이가 높아도 펌프 안 돎", !o.hp.pump); smp = 0; out_ = 0; go(3); ck("  끼워도 저절로는 안 돎", !run_()); press(); go(2); ck("  새로 누르면 이어 돎", run_());
+-  zm = 826.2; go(2); ck("가득: H02", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK); zm = 812; go(2); press(); go(2); f1 = 1; go(2); ck("선 단락: H02 로 멈춤", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK); f1 = 0; go(2); press(); go(2); ck("  고치면 이어 돎", run_());
+-  // 네 경우: 배수 호스 x 가득 센서
+-  begin(); pumps(TANK_CHK_N - 2); const uint16_t c0 = tk_view().n; ck("펌프 횟수를 셈, 129번까지 안내 없음", run_() && !o.tank_chk && c0 >= TANK_CHK_N - 3); pumps(4); printf("  횟수 %u, 상태 %d, 코드 %u\n", tk_view().n, o.hp.state, app_code(&o));
+-  ck("맞춤 없음 + 가득 신호가 안 나옴: H68", o.tank_chk && (TANK_CHK_STOP ? app_code(&o) == C_TANK_CHECK && o.hp.state == ST_PAUSE_TANK && !o.hp.comp && !o.hp.pump : run_() && !app_code(&o)));
+-  if (TANK_CHK_STOP) { go(600); ck("  10분 뒤에도 보임, 저절로 안 돎", app_code(&o) == C_TANK_CHECK && !run_()); press(); }
+-  else { power(); int a_ = 0, b_ = 0; for (int k = 0; k < 40; k++) { go(.1f); a_ += app_code(&o) == C_TANK_CHECK; } go(4); for (int k = 0; k < 40; k++) { go(.1f); b_ += app_code(&o) == C_TANK_CHECK; } ck("  안내만: 도는 동안 안 보이고, 다음에 켤 때 5초", a_ >= 15 && !b_ && o.tank_chk); press(); go(2); ck("  5초 보인 뒤 시작하면 지워짐", run_() && !o.tank_chk); go(60);
+-    begin(); pumps(TANK_CHK_N + 2); ck("  도는 중에 생긴 안내", run_() && o.tank_chk && !app_code(&o)); power(); press(); go(5); ck("  5초를 못 보이고 시작: 안 지워짐 (법률 96절)", run_() && o.tank_chk); power(); go(6); press(); go(5); ck("  다음에 켤 때 다시 5초 보이고, 그 뒤 시작으로 지워짐", run_() && !o.tank_chk); tk_pick(1); pumps(0);
+-    begin(); pumps(TANK_CHK_N + 2); power(); afit = 1; hp_log.aux_bad = 1; a.pw_prev = 0; a.tc_pw = 0; a.tc_t = 0; { int f = 0, n68 = 0, n27 = 0, mix = 0; for (int q = 0; q < 260; q++) { go(.05f); const int c = app_code(&o); if (!f && c) f = c; n68 += c == C_TANK_CHECK; n27 += c == C_AUX_FAN; if (c == C_TANK_CHECK && n27) mix++; } printf("  켤 때 첫 번호 %d, H68 %.1f초, E27 %.1f초\n", f, n68 / 20.f, n27 / 20.f); ck("  켤 때 H68 5초 다음 E27 5초 (디자인)", f == C_TANK_CHECK && n68 >= 95 && n68 <= 105 && n27 >= 90 && n27 <= 105 && !mix); } afit = 0; hp_log.aux_bad = 0; press(); go(60); }
+-  go(2); ck("  시작을 누르면 이어 돎", run_() && !app_code(&o)); pumps(20); ck("  같은 물통에서 다시 안 멈춤", run_() && !o.tank_chk);
+-  zm = 826.2; go(2); ck("  그 뒤에도 가득이면 멈춤 (H02)", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK); out_ = 1; go(2); out_ = 0; zm = 812; go(2); ck("  물통을 비우면 0 부터", tk_view().n == 0);
+-  begin(); pumps(100); zm = 826.2; go(2); ck("맞춤 없음 + 정상: H68 보다 먼저 H02", app_code(&o) == C_TANK && !o.tank_chk);
+-  begin(); hc = 2; go(1); ck("운전 중에는 맞춤이 안 바뀜", !o.hose && !beeps && !o.hose_ok);
+-  power(); ck("대기: 바꿀 수 있음", o.hose_ok); beeps = 0; hc = 2; go(1); ck("  배수 호스로 바뀜, 알림 한 번", o.hose && beeps == 1); hc = 2; go(1); ck("  같은 값이면 알림 없음", beeps == 1); D = 0; go(1); hc = 1; go(1); ck("  문이 열려 있으면 안 됨", o.hose == 1); lv = STL_GENERAL; hc = 1; go(1); ck("  서비스 모드면 문이 열려도 됨", !o.hose); hc = 2; go(1); lv = 0; go(1); D = 1; go(1);
+-  power(); ck("  정전 뒤에도 남음", o.hose == 1); press(); go(60); pumps(TANK_CHK_N + 30); ck("배수 호스 + 가득 신호 없음: H68 안 나옴", run_() && !o.tank_chk && o.hose);
+-  smp = 1; go(80); ck("  맞춤 중에도 물이 안 빠지면 H02", o.hp.state == ST_PAUSE_TANK && app_code(&o) == C_TANK && !o.hp.comp); smp = 0;
+-  begin(); go(1); power(); hc = 2; go(1); press(); go(60); ck("배수 호스로 돎", run_() && o.hose); in.sump2 = 0; zm = 826.2; go(2); ck("배수 호스 + 가득 신호: 멈춤 (H02), 맞춤이 저절로 풀림", app_code(&o) == C_TANK && !o.hose && o.hp.state == ST_PAUSE_TANK); go(1); power(); ck("  풀린 것도 남음", !o.hose);
+-  begin(); power(); hc = 2; go(1); out_ = 1; go(2); out_ = 0; go(2); ck("물통을 뺐다 끼우기만 하면 맞춤은 그대로", o.hose);
+-  // 저장: 정전으로 적게 세는 양, 지우기는 대기에서만
+-  // 횟수로 가득이 된 뒤 저절로 안 풀림. 자석을 내리지 않고 (통을 안 비우고) 끼운 채로는 그대로
+-  begin(); zm = 820; go(3); pumps(12); go(120); ck("위 홀 멈춤으로 가득: 2분 뒤에도 가득", tk_view().st == TK_FULL); press(); go(5); { const uint32_t p0 = hp_pump_starts(); pumps(6); ck("  시작을 눌러도 안 이어지고 펌프가 물을 더 안 보냄", tk_view().st == TK_FULL && o.hp.state != ST_RUN && hp_pump_starts() == p0); }
+-  // QA R57: 까닭을 둔 채 60초, 시작 3번, 전원 껐다 켬, 문 열고 닫음. 그동안 펌프·압축기가 안 돎
+-  { const uint32_t p0 = hp_pump_starts(); int mv = 0; for (int w = 0; w < 4; w++) { for (int k = 0; k < 60; k++) { go(1); mv |= o.hp.comp || o.hp.pump; } for (int k = 0; k < 3; k++) { press(); go(5); mv |= o.hp.comp || o.hp.pump; }
+-      if (w == 0) { D = 0; go(4); D = 1; go(4); } if (w == 1) { zm = 820; power(); } if (w == 2) { power(); go(2); } } ck("  60초·시작 3번·문·전원 껐다 켬 두 번 뒤에도 가득, 펌프·압축기 안 돎", !mv && tk_view().st == TK_FULL); (void)p0; }
+-  tk_boot(&IO); zm = 812; power(); go(3); ck("  전원이 꺼진 동안 비웠으면 켤 때 바로 풀림", tk_view().st == TK_OK); power(); ck("    다시 켜도 풀린 채", tk_view().st == TK_OK && tk_view().n < 600);
+-  // 버튼 잠금이 전원을 꺼도 남음, 못 읽으면 잠긴 것으로
+-  begin(); tk_lock(1); go(1); power(); ck("버튼 잠금: 정전 뒤에도 남음", tk_locked() && o.lock_on); { int c = 0; press(); for (int k = 0; k < 30; k++) { go(1); c |= o.hp.state != ST_IDLE; } ck("  켠 뒤 시작도 안 됨", !c); } tk_lock(0); go(1); power(); ck("  풀면 풀린 채 남음", !tk_locked());
+-  tk_lock(1); go(1); memset(F + 0x1C00, 0x12, 200); power(); ck("  기록이 깨지면 잠긴 것으로", tk_locked()); tk_lock(0); go(1); power(); ck("  풀 수 있고 그 뒤로 풀린 채", !tk_locked()); tk_lock(1); ck("  공장 지우기로 풀림", tk_factory_wipe() && !tk_locked() && tk_clean());
+-  begin(); zm = 820; go(3); { const uint16_t c0 = hp_log.tk_cnt_n; pumps(14); ck("앱 전체: 자석이 안 오르는데 펌프만 돌면 가득, r88 한 번", o.tank == 1 && hp_log.tk_cnt_n == c0 + 1); D = 0; out_ = 1; go(4); out_ = 0; zm = 812; D = 1; go(4); ck("  물통을 비워도 r88 은 남음", tk_view().st == TK_OK && hp_log.tk_cnt_n == c0 + 1); zm = 827; go(4); ck("  세기로 가득이면 r88 그대로", tk_view().st == TK_FULL && hp_log.tk_cnt_n == c0 + 1); }
+-  begin(); erases = writes = 0; pumps(57); const int e0 = erases; go(1); power(); ck("57번에서 정전: 55번부터 이어 셈 (11번보다 적게 잃음)", tk_view().n == 55 && !e0);
+-  { int e = 0; memset(F, 0xFF, sizeof F); cal(825.2); for (int k = 0; k < 3000; k++) { P += 10; sec(812, .1); if (tk_view().n >= 600) { out_ = 1; sec(0, 1.2); out_ = 0; sec(812, 1.2); } tk_nv(k % 20 == 0); if (k % 97 == 0) { const uint16_t was = tk_view().n; const uint8_t h = tk_view().hose; tk_boot(&IO); e += tk_view().n != (was > 340 ? 330 : was / 11 * 11) || tk_view().hose != h; } } ck("3,000번 덧붙이며 아무 때나 껐다 켜도 값이 맞음", !e); }
+-  // 서비스에서 다시 맞추기 (기준 통 없음)
+-  begin(); memset(F, 0xFF, sizeof F); power(); ck("새 주 기판 (기준값 없음): H02 로 시작 안 함", app_code(&o) == C_TANK && !tk_view().cal); cc = 'Z'; go(1); ck("  서비스 모드가 아니면 안 받음", !calr); lv = STL_REFRIG; cc = 'Z'; go(1); ck("  물통이 끼워져 있으면 0 점 거절", calr == 3); out_ = 1; go(1); cc = 'Z'; go(1); ck("  물통을 빼고 0 점", calr == 1); cc = 'E'; go(1); ck("  물통 없이 빈 통 확인은 거절", calr == 5); out_ = 0; go(1); cc = 'E'; go(1); lv = 0; go(2); ck("  빈 물통을 끼우고 확인: 됨", calr == 1 && tk_view().cal && o.tank == 0);
+-  { double lo = 1e9, hi = 0; for (int b = 0; b < 3; b++) for (int g = 0; g < 3; g++) { br = 1.0 + .15 * b; gap = 9.0 + .5 * g; out_ = 1; sec(0, 2); out_ = 0; double z = 812; while (z < 828 && sec(z, 1.1) == TK_OK) { z += .05; P += fmod(z, 1) < .05; } if (z < lo) lo = z; if (z > hi) hi = z; } br = 1.176; gap = 9.5; printf("  서비스 맞춤: 가득 자석 자리 %.2f~%.2f\n", lo, hi); ck("  가득이 늦어지지 않음 (825.3 아래), 1 mm 넘게 이르지 않음", hi < 825.3 && lo > 824.2); }
+-  power(); ck("  정전 뒤에도 남음", tk_view().cal);
+-  // 두 맞춤의 건조 동작과 화면이 같은지
+-  { static uint32_t h[2]; for (int j = 0; j < 2; j++) { begin(); power(); if (j) { hc = 2; go(1); } else go(1); T = (T / 1000000u + 2u) * 1000000u; go(1); press(); uint32_t x = 5381; for (int k = 0; k < 3000; k++) { go(1); x = x * 33u ^ (uint32_t)(o.hp.comp_hz * 10) ^ (uint32_t)o.hp.fan_pct << 10 ^ (uint32_t)(o.hp.drum_dir & 3) << 18 ^ (uint32_t)o.hp.aux_fan << 20 ^ (uint32_t)o.hp.state << 24; } h[j] = x; } ck("맞춤 0·1 에서 회전수·송풍·드럼·상태가 50분 동안 같음 (인증)", h[0] == h[1]); }
+-  // 초안 31: 첫 전원 때 물통 / 배수 호스 고르기 (디자인 LCD_REQ, 인증 300-1절)
+-#define NEWB do { memset(F, 0xFF, sizeof F); D = 1; zm = 812; out_ = f1 = f2 = 0; lv = 0; cal(825.2); nv.io = &IO; app_set_nv(&nv); nv.rg = RG_EU; nv.lk.st = NV_OK; nv.lk.ok = 0xA5; nv.lk.ok_n = 0x5A; nv.lk.have.prov = nv.lk.want.prov = 1; power(); go(8); saved = 0; } while (0)
+-  NEWB; if (o.hose_ask != 1) printf("  묻기 %d 번호 %u 켜짐 %d 상태 %d 고름 %d\n", o.hose_ask, app_code(&o), o.powered, o.hp.state, tk_view().pick); ck("첫 전원: 두 그림을 번갈아 물음, 시작은 안 막음", o.hose_ask == 1 && !tk_view().pick); go(60); ck("  가만히 두면 저장 안 함", o.hose_ask == 1 && !saved); power(); go(1); ck("  껐다 켜면 다시 물음", o.hose_ask == 1);
+-  dl = 1; go(.1f); const int a1 = o.hose_ask; dl = 1; go(.1f); const int a2 = o.hose_ask; dl = 3; go(.1f); ck("  다이얼: 첫 칸은 호스, 그다음은 오감", a1 == 3 && a2 == 2 && o.hose_ask == 3); go(2.5f); const int b1 = o.hose_ask; go(1); ck("  3초 두면 저장, 확정 소리 한 번", b1 == 3 && !o.hose_ask && saved == 1 && o.hose && tk_view().pick); power(); go(1); ck("  정전 뒤 다시 안 물음, 호스 그대로", !o.hose_ask && o.hose);
+-  NEWB; press(); go(5); ck("  안 고르고 시작: P 0 으로 저장하고 그 누름으로 돎", run_() && !o.hose && tk_view().pick && saved == 1 && !o.hose_ask); power(); go(1); ck("  물통을 고른 것도 정전 뒤 남음", !o.hose_ask && !o.hose);
+-  NEWB; dl = 1; go(1); press(); go(5); ck("  돌린 뒤 바로 시작: 보이던 호스로 저장하고 돎", run_() && o.hose && tk_view().pick);
+-  NEWB; out_ = 1; go(3); dl = 1; go(4); ck("  번호 (H69) 가 있으면 번호만, 고르기는 쉼", !o.hose_ask && app_code(&o) == C_TANK_OUT && !saved); out_ = 0; go(3); ck("  번호가 없어지면 다시 물음", o.hose_ask == 1);
+-  NEWB; hc = 2; go(1); ck("  5초 누르는 맞춤으로 골라도 끝", !o.hose_ask && o.hose && tk_view().pick); app_set_nv(0);
+-  // 명령 문지기
+-  { uint8_t d1 = 1, d2 = 2; PanelCtx i = {1, 0, 0, STL_NONE, 8, 0, 0, 1}, r = i, h = i, s = i; r.idle = r.hose_ok = 0; h.held = 1; s.st_level = STL_GENERAL; s.hose_ok = 0; ck("PC_HOSE: 대기와 서비스 모드만, 운전 중·기다림 중·이상한 값은 거절", panel_cmd_ok(&i, PC_HOSE, &d1, 1) && panel_cmd_ok(&s, PC_HOSE, &d1, 1) && !panel_cmd_ok(&r, PC_HOSE, &d1, 1) && !panel_cmd_ok(&h, PC_HOSE, &d1, 1) && !panel_cmd_ok(&i, PC_HOSE, &d2, 1) && !panel_cmd_ok(&i, PC_HOSE, &d1, 2)); }
+-}
++#include "tank_h.inc"
+ int main(void) { part1(); part2(); printf("물통 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }

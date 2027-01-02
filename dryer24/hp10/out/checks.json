@@ -1,19 +1,39 @@
 {
  "static_clash": [
   {
-   "a": "ts_R_gasket",
-   "b": "hp_module_upper",
-   "mm3": 48.0
+   "a": "front_bulkhead",
+   "b": "overflow_manifold",
+   "mm3": 5.7
   },
   {
-   "a": "cond_top_foam",
-   "b": "hp_module_upper",
-   "mm3": 54.0
+   "a": "overflow_groove",
+   "b": "overflow_manifold",
+   "mm3": 127.1
+  },
+  {
+   "a": "overflow_manifold",
+   "b": "hose_overflow",
+   "mm3": 308.6
+  },
+  {
+   "a": "hose_overflow",
+   "b": "hose_overflow_clip_1",
+   "mm3": 3.8
+  },
+  {
+   "a": "hose_overflow",
+   "b": "hose_overflow_clip_2",
+   "mm3": 3.8
+  },
+  {
+   "a": "hose_overflow",
+   "b": "hose_overflow_clip_3",
+   "mm3": 3.8
   }
  ],
  "fasteners": {
-  "ok": 154,
-  "total": 154,
+  "ok": 174,
+  "total": 174,
   "problems": []
  },
  "rotation": {

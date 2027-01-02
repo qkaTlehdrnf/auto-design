@@ -22,9 +22,9 @@ static float tv1 = .63f, tv2 = .65f;   // 물통 홀 둘 (제품 빌드에서는
 static int wcut = -1, rgo; static int cutx(void) { if (wcut < 0) return 0; if (!wcut) return 1; wcut--; return 0; }
 static uint8_t F[NV_SIZE]; static void frd(uint16_t a0, void* p, uint16_t k) { memcpy(p, F + a0, k); } static uint8_t fwr(uint16_t a0, const void* p, uint16_t k) { if (cutx()) return 0; for (int i = 0; i < k; i++) F[a0 + i] &= ((const uint8_t*)p)[i]; return 1; } static uint8_t fer(uint16_t a0) { if (cutx()) return 0; memset(F + a0, 0xFF, NV_BLOCK); return 1; }
 static const NvIo IO = {frd, fer, fwr}; static const NvIo* IOP;
-static int istuck; static SvcMenu M; static SvmOut S; static PLock PL; static int combo, svc, stopb, leave, cut, fit2 = 1, saves, auxon; static float fk = 1, hzmax; static const float* T; static float tamb = 23; static float rl = 2200; static int rgp, rgs, gone, mout, wipe, wgot, usenv, buzon, spkon, rem; static uint32_t tcomp, taux; static AppNv NV;
+static int pgone; static int istuck; static SvcMenu M; static SvmOut S; static PLock PL; static int combo, svc, stopb, leave, cut, fit2 = 1, saves, auxon; static float fk = 1, hzmax; static const float* T; static float tamb = 23; static float rl = 2200; static int rgp, rgs, gone, mout, wipe, wgot, usenv, buzon, spkon, rem; static uint32_t tcomp, taux; static AppNv NV;
 static uint32_t panel = 77, prnd; static int plink = 1, pbad;   // 조작 기판 모형: 짝 표식 한 칸
-static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; in.tank_v1 = tv1; in.tank_v2 = tv2; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
+static void step(int mains, int door, int btn) { AppIn in; memset(&in, 0, sizeof in); in.t_ms = t; in.panel_new = !pgone; in.tank_v1 = tv1; in.tank_v2 = tv2; static uint8_t f[LINK_LEN]; const float Emax = .5f * 660e-6f * 380 * 380, Em = .5f * 660e-6f * 200 * 200, Eo = .5f * 660e-6f * 60 * 60;
   noff = mains ? 0 : noff + 50; int run = vf > 10 && (o.hp.fan_pct || o.hp.drum_dir); if (mains) E = Emax; else E -= (run && E > Em ? 700.f : 4.f) * .05f; if (E < 0) E = 0;
   if (E < Eo && !mains) { app_init(&a, PRG_COTTON); memset(&o, 0, sizeof o); q = 0; vf = vc = w = 0; resets++; comp(0, 0); t += 50; return; }   // 제어 전원도 꺼짐
   int mot = vf > 10 && E > Em && !(rxfirst && noff > 500); static int d1 = 1, d2 = 1; in.door_a = in.door_b = (uint8_t)(dlag ? d2 : door); d2 = d1; d1 = door;   // dlag: MCU 가 문 신호를 100 ms 늦게 읽음 (15 V 는 하드웨어가 바로 끊음)
@@ -76,6 +76,7 @@ int main(void) {
   fresh(); TC; a.region_ok = 0; go(1000, 1, 0); { int r = start(); go(60000, 1, 0); r |= o.hp.comp || o.hp.preheat || o.hp.fan_pct; ck("  지역을 못 읽으면 E53, 가열 안 함", (uint32_t)CODE, !r && CODE == 53); } a.region_ok = 1; go(1000, 1, 0); ck("  지역을 넣으면 풀림", (uint32_t)CODE, CODE != 53);
   fresh(); TC; app_set_region(&a, RG_NA); go(2000, 1, 0); { const int c0 = CODE; go(2000, 1, 0); int r = start(); go(60000, 1, 0); r |= o.hp.comp || o.hp.preheat || o.hp.fan_pct; ck("230 V 에 꽂은 북미 지역 기판: 3초 뒤 E53, 시작 안 함", (uint32_t)CODE, !c0 && !r && CODE == 53); } vsag = 120; go(4000, 1, 0); ck("  120 V 면 풀림", (uint32_t)CODE, CODE != 53); vsag = 230;
   fresh(); TC; start(); go(300000, 1, 0); { const int c0 = o.hp.comp; vsag = 145; go(1000, 1, 0); vsag = 230; go(10000, 1, 0); ck("운전 중 1초 전압 내려감에는 지역 번호가 안 뜸", (uint32_t)CODE, c0 && CODE != 53 && !a.rg_mis); }
+  fresh(); TC; pgone = 1; go(4000, 1, 0); ck("제품 빌드: 조작 기판 소식이 없으면 시작 안 됨", 0, !start() && o.pan_lost); pgone = 0; go(500, 1, 0); ck("  돌아오면 됨", 0, start());
   printf("지역 없는 기판 시험 %d, 불합격 %d\n", n, bad); return bad != 0;
 #endif
   { uint32_t z; static const struct { float r; int c; } V[] = {{0, LP_SHORT}, {95, LP_SHORT}, {105, LP_BAD}, {1980, LP_BAD}, {2010, LP_CLOSED}, {2200, LP_CLOSED}, {2390, LP_CLOSED}, {2420, LP_BAD}, {5600, LP_BAD}, {11450, LP_BAD}, {11550, LP_OPEN}, {12200, LP_OPEN}, {12950, LP_OPEN}, {13100, LP_BAD}, {500000, LP_BAD}, {1.1e6f, LP_CUT}, {1e9f, LP_CUT}};
@@ -173,4 +174,7 @@ int main(void) {
     PanelCtx pc; memset(&pc, 0, sizeof pc); pc.idle = 1; uint8_t d = 0xA5, d0 = 0; int e = !panel_cmd_ok(&pc, PC_WIPE, &d, 1) + panel_cmd_ok(&pc, PC_WIPE, &d0, 1) + panel_cmd_ok(&pc, PC_WIPE, 0, 0); pc.idle = 0; e += panel_cmd_ok(&pc, PC_WIPE, &d, 1); pc.idle = 1; pc.st_level = 1; e += panel_cmd_ok(&pc, PC_WIPE, &d, 1); ck("  지우기 명령은 대기에서 정한 값으로만", (uint32_t)e, !e); }
   // E50 이 먼저, 스피커와 부저 둘 다
   fresh(); run_open(); go(5000, 1, 0); hp_log.fire_lock = 1; a.m.c.state = ST_FAULT; a.m.c.error = ERR_FIRE; buzon = spkon = 0; go(2000, 1, 0); ck("저압 E31 중에 E50: E50 이 먼저, 스피커 80 과 부저", (uint32_t)CODE, CODE == 50 && o.spk == 2 && o.buz && o.hp.aux_fan == 0); hp_log.fire_lock = 0;
+  // E47 은 기사 메뉴 19 로만 지워짐 (인증 242절): 정상 운전 셋, 정전, 넘기기 전 지우기 뒤에도 남음
+  fresh(); hp_log.hall_bad = hp_log.hall_todo = 1; hp_log.hall_n = 1; { int all = 1; for (int k = 0; k < 3; k++) { start(); go(2000000, 1, 0); dry = 1; go(2400000, 1, 0); dry = 0; all &= hp_log.hall_bad && hp_log.hall_todo; } ck("E47: 정상 운전 셋 뒤에도 남음", (uint32_t)o.hp.state, all); }
+  halt(); go(2000, 1, 0); reboot(); ck("  정전 뒤에도 남음", hp_log.hall_n, hp_log.hall_bad && hp_log.hall_todo && hp_log.hall_n == 1); wgot = 0; wipe = 1; go(1000, 1, 0); ck("  넘기기 전 지우기 뒤에도 남음", (uint32_t)wgot, wgot == 1 && hp_log.hall_bad && hp_log.hall_todo && o.r52 == 101);
   printf("41판 저압 스위치·소리·명령 시험 %d, 불합격 %d\n", n, bad); return bad != 0; }

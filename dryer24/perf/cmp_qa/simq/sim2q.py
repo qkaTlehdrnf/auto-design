@@ -155,7 +155,7 @@ SNAP = {}
 def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH_amb=0.55, f_leak=0.05, lint=0.0,
         sponge=0.0, aux_ok=True, volt=230.0, charge_f=1.0, foul_e=1.0, foul_c=1.0, fan_ok=True, nl=30, seed=0,
         tmax=300 * 60, dt=5.0, dtc=45.0, Xend_tol=0.02, fan_rpm=None, verbose=False, trace=False, drum_motor_W=135.0, aux_nat=0.004, fan_pf=1.0,
-        inv_loss=True, ctrl_W=9.5, snap_t=None, UA_cab=6.0, UA_duct=3.0, hz_warm=55.0, hz_run=45.0, warm_gate=False, drop_at=None, drop_hz=None, law31=False, oil_mode=None, oil_period=3600.0, ramp_up=0.5, latch64=False, rule1227=False, start_rate=0.5, lock60=False, amb_bias=0.0, lock_after=0.0, cap62=False, tin_lim=None, no_slow=False, no_trip=False, tin_tgt=None, dis_UA=3.0, suc_UA=6.0, latch615=False, slow_floor=None, tc_off=-1.0, aux_room=35.0, amb_ramp=None, aux_live=False, hot_latch_C=None, hot_latch_min=None, hz_start=None, stop_fix=None, pt_snap=False, fw_end=False, room_drop_C=None, live_C=None, live_min=0.0, live_cap_hz=None, stop_cap_hz=28.2, live_wait=0.0, sens_R=0.0, sens_tau=40.0, sens_rest=1.0, sens_run=0.0, fw40=False, fw40_A=15.0, fw40_off=5.0, start_lim=False, start_ex=False, off_alt=False, fw40_rest=0.0, fw40_max=999.0, fan_stop_t=None, warm_dK=0.0, drum_heat_f=0.0, fan_dead=False, aux_ma=0.045):
+        inv_loss=True, ctrl_W=9.5, snap_t=None, UA_cab=6.0, UA_duct=3.0, hz_warm=55.0, hz_run=45.0, warm_gate=False, drop_at=None, drop_hz=None, law31=False, oil_mode=None, oil_period=3600.0, ramp_up=0.5, latch64=False, rule1227=False, start_rate=0.5, lock60=False, amb_bias=0.0, lock_after=0.0, cap62=False, tin_lim=None, no_slow=False, no_trip=False, tin_tgt=None, dis_UA=3.0, suc_UA=6.0, latch615=False, slow_floor=None, tc_off=-1.0, aux_room=35.0, amb_ramp=None, aux_live=False, hot_latch_C=None, hot_latch_min=None, hz_start=None, stop_fix=None, pt_snap=False, fw_end=False, room_drop_C=None, live_C=None, live_min=0.0, live_cap_hz=None, stop_cap_hz=28.2, live_wait=0.0, sens_R=0.0, sens_tau=40.0, sens_rest=1.0, sens_run=0.0, fw40=False, fw40_A=15.0, fw40_off=5.0, start_lim=False, start_ex=False, off_alt=False, fw40_rest=0.0, fw40_max=999.0, fan_stop_t=None, warm_dK=0.0, drum_heat_f=0.0, fan_dead=False, aux_ma=0.045, warm_C=60.0, hz_cap=None, h67=False, tin_fw=False):
     rng = np.random.default_rng(seed)
     cyc = Cycle2(DESIGN["charge_g"] * charge_f, DESIGN["cap_D"], DESIGN["cap_L"])
     INV = DESIGN.get("inverter", False)
@@ -244,9 +244,9 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
                 if INV:
                     Tc_n = s["Tc"] + tc_off if s is not None else 30.0
                     if warm_gate:   # 성능 12-27 제안: 기동 10 분 뒤, 60 C 가 60 초 이어질 때만
-                        _wg = (_wg + dtc) if (Tc_n > 60 and t >= 600) else 0.0
+                        _wg = (_wg + dtc) if (Tc_n > warm_C and t >= 600) else 0.0
                         if _wg >= 60: warm_done = True
-                    elif Tc_n > 60: warm_done = True
+                    elif Tc_n > warm_C: warm_done = True
                     if latch615 and t >= 600 and Tc_n >= 61.5: warm_done = True
                     _room_fan = (T_amb0 + amb_bias) > aux_room   # 12-28 법률 안: 시작 직전 방 온도로 한 번
                     if _room_fan and hot_latch_C is not None and t >= 600 and Tc_n > hot_latch_C: warm_done = True   # 안 1: 데우기 잠금 55 C
@@ -263,6 +263,7 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
                             _cap = max([p_ for p_ in _pts if p_ < hz - 0.3] or [28.2])
                     if _live and live_cap_hz is not None: base = min(base, live_cap_hz)
                     if fan_stop_t is not None and t >= fan_stop_t * 60: base = min(base, 45.0)   # 01-01 41판: 팬 멈추면 45 Hz
+                    if hz_cap is not None: base = min(base, hz_cap)   # 41판 초안 16: 송풍 상한 -60 rpm 이면 45 Hz
                     if room_drop_C is not None and T_amb > room_drop_C: _cap = 28.2   # 12-28 법률 계기 (1): 운전 중 방 온도가 넘으면 28.2 Hz, 끝까지 (팬 안 켬)
                     if _cap is not None: base = min(base, _cap)
                     want = base - (0.0 if no_slow else max(0.0, Tc_n - 62.0) * 10.0)
@@ -345,11 +346,13 @@ def run(name="nominal", load=7.0, X0=0.60, Xend=0.0, regain=0.07, T_amb=23.0, RH
             if s["T2"] >= 105: trip = "토출 105 C"
             elif s["Pc"] >= 26e5: trip = "고압 26 bar"
             elif Ta_in >= 70: trip = "드럼 입구 70 C"
-            elif tin_lim is not None and Ta_in >= (tin_lim if tin_tgt is not None else tin_lim + 0.5) and cyc.comp.n <= hz_floor + 0.5: trip = "입구 한도"
+            elif tin_lim is not None and Ta_in >= (tin_lim if (tin_tgt is not None or tin_fw) else tin_lim + 0.5) and cyc.comp.n <= hz_floor + 0.5: trip = "입구 한도"
             if no_trip: trip = None
             if trip and comp_t >= 180:
                 comp, comp_t = False, 0.0; trips.append((round(t / 60, 1), trip)); _last_trip = trip
                 if stop_fix is not None and sum(1 for _x in trips if _x[1] == "입구 한도") >= stop_fix: _cap = stop_cap_hz   # 12-28 법률 안: 한도 정지 N번 뒤 28.2 Hz 고정, 끝까지 안 올림
+        elif h67 and not comp and phase == "dry" and comp_t >= 180 and Ta_in < ((tin_lim - 3.0) if tin_lim is not None else 62) and sum(1 for _x in _starts if t - _x < 3600.0) >= 6:
+            phase, t_cool = "cool", t; trips.append((round(t / 60, 1), "H67"))   # 01-01 전장: 시간당 기동 6번 넘으면 운전 끝 (H67)
         elif not comp and phase == "dry" and comp_t >= (180 if not off_alt else ((900 if _live else 420) if (_w40 and _last_trip == "입구 한도") else 180)) and Ta_in < ((tin_lim - 3.0) if tin_lim is not None else 62) and (not start_lim or sum(1 for _x in _starts if t - _x < 3600.0) < 6 or (start_ex and _live and not _ex_used)):
             if start_lim and sum(1 for _x in _starts if t - _x < 3600.0) >= 6: _ex_used = True   # 인증 156절 (가): 더운 방 판단 뒤 첫 기동 하나만 뺌
             comp, comp_t = True, 0.0; s = None; _starts.append(t)   # 12-31 인증 147절: 펌웨어 CMP_HR_N 시간당 6번

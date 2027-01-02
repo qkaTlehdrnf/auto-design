@@ -1,0 +1,84 @@
+{
+ "wash_valve": {
+  "material": "PA66 GF 몸통 + 몰드 코일 24 V (코일 쪽 다이오드), 스프링 복귀 (전원 없음 = 배수), 배수 자리 홀 신호, 노즐 쪽 출구 하나",
+  "note": "COTS 3방 전환 밸브 (코일 + 스프링만; 모터로 도는 판·구역 나눔 금지, 법률 82 ③): 평소·전원 끊김 = 배수, 세척 때만 노즐. 호스 x60 구간에 끼움 (물림 턱 + 클립, 30 kPa 1분). 전장: 홀 신호로 배수 자리를 본 뒤 펌프",
+  "volume_cm3": 13.44,
+  "solids": 1
+ },
+ "wash_valve_holder": {
+  "material": "PP GF20 딸깍 받침 (바닥판에 선 두 다리)",
+  "note": "밸브 받침 (생산기술 ④ + 법률 82 ②): 바닥판 구멍 둘에 딸깍 발 (세척 제품만 바닥판 구멍 있어도 공통 판에 미리 뚫고 마개 없이 둠 = 생산기술 판정), 위는 밸브를 눌러 끼우는 좌우 턱. 모듈 벽과 2 이상 떨어짐, 넘침 호스 (y366~374 z96~104) 는 두 다리 사이로",
+  "volume_cm3": 16.02,
+  "solids": 1
+ },
+ "wash_hose": {
+  "material": "EPDM 호스 Ø6/4",
+  "note": "밸브 오른쪽 출구 -> x141 (전기함 뚜껑 x133.5 밖, 인증 272 ②) -> 낮은 점 y330 z136 -> 위·앞 -> 막대 꺾임 물림 턱에 -y 로 + 스프링 클립 (30 kPa 1분)",
+  "volume_cm3": 5.35,
+  "solids": 1
+ },
+ "wash_nozzle_bar": {
+  "material": "PP 막대 Ø6/4 (V-0 급 PP), 구멍 Ø1.2 x12 (15 간격 x206~371, 아래 뒤로 37°)",
+  "note": "노즐 막대 3판 제법 (생산기술): 압출 PP 관 Ø6/4 + 사출 꺾임 끝 (물림 턱·D 꼴·걸림 턱) 을 초음파 용착 (+0.15 $), 구멍은 레이저. 2판 모양: 왼 끝 꺾임 + 물림 턱, 그로밋 안 D 꼴 (돌지 않음), 벽 안 걸림 턱. 라인: 왼 옆판 달기 전 그로밋 가운데 마개를 빼고 왼쪽에서 밀어 넣음 (증발기 관과 7.6 mm 옆: 안내 지그 자리 = 그로밋 왼쪽 x120~141 빈 곳). 서비스: 왼 옆판을 떼고 그로밋으로 왼쪽으로 뺌",
+  "volume_cm3": 4.71,
+  "solids": 1
+ },
+ "wash_grommet": {
+  "material": "EPDM 그로밋 (D 꼴 안 구멍, 양쪽 입술)",
+  "note": "모듈 왼 벽 U 홈 (모든 나라 같은 그로밋, 공급사가 끼움). 세척 없는 제품은 가운데 마개 wash_grommet_plug 를 꽂은 채 출하",
+  "volume_cm3": 0.28,
+  "solids": 1
+ },
+ "wash_grommet_plug": {
+  "material": "EPDM 가운데 마개 (D 꼴, 그로밋과 얇은 살로 이어 성형 -> 뜯어냄)",
+  "note": "세척 없는 제품: 그대로. 세척 제품: 라인에서 빼고 막대를 넣음 (벽 실을 안 건드림)",
+  "volume_cm3": 0.1,
+  "solids": 1
+ },
+ "evap_guard": {
+  "material": "본 조립체 + 세척 자리",
+  "note": "2판: hp_module_lower 왼 벽 위가 트인 U 홈 (모든 나라 공통, 그로밋 공통); hp_module_upper 입술 밑 ㄷ 고리 둘 (공통 금형); plinth_sponge 위 모서리 1 따기 (공통); hose_pump_out 밸브 자리 (세척 제품만)",
+  "volume_cm3": 0,
+  "solids": 1
+ },
+ "base_pan": {
+  "material": "본 조립체 + 세척 자리",
+  "note": "2판: hp_module_lower 왼 벽 위가 트인 U 홈 (모든 나라 공통, 그로밋 공통); hp_module_upper 입술 밑 ㄷ 고리 둘 (공통 금형); plinth_sponge 위 모서리 1 따기 (공통); hose_pump_out 밸브 자리 (세척 제품만)",
+  "volume_cm3": 0,
+  "solids": 1
+ },
+ "hp_module_lower": {
+  "material": "본 조립체 + 세척 자리",
+  "note": "2판: hp_module_lower 왼 벽 위가 트인 U 홈 (모든 나라 공통, 그로밋 공통); hp_module_upper 입술 밑 ㄷ 고리 둘 (공통 금형); plinth_sponge 위 모서리 1 따기 (공통); hose_pump_out 밸브 자리 (세척 제품만)",
+  "volume_cm3": 0,
+  "solids": 1
+ },
+ "hose_pump_out": {
+  "material": "본 조립체 + 세척 자리",
+  "note": "2판: hp_module_lower 왼 벽 위가 트인 U 홈 (모든 나라 공통, 그로밋 공통); hp_module_upper 입술 밑 ㄷ 고리 둘 (공통 금형); plinth_sponge 위 모서리 1 따기 (공통); hose_pump_out 밸브 자리 (세척 제품만)",
+  "volume_cm3": 0,
+  "solids": 2
+ },
+ "hp_module_upper": {
+  "material": "본 조립체 + 세척 자리",
+  "note": "2판: hp_module_lower 왼 벽 위가 트인 U 홈 (모든 나라 공통, 그로밋 공통); hp_module_upper 입술 밑 ㄷ 고리 둘 (공통 금형); plinth_sponge 위 모서리 1 따기 (공통); hose_pump_out 밸브 자리 (세척 제품만)",
+  "volume_cm3": 0,
+  "solids": 1
+ },
+ "plinth_sponge": {
+  "material": "본 조립체 + 세척 자리",
+  "note": "2판: hp_module_lower 왼 벽 위가 트인 U 홈 (모든 나라 공통, 그로밋 공통); hp_module_upper 입술 밑 ㄷ 고리 둘 (공통 금형); plinth_sponge 위 모서리 1 따기 (공통); hose_pump_out 밸브 자리 (세척 제품만)",
+  "volume_cm3": 0,
+  "solids": 1
+ },
+ "plinth_filter_cassette": {
+  "material": "본 조립체 + 세척 자리",
+  "note": "2판: hp_module_lower 왼 벽 위가 트인 U 홈 (모든 나라 공통, 그로밋 공통); hp_module_upper 입술 밑 ㄷ 고리 둘 (공통 금형); plinth_sponge 위 모서리 1 따기 (공통); hose_pump_out 밸브 자리 (세척 제품만)",
+  "volume_cm3": 0,
+  "solids": 1
+ },
+ "_removed": [],
+ "_variant_only": [
+  "wash_grommet_plug"
+ ]
+}

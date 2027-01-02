@@ -1,0 +1,127 @@
+--- n41_d19/cal_link.c	2027-01-01 19:08:28.898522278 +0000
++++ n41/cal_link.c	2027-01-01 19:08:28.941983327 +0000
+@@ -13,6 +13,7 @@
+   const uint32_t v[9] = { y / 10u, y % 10u, w / 10u, w % 10u, r, q / 1000u, q / 100u % 10u, q / 10u % 10u, q % 10u }; o[0] = x ? 'X' : 'D'; o[1] = 'K'; for (int i = 0; i < 9; i++) o[2 + i] = (char)('0' + v[i]); o[12] = 0;
+   for (const char* p = A; *p; p++) { o[11] = *p; if (sn_valid(o)) return 1; }
+   o[0] = 0; return 0; }
++static uint32_t unit(const CalLink* l) { char sn[SN_LEN]; return l->io && anv_sn(l->io, sn) ? cl_unit(sn) : 0u; }   // 지금 주 기판에 적힌 일련번호. 0 = 없음
+ static uint8_t load(const CalLink* l, uint8_t f[CAL_LEN]) { if (l->io && nv_load(l->io, NV_CAL, 1, f, CAL_LEN) == NV_OK) return 1; memset(f, 0xFF, CAL_LEN); return 0; }
+ static void apply(CalLink* l) {   // 필터 판정의 기준. 값이 없거나 다르면 0 = 판정을 쉼. 같으면 안 건드림 (hp_factory_ref 는 횟수를 지움)
+   const uint8_t ok = l->use.kind != 0u && l->use.kind != CAL_PENDING; const float c = ok ? l->use.ref_cool : 0.0f, s = ok ? l->use.ref_still : 0.0f;
+@@ -27,16 +28,18 @@
+   if (l->ask == 1u) l->ask = 2;
+   if (l->sm) svm_pair(l->sm, l->q);                                  // 기록을 복사하기 전에 기판이 바뀌었는지부터
+   if (l->tx_on) { if (!memcmp(d, l->tx, CAL_LEN)) l->tx_on = 0; else if (l->tries >= CL_TRY) { l->tx_on = 0; l->pan_bad = 1; } }
+-  load(l, f); l->res = cal_sync(f, d, &l->use);
+-  if ((l->res == CAL_COPY_TO_MAIN || l->res == CAL_COPY_TO_PANEL) && !(l->tx_on || l->pan_bad)) {   // 저절로 쓰는 것은 두 사본의 번호가 같을 때와, 주 기판만 비었고 적힌 일련번호가 사본과 같을 때뿐. 조작 기판만 비었으면 중고 주 기판일 수 있어 늘 명판 확인 (인증 267·269절)
+-    CalRec p; char sn[SN_LEN]; const uint32_t u = l->io && anv_sn(l->io, sn) ? cl_unit(sn) : 0u; const uint8_t both = l->res == CAL_COPY_TO_PANEL && cal_unpack(d, &p);
+-    if (!both && (l->res == CAL_COPY_TO_PANEL || !u || u != l->use.unit)) { l->res = CAL_CONFLICT; memset(&l->use, 0, sizeof l->use); } }
++  load(l, f); l->sn_u = unit(l); l->res = cal_sync(f, d, &l->use);
++  // 적힌 일련번호와 다른 값은 두 사본이 서로 같아도 안 씀 (같은 중고 제품의 두 기판, 서비스 01-01). 저절로 쓰는 것은 두 사본이 있고 번호가 맞을 때와, 주 기판만 비었고 사본이 적힌 번호와 같을 때뿐
++  // 조작 기판만 비었으면 중고 주 기판일 수 있어 늘 명판 확인 (인증 267·269절)
++  if (l->use.kind != 0u && !l->tx_on) { CalRec p; const uint8_t one = l->res == CAL_COPY_TO_MAIN ? !l->sn_u : l->res == CAL_COPY_TO_PANEL && !l->pan_bad && !cal_unpack(d, &p);
++    if (one || (l->sn_u && l->sn_u != l->use.unit)) { l->res = CAL_CONFLICT; memset(&l->use, 0, sizeof l->use); } }
+   if (l->res == CAL_COPY_TO_MAIN) { if (put_main(l, d)) { l->restored = 1; l->res = CAL_OK; } }   // 못 쓰면 이번에는 그 값으로 돌고 다음에 켤 때 다시
+   else if (l->res == CAL_COPY_TO_PANEL && !l->tx_on && !l->pan_bad) to_panel(l, f);
+   apply(l); return 1;
+ }
+ uint8_t cl_tx(CalLink* l, uint32_t pair_wr, uint8_t out[CL_LEN]) {
+   if (!l->have || l->waiting) return 0;                              // 아직 못 읽었거나, 쓴 것을 되읽는 중
++  if (!(++l->tick & 31u) && unit(l) != l->sn_u) { l->waiting = 1; return 0; }   // 일련번호가 새로 적힘: 사본을 다시 읽어 견줌
+   const uint8_t pw = pair_wr != 0u && pair_wr != l->q; if (!l->tx_on && !pw) return 0;
+   const uint32_t q = pair_wr ? pair_wr : l->q; memcpy(out, l->tx_on ? l->tx : l->pan, CAL_LEN);
+   for (int i = 0; i < 4; i++) out[32 + i] = (uint8_t)(q >> (8 * i));
+@@ -44,14 +47,15 @@
+   l->waiting = 1; return 1;
+ }
+ uint8_t cl_pick(CalLink* l, uint8_t which) {
+-  uint8_t f[CAL_LEN], o[CAL_LEN]; if (!l->have || l->waiting || l->res != CAL_CONFLICT) return 0;
+-  load(l, f); if (!cal_choose(which, f, l->pan, o) || !put_main(l, o)) return 0;
+-  cal_unpack(o, &l->use); l->res = CAL_COPY_TO_PANEL; l->restored = which == 2; to_panel(l, o); apply(l); return 1;
++  uint8_t f[CAL_LEN], o[CAL_LEN]; CalRec c; const uint32_t u = unit(l); if (!l->have || l->waiting || l->res != CAL_CONFLICT) return 0;
++  load(l, f); if (!cal_choose(which, f, l->pan, o) || !cal_unpack(o, &c) || (u && u != c.unit) || !put_main(l, o)) return 0;   // 적힌 일련번호와 다른 쪽은 못 고름: 일련번호부터 고침
++  l->use = c; l->res = CAL_COPY_TO_PANEL; l->restored = which == 2; to_panel(l, o); apply(l); return 1;
+ }
+ uint8_t cl_sn(const CalLink* l, uint8_t which, char o[CL_SN]) { uint8_t f[CAL_LEN]; CalRec r; o[0] = 0; if (which == 1) load(l, f); else if (which == 2 && l->have) memcpy(f, l->pan, CAL_LEN); else return 0; return cal_unpack(f, &r) && cl_unit_sn(r.unit, o); }
+ uint8_t cl_write(CalLink* l, const CalRec* r) {
+-  uint8_t f[CAL_LEN]; CalRec c; if (l->waiting) return 0;
+-  cal_pack(f, r); if (!cal_unpack(f, &c) || !put_main(l, f)) return 0;
++  uint8_t f[CAL_LEN]; CalRec c = *r; const uint32_t u = unit(l); if (l->waiting || (u && u != c.unit && c.kind == CAL_FACTORY)) return 0;   // 남의 공장 계수에 이 제품 번호를 붙이지 않음
++  if (u) c.unit = u;
++  cal_pack(f, &c); if (!cal_unpack(f, &c) || !put_main(l, f)) return 0;
+   l->use = c; l->res = CAL_COPY_TO_PANEL; l->restored = 0; to_panel(l, f); apply(l); return 1;
+ }
+ void cl_codes(const CalLink* l, SvcIn* s, float ke, uint8_t runs) {
+@@ -72,7 +76,7 @@
+     return (uint8_t)sprintf(o, "CAL P WAIT\r\n"); }
+   if (!fac) e = 1; else if (!still) e = 4;
+   else if (s[0] == 'G') e = nums(s + 1, l->st, 3) ? 0 : 9; else if (s[0] == 'R') e = nums(s + 1, l->st + 3, 2) ? 0 : 9;
+-  else if (!strcmp(s, "WM")) { char sn[SN_LEN]; const uint32_t u = anv_sn(l->io, sn) ? cl_unit(sn) : 0u; CalRec r, old; load(l, f); const uint16_t q = cal_unpack(f, &old) && old.unit == u ? old.seq : 0;
++  else if (!strcmp(s, "WM")) { const uint32_t u = unit(l); CalRec r, old; load(l, f); const uint16_t q = cal_unpack(f, &old) && old.unit == u ? old.seq : 0;
+     memset(&r, 0, sizeof r); r.kind = CAL_FACTORY; r.seq = (uint16_t)(q + 1u); r.unit = u; r.flow_gain = (float)l->st[0] * 1e-4f; r.rho_cool = (float)l->st[1] * 1e-4f; r.rho_still = (float)l->st[2] * 1e-4f; r.ref_cool = (float)l->st[3] * .1f; r.ref_still = (float)l->st[4] * .1f;
+     cal_pack(f, &r); if (!u) e = 8; else if (!cal_unpack(f, &r)) e = 5; else if (!put_main(l, f)) e = 6; else { l->use = r; l->res = CAL_COPY_TO_PANEL; l->restored = 0; apply(l); } }
+   else if (!strcmp(s, "WP")) { CalRec r; if (!load(l, f) || !cal_unpack(f, &r)) e = 8; else if (!l->have) e = 6; else to_panel(l, f); }
+--- n41_d19/cal_link.h	2027-01-01 19:08:28.879219972 +0000
++++ n41/cal_link.h	2027-01-01 19:09:21.489273771 +0000
+@@ -9,17 +9,18 @@
+ // 제품 번호 (인증 267절): CalRec.unit 은 명판의 일련번호를 32 비트로 접은 값 (되돌릴 수 있음, cl_unit). 공장 콘솔이 이 값으로 쓸 것
+ //   저절로 쓰는 때: 두 사본의 번호가 같음 / 한쪽이 비었고 남은 사본의 번호가 주 기판에 적힌 일련번호와 같음
+ //   그 밖 (번호가 서로 다름, 새 주 기판이라 일련번호가 없음, 조작 기판이 비었음): E71. 조작 기판이 비었을 때는 주 기판이 중고여도 적힌 번호와 기록이 서로 맞아 코드가 못 가르므로 늘 명판 확인 (인증 269절). 화면에 사본마다 번호를 보이고 (cl_sn) 기사가 명판과 같은 것을 고름 (cl_pick). 맞는 것이 없으면 고르지 않고 다시 잼 (ref_meas)
+-//   못 잡는 것: 같은 중고 제품에서 두 기판을 함께 옮김 (번호가 서로 같음) → 기사 절차
++//   두 사본이 서로 같아도 적힌 일련번호와 다르면 E71 (초안 20). 일련번호를 새로 적으면 저절로 다시 읽어 견줌. 적힌 번호와 다른 쪽은 고를 수 없음 → 일련번호부터 명판대로
++//   못 잡는 것: 같은 중고 제품의 두 기판을 함께 옮기고 일련번호도 안 고침 → 기사 절차 (명판과 견줌)
+ #define CL_SN 13u        // 일련번호 12 글자와 끝의 0
+ #define CL_LEN (CAL_LEN + 4u)
+ #define CL_TRY 3u        // 조작 기판에 이만큼 써도 되읽은 값이 다르면 그만둠 (주 기판 값으로 돎)
+-typedef struct { const NvIo* io; SvcMenu* sm; CalRec use; uint8_t res, waiting, have, tx_on, tries, restored, pan_bad, main_bad; uint32_t q; uint8_t pan[CAL_LEN], tx[CAL_LEN]; uint8_t ask; uint16_t st[5]; } CalLink;   // res: cal_sync 의 답, use: 지금 쓰는 기록 (kind 0 = 없음), restored: 이번에 켠 뒤 조작 기판에서 되살림 (cal_flow_suspect 에)
++typedef struct { const NvIo* io; SvcMenu* sm; CalRec use; uint8_t res, waiting, have, tx_on, tries, restored, pan_bad, main_bad; uint32_t q; uint8_t pan[CAL_LEN], tx[CAL_LEN]; uint8_t ask; uint16_t st[5]; uint32_t sn_u; uint8_t tick; } CalLink;   // res: cal_sync 의 답, use: 지금 쓰는 기록 (kind 0 = 없음), restored: 이번에 켠 뒤 조작 기판에서 되살림 (cal_flow_suspect 에)
+ void    cl_init(CalLink* l, const NvIo* io, SvcMenu* sm);
+ uint8_t cl_waiting(const CalLink* l);
+ uint8_t cl_rx(CalLink* l, const uint8_t d[CL_LEN], uint8_t idle);               // 1 = 받음. 운전 중에는 안 받음 (기준을 도중에 바꾸지 않음)
+ uint8_t cl_tx(CalLink* l, uint32_t pair_wr, uint8_t out[CL_LEN]);               // 1 = 조작 기판에 쓸 것이 있음. pair_wr = SvmOut.pair_wr
+ uint8_t cl_pick(CalLink* l, uint8_t which);                                     // 두 기판의 제품 번호가 다를 때 기사가 고름 (SI_CAL_PICK_MAIN 1, SI_CAL_PICK_PANEL 2). 대기 중, 서비스 버튼 단계에서만 부를 것
+-uint8_t cl_write(CalLink* l, const CalRec* r);                                  // 현장에서 다시 잰 값 (cal_field) 이나 송풍기 교체 (cal_blower_changed): 주 기판 먼저, 되읽은 뒤 조작 기판
++uint8_t cl_write(CalLink* l, const CalRec* r);                                  // 현장에서 다시 잰 값 (cal_field) 이나 송풍기 교체 (cal_blower_changed, 번호는 cl_unit(지금 적힌 일련번호)): 주 기판 먼저, 되읽은 뒤 조작 기판
+ uint32_t cl_unit(const char* sn);                                               // 일련번호 -> 번호. 0 = 번호 규칙에 안 맞음
+ uint8_t cl_unit_sn(uint32_t unit, char out[CL_SN]);                             // 번호 -> 일련번호. 0 = 일련번호에서 나온 값이 아님
+ uint8_t cl_sn(const CalLink* l, uint8_t which, char out[CL_SN]);                // 고르기 화면: 1 주 기판, 2 조작 기판 사본의 일련번호. 0 = 비었음 ("-")
+--- n41_d19/ref_meas.c	2027-01-01 19:08:28.898063263 +0000
++++ n41/ref_meas.c	2027-01-01 19:08:28.942799508 +0000
+@@ -11,17 +11,19 @@
+ static void fail(RefMeas* r, uint8_t why, RfOut* o) { r->st = RF_FAIL; r->why = why; o->end = 1; o->fan_pct = 0; o->drum = 0; }
+ void rf_init(RefMeas* r) { memset(r, 0, sizeof *r); }
+ static void done(RefMeas* r, const RfIn* in, float still, RfOut* o) {
+-  CalRec x; if (!(still >= RF_STILL_LO && still <= RF_STILL_HI && r->rc < still)) { fail(r, RFW_RANGE, o); return; }
++  CalRec x; if (r->u0 != in->unit) { fail(r, RFW_UNIT, o); return; }   // 재는 동안 일련번호가 바뀜
++  if (!(still >= RF_STILL_LO && still <= RF_STILL_HI && r->rc < still)) { fail(r, RFW_RANGE, o); return; }
+   if (r->was.kind == CAL_FACTORY) { x = r->was; x.seq++; x.ref_cool = r->rc; x.ref_still = still; x.rho_cool = r->dc; x.rho_still = rho(in); }   // 공장 풍량 계수는 그대로, 회전수 기준만 새로
+-  else if (!cal_field(&x, r->was.unit ? r->was.unit : in->unit, r->was.seq, r->ke, 1, r->rc, r->dc, still, rho(in), r->was.kind == CAL_PENDING || r->was.kind == CAL_FIELD_BLOWER)) { fail(r, RFW_RANGE, o); return; }
++  else if (!cal_field(&x, in->unit, r->was.seq, r->ke, 1, r->rc, r->dc, still, rho(in), r->was.kind == CAL_PENDING || r->was.kind == CAL_FIELD_BLOWER)) { fail(r, RFW_RANGE, o); return; }
+   r->rec = x; r->st = RF_OK; r->why = RFW_NONE; o->end = 1; }
+ void rf_step(RefMeas* r, const RfIn* in, const CalRec* use, RfOut* o) {
+   memset(o, 0, sizeof *o); if (!in->on) { r->st = RF_IDLE; return; }
+   if (r->st == RF_OK || r->st == RF_FAIL) return;                    // 다음 차례를 기다림
+   const uint32_t t = in->t_ms;
+-  if (r->st == RF_IDLE) { rf_init(r); r->was = *use; r->ke0 = in->ke_runs;
+-    if (!r->was.unit && (in->unit == 0u || in->unit == 0xFFFFFFFFu)) { fail(r, RFW_UNIT, o); return; }
+-    go(r, use->kind == CAL_FACTORY ? RF_COOL : RF_KE_RUN, t); }
++  if (r->st == RF_IDLE) { rf_init(r); r->was = *use; r->ke0 = in->ke_runs; r->u0 = in->unit;
++    if (in->unit == 0u || in->unit == 0xFFFFFFFFu) { fail(r, RFW_UNIT, o); return; }
++    if (r->was.unit != in->unit) { const uint16_t q = r->was.seq; memset(&r->was, 0, sizeof r->was); r->was.seq = q; }   // 남의 기록: 공장 계수도 번호도 안 이어 씀, 처음부터
++    go(r, r->was.kind == CAL_FACTORY ? RF_COOL : RF_KE_RUN, t); }
+   if (!in->door_ok) { r->st = RF_IDLE; return; }                     // svc_menu 도 이 항목을 내림
+   if (!in->press_ok) { fail(r, RFW_PRESS, o); return; }
+   if (isnan(in->t_air) || in->t_air < -10.0f || in->t_air > 80.0f) { fail(r, RFW_TEMP, o); return; }
+--- n41_d19/ref_meas.h	2027-01-01 19:08:28.897766523 +0000
++++ n41/ref_meas.h	2027-01-01 19:08:28.943063696 +0000
+@@ -11,8 +11,8 @@
+ #define RF_SAME      0.02f
+ enum { RF_IDLE = 0, RF_KE_RUN, RF_KE_WAIT, RF_COOL, RF_STILL, RF_OK, RF_FAIL };
+ enum { RFW_NONE = 0, RFW_KE, RFW_UNSTEADY, RFW_RANGE, RFW_PRESS, RFW_TEMP, RFW_UNIT };   // 못 잰 까닭: 토크 상수를 못 받음, 회전수가 흔들림, 범위 밖 (막힘·송풍기), 대기압 센서, 공기 온도 센서, 제품 번호 없음
+-typedef struct { uint32_t t_ms; uint8_t on, door_ok, press_ok; float rpm, kpa, t_air, ke_gain; uint16_t ke_runs; uint32_t unit; } RfIn;   // on: svc_menu 의 item 이 SI_REF_MEASURE 인 동안 1. ke_*: 모터 칩이 잰 값과 횟수 (KeMeas)
+-typedef struct { uint8_t st, why, try_n, half; uint32_t t0; double sum; uint32_t n; uint16_t ke0; float ke, c1, rc, dc; CalRec was, rec; } RefMeas;
++typedef struct { uint32_t t_ms; uint8_t on, door_ok, press_ok; float rpm, kpa, t_air, ke_gain; uint16_t ke_runs; uint32_t unit; } RfIn;   // on: svc_menu 의 item 이 SI_REF_MEASURE 인 동안 1. unit: cl_unit(지금 적힌 일련번호), 없으면 0 (안 잼: 일련번호부터). ke_*: 모터 칩이 잰 값과 횟수 (KeMeas)
++typedef struct { uint8_t st, why, try_n, half; uint32_t t0; double sum; uint32_t n; uint16_t ke0; uint32_t u0; float ke, c1, rc, dc; CalRec was, rec; } RefMeas;
+ typedef struct { float fan_pct, ke; uint8_t drum, end; } RfOut;                 // ke: 0 이 아니면 재는 동안 모터 칩에 보낼 토크 상수 배율. end: 이번 주기에 끝남 (st 가 RF_OK 면 rec 를 cl_write 로 씀)
+ void rf_init(RefMeas* r);
+ void rf_step(RefMeas* r, const RfIn* in, const CalRec* use, RfOut* o);          // use: CalLink.use

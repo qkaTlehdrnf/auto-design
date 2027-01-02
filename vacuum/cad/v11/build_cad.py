@@ -1,0 +1,509 @@
+"""VS1 무선 스틱 청소기 CAD (cadquery). python3 build_cad.py [out폴더]
+좌표: 사이클론 축 = Z (X=Y=0), +X = 봉 방향(앞), 손잡이·배터리 = -X, mm. 봉 축 z=25.
+부품 사전 P[name]=dict(s=형상, mat=재질, grp=묶음, vis=색). 나사 표 SCREWS."""
+import cadquery as cq, math, json, os, sys
+V=cq.Vector
+RHO=dict(ABS=1.05,PCABS=1.15,PC=1.20,PP=0.91,PAGF=1.36,SUS=7.9,AL=2.70,TPE=1.1,FELT=0.18,HEPA=0.16,CELL=2.80,FR4=2.2,MOTOR=4.3,CU=6.0,BRUSH=0.35,STEEL=7.85,PEEK=1.44,POM=1.41)
+P={}; SCREWS=[]
+def add(n,s,mat,grp,vis,mass=None):
+    s=s.val() if isinstance(s,cq.Workplane) and s.size()==1 else (s.combine().val() if isinstance(s,cq.Workplane) else s)
+    P[n]=dict(s=s,mat=mat,grp=grp,vis=vis,mass=mass)
+def cyl(r,z0,z1,x=0,y=0): return cq.Workplane('XY',origin=(x,y,z0)).circle(r).extrude(z1-z0)
+def ring(ro,ri,z0,z1): return cq.Workplane('XY',origin=(0,0,z0)).circle(ro).circle(ri).extrude(z1-z0)
+def box(x0,x1,y0,y1,z0,z1): return cq.Workplane('XY').box(x1-x0,y1-y0,z1-z0,centered=False).translate((x0,y0,z0))
+def cylx(r,x0,x1,y=0,z=0): return cq.Workplane('YZ',origin=(x0,y,z)).circle(r).extrude(x1-x0)
+def cyly(r,y0,y1,x=0,z=0): return cq.Workplane('XZ',origin=(x,y0,z)).circle(r).extrude(-(y1-y0))
+def rev(pts): return cq.Workplane('XZ').polyline(pts).close().revolve(360,(0,0,0),(0,1,0))
+SL,ZT=.0733,180.03      # 윗면 기울기 (앞이 높음), x=0 높이
+def under(d=0): return cq.Workplane('XZ',origin=(0,100,0)).polyline([(-300,-200),(100,-200),(100,ZT+SL*100-d),(-300,ZT-SL*300-d)]).close().extrude(200)
+# ---------- 공통 치수 ----------
+RO,RI=55.0,53.0; ZW=25.0                       # 몸통 바깥/안 반지름, 봉 축 높이
+NC,RC,TILT=12,39.0,25.0                          # 작은 사이클론 수, 윗 중심 반지름, 기울기
+CT=92.0                                         # 콘 윗면 z
+RB,HB,HCN,RTIP=8.0,15.0,36.0,3.0              # 10판: 손실 반으로 (9개 r9, 구멍 5x10, 나가는 관 r4.5 -> 12개 r8, 4x13.5, r4.8)
+SW,SH,RVF=4.0,13.5,4.8                           # 접선 구멍 폭, 높이, 나가는 관 안 반지름
+NX=95.0                                          # 봉 소켓 시작 x
+W_IN,H_IN=16.0,42.0                              # 접선 흡입구 폭, 높이 (11판: 18 -> 16, 안으로 3: 목 옆면에 덕트가 비치지 않게)
+RT=RI-3-W_IN/2                                     # 접선 반지름
+PHI=math.degrees(math.asin(RT/NX))               # 덕트 꺾임 각
+def duct(off=0.0):
+    """앞 소켓(원) -> 접선 직사각. off = 바깥으로 키움"""
+    d=V(-math.cos(math.radians(PHI)),math.sin(math.radians(PHI)),0); n=V(-d.y,d.x,0)
+    L=math.sqrt(NX**2-RT**2); tp=V(NX,0,ZW)+d*L
+    p0=cq.Plane(origin=(NX+0.01,0,ZW),xDir=(0,1,0),normal=(-1,0,0))
+    p1=cq.Plane(origin=(V(NX,0,ZW)+d*40).toTuple(),xDir=(-d.y,d.x,0),normal=d.toTuple())
+    c=cq.Workplane(p0).circle(15.0+off).wires().val()
+    sk=cq.Sketch().rect(W_IN+2*off,H_IN+2*off).vertices().fillet(6.0+off)
+    face=cq.Workplane(p1).placeSketch(sk).extrude(L-40+(0 if off==0 else -14))
+    w1=cq.Sketch().rect(W_IN+2*off,H_IN+2*off).vertices().fillet(6.0+off)._faces.Faces()[0].outerWire().moved(p1.location)
+    loft=cq.Solid.makeLoft([c,w1],False)
+    return cq.Workplane(obj=loft).union(face)
+def cone_tf(s,i):
+    """콘 지역좌표(윗면 중심 원점, 아래로 -z) -> 전역"""
+    return s.rotate((0,0,0),(0,1,0),TILT).translate((RC,0,CT)).rotate((0,0,0),(0,0,1),360/NC*i+25)
+def cone_body(r,rt,ext=0,top=0):
+    return rev([(0,top),(r,top),(r,0),(r-.125,-HB),(rt,-HB-HCN-ext),(0,-HB-HCN-ext)])   # 원통부 빼기 각 0.5도 (안지름 16 -> 15.75)
+def cone_in(off=0.,top=0):   # 접선 구멍 5x10, 바깥쪽(+x)에서 들어옴
+    return box(0,16,RB-SW-off,RB+off,-SH-.5-off,-0.5+off+top)
+# ---------- 공기 부품 ----------
+RB1=47.6
+def air():
+    # 흡입 머리: z0..50, 접선 덕트, 위 데크
+    h=ring(RO,RI,0,50).union(ring(RI+0.5,34.6,47.5,50))
+    sock=cylx(20.0,NX-2,NX+34,0,ZW)
+    h=h.union(duct(1.6)).union(sock).cut(cyl(RI,0.0,47.5))
+    h=h.cut(duct(0)).cut(cylx(17.25,NX+2,NX+40,0,ZW)).cut(cylx(15.0,NX-3,NX+3,0,ZW))
+    h=h.cut(box(NX+10,NX+18,-4.2,4.2,ZW-25,ZW-15))               # 봉 걸쇠 홈 (아래)
+    # 11판: 몸통과 잇는 나사 여섯을 옆에서 안으로 (배선 띠가 가림). 몸통 안쪽 기둥은 밑에서 넣는 콘 묶음을 막아서 없앰
+    for a in range(30,390,60):
+        r_=lambda q:q.rotate((0,0,0),(0,0,1),a)
+        tb=box(50.6,54,-7,7,47.5,59).intersect(cyl(52.8,40,70)).union(cylx(3.6,44.0,52,0,54.6)).union(box(44.0,52,-3.6,3.6,47.5,54.6)).intersect(cyl(52.8,40,70))
+        tb=tb.union(box(46.5,51,-6.9,-5.7,47.5,57)).union(box(46.5,51,5.7,6.9,47.5,57))
+        h=h.union(r_(tb)).cut(r_(cylx(1.2,44.8,56,0,54.6)))
+        c_,s_=math.cos(math.radians(a)),math.sin(math.radians(a))
+        SCREWS.append(dict(id=f'S1_{a}',type='PT3.0x10 접시머리',at=[55*c_,55*s_,54.6],dir=[-c_,-s_,0],head='chassis',thread='head',L=10,grip=2.0,note='옆에서 안으로, 배선 띠를 씌우기 전. 구멍은 지그로 뒤에 뚫음'))
+    h=h.cut(ring(54.5,53.3,49.3,51))
+    # 먼지컵 걸이: 앞뒤 걸쇠 홈
+    h=h.union(box(-62.2,-54,-9,9,3.5,12).cut(cyl(RI+.5,0,20))).cut(box(-62.3,-57.2,-6,6,6.0,9))          # 뒤 걸쇠 자리
+    h=h.union(box(54,58.5,-8,8,-8,6).cut(cyl(RI+.5,-20,20)).cut(box(50,56.6,-9,9,-4.7,-.0)).cut(cyl(55.2,-20,-.0)))   # 앞 갈고리
+    for a in (0,120,240): h=h.cut(box(30,37.2,-5,5,47,51).rotate((0,0,0),(0,0,1),a+75))                       # 망 통 돌려 거는 홈
+    h=h.union(box(NX+4,NX+34,-5.5,5.5,ZW+17.3,ZW+26.6).cut(cylx(17.25,NX,NX+40,0,ZW)))
+    h=h.cut(box(NX+3,NX+24,-4.2,4.2,ZW+22.5,ZW+25.4)).cut(box(NX+5,NX+33,-4.2,4.2,ZW+20.5,ZW+22.8)).cut(box(NX+30,NX+35,-3.6,3.6,ZW+20.8,ZW+22.5))
+    add('head',h,'PCABS','본체','#eceae4')
+    add('socket_contact',box(NX+20,NX+33,-4.2,4.2,ZW+20.5,ZW+22.8).union(box(NX+32.9,NX+33.9,-3.6,3.6,ZW+20.8,ZW+22.5)).cut(box(NX+27,NX+35,-2.9,-1.1,ZW+20.95,ZW+22.35)).cut(box(NX+27,NX+35,1.1,2.9,ZW+20.95,ZW+22.35)),'PAGF','전장','#111111')
+    # 금속망 통 + 먼지 관 (한 묶음, 밑에서 돌려 뺌)
+    fr=ring(38.4,31.6,44,47.5).union(ring(34.0,31.6,38,51.6)).union(ring(37,31.6,0,2))
+    for a in (0,120,240): fr=fr.union(box(33,36.6,-4,4,50.0,51.6).intersect(ring(36.6,32.5,49,52)).rotate((0,0,0),(0,0,1),a+15))
+    for k in range(6): fr=fr.union(cyl(1.3,1,40,32.7*math.cos(k*math.pi/3),32.7*math.sin(k*math.pi/3)))
+    fl=rev([(22,45.4),(24.5,45.4),(24.5,43.9),(23.5,43),(23.5,30),(17.5,4),(15.5,-84),(14,-84),(16,4),(22,30)])
+    floor=ring(33,16.5,0,1.6)                                 # 망 안쪽 바닥 (먼지 관과 이음)
+    core=fr.union(fl).union(floor)
+    core=core.cut(ring(33.3,33.05,2,38))
+    add('tip_seal',ring(24.5,22,45.4,46.2),'TPE','먼지통','#222222')
+    add('shroud_core',core,'PP','먼지통','#54585e')
+    add('shroud_mesh',ring(33.3,33.05,2,38),'SUS','먼지통','#b8bcc2',mass=ring(33.3,33.05,2,38).val().Volume()*7.9e-3*.55)
+    # 콘 묶음
+    # 11판 (생산기술): 구멍을 축 따라 위로 튼 홈으로, 윗판 가운데를 엶 -> 기운 핀 하나로 빠짐
+    pl=ring(RI-0.4,38.0,CT-1.6,CT)
+    cp=pl; W=lambda n:cq.Workplane(obj=P[n]['s'])
+    slot=lambda o,x1,zt_: box(0,x1,RB-SW+o,RB-o,-SH-.5,zt_)
+    for i in range(NC): cp=cp.union(cone_tf(cone_body(RB+1.1,RTIP+1.0,top=8),i),clean=False).union(cone_tf(box(0,8.5,RB-SW-1.1,RB+1.1,-SH-1.6,10),i),clean=False)
+    cp=cp.union(cyl(24.5,46.2,47.6),clean=False).union(rev([(18.3,47.5),(24.5,47.5),(24.5,60.9)]),clean=False).intersect(cyl(RI-0.4,43.5,CT),clean=False)
+    for i in range(NC): cp=cp.cut(cone_tf(cone_body(RB,RTIP,ext=3,top=14),i).union(cone_tf(slot(0,16,14),i),clean=False),clean=False)   # clean 은 여기서 8 GB 를 먹음
+    add('cone_pack',cp,'ABS','본체','#54585e')
+    # 마개 12개 (같은 부품): 나가는 관 + 홈 뚜껑 + 얇은 판. 위에서 축 방향으로 끼움
+    T0,T1,T2=CT+.25,CT+1.2,CT+1.45                                          # 아래 TPE / 판 / 위 TPE
+    out=lambda o:cone_tf(cone_body(9.6+o,9.6+o,top=12),0).union(cone_tf(box(0,14.2+o,RB-SW-1.6-o,RB+1.6+o,-12,14),0)).intersect(cyl(RI-.6+o,CT-9,CT+9))
+    cav=cone_tf(cone_body(RB,RTIP,ext=3,top=14),0)
+    lid=cone_tf(slot(.1,15.9,14).intersect(box(0,20,0,20,-.5,20)).cut(cyl(RB,-40,40)),0).intersect(cone_tf(box(-5,8.4,-20,20,-20,20),0).union(cyl(60,CT-1.5,CT+9))).intersect(cyl(RI-.6,CT-12,T0+.01))
+    flg=out(0).intersect(cyl(60,T0,T1)); spig=cone_tf(cyl(RB-.1,-12,12),0).intersect(cyl(60,CT,T0+.01)); tube=cone_tf(cyl(RVF+.8,-SH-2,9),0).intersect(cyl(60,CT-25,T1))
+    plug=flg.union(spig).union(lid).union(tube).cut(cone_tf(cyl(RVF,-SH-4,12),0))
+    sb=out(0).intersect(cyl(60,CT,T0)).cut(cav).cut(cone_tf(slot(0,16,14),0)); stp=cone_tf(cyl(RVF+2.2,-9,12).cut(cyl(RVF+.6,-12,14)),0).intersect(cyl(60,T1,T2))
+    rot=lambda q,i:q.rotate((0,0,0),(0,0,1),360/NC*i)
+    seals=None; vp=cyl(RI-0.4,CT,CT+2.4).cut(cyl(29,CT-1,T2))
+    for i in range(NC):
+        add(f'vf_plug_{i}',rot(plug,i),'ABS','본체','#54585e'); q=rot(sb.union(stp),i); seals=q if seals is None else seals.add(q)
+        vp=vp.cut(rot(out(.2).intersect(cyl(60,CT-1,T2)),i)).cut(rot(cone_tf(cyl(RVF,-SH-4,14),0),i))
+    add('plug_seals',cq.Workplane(obj=cq.Compound.makeCompound([q for v_ in seals.vals() for q in v_.Solids()])),'TPE','본체','#222222')
+    for a in (0,120,240):
+        x,y=47.5*math.cos(math.radians(a+40)),47.5*math.sin(math.radians(a+40)); vp=vp.cut(cyl(1.7,CT-1,CT+4,x,y))
+    add('vf_plate',vp,'ABS','본체','#54585e')
+    # 몸통 z50..176
+    c=ring(RO,RI,50,174)
+    for a in range(30,390,60):
+        c=c.cut(cylx(1.7,50,56,0,54.6).union(cq.Workplane('YZ',origin=(55.05,0,54.6)).circle(2.85).workplane(offset=-1.4).circle(1.65).loft()).rotate((0,0,0),(0,0,1),a))
+    add('head_seal',ring(54.5,53.3,49.3,50.0),'TPE','본체','#222222')
+    c=c.union(ring(RI+.5,48.5,CT+3.4,CT+5.0))                                # 콘 묶음 위 턱 (밑에서 밀어 넣고 나사 셋)
+    for a in (40,160,280):
+        x,y=47.5*math.cos(math.radians(a)),47.5*math.sin(math.radians(a))
+        b=cyl(3.9,CT+2.4,CT+11.4,x,y).cut(cyl(1.2,CT+2,CT+10.4,x,y)).intersect(cyl(RI+.5,0,300)); c=c.union(b).cut(cyl(1.2,CT+2,CT+10.4,x,y))
+        SCREWS.append(dict(id=f'S2_{a}',type='PT3.0x12',at=[x,y,CT-1.6],dir=[0,0,1],head='cone_pack',thread='chassis',L=12,grip=4.2,note='콘 묶음+관 판을 밑에서'))
+    cs=ring(RI-.4,48.6,CT+2.4,CT+3.4)
+    for a in (40,160,280): cs=cs.cut(cyl(4.1,CT,CT+6,47.5*math.cos(math.radians(a)),47.5*math.sin(math.radians(a))))
+    add('cone_seal',cs,'TPE','본체','#222222')
+    c=c.union(ring(RI+.5,43.5,102.6,104.0)).cut(ring(RI+.25,RI-1,69,89))      # 벽 2 -> 1.75 (가볍게)
+    for k in range(-3,4):                                                      # 몸통과 한 몸인 격자: 필터 방 바닥을 몸통이 만들게 (법률 2-2, US8117712B2)
+        c=c.union(box(-44,44,k*13-.6,k*13+.6,102.6,104.0).intersect(cyl(44,100,106))).union(box(k*13-.6,k*13+.6,-44,44,102.6,104.0).intersect(cyl(44,100,106)))
+    # 필터 서랍 자리 z 104..118 ; +Y 쪽으로 열림
+    c=c.union(ring(RI+.5,43.5,118.0,120.5))                                   # 필터 윗받침 = 모터 선반 바깥
+    shelf=cyl(44,118.0,120.5).cut(cyl(20,110,130)); 
+    shelf=shelf.cut(ring(33.0,21.5,119.9,121))
+    c=c.union(shelf).union(ring(34.6,33.2,120.4,147))                         # 모터 앞 고무 자리
+    c=c.cut(box(-47.6,47.6,20,70,104.0,118.0))                                # 서랍 구멍 (윗턱 밑~선반)
+    for a in range(0,360,12):                                                  # 배기 살창
+        if 140<a<220: continue          # 뒤 통 옆벽에 가리는 자리는 막음 (11판)
+        c=c.cut(box(50,60,-2.6,2.6,126,164).rotate((0,0,0),(0,0,1),a))
+    # 뒤 결합 면: 두 기둥 줄
+    for y in (-16,16):
+        for z in (100,158):
+            b=cylx(4.2,-64,-52,y,z).cut(cyl(RI,40,200)); c=c.union(b).cut(cylx(1.2,-65,-53.3,y,z))
+    for y in (-20,20): c=c.union(cylx(4.2,-62,-45,y,64).cut(cyl(RI,40,200))).cut(cylx(1.2,-63,-51.3,y,64))     # 손잡이 버팀 나사 자리
+    # 윗뚜껑 걸이 혀 셋
+    for a in (30,150,270): c=c.union(box(50,53.5,-6,6,170.5,172.5).rotate((0,0,0),(0,0,1),a).intersect(ring(RI+.5,51.8,0,300)))
+    add('chassis',c,'PCABS','본체','#eceae4')
+    # 접점은 몸통 쪽이 구멍, 봉 쪽이 핀 (인증 2절 5: 봉을 빼면 드러나는 21.6 V 핀을 없앰)
+    bt=ring(58.0,55.0,47.7,57.6).cut(ring(56.8,54.9,48.6,56.4)).union(box(56,NX+3.6,-5.5,5.5,47.8,51.6)).cut(box(56,NX+7,-4.2,4.2,46,50.4))
+    bt=bt.union(box(-61,-55.2,-6.5,6.5,57,59.4)).cut(box(-59.6,-55,-5,5,50,73)).cut(cyl(RO,40,80)).cut(box(NX-3,NX+10,-7,7,40,47.0))
+    bt=bt.cut(box(55,57.4,-2.9,2.4,48.0,53.4)).cut(ring(56.8,54.9,50.8,53.8))
+    bt=cq.Workplane(obj=max(bt.cut(W('head')).val().Solids(),key=lambda q:q.Volume()))
+    add('wire_belt',bt,'PCABS','본체','#b9b2a8')
+    add('harness',ring(56.5,55.4,51.0,53.6).cut(box(-80,80,0,80,40,60)).union(box(55.8,NX+23,-2,2,48.4,50.2)).union(box(NX+20.5,NX+23,-2,2,47.8,50.2)).union(box(55.4,57,-2.5,0,48.4,53)).union(box(-59.3,-55.9,-2.5,2.5,53.6,92.5)).union(box(-57,-55.4,-2.5,0,51,55)).union(box(-61.5,-59.2,-2.5,2.5,91.0,104.8)).cut(box(-58.0,-50,-30,30,62,120)),'CU','전장','#555555',mass=14)
+    # 목 D2 (디자인 둘째 안 + 법률 조건): 폭이 변하지 않는 네모 다리. 폭 79 (디자인 73): 덕트 안쪽이 원통에서 y 40 까지 나와 73 으로는 못 덮음
+    HY=39.5; rake=lambda d:cq.Workplane('XZ',origin=(0,100,0)).polyline([(-50,-20),(112-d,-20),(112-d,0),(129.5-d,53.5),(129.5-d,80),(-50,80)]).close().extrude(200)
+    wed=None
+    for t in (-1,1):       # 다리와 원통 사이 모서리 살 (높이 2, 길이 4 안; 좌우 같게)
+        w_=cq.Workplane('XY',origin=(0,0,.6)).polyline([(34,t*38),(36.9,t*41.6),(42,t*39.5),(42,t*38)]).close().extrude(52.6); wed=w_ if wed is None else wed.union(w_)
+    h_=W('head'); pout=box(36,98,38.25,60,-1,49.99).union(box(36,98,-60,-38.25,-1,49.99)).cut(cyl(RO,-5,60)); hd=cq.Workplane(obj=max(h_.cut(pout).val().Solids(),key=lambda q:q.Volume()))
+    # 11판: 목은 앞에서 끼워 안쪽 볼 둘에 접착 (용접 안 됨, 생산기술 1절). 볼 두께 1.8, 접착 틈 0.25
+    YB=HY-1.5-.25
+    chk=box(38,90,-YB,-YB+1.6,3,46.8).cut(cyl(RI+.8,-5,60))
+    bl=cq.Workplane('XY',origin=(0,0,3)).polyline([(38.4,-YB+1.5),(55,-YB+1.5),(39.5,-YB+7)]).close().extrude(43.8).cut(cyl(RI+.8,-5,60)); chk=chk.union(bl).union(cq.Workplane('XY',origin=(0,0,4)).polyline([(66,-YB+1.2),(67.6,-YB+1.2),(54.6,-13.2),(53.4,-13.2),(53.4,-15.4)]).close().extrude(42).cut(cyl(RI+.8,-5,60)))   # 원통으로 돌아가는 버팀 살 (접착 볼 뿌리 105 MPa -> 나눔)
+    cr=box(57,90,YB-1.6,YB,4,46)
+    for x_ in (57,88.8): cr=cr.union(box(x_,x_+1.2,10,YB-.5,4,46))
+    cr=cr.cut(duct(.9)).cut(cylx(18,NX-4,NX+5,0,ZW))
+    hd=hd.union(chk).union(cr); P['head']['s']=max(hd.val().Solids(),key=lambda q:q.Volume())
+    def prof(o=0.):      # 바깥으로 0.25 부풀린 위·옆 세 면
+        y,z0_,z1_,c=HY+o,.6-o,53.2+o,.25
+        return cq.Workplane('YZ',origin=(20,0,0)).moveTo(-y,z0_).lineTo(y,z0_).threePointArc((y+c,(z0_+z1_)/2),(y,z1_)).threePointArc((0,z1_+c),(-y,z1_)).threePointArc((-y-c,(z0_+z1_)/2),(-y,z0_)).close().extrude(140)
+    wi=None                # 모서리 살 뒤를 파서 두께를 고르게
+    for t in (-1,1):
+        w_=cq.Workplane('XY',origin=(0,0,2.1)).polyline([(36.2,t*37),(38.3,t*39.5),(40.5,t*38.6),(41.5,t*37.9),(41.5,t*37)]).close().extrude(49.6); wi=w_ if wi is None else wi.union(w_)
+    sk=prof().edges('|X').fillet(3).intersect(rake(0)).cut(box(15,160,-HY+1.5,HY-1.5,2.1,51.7).intersect(rake(1.6))).union(wed).cut(wi)
+    sk=sk.cut(cyl(55.3,-5,80)).cut(duct(2.3).intersect(box(30,100,-60,38.45,2.1,51.7))).cut(box(50,58.9,-8.4,8.4,-5,6.4)).cut(cylx(20,100,160,0,ZW)).cut(box(120,140,-5.6,5.6,42,51.7)).cut(box(100,125,-5.2,5.2,-2,10)).cut(W('head')).cut(W('wire_belt')).cut(ring(58.3,54,47.2,57.8))
+    add('neck',cq.Workplane(obj=max([q for v_ in sk.vals() for q in v_.Solids()],key=lambda q:q.Volume())),'PCABS','본체','#eceae4')
+    gl=box(50,89.5,-HY+1.5,-YB,5,45).edges('|Y').fillet(4).union(box(57.5,89.5,YB,HY-1.5,4.5,45.5)).cut(cyl(55.3,-5,80)).cut(duct(2.3))
+    add('neck_glue',gl,'PC','본체','#d8d0b0')
+    add('neck_strip',box(40,140,-13,13,52,55).intersect(prof(.1)).cut(prof()).intersect(rake(1.2)).cut(cyl(58.4,0,80)),'PC','본체','#0b0c0e',mass=.1)   # 검은 띠: 인쇄나 필름, 폭 26 곧은 줄
+    cp2=cq.Workplane(obj=P['cone_pack']['s'])
+    cp2=cp2.cut(ring(34,21.9,40,46.19))
+    for a in (40,160,280):
+        x,y=47.5*math.cos(math.radians(a)),47.5*math.sin(math.radians(a)); cp2=cp2.cut(cyl(1.7,CT-9,CT+2,x,y)).cut(cyl(3.2,CT-12,CT-1.6,x,y))
+    P['cone_pack']['s']=cp2.val()
+    # 필터 서랍
+    f=ring(47.0,44.5,104.6,117.2)
+    f=f.union(box(-46,46,-.8,.8,104.6,106.2)).union(box(-.8,.8,-46,46,104.6,106.2))
+    door=ring(RO+.0,49.8,104.6,117.6).intersect(box(-47.2,47.2,20,70,100,120))
+    f=f.union(door).union(box(-36,36,40,51,104.6,106.2).cut(cyl(44.5,100,120)))
+    f=f.intersect(cyl(RO-.1,90,130)).cut(box(-13,13,48.0,60,107.5,113.0)).cut(box(-13,13,48.0,52.8,107.5,115.6))      # 손끝 홈: 위턱 뒤로 손끝을 검
+    add('filter_drawer',f,'ABS','필터','#1c1d20')
+    add('pre_filter',cyl(44.5,106.2,116.6),'FELT','필터','#f4f0e6')
+    add('filter_seal',ring(47.0,44.6,117.2,118.0),'TPE','필터','#333333'); add('filter_seal_b',ring(47.0,44.6,104.0,104.6),'TPE','필터','#333333')
+    # 배기 필터, 윗뚜껑
+    hp=ring(49.5,35.8,122.3,166.2).union(ring(51.5,34.8,120.5,122.3)).union(ring(51.5,35.0,166.2,168.0))
+    add('hepa',hp,'HEPA','필터','#fafafa')
+    cap=cyl(RO,174.0,200).intersect(under()).cut(cyl(RO-1.3,170,200).intersect(under(1.2))).union(ring(RO-1,49.8,174.0,175.2)).union(ring(51.5,49.8,168.0,174.1))
+    for a in (30,150,270): cap=cap.union(box(50,52.8,-5.5,5.5,168.0,170.4).intersect(ring(52.7,50.5,160,180)).rotate((0,0,0),(0,0,1),a))
+    add('top_cap',cap,'ABS','필터','#1c1d20')
+air()
+_b=P.pop('wire_belt')      # 11판: 배선 띠는 좌우 두 쪽 (몸통 뒤 나사 기둥 때문에 통째로는 위에서도 밑에서도 못 끼움). 옆에서 끼우고 앞은 목, 뒤는 손잡이 몸이 잡음
+for _n,_y in (('wire_belt_L',0),('wire_belt_R',-80)): add(_n,cq.Workplane(obj=_b['s']).intersect(box(-100,140,_y,_y+80,0,120)),'PCABS','본체','#b9b2a8')
+# ---------- 팬·모터 ----------
+FAN=dict(D2=40.0,b2=4.0,D1s=23.5,D1h=10.0,Z=9,t=0.8,beta1s=27.,beta2=40.,z0=126.0,hub_h=14.0)
+def hub_curve(t):   # t 0..1 입구->출구 (r,z) ; 축 +z 로 공기가 올라감
+    r0,r1=FAN['D1h']/2,FAN['D2']/2; a=t*math.pi/2; return (r0+(r1-r0)*(1-math.cos(a)), FAN['hub_h']*math.sin(a))
+def shr_curve(t):
+    r0,r1=FAN['D1s']/2,FAN['D2']/2; a=t*math.pi/2; return (r0+(r1-r0)*(1-math.cos(a)), (FAN['hub_h']-FAN['b2'])*math.sin(a))
+def blade_theta(n=40):
+    """자오선 길이 따라 날개각을 선형으로 바꿔 감김각 적분 (중간 스팬)"""
+    th=0; out=[0]; 
+    for i in range(n):
+        t0,t1=i/n,(i+1)/n
+        (ra,za),(rb,zb)=[tuple((u+v)/2 for u,v in zip(hub_curve(t),shr_curve(t))) for t in (t0,t1)]
+        dm=math.hypot(rb-ra,zb-za); b=math.radians(30+(FAN['beta2']-30)*(t0+t1)/2); th+=dm/math.tan(b)/((ra+rb)/2); out.append(th)
+    return out
+def impeller(shaft=2.0,clear=0.0):
+    n=24; hub=[hub_curve(i/n) for i in range(n+1)]
+    z0=FAN['z0']; pts=[(shaft,0)]+hub+[(FAN['D2']/2,FAN['hub_h']+1.2),(shaft,FAN['hub_h']+1.2)]
+    h=rev([(r,z+z0) for r,z in pts]); th=blade_theta(40)
+    # 뒤쪽 속 파기: 벽 1.8, 가운데 보스 r3.6 (가볍게 해서 축 위험 속도를 올림), 바깥 r12 까지 (16.5 까지 파면 날개 끝 응력 697 MPa 로 탈락)
+    zb=FAN['hub_h']+1.2; w=1.8; cv=[]
+    for i in range(0,25):
+        t=i/24; a=t*math.pi/2; r,z=hub_curve(t); dr,dz=(FAN['D2']/2-FAN['D1h']/2)*math.sin(a),FAN['hub_h']*math.cos(a); L=math.hypot(dr,dz); q=(r-w*dz/L,z+w*dr/L)
+        if q[0]>3.6 and q[0]<12.0 and 3.0<q[1]<zb-.05: cv.append(q)
+    if cv[0][0]>3.65: cv=[(3.6,cv[0][1])]+cv
+    h=h.cut(rev([(r,z+z0) for r,z in [(3.6,zb+1)]+cv+[(cv[-1][0]+.01,zb+1)]]))
+    wires=[]; foot=[]
+    for j in range(0,41,5):
+        t=j/40; (rh,zh),(rs,zs)=hub_curve(t),shr_curve(t); a=-th[j]
+        # 뿌리는 허브 속으로 0.6 묻고, 끝은 덮개에서 0.25 뗌
+        dx,dz=rs-rh,zs-zh; L=math.hypot(dx,dz); ux,uz=dx/L,dz/L
+        q0=(rh-ux*.7,zh-uz*.7); q1=(rs-ux*.25,zs-uz*.25)
+        hw=[FAN['t']/2*1.15,FAN['t']/2*.8]
+        pp=[]
+        for (r,z),w in ((q0,hw[0]),(q1,hw[1])):
+            b=math.radians(30+(FAN['beta2']-30)*t); da=w/math.sin(b)/r     # 둘레 두께
+            pp.append([(r*math.cos(a+s*da),r*math.sin(a+s*da),z+z0) for s in (-1,1)])
+        c=[V(*pp[0][0]),V(*pp[0][1]),V(*pp[1][1]),V(*pp[1][0])]
+        wires.append(cq.Wire.makePolygon(c,close=True))
+        q2=(rh+ux*.7,zh+uz*.7); pp=[]
+        for (r,z),w_ in ((q0,1.25),(q2,hw[0]*.97)):
+            da=w_/math.sin(math.radians(30+(FAN['beta2']-30)*t))/r; pp.append([(r*math.cos(a+s*da),r*math.sin(a+s*da),z+z0) for s in (-1,1)])
+        foot.append(cq.Wire.makePolygon([V(*pp[0][0]),V(*pp[0][1]),V(*pp[1][1]),V(*pp[1][0])],close=True))
+    b0=cq.Solid.makeLoft(wires,False)
+    b0=cq.Workplane(obj=b0).union(cq.Workplane(obj=cq.Solid.makeLoft(foot,False))).val()   # 뿌리 굵게 (모서리 라운드 0.6 대신)
+    b0=cq.Workplane(obj=b0).cut(cq.Workplane('XY',origin=(0,0,z0-5)).circle(60).circle(FAN['D2']/2).extrude(40)).cut(cyl(60,z0+FAN['hub_h'],z0+40))
+    s=h
+    for i in range(FAN['Z']): s=s.union(b0.rotate((0,0,0),(0,0,1),360/FAN['Z']*i))
+    return s,b0
+DIF=dict(Z=17,H=14.0,g1=72.0,g2=12.0,t=0.8)     # 축방향 디퓨저: 날개각(축 기준) 입구 72 -> 출구 12도
+def vane(zt,r0=20.2,r1=25.0):
+    """도는 공기(+둘레)를 축방향으로 펴는 굽은 날개 하나"""
+    n=14; th=0; w=[]
+    for i in range(n+1):
+        f=i/n; g=math.radians(DIF['g1']+(DIF['g2']-DIF['g1'])*f); z=zt+.3+DIF['H']*f
+        if i: gm=math.radians(DIF['g1']+(DIF['g2']-DIF['g1'])*(f-.5/n)); th+=DIF['H']/n*math.tan(gm)/22.6
+        tk=DIF['t']*(.55+.45*math.sin(math.pi*min(1,max(0,f)))) ; h=tk/2/math.cos(g)
+        a=[(r0,-h),(r1,-h),(r1,h),(r0,h)]
+        w.append(cq.Wire.makePolygon([V(q*math.cos(th)-p*math.sin(th),q*math.sin(th)+p*math.cos(th),z) for q,p in a],close=True))
+    return cq.Workplane(obj=cq.Solid.makeLoft(w,True))
+def fanmotor():
+    z0=FAN['z0']; imp,_=impeller(); add('impeller',imp,'AL','모터','#c9a23a')
+    n=20; sh=[shr_curve(i/n) for i in range(n+1)]
+    cov=[(r,z+z0) for r,z in sh]+[(24.6,z0+FAN['hub_h']-FAN['b2']+.0),(24.6,z0+FAN['hub_h']+16.5),(25.6,z0+FAN['hub_h']+16.5),(25.6,z0+3.0),(15.5,z0-4.0),(12.9,z0-4.0)]
+    add('fan_shroud',rev(cov),'PAGF','모터','#9aa0a8')
+    zt=z0+FAN['hub_h']+1.7                                         # 디퓨저 원판
+    d=ring(20.6,4.1,zt,zt+1.6)
+    d=d.union(ring(20.6,18.6,zt+1.5,zt+9))
+    d=d.union(ring(20.6,19.6,zt+8.5,zt+14.8)); v=vane(zt)
+    for i in range(DIF['Z']): d=d.union(v.rotate((0,0,0),(0,0,1),360/DIF['Z']*i))
+    d=d.intersect(ring(24.6,4.1,zt,zt+14.8)); add('diffuser',d,'PAGF','모터','#7f8791')
+    st=ring(18.6,6.1,zt+9.0,zt+21.5)
+    add('stator',st,'MOTOR','모터','#a35c2d',mass=46)
+    rot=cyl(2.0,z0+1,zt+27).union(cyl(5.5,zt+9.2,zt+21.2)); add('rotor',rot,'STEEL','모터','#555555',mass=12)
+    add('motor_can',ring(19.6,18.6,zt+9.0,zt+24).union(ring(19.6,4.2,zt+24,zt+25.0).cut(cyl(3.5,zt+20,zt+30,11,0)).cut(cyl(3.5,zt+20,zt+30,-11,0)).cut(cyl(3.5,zt+20,zt+30,0,11)).cut(cyl(3.5,zt+20,zt+30,0,-11))),'AL','모터','#c8ccd2')
+    add('bearing_f',ring(4.1,2.0,zt+.0,zt+3.4),'STEEL','모터','#888888'); add('bearing_r',ring(4.2,2.0,zt+24,zt+26.4),'STEEL','모터','#888888')
+    add('motor_mount_f',ring(25.8,15.6,z0-5.4,z0-4.0).union(ring(25.85,25.65,z0-4.1,z0+1.9)),'TPE','모터','#222222')
+    mr=ring(33.2,25.65,zt+1,zt+5).union(ring(33.2,31.7,123.4,zt+1.2)); pk=ring(31.6,27.2,zt+2.3,zt+6)
+    for k in range(12): pk=pk.cut(box(25,34,-.7,.7,zt+2,zt+7).rotate((0,0,0),(0,0,1),30*k))
+    mr=mr.cut(pk)          # 11판: 주머니로 가볍게
+    add('motor_mount_r',mr,'TPE','모터','#222222')
+fanmotor()
+# ---------- 뒤 몸 (전장 상자 + 배터리 선반 + 손잡이), 배터리 ----------
+HX,GA=-112.0,12.0        # 손잡이 윗 중심 x, 기울기
+BX0,BX1=-164.0,-74.0     # 배터리 x
+def rear():
+    sh=box(-73,-58,-36,36,94,164).edges('|X').fillet(6)
+    sh=sh.union(box(-160,-60,-31,31,92,97.0).edges('|Z').fillet(3))
+    grip=cq.Workplane('XY').ellipse(20,15.5).extrude(-122).rotate((0,0,0),(0,1,0),GA).translate((HX,0,95)).intersect(box(-220,0,-50,50,-24,95))
+    brace=cq.Workplane('XZ').polyline([(-60,93),(-60,72),(-90,92.5)]).close().extrude(11,both=True)
+    o=sh.union(grip).union(brace)
+    for t in (-1,1):           # 옆 버팀 두 쌍 + 몸통 아래쪽 나사 (없으면 선반이 얇은 상자 밑에서 꺾임)
+        for a,b_ in ((14.0,16.5),(23.5,26.0)):
+            lo,hi=sorted((t*a,t*b_)); o=o.union(cq.Workplane('XZ',origin=(0,hi,0)).polyline([(-44,95.6),(-44,58),(-62,58),(-110,86),(-110,95.6)]).close().extrude(hi-lo))
+        lo,hi=sorted((t*14.0,t*26.0)); o=o.union(box(-66.0,-44,lo,hi,58,71))
+    o=o.union(box(-61.4,-55.6,-6.5,6.5,59.7,76).cut(box(-59.6,-55,-5,5,50,73)))     # 11판: 배선 덮개 윗부분은 손잡이 몸에 (띠를 옆에서 끼우려고)
+    i=box(-71.2,-59.8,-33.2,33.2,98.8,161.6)
+    gi=cq.Workplane('XY').ellipse(18.3,13.8).extrude(-119.3).rotate((0,0,0),(0,1,0),GA).translate((HX,0,94)).intersect(box(-220,0,-50,50,-22,94))
+    i=i.union(gi).union(box(-110,-64,-8,8,93.8,95.2))                       # 배선 길
+    o=o.cut(i)
+    # 몸통 결합 나사 넷: 전장 상자 안에서 앞으로
+    o=o.cut(cyl(RO+.4,40,200))
+    for y in (-20,20):
+        o=o.cut(cylx(4.5,-62.0,-40,y,64)).cut(cylx(1.7,-70,-60,y,64)).cut(cylx(3.1,-80,-64.4,y,64))
+        SCREWS.append(dict(id=f'S7_{y}',type='PT3.0x12',at=[-64.4,y,64.0],dir=[1,0,0],head='rear',thread='chassis',L=12,grip=2.4,note='손잡이 버팀, 뒤에서 긴 드라이버로'))
+    for y in (-16,16):
+        for z in (100.0,158.0):
+            o=o.union(cylx(5.7,-66.5,-57,y,z).cut(cyl(RO+.4,40,200))).cut(cylx(4.5,-64.0,-50,y,z)).cut(cylx(1.7,-70,-60,y,z)).cut(cylx(3.8,-76,-66.5,y,z))
+            SCREWS.append(dict(id=f'S3_{y:.0f}_{z:.0f}',type='PT3.0x12',at=[-66.5,y,z],dir=[1,0,0],head='rear',thread='chassis',L=12,grip=2.4,note='전장 상자 뒷벽 구멍으로, 배터리를 빼면 보임'))
+    # 배터리 단자 창, 방아쇠 창, 화면 창
+    o=o.cut(box(-75,-71,-23,23,104.5,126.5)).cut(box(-100.2,-70,-6,6,56,80))
+    for y in (-6,0,6): o=o.cut(box(-69.5,-64.5,y-2.1,y+2.1,160,166))            # 불빛 셋 (10판: 화면 대신)
+    o=o.cut(cyl(3.7,160,166,-67,27))                                        # 세기 단추
+    for y in (-27,27):
+        for z in (109,149): o=o.union(cylx(2.5,-60.6,-57,y,z).cut(cyl(RO+.4,40,200)))
+    o=o.union(box(-111.3,-109.3,-13.4,13.4,62,76).intersect(grip))
+    # 배터리 레일 (T 홈) 둘
+    for s in (-1,1): o=o.union(box(-158,-76,min(s*22,s*25),max(s*22,s*25),96.5,99.4)).union(box(-158,-76,min(s*22,s*28),max(s*22,s*28),99.4,101.5))
+    o=o.cut(box(-61.7,-54,-2.7,2.7,50,105.5))
+    for t in (-1,1):       # 11판 (디자인): 원통과 뒤 통 사이를 옆에서 가리는 벽 + 배터리 앞 틈의 얕은 턱
+        o=o.union(box(-60,-40,min(t*34.8,t*36),max(t*34.8,t*36),96,164).cut(cyl(RO+.5,40,200)).cut(box(-47.7,-30,0,50,103.9,118.3))).union(box(-73.8,-72.5,min(t*33,t*34.5),max(t*33,t*34.5),104,158))
+    L=o.intersect(box(-300,100,0,80,-60,220)); R=o.intersect(box(-300,100,-80,0,-60,220))
+    # 반쪽 맞춤 나사: 손잡이 둘, 선반 둘
+    for k,(x,z) in enumerate(((-119,60),(-131,0))):
+        R=R.union(cyly(3.6,-16,-.0,x,z).intersect(grip)).cut(cyly(1.7,-20,1,x,z)).cut(cyly(3.1,-20,-6.0,x,z)); L=L.union(cyly(3.4,0,16,x,z).intersect(grip)).cut(cyly(1.2,-1,9.5,x,z))
+        SCREWS.append(dict(id=f'S4_{k}',type='PT3.0x14',at=[x,-6.0,z],dir=[0,1,0],head='rear_R',thread='rear_L',L=14,grip=6.0))
+    gd=box(-105.1,-93,-5.3,5.3,63.6,76.4); L=L.cut(gd); R=R.cut(gd)   # 방아쇠 길잡이 틈 0.3
+    add('rear_L',L,'PAGF','손잡이','#2f343b'); add('rear_R',R,'PAGF','손잡이','#2f343b')
+    add('trigger',box(-100,-83,-6,6,57,79).edges('|Y').fillet(2).union(box(-106.2,-104.7,-4.6,4.6,64,80)).union(box(-104.8,-97,-5,5,64,76)),'POM','손잡이','#b9b2a8')
+    add('trig_switch',box(-109.3,-106.2,-4,4,65,74),'FR4','전장','#1f6f3d')
+    add('ctrl_pcb',box(-62.2,-60.6,-30,30,104.6,153.4),'FR4','전장','#1f6f3d',mass=24)
+    pc=cq.Workplane(obj=P['ctrl_pcb']['s'])
+    for y in (-16,16):
+        for z in (100,158): pc=pc.cut(cylx(6.3,-64,-58,y,z)).cut(box(-64,-58,-3,3,104,105))
+    P['ctrl_pcb']['s']=pc.val()
+    tc=box(-73.5,-69,-22.8,22.8,105,126).union(box(-71.2,-69,-26,26,104.6,130)).union(box(-69.1,-62.2,-20,20,106,124)); add('terminal',tc,'PAGF','전장','#111111',mass=9)
+    bg=box(-73.7,0,-36.5,36.5,164,200).cut(cyl(55.35,173.9,210)).cut(cyl(55.05,150,174)).intersect(under()).cut(box(-72.5,0,-35.3,35.3,160,200).cut(cyl(56.55,150,210)).intersect(under(1.2)))
+    for y in (-6,0,6): bg=bg.cut(box(-69.5,-64.5,y-2.1,y+2.1,160,200))
+    add('bridge',bg.cut(cyl(3.7,160,200,-67,27)),'ABS','손잡이','#1c1d20')
+    lp=box(-71,-63,-9.5,9.5,159.6,161.6)
+    for y in (-6,0,6): lp=lp.union(box(-69.4,-64.6,y-2.0,y+2.0,161.5,200).intersect(under(.1)))
+    add('led_pipe',lp,'PC','전장','#dfe6ee')
+    add('mode_button',cyl(3.4,161.0,175.7,-67,27).union(cyl(4.1,159.6,161.6,-67,27)),'POM','전장','#b9b2a8')
+    # 배터리: 셀 3x2, 축 X
+    zc=(115.2,138.0); yc=(-22.8,0,22.8); x0=-159.0
+    def bt(d,y,q):   # 기운 윗면 (x -74 에서 174.6, -164 에서 161.2), 윗모서리 둥글게 (직각이면 1 m 낙하에서 찢어짐)
+        g=math.degrees(math.atan(13.4/90)); return box(-300,300,-y,y,-300,0).edges('|X and >Z').fillet(q).rotate((0,0,0),(0,1,0),-g).translate((-74,0,174.6-d))
+    cav=box(BX0+2.2,BX1-2,-34.5,34.5,103.6,200).edges('|X and <Z').fillet(3.6).intersect(bt(1.5,34.5,3.6)).edges('<X').fillet(1.5)
+    outc=box(BX0,BX1,-36.5,36.5,101.8,200).edges('|X and <Z').fillet(5).intersect(bt(0,36.5,5.0)).edges('<X').fillet(3.0); case=outc.cut(cav)
+    case=case.cut(box(BX1-3,BX1+1,-23.5,23.5,103.9,126.3))
+    foot=box(-160,BX1,-34,34,97.0,102).cut(box(-200,-70,-28.4,-21.6,99.0,101.6)).cut(box(-200,-70,21.6,28.4,99.0,101.6)).cut(box(-200,-70,-25.4,-21.6,96,99.1)).cut(box(-200,-70,21.6,25.4,96,99.1))
+    case=case.union(foot)
+    for s in (-1,1):case=case.cut(box(-200,-70,-28.4,-21.6,99.0,101.6)).cut(box(-200,-70,21.6,28.4,99.0,101.6))
+    # 셀 받침 (벌집 벽 1.0, 셀 사이 1.6)
+    hold=None
+    for xh in (x0+1.5,x0+63):
+        h=box(xh,xh+6,-34.5,34.5,103.6,152.5).cut(box(xh-1,xh+7,-20,20,150,153)).cut(box(xh-1,xh+7,25.3,40,148.7,153)).cut(box(xh-1,xh+7,-40,-25.3,148.7,153))
+        for z in zc:
+            for y in yc: h=h.cut(cylx(10.65,xh-1,xh+7,y,z))
+        h=h.intersect(cav); hold=h if hold is None else hold.add(h)
+    case_f=case.intersect(box(-300,BX1-12.0,-80,80,0,300)); case_r=case.intersect(box(BX1-12.0,0,-80,80,0,300))
+    for s in (-1,1):
+        b=cylx(3.4,BX1-26,BX1-12,s*30.9,154.1).union(box(BX1-26,BX1-12,min(s*30,s*35),max(s*30,s*35),152,156)).intersect(outc); case_f=case_f.union(b).cut(cylx(1.2,BX1-25,BX1-11,s*30.9,154.1))
+        f=cylx(3.9,BX1-12,BX1-.2,s*30.9,154.1).union(box(BX1-12,BX1-.2,min(s*30,s*35),max(s*30,s*35),152,156)).intersect(outc); case_r=case_r.union(f).cut(cylx(1.7,BX1-13,BX1+1,s*30.9,154.1)).cut(cylx(3.0,BX1-8,BX1+1,s*30.9,154.1))
+        SCREWS.append(dict(id=f'S5_{s}',type='PT3.0x14',at=[BX1-8,s*30.9,154.1],dir=[-1,0,0],head='batt_front',thread='batt_case',L=14,grip=4.0))
+    case_r=case_r.union(box(BX1-15.8,BX1-9,-9,9,103.6,104.4).cut(box(-300,BX1-12.0,-9,9,104.5,110)))
+    add('batt_case',case_f,'PCABS','배터리','#3a4048'); add('batt_front',case_r,'PCABS','배터리','#3a4048')
+    hv=hold.vals(); add('cell_holder_1',hv[0],'PCABS','배터리','#777777'); add('cell_holder_2',cq.Workplane(obj=hv[1]) if len(hv)>1 else hold,'PCABS','배터리','#777777')
+    k=0
+    for z in zc:
+        for y in yc: k+=1; add(f'cell_{k}',cylx(10.6,x0,x0+70.0,y,z),'CELL','배터리','#3f8f5f',mass=68)
+    add('bms',box(-157,-88,-25.4,25.4,152.5,154.1),'FR4','배터리','#1f6f3d',mass=26)
+    add('batt_latch',box(-163.2,-160.0,-8,8,92.5,101).union(box(-163.2,-162,-8,8,88,93)),'POM','배터리','#b9b2a8')
+rear()
+# ---------- 먼지컵 ----------
+def cup():
+    w=ring(RO,RI,-90,-0.6).union(box(53.5,56.4,-7,7,-4.5,-2.5).cut(cyl(RI+.5,-20,0)))
+    w=w.union(box(-61.5,-54.0,-6.9,6.9,-20,-14).cut(cyl(RI+.5,-50,0))).cut(cyly(1.3,-12,12,-59.2,-17))
+    w=w.union(box(52,60,-10,10,-90,-84).cut(cyl(RI+.5,-95,0))).cut(cyly(1.3,-12,12,57.8,-87)) 
+    w=w.union(box(-57.3,-53,-9,9,-82,-79).cut(cyl(RI+.5,-95,0)))
+    add('cup',w,'PC','먼지통','#bfc3c7')
+    add('cup_seal',ring(54.6,53.1,-.6,0),'TPE','먼지통','#222222')
+    f=cyl(RO,-93.2,-91.0).union(ring(16.8,14,-91.1,-86)) 
+    f=f.union(box(50,60,-4.6,4.6,-93.2,-91)).union(cyly(3.0,-4.6,4.6,57.8,-87).union(box(55.6,60,-4.6,4.6,-92,-87)).cut(cyl(RO+.2,-90.5,0))).cut(cyly(1.3,-12,12,57.8,-87))
+    f=f.cut(box(50,57.0,-4.7,4.7,-90.6,-80).intersect(cyl(RO+.4,-95,0)))
+    hk=box(-60.5,-57.5,-6,6,-93.2,-75.8).union(box(-60.5,-54,-6,6,-93.2,-91.0)).union(box(-58,-55.5,-6,6,-78.9,-75.8)) 
+    f=f.union(hk).cut(ring(52,17.8,-91.5,-90.9))      # 11판: 바닥 2.2 -> 1.7
+    w2=cq.Workplane(obj=P['cup']['s']).cut(box(50,70,-4.9,4.9,-90.1,-83.7).cut(cyl(RO,-95,0)))
+    P['cup']['s']=w2.val()
+    add('flap',f,'PC','먼지통','#bfc3c7')
+    add('tube_seal',ring(16.8,14,-86,-84),'TPE','먼지통','#222222')
+    add('flap_seal',ring(54.5,53.1,-91.0,-90.0),'TPE','먼지통','#222222')
+    add('hinge_pin',cyly(1.25,-10,10,57.8,-87),'STEEL','먼지통','#999999')
+    lt=box(-66.5,-62.5,-9,9,-26,11.0).edges('<X').fillet(1.5).union(box(-62.6,-57.5,-5.5,5.5,6.2,8.4))
+    for q in (-1,1): lt=lt.union(box(-62.6,-57.2,min(q*7,q*9),max(q*7,q*9),-20,-14).cut(cyly(1.25,-12,12,-59.2,-17)))
+    add('cup_latch',lt,'POM','먼지통','#b9b2a8'); add('latch_pin',cyly(1.25,-9,9,-59.2,-17),'STEEL','먼지통','#999999')
+    add('latch_spring',cylx(2.2,-62.5,-55.0,0,-23.5).cut(cylx(1.6,-63,-50,0,-23.5)),'SUS','먼지통','#aaaaaa',mass=.3)
+cup()
+# ---------- 봉 ----------
+WX0=NX+6; WL=690.0
+def wand():
+    t=cylx(16.0,WX0+34,WX0+WL,0,ZW).cut(cylx(15.0,WX0,WX0+WL+1,0,ZW)); add('wand_tube',t,'AL','봉','#b9b2a8')
+    u=cylx(17.0,WX0-4,WX0+33.9,0,ZW).union(cylx(20,WX0+28.4,WX0+62,0,ZW)).cut(cylx(15.0,WX0-5,WX0+33.95,0,ZW)).cut(cylx(16.05,WX0+33.9,WX0+80,0,ZW))
+    u=u.union(box(WX0+28.4,WX0+48,-5.5,5.5,ZW+17,ZW+24)).cut(cylx(16.05,WX0+33.9,WX0+80,0,ZW)).cut(cylx(15.0,WX0-5,WX0+33.95,0,ZW)).cut(box(WX0+27.4,WX0+46,-4.2,4.2,ZW+20.5,ZW+22.8))
+    u=u.cut(box(NX+9,NX+52,-4.3,4.3,ZW-17.3,ZW-15.5)).cut(box(NX+36,NX+52,-4.3,4.3,ZW-25,ZW-15.5))
+    u=u.cut(box(WX0+33.5,WX0+46,-4.2,4.2,ZW+20.5,ZW+22.8)).cut(box(WX0+40,WX0+44,-1,1,ZW+17,ZW+21))
+    u=u.cut(box(NX+26,NX+30,-5,5,ZW-17.3,ZW-15.5))   # 걸쇠 뿌리 자리 (좌우로 눌러 끼움)
+    add('wand_latch',box(NX+26,NX+30,-5,5,ZW-16.5,ZW-15.5).union(box(NX+9.2,NX+39.4,-4,4,ZW-16.7,ZW-15.7)).union(box(NX+11,NX+17,-3.8,3.8,ZW-19.6,ZW-16.5)).union(box(NX+36.5,NX+51,-4,4,ZW-22.5,ZW-16.6)),'POM','봉','#b9b2a8')
+    add('wand_contact',box(WX0+33.5,WX0+46,-4.2,4.2,ZW+20.5,ZW+22.8).union(box(WX0+40,WX0+44,-1,1,ZW+18.4,ZW+20.6)).union(box(NX+29,WX0+33.6,-2.8,-1.2,ZW+21,ZW+22.3)).union(box(NX+29,WX0+33.6,1.2,2.8,ZW+21,ZW+22.3)),'PAGF','봉','#111111')
+    u=u.cut(cylx(1.31,WX0,WX0+WL,0,ZW+17.3))
+    add('wand_upper',u,'PAGF','봉','#2f343b')
+    x=WX0+WL; l=cylx(20,x-40,x+2,0,ZW).union(cylx(17,x+2,x+37.9,0,ZW)).cut(cylx(16.05,x-41,x,0,ZW)).cut(cylx(15.0,x-1,x+40,0,ZW)); l=l.cut(cylx(1.31,WX0,x-2,0,ZW+17.3)); add('wand_lower',l,'PAGF','봉','#2f343b')
+    add('wand_wire',cylx(1.3,WX0+44,WX0+WL-4,0,ZW+17.3),'CU','봉','#222222',mass=26)
+wand()
+# ---------- 바닥 헤드 (제 좌표: 롤 축 Y, 바닥 z=0, 앞 +X) ----------
+H0=dict(W=250.0,RR=21.0,zr=21.5,xr=0.0)
+HSC=[]
+def headparts():
+    Q={}
+    W=H0['W']; zr=H0['zr']
+    prof=cq.Workplane('XZ').moveTo(-95,4).lineTo(-95,26).spline([(-60,34),(-25,48),(0,50)],includeCurrent=True).spline([(20,46),(30,26)],includeCurrent=True).lineTo(30,13).lineTo(-24,2.5).lineTo(-90,2.5).close().extrude(W/2,both=True)
+    def outl(o,R): return cq.Workplane('XY',origin=(0,0,-20)).moveTo(60,-W/2+o).lineTo(60,W/2-o).lineTo(-95+R+o,W/2-o).radiusArc((-95+o,W/2-R-o),-R).lineTo(-95+o,-W/2+R+o).radiusArc((-95+R+o,-W/2+o),-R).close().extrude(100)
+    hs=prof.intersect(outl(0,25)); OI=outl(2.4,22.6)
+    roll=cyly(24.0,-W/2+7,W/2-7,0,zr)
+    hs=hs.cut(roll).cut(box(-16,40,-W/2+7,W/2-7,-5,13.2)).cut(box(-22,0,-W/2+7,W/2-7,-5,8))
+    duct=cq.Workplane('YZ',origin=(-22,0,21)).rect(70,22).workplane(offset=-50).circle(14.5).loft()
+    hs=hs.cut(duct).cut(cylx(14.5,-97,-70,0,21)).cut(cq.Workplane('YZ',origin=(-14,0,21)).rect(70,22).extrude(-8.5))
+    for s in (-1,1):  # 속 비움 (양쪽 날개)
+        hs=hs.cut(box(-88,-28,min(s*44,s*(W/2-3)),max(s*44,s*(W/2-3)),5,24).intersect(OI))
+        hs=hs.cut(box(-58,-28,min(s*44,s*(W/2-3)),max(s*44,s*(W/2-3)),23.9,31).intersect(OI))
+    # 덮개 속 비우기: 지붕을 2.6 내린 모양을 파되 롤 둘레 2.3, 공기 길 둘레 2.3 은 남김 (구매 요청, 벽 약 2.2~2.6)
+    inn=prof.translate((0,0,-2.6)).intersect(box(-92,40,-W/2+3,W/2-3,14,60)).cut(cyly(26.3,-W/2,W/2,0,zr)).cut(box(-27.5,40,-W/2,W/2,0,29))
+    do=cq.Workplane('YZ',origin=(-20,0,21)).rect(74.6,26.6).workplane(offset=-52).circle(16.8).loft().union(cylx(16.8,-97,-70,0,21)).union(box(-27,-10,-37.3,37.3,7,34.3))
+    inn=inn.cut(do)
+    for y in (-83,0,83): inn=inn.cut(box(-100,40,y-.8,y+.8,0,60))
+    hs=hs.cut(inn.intersect(OI))
+    hs=hs.cut(cyly(23.0,W/2-7.5,W/2+1,0,zr))                       # +Y 끝으로 롤 빼는 구멍
+    cv=hs.intersect(box(-200,100,-200,200,14,80)); bs=hs.intersect(box(-200,100,-200,200,-10,14))
+    for k,(x,y,zt) in enumerate(((-78,52,24.5),(-78,-52,24.5),(-42,114,31.5),(-42,-114,31.5))):
+        cv=cv.union(cyl(3.8,14,60,x,y).intersect(prof)).cut(cyl(1.2,13,zt-1,x,y)); bs=bs.union(cyl(4.4,2.5,14,x,y)).cut(cyl(1.7,0,15,x,y)).cut(cyl(3.1,0,9.0,x,y))
+        HSC.append(dict(id=f'S6_{k}',type='PT3.0x14',at=(x,y,9.0),dir=(0,0,1),head='fh_base',thread='fh_cover',L=14,grip=5.0))
+    Q['fh_cover']=(cv,'ABS','#eceef1'); Q['fh_base']=(bs,'ABS','#1c1d20')
+    core=cyly(16.0,-W/2+9,W/2-9,0,zr).cut(cyly(14.2,-W/2+8,W/2-9-3,0,zr))
+    # 털 줄: 두 줄이 좌우 끝에서 가운데로 모이는 나선 (빗살·칼 없음, 법률 5절). 곧은 가위 길 하나: 털이 끊긴 폭 5, 양옆 낮은 턱
+    HW=W/2-12
+    def strip(r0,r1,w,ph):      # XZ 단면을 축 Y 로 비틀어 밀기 (좌우 대칭)
+        o=None
+        for sg in (-1,1):
+            q=cq.Workplane('XZ').polyline([(r0,-w/2),(r1,-w/2),(r1,w/2),(r0,w/2)]).close().twistExtrude(-sg*HW,sg*100).rotate((0,0,0),(0,1,0),ph).translate((0,0,zr)); o=q if o is None else o.union(q)
+        return o
+    lane=box(15,30,-HW-1,HW+1,zr-3.7,zr+3.7); bor=cyly(14.2,-W/2,W/2,0,zr); br=None
+    for ph in (40,220):
+        core=core.union(strip(15.5,18.0,7.0,ph).cut(bor).cut(lane)); q=strip(15.8,21.0,4.0,ph).cut(lane); core=core.cut(q); br=q if br is None else br.union(q)
+    for t in (-1,1): core=core.union(box(15.0,17.6,-HW,HW,zr+min(t*2.5,t*3.7),zr+max(t*2.5,t*3.7)).cut(bor))
+    core=core.cut(cyly(8.0,W/2-12.2,W/2-8,0,zr))
+    Q['fh_core']=(core,'PAGF','#555b64'); Q['fh_bristle']=(br,'BRUSH','#33363b')
+    Q['fh_motor']=(cyly(12.5,-W/2+14,-W/2+84,0,zr),'MOTOR','#8a8f98',118)
+    Q['fh_drive']=(cyly(14.2,-W/2+84.0,-W/2+92,0,zr),'POM','#dddddd')
+    st=cyly(12.5,-W/2+7.0,-W/2+14.0,0,zr); Q['fh_motor_flange']=(st,'PAGF','#333333')
+    ec=cyly(22.8,W/2-7.2,W/2+.1,0,zr).union(cyly(4.0,W/2-12,W/2-7,0,zr)).union(cyly(24,W/2,W/2+1.5,0,zr)).union(box(-10,10,W/2+1,W/2+5,zr-1.5,zr+1.5)); Q['fh_endcap']=(ec,'POM','#1c1d20')
+    Q['fh_bearing']=(cyly(8.0,W/2-12,W/2-9,0,zr).cut(cyly(4.0,0,W/2,0,zr)),'STEEL','#999999') 
+    # 목: Y축 피치 + X축 굴림
+    nk=cylx(20,-112,-95,0,21).cut(cylx(14.5,-120,-90,0,21)); Q['fh_collar']=(nk,'PAGF','#2f343b')
+    yoke=cyly(20,-26,26,-132,21).cut(cyly(16.5,-23,23,-132,21)).cut(cylx(14.5,-140,-100,0,21)).cut(box(-160,-115,-16,16,8,60))
+    yoke=yoke.cut(box(-113,-100,-40,40,-10,60)).union(cylx(18.5,-116,-112.0,0,21).cut(cylx(14.5,-120,-90,0,21)))
+    d=(-math.cos(math.radians(40)),0,math.sin(math.radians(40)))
+    pl=cq.Plane(origin=(-132,0,21),xDir=(0,1,0),normal=d)
+    def al(o,r,h,ri=0): 
+        w=cq.Workplane(pl).workplane(offset=o).circle(r); w=w.circle(ri) if ri else w; return w.extrude(h)
+    sp=al(23,20,18.5,15).union(al(41.4,20,36,17.25))
+    sp=sp.union(cq.Workplane(pl).workplane(offset=23).rect(58,13).extrude(7).cut(al(20,15,30)))
+    for q in (-1,1):
+        ear=cyly(6.5,min(q*26.1,q*29),max(q*26.1,q*29),-132,21).union(cq.Workplane(pl).center(q*27.55,0).rect(2.9,13).extrude(27))
+        sp=sp.union(ear).cut(cyly(2.5,min(q*20,q*40),max(q*20,q*40),-132,21)); yoke=yoke.cut(cyly(2.5,min(q*20,q*40),max(q*20,q*40),-132,21)).union(cyly(1.8,min(q*25,q*37),max(q*25,q*37),-132,11.6))
+        Q[f'fh_pivot_{"LR"[q>0]}']=(cyly(2.5,min(q*23,q*29),max(q*23,q*29),-132,21),'STEEL','#999999')
+        Q[f'fh_wheel_{"LR"[q>0]}']=(cyly(11.5,min(q*30,q*36.5),max(q*30,q*36.5),-132,11.6).cut(cyly(1.8,-40,40,-132,11.6)),'TPE','#222222')
+    e=V(-132,0,21)+V(*d)*23
+    path=cq.Workplane('XZ').moveTo(-112,21).spline([(-132-3,22.5),(e.x,e.z)],tangents=[(-1,0),(d[0],d[2])],includeCurrent=True)
+    yoke=yoke.cut(cq.Workplane('YZ',origin=(-112,0,21)).circle(14.4).sweep(path))
+    Q['fh_yoke']=(yoke,'PAGF','#3a4048'); Q['fh_spigot']=(sp,'PAGF','#2f343b')
+    e=V(-132,0,21)+V(*d)*23
+    path=cq.Workplane('XZ').moveTo(-112,21).spline([(-132-3,22.5),(e.x,e.z)],tangents=[(-1,0),(d[0],d[2])],includeCurrent=True)
+    Q['fh_hose']=(cq.Workplane('YZ',origin=(-112,0,21)).circle(14.3).circle(13.4).sweep(path).union(cylx(14.5,-113,-106,0,21).cut(cylx(13.4,-120,-100,0,21))),'TPE','#444444',14)
+    return Q
+HEAD=headparts()
+def head_place(s):
+    """바닥 헤드를 봉 끝에 놓음: 40도 꼭지 방향 -> 봉 축(-X 방향)"""
+    d=40.0; x1=WX0+WL+2
+    s=s.translate((132,0,-21)).rotate((0,0,0),(0,1,0),-d)
+    # 지금 꼭지 방향 = -X ; 꼭지 끝(77.4)이 봉 아래 끝 턱에 옴
+    return s.translate((x1+77.4,0,ZW))
+for n,q in HEAD.items(): add(n,head_place(q[0]),q[1],'바닥헤드',q[2],mass=q[3] if len(q)>3 else None)
+def _hp(v,vec=False):
+    a=math.radians(-40); x,y,z=v if vec else (v[0]+132,v[1],v[2]-21); X,Z=x*math.cos(a)+z*math.sin(a),-x*math.sin(a)+z*math.cos(a)
+    return [X,y,Z] if vec else [X+WX0+WL+2+77.4,y,Z+ZW]
+for q in HSC: SCREWS.append(dict(q,at=_hp(q['at']),dir=_hp(q['dir'],True)))
+def mass(n):
+    p=P[n]; return p['mass'] if p['mass'] is not None else p['s'].Volume()*RHO[p['mat']]*1e-3
+if __name__=='__main__':
+    out=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'out'); os.makedirs(out+'/parts',exist_ok=True)
+    A=cq.Assembly(name='VS1'); rows=[]
+    for n,p in P.items():
+        s=p['s']; A.add(s,name=n,color=cq.Color(p['vis'] if len(p['vis'])==7 else '#'+''.join(c*2 for c in p['vis'][1:])))
+        cq.exporters.export(cq.Workplane(obj=s),f'{out}/parts/{n}.step'); cq.exporters.export(cq.Workplane(obj=s),f'{out}/parts/{n}.stl',tolerance=.05,angularTolerance=.15)
+        rows.append(dict(name=n,grp=p['grp'],mat=p['mat'],vis=p['vis'],solids=len(s.Solids()),valid=s.isValid(),vol=round(s.Volume(),1),mass=round(mass(n),1),bb=[round(v,2) for v in (s.BoundingBox().xmin,s.BoundingBox().xmax,s.BoundingBox().ymin,s.BoundingBox().ymax,s.BoundingBox().zmin,s.BoundingBox().zmax)],cg=[round(v,1) for v in cq.Shape.centerOfMass(s).toTuple()]))
+    A.export(out+'/VS1_assembly.step'); A.export(out+'/VS1_assembly.glb',tolerance=.1,angularTolerance=.2)
+    json.dump(dict(parts=rows,screws=SCREWS),open(out+'/parts.json','w'),ensure_ascii=False,indent=1)
+    g={}
+    for r in rows: g[r['grp']]=g.get(r['grp'],0)+r['mass']
+    hh=sum(v for k,v in g.items() if k not in('봉','바닥헤드')); print({k:round(v) for k,v in g.items()},'손본체',round(hh),'전체',round(sum(g.values())))
+    print('여러 덩이:',[(r['name'],r['solids']) for r in rows if r['solids']!=1],'무효:',[r['name'] for r in rows if not r['valid']])

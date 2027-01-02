@@ -1,0 +1,507 @@
+{
+ "out": {
+  "base24": 530.31,
+  "parts_M3": 21.41,
+  "parts_other": 43.63,
+  "extras": 19.2,
+  "delta": 97.2,
+  "tool_per_unit": 66.9,
+  "tool": 1337500,
+  "vol5": 20000,
+  "total27": 627.5,
+  "total27_with_tool": 694.4,
+  "common_parts": 185,
+  "common_cost_pct": 21
+ },
+ "rows": [
+  {
+   "name": "base_pan",
+   "module": "M1",
+   "c24": 4.732,
+   "d": 1.26,
+   "why": "부피 1.32배"
+  },
+  {
+   "name": "base_doubler_cmp",
+   "module": "M1",
+   "c24": 1.079,
+   "d": 0.17,
+   "why": "부피 1.19배"
+  },
+  {
+   "name": "base_doubler_drv",
+   "module": "M1",
+   "c24": 0.769,
+   "d": 0.44,
+   "why": "부피 1.70배"
+  },
+  {
+   "name": "side_panel_L",
+   "module": "M1",
+   "c24": 7.428,
+   "d": 2.48,
+   "why": "부피 1.40배"
+  },
+  {
+   "name": "side_panel_R",
+   "module": "M1",
+   "c24": 7.428,
+   "d": 2.48,
+   "why": "부피 1.40배"
+  },
+  {
+   "name": "rear_bulkhead",
+   "module": "M1",
+   "c24": 4.123,
+   "d": 1.27,
+   "why": "부피 1.37배"
+  },
+  {
+   "name": "rear_felt_seal",
+   "module": "M1",
+   "c24": 3.43,
+   "d": 0.53,
+   "why": "둘레"
+  },
+  {
+   "name": "front_bulkhead",
+   "module": "M1",
+   "c24": 3.737,
+   "d": 1.93,
+   "why": "부피 1.63배"
+  },
+  {
+   "name": "rear_panel",
+   "module": "M1",
+   "c24": 7.009,
+   "d": 2.04,
+   "why": "부피 1.35배"
+  },
+  {
+   "name": "rear_panel_stiffener",
+   "module": "M1",
+   "c24": 2.422,
+   "d": 0.35,
+   "why": "부피 1.17배"
+  },
+  {
+   "name": "hp_module_lower",
+   "module": "M3",
+   "c24": 3.498,
+   "d": 1.05,
+   "why": "부피 1.36배"
+  },
+  {
+   "name": "cond_rear_divider",
+   "module": "M3",
+   "c24": 0.401,
+   "d": 0.02,
+   "why": "부피 1.07배"
+  },
+  {
+   "name": "sump_cover",
+   "module": "M3",
+   "c24": 0.275,
+   "d": 0.09,
+   "why": "부피 1.41배"
+  },
+  {
+   "name": "hp_pallet",
+   "module": "M3",
+   "c24": 2.38,
+   "d": 0.46,
+   "why": "부피 1.23배"
+  },
+  {
+   "name": "compressor_R290",
+   "module": "M3",
+   "c24": 64.2,
+   "d": 7.0,
+   "why": "7 -> 10 cc"
+  },
+  {
+   "name": "evaporator",
+   "module": "M3",
+   "c24": 12.91,
+   "d": 5.42,
+   "why": "관 24 -> 34개, 핀 길이 256 -> 286, 이음 넷 더함 (법률 EP3617392B1 피함)"
+  },
+  {
+   "name": "condenser",
+   "module": "M3",
+   "c24": 12.686,
+   "d": 5.77,
+   "why": "4열 x 256 -> 5열 x 286, 핀 1.81 -> 1.5 (알루미늄 +0.14 kg)"
+  },
+  {
+   "name": "hp_module_upper",
+   "module": "M3",
+   "c24": 1.45,
+   "d": 0.37,
+   "why": "부피 1.31배"
+  },
+  {
+   "name": "drive_bracket",
+   "module": "M2",
+   "c24": 1.217,
+   "d": 0.02,
+   "why": "부피 1.02배"
+  },
+  {
+   "name": "drum_motor",
+   "module": "M2",
+   "c24": 17.655,
+   "d": 8.0,
+   "why": "120 W 급 -> 220 W 급, 힘 1.7배"
+  },
+  {
+   "name": "drum_shell",
+   "module": "M2",
+   "c24": 12.223,
+   "d": 4.93,
+   "why": "부피 1.49배"
+  },
+  {
+   "name": "drum_front_ring",
+   "module": "M2",
+   "c24": 1.157,
+   "d": 0.15,
+   "why": "부피 1.16배"
+  },
+  {
+   "name": "drum_rear_head",
+   "module": "M2",
+   "c24": 6.111,
+   "d": 2.87,
+   "why": "부피 1.57배"
+  },
+  {
+   "name": "drum_lifters_x3",
+   "module": "M2",
+   "c24": 0.738,
+   "d": 0.32,
+   "why": "부피 1.53배"
+  },
+  {
+   "name": "roller_bracket_1",
+   "module": "M2",
+   "c24": 0.662,
+   "d": 0.09,
+   "why": "부피 1.17배"
+  },
+  {
+   "name": "roller_bracket_2",
+   "module": "M2",
+   "c24": 0.662,
+   "d": 0.09,
+   "why": "부피 1.16배"
+  },
+  {
+   "name": "front_lip_ring",
+   "module": "M2",
+   "c24": 1.243,
+   "d": 0.13,
+   "why": "부피 1.13배"
+  },
+  {
+   "name": "front_felt_seal",
+   "module": "M2",
+   "c24": 4.316,
+   "d": 0.67,
+   "why": "둘레"
+  },
+  {
+   "name": "drum_belt",
+   "module": "M2",
+   "c24": 1.605,
+   "d": 1.2,
+   "why": "4PJ -> 7PJ"
+  },
+  {
+   "name": "pipe_discharge",
+   "module": "M3",
+   "c24": 2.19,
+   "d": 0.32,
+   "why": "부피 1.18배"
+  },
+  {
+   "name": "pipe_suction",
+   "module": "M3",
+   "c24": 1.385,
+   "d": 0.15,
+   "why": "부피 1.13배"
+  },
+  {
+   "name": "pipe_aux_out",
+   "module": "M3",
+   "c24": 1.902,
+   "d": 0.79,
+   "why": "부피 1.50배"
+  },
+  {
+   "name": "pipe_liquid",
+   "module": "M3",
+   "c24": 0.967,
+   "d": -0.08,
+   "why": "부피 0.90배"
+  },
+  {
+   "name": "capillary_tube",
+   "module": "M3",
+   "c24": 0.402,
+   "d": 0.05,
+   "why": "Ø1.5"
+  },
+  {
+   "name": "fan_housing_rear",
+   "module": "M4",
+   "c24": 0.92,
+   "d": 0.25,
+   "why": "부피 1.33배"
+  },
+  {
+   "name": "fan_housing_front",
+   "module": "M4",
+   "c24": 0.5,
+   "d": 0.04,
+   "why": "부피 1.11배"
+  },
+  {
+   "name": "fan_impeller_FC170x80",
+   "module": "M4",
+   "c24": 0.676,
+   "d": 0.08,
+   "why": "부피 1.13배"
+  },
+  {
+   "name": "rear_duct",
+   "module": "M4",
+   "c24": 3.608,
+   "d": 0.83,
+   "why": "부피 1.28배"
+  },
+  {
+   "name": "lint_housing",
+   "module": "M4",
+   "c24": 0.507,
+   "d": 0.03,
+   "why": "부피 1.07배"
+  },
+  {
+   "name": "lint_filter",
+   "module": "M4",
+   "c24": 1.267,
+   "d": 0.12,
+   "why": "폭 +30"
+  },
+  {
+   "name": "plinth_filter_cassette",
+   "module": "M4",
+   "c24": 1.008,
+   "d": 0.08,
+   "why": "부피 1.10배"
+  },
+  {
+   "name": "main_pcb",
+   "module": "M7",
+   "c24": 30.828,
+   "d": 3.0,
+   "why": "드럼 모터 IPM·버스 콘덴서·PFC 전류 키움"
+  },
+  {
+   "name": "harness_ui",
+   "module": "M7",
+   "c24": 2.354,
+   "d": 0.2,
+   "why": "길이"
+  },
+  {
+   "name": "harness_drive",
+   "module": "M7",
+   "c24": 5.35,
+   "d": 0.6,
+   "why": "길이"
+  },
+  {
+   "name": "harness_drive_cover",
+   "module": "M7",
+   "c24": 0.171,
+   "d": 0.04,
+   "why": "부피 1.31배"
+  },
+  {
+   "name": "front_panel",
+   "module": "M7",
+   "c24": 4.903,
+   "d": 1.07,
+   "why": "부피 1.26배"
+  },
+  {
+   "name": "kick_flap",
+   "module": "M7",
+   "c24": 1.28,
+   "d": 0.15,
+   "why": "부피 1.14배"
+  },
+  {
+   "name": "band_control_homelip",
+   "module": "M7",
+   "c24": 0.644,
+   "d": 0.11,
+   "why": "부피 1.21배"
+  },
+  {
+   "name": "door_ring",
+   "module": "M7",
+   "c24": 1.04,
+   "d": 0.22,
+   "why": "부피 1.25배"
+  },
+  {
+   "name": "door_trim",
+   "module": "M7",
+   "c24": 4.384,
+   "d": 0.68,
+   "why": "부피 1.18배"
+  },
+  {
+   "name": "door_lens",
+   "module": "M7",
+   "c24": 4.815,
+   "d": 1.28,
+   "why": "Ø480 -> 540"
+  },
+  {
+   "name": "door_bowl",
+   "module": "M7",
+   "c24": 2.326,
+   "d": 0.52,
+   "why": "부피 1.27배"
+  },
+  {
+   "name": "door_gasket",
+   "module": "M7",
+   "c24": 1.421,
+   "d": 0.1,
+   "why": "둘레"
+  },
+  {
+   "name": "hinge_door",
+   "module": "M7",
+   "c24": 0.618,
+   "d": 0.23,
+   "why": "부피 1.46배"
+  },
+  {
+   "name": "pin_plug_1",
+   "module": "M7",
+   "c24": 0.182,
+   "d": -0.02,
+   "why": "부피 0.90배"
+  },
+  {
+   "name": "pin_plug_2",
+   "module": "M7",
+   "c24": 0.182,
+   "d": -0.02,
+   "why": "부피 0.90배"
+  },
+  {
+   "name": "top_panel",
+   "module": "M7",
+   "c24": 6.165,
+   "d": 1.92,
+   "why": "부피 1.38배"
+  },
+  {
+   "name": "defl_pulley_bracket",
+   "module": "M7",
+   "c24": 0.468,
+   "d": 0.04,
+   "why": "부피 1.10배"
+  },
+  {
+   "name": "motor_swing_spring",
+   "module": "M7",
+   "c24": 0.482,
+   "d": 0.5,
+   "why": "선 Ø6.5 -> 8"
+  },
+  {
+   "name": "harness_sensor",
+   "module": "M7",
+   "c24": 0.963,
+   "d": 0.1,
+   "why": "길이"
+  },
+  {
+   "name": "motor_post_link",
+   "module": "M7",
+   "c24": 0.52,
+   "d": 0.06,
+   "why": "부피 1.14배"
+  }
+ ],
+ "extras": [
+  [
+   "문 경첩 Ø10 묶음 2.9~3.5 의 가운데 + 상자 나사 0.06 + 사발 강 통 0.25 (생산기술 어림)",
+   3.5
+  ],
+  [
+   "문 강판 테 2.8~4.3 의 가운데 (생산기술·구매 01-01 22:5x)",
+   3.55
+  ],
+  [
+   "펠트 예압 둘레",
+   0.6355
+  ],
+  [
+   "검은 유리 띠·문 (폭 +86, 문 +30)",
+   1.6
+  ],
+  [
+   "포장",
+   2.55
+  ],
+  [
+   "조립·시험 (부품 수 같음, 무게 때문에 두 사람 일 +2분)",
+   0.95
+  ],
+  [
+   "덕트 단열",
+   0.36
+  ],
+  [
+   "냉매 +5 g",
+   0.05
+  ],
+  [
+   "역률 보정 부품·방열판 (전장 +3.4 가운데 주 기판 3.0 을 뺀 몫)",
+   0.4
+  ],
+  [
+   "모터 앞 베어링 6201 -> 6204",
+   0.5
+  ],
+  [
+   "큰 상자 포장 더함 (구매 +1.5~2.5 의 가운데)",
+   2.0
+  ],
+  [
+   "문 유리·문 테 (구매 +1.3~2.5 의 가운데에서 이미 센 유리 0.6 뺌)",
+   1.3
+  ],
+  [
+   "앞 가림 띠 drawer_skin",
+   0.2
+  ],
+  [
+   "송풍 모터 100 -> 150 W 급 (전장·구매; 하우징 재료 +0.3 은 부피 비로 이미 rows 에 있음)",
+   1.6
+  ],
+  [
+   "옛 어림 '10 kg 증분' 은 24인치에 이미 들어 있어 더하지 않음",
+   0
+  ]
+ ]
+}

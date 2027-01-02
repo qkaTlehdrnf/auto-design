@@ -1,0 +1,10 @@
+PLC Error:  A segment and a facet intersect at point (208.02,282.266,151.02).
+  Segment: [2204,124] #129 (0)
+  Facet:   [13389,3360,13388] #15
+Traceback (most recent call last):
+  File "/root/w/fea/tub_try.py", line 12, in <module>
+    gmsh.model.mesh.generate(3); gmsh.model.mesh.setOrder(2)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/site-packages/gmsh.py", line 2231, in generate
+    raise Exception(logger.getLastError())
+Exception: HXT 3D mesh failed

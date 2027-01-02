@@ -1,0 +1,87 @@
+{
+ "door_bowl_t25": {
+  "vol_cm3": 412.9,
+  "g": 496,
+  "valid": true,
+  "y": [
+   -8.0,
+   36.0
+  ],
+  "gap_overlap": {
+   "door_ring": [
+    0.0,
+    0
+   ],
+   "door_gasket": [
+    1.5,
+    0
+   ],
+   "door_magnet": [
+    0.98,
+    0
+   ],
+   "door_seal_soft": [
+    0.1,
+    0
+   ],
+   "latch_hook": [
+    0.6,
+    0
+   ],
+   "glass_foam": [
+    24.09,
+    0
+   ],
+   "door_lens": [
+    21.4,
+    0
+   ]
+  },
+  "t_floor": 2.5,
+  "t_rim": 2.5,
+  "t_wall": 2.0
+ },
+ "door_bowl_t30_ref": {
+  "vol_cm3": 476.6,
+  "g": 572,
+  "valid": true,
+  "y": [
+   -8.0,
+   36.0
+  ],
+  "gap_overlap": {
+   "door_ring": [
+    0.0,
+    0
+   ],
+   "door_gasket": [
+    1.0,
+    0
+   ],
+   "door_magnet": [
+    0.98,
+    0
+   ],
+   "door_seal_soft": [
+    0.1,
+    0
+   ],
+   "latch_hook": [
+    0.6,
+    0
+   ],
+   "glass_foam": [
+    24.09,
+    0
+   ],
+   "door_lens": [
+    21.4,
+    0
+   ]
+  },
+  "t_floor": 3.0,
+  "t_rim": 3.0,
+  "t_wall": 2.0
+ },
+ "now_cm3": 477.9
+}

@@ -15,9 +15,6 @@ side_panel_R,M1,sheet,7.428,7.295,
 rear_bulkhead,M1,sheet,4.123,4.096,
 rear_bulkhead_leg,M1,sheet,0.535,0.535,
 rb_corner_doubler,M1,sheet,0.786,0.786,
-bearing_doubler_rear,M1,sheet,2.002,2.002,
-bearing_doubler,M1,sheet,1.269,1.269,
-bearing_housing,M1,diecast,5.787,5.824,다이캐스트 + H7 보링
 bearing_6204,M1,cots,0.802,0.802,
 rear_felt_foam,M1,cots,0.0,0.515,extras 13 펠트 예압
 rear_felt_seal,M1,special,3.43,3.43,표준 아라미드 펠트 약 0.10 m2 x 26 $/m2 (가정) + 예압 3 mm EPDM 폼 받침 0.17 $ (QA 영구변형 크면 웨이브 링
@@ -32,7 +29,7 @@ cond_rear_divider,M3,inject,0.401,,"PP-T20 {'clamp_t': 154, 'cycle_s': 12.0, 'sl
 sump_cover,M3,inject,0.275,,"PP-T20 {'clamp_t': 50, 'cycle_s': 11.9, 'sliders': 0, 'cav': 1}"
 overflow_probe,M3,cots,0.374,,STS 두 핀 전극 + 수지 몸통 + 끝 저항
 module_seal_gasket,M3,special,0.876,0.876,EPDM 속 빈 D 압출 약 1.7 m
-hp_pallet,M3,sheet,2.297,1.611,
+hp_pallet,M3,sheet,2.38,1.611,
 compressor_R290,M3,cots,64.2,64.2,"건조기용 R290 BLDC 인버터 로터리 약 7 cc, 35~90 Hz (2026-12-23 사용자 인버터 1종 확정, 정속 8 cc 42 $ "
 cmp_grommet_1,M3,cots,0.128,0.128,
 cmp_sleeve_1,M3,cots,0.054,0.054,
@@ -51,20 +48,20 @@ ts_R_gasket,M3,cots,0.268,,EPDM 스펀지 U 압출 + 다이컷 (LOW)
 evap_side_foam_1,M3,cots,0.054,0.054,
 evap_top_foam,M3,cots,0.268,0.268,
 cond_top_foam,M3,cots,0.428,0.428,내열 등급
-hp_module_upper,M3,inject,1.448,1.475,"PP-T20 {'clamp_t': 597, 'cycle_s': 14.9, 'sliders': 0, 'cav': 1}"
+hp_module_upper,M3,inject,1.45,1.475,"PP-T20 {'clamp_t': 597, 'cycle_s': 14.9, 'sliders': 0, 'cav': 1}"
 aux_bracket,M3,sheet,0.5,0.504,
 aux_condenser,M3,special,7.716,7.716,"보조 응축기 {'cu_kg': 0.125, 'al_kg': 0.23}"
 aux_fan_shroud,M3,inject,0.223,0.205,"PP {'clamp_t': 59, 'cycle_s': 9.6, 'sliders': 0, 'cav': 1}"
 aux_fan_120,M3,cots,1.712,1.712,DC 12 V 120x25 축류팬
-drive_bracket,M2,sheet,1.22,1.279,
+drive_bracket,M2,sheet,1.217,1.279,
 drum_motor,M2,cots,17.655,17.655,"BLDC 75 W + 드라이버(주 PCB) - 2026-12-20 성능 부서 채택, 유도전동기 13.5 $ + 정역 릴레이 대비 +3 $"
 drum_motor_pulley,M2,cots,0.321,0.321,
-drum_motor_cradle,M2,sheet,0.503,0.489,
+drum_motor_cradle,M2,cots,1.07,0.489,SAPH440 급 3.0 판 전체 레이저·절곡 (drum_motor 부분 일치 17.0 막음)
 motor_earth_bracket,M2,cots,0.086,,인청동 프레스
 motor_earth_spring,M2,cots,0.0,,extras 67
 drum_shell,M2,sheet,12.223,11.847, 엠보·롤·심용접
 drum_front_ring,M2,sheet,1.157,1.136,
-drum_rear_head,M2,sheet,7.112,6.783, Ø6 x 704 천공(멀티 펀치)
+drum_rear_head,M2,sheet,6.111,6.783, Ø6 x 704 천공(멀티 펀치)
 drum_spider,M2,sheet,3.145,3.145,
 drum_hub,M2,special,2.946,2.946,S45C 선반 + 스냅링 홈
 drum_lifters_x3,M2,inject,0.738,0.731,"PP {'clamp_t': 77, 'cycle_s': 13.0, 'sliders': 4, 'cav': 1}"
@@ -87,7 +84,7 @@ pipe_aux_out,M3,pipe,1.902,1.874,절단·벤딩·경납
 pipe_liquid,M3,pipe,0.967,0.957,절단·벤딩·경납
 filter_drier,M3,cots,0.963,0.963,
 capillary_tube,M3,special,0.402,0.402,
-capillary_cap,M3,inject,0.243,,"PA66 {'clamp_t': 50, 'cycle_s': 10.0, 'sliders': 0, 'cav': 1}"
+capillary_cap,M3,inject,0.244,,"PA66 {'clamp_t': 50, 'cycle_s': 10.0, 'sliders': 0, 'cav': 1}"
 hp_switch,M3,cots,3.424,3.424,26 bar 수동 복귀
 lp_switch,M3,cots,0.0,,조건부 저압 2.87
 ntc_discharge,M3,cots,0.342,0.342,
@@ -200,7 +197,7 @@ sensor_plug,M7,inject,0.182,,"PA66 {'clamp_t': 50, 'cycle_s': 12.4, 'sliders': 0
 flap_magnet_1,M7,cots,0.032,,
 flap_magnet_2,M7,cots,0.032,,
 kick_flap,M7,inject,1.28,,"ABS {'clamp_t': 521, 'cycle_s': 10.7, 'sliders': 0, 'cav': 1}"
-control_skin,M7,inject,0.405,,"PC {'clamp_t': 88, 'cycle_s': 12.7, 'sliders': 0, 'cav': 1}"
+control_skin,M7,inject,0.317,,"ABS {'clamp_t': 88, 'cycle_s': 8.7, 'sliders': 0, 'cav': 1}"
 skin_tape,M7,cots,0.161,,아크릴 폼 테이프 큰 면
 band_control_homelip,M7,inject,0.644,,"PC {'clamp_t': 123, 'cycle_s': 17.0, 'sliders': 0, 'cav': 1}"
 home_lip,M7,sheet,0.411,,
@@ -216,8 +213,8 @@ button_opt_2,M7,inject,0.244,,"PC {'clamp_t': 50, 'cycle_s': 16.4, 'sliders': 0,
 button_opt_3,M7,inject,0.244,,"PC {'clamp_t': 50, 'cycle_s': 16.4, 'sliders': 0, 'cav': 1}"
 label_copy,M7,cots,0.0,,조건부 정격 라벨 둘 0.2
 band_drawer,M7,inject,0.316,,"PC {'clamp_t': 50, 'cycle_s': 16.4, 'sliders': 0, 'cav': 1}"
-door_ring,M7,inject,4.496,,"ABS {'clamp_t': 524, 'cycle_s': 9.9, 'sliders': 0, 'cav': 1}"
-door_trim,M7,inject,0.923,,"ABS {'clamp_t': 553, 'cycle_s': 12.2, 'sliders': 0, 'cav': 1}"
+door_ring,M7,inject,1.04,,"ABS {'clamp_t': 524, 'cycle_s': 9.9, 'sliders': 0, 'cav': 1}"
+door_trim,M7,inject,4.384,,"ABS {'clamp_t': 553, 'cycle_s': 12.2, 'sliders': 0, 'cav': 1}"
 door_lens,M7,cots,4.815,,평면 강화유리 3.2 Ø452 + QA 조건 (옛 돔 6.5 − 2.5 + 0.5)
 glass_foam,M7,cots,0.0,,조건부 유리 붙잡기 1.2
 glass_pads,M7,cots,0.0,,조건부 유리 붙잡기
@@ -226,7 +223,7 @@ door_bowl,M7,inject,2.326,,"PC {'clamp_t': 515, 'cycle_s': 19.9, 'sliders': 0, '
 door_gasket,M7,special,1.421,1.421,실리콘 벌브 약 1.3 m
 door_magnet,M7,cots,0.0,,extras 47
 latch_hook,M7,inject,0.193,,"PA66 {'clamp_t': 50, 'cycle_s': 12.7, 'sliders': 0, 'cav': 1}"
-hinge_door,M7,sheet,0.619,,
+hinge_door,M7,sheet,0.618,,
 hinge_barrel_1,M7,inject,0.228,,"PA66 {'clamp_t': 50, 'cycle_s': 9.1, 'sliders': 0, 'cav': 1}"
 hinge_barrel_2,M7,inject,0.256,,"PA66 {'clamp_t': 50, 'cycle_s': 12.4, 'sliders': 0, 'cav': 1}"
 hinge_bush_1,M7,cots,0.054,,소결 턱 부시
@@ -280,28 +277,24 @@ cmp_clinch_m8_3,M7,cots,0.535,,미분류 표준품 0.5 $ 가정
 hvc_weldnut_200,M7,cots,0.032,,
 hvc_weldnut_400,M7,cots,0.032,,
 defl_pulley_bracket,M7,sheet,0.468,,
-motor_swing_plate,M7,sheet,0.604,,
+motor_swing_plate,M7,sheet,0.605,,
 motor_swing_collar_1,M7,cots,0.043,,아연 도금 어깨 칼라 (모터 묶음 공급사)
 motor_swing_collar_2,M7,cots,0.043,,아연 도금 어깨 칼라 (모터 묶음 공급사)
 motor_swing_collar_3,M7,cots,0.043,,아연 도금 어깨 칼라 (모터 묶음 공급사)
 motor_swing_collar_4,M7,cots,0.043,,아연 도금 어깨 칼라 (모터 묶음 공급사)
 motor_swing_spring,M7,cots,0.482,,"Ø6.3 SWP-A 비틀림 스프링, 공급사 전수 힘 확인 포함"
 motor_swing_damper,M7,cots,0.268,,EPDM 마찰 패드 + 판 스프링
-motor_swing_post,M7,sheet,0.676,,
+motor_swing_post,M7,other,0.515,,미분류
 motor_swing_pin_rear,M7,cots,0.128,,Ø8 뒤 경첩 축 + E링
 spine_edge_rubber,M7,cots,0.043,,EPDM U자 고무
 motor_swing_stop_ring,M7,cots,0.128,,강 고리 용접 + EPDM 겉 (공급사)
-motor_swing_spring_legs,M7,cots,0.482,,"Ø6.3 SWP-A 비틀림 스프링, 공급사 전수 힘 확인 포함"
-harness_sensor,M7,cots,0.46,,24 V 저압 묶음 5선 약 1.4 m 0.55 − 드럼 홀 배선 0.12 (extras 벨트 끊김 홀 줄에 있음)
+motor_swing_spring_legs,M7,cots,0.0,,같은 스프링 다리를 따로 그린 것 (생산기술 01-01 cutdown B)
+harness_sensor,M7,cots,0.963,,24 V 저압 묶음 12선 약 1.4 m (전장 01-01 17:06: 5선 아님) 0.75 + 전기함 공급사로 옮긴 긴 선 셋 0.27 − 드
 harness_drive_sleeve2,M7,cots,0.161,,PA 주름관 V-0 잘라 씀 (harness_drive 5.0 부분 일치 막음)
 aux_duct_foam,M7,cots,0.032,,PE HF-1 폼 4장
 motor_swing_washer,M7,cots,0.021,,POM 와셔 0.5
 defl_pulley,M2,cots,1.177,,고정 뒤면 풀리 Ø50 PA66 대전 방지 + 6001ZZ (옛 idler_pulley 값)
 motor_post_link,M7,sheet,0.52,,
-post_weldnut_527_540,M7,cots,0.032,,
-post_weldnut_527_572,M7,cots,0.032,,
-post_weldnut_578_550,M7,cots,0.032,,
-post_weldnut_577_505,M7,cots,0.032,,
 motor_swing_wire_guard,M7,other,0.515,,미분류
 harness_drive_sleeve3,M7,cots,0.161,,PA 주름관 V-0 잘라 씀
 harness_drive_pclip,M7,cots,0.032,,P 클립 PA66 V-0
@@ -309,19 +302,47 @@ aux_fan_duct_box,M7,inject,0.266,,"PP {'clamp_t': 59, 'cycle_s': 12.4, 'sliders'
 ntc_cond_out_wire,M7,cots,0.064,,응축 출구 NTC 선 (모듈 공급사)
 ntc_cond_out_tie,M7,cots,0.021,,묶음 받침 + 끈
 capillary_foam,M7,cots,0.0,,모세관 묶음 +0.65 줄 안
-cap_clip_post,M7,sheet,0.524,,
+cap_clip_post,M7,sheet,0.509,,
 cap_clip_bar,M7,cots,0.043,,PA66 V-0 막대
-capillary_clip_corner,M7,cots,0.0,,모세관 묶음 줄 안
 cap_hat,M7,sheet,0.489,,
 cap_hat_weldnut,M7,cots,0.0,,모세관 묶음 줄 안
 pal_weldnut_cap_476_276,M7,cots,0.0,,모세관 묶음 +0.65 줄 안
 pal_weldnut_cap_540_276,M7,cots,0.0,,모세관 묶음 +0.65 줄 안
 pal_weldnut_cap_476_334,M7,cots,0.0,,모세관 묶음 +0.65 줄 안
-체결 부품 150개,-,fastener,4.634,,와셔 20개 포함
+drier_clip_1,M7,cots,0.086,,SUS 띠 + EPDM 고무 클립
+drier_clip_2,M7,cots,0.086,,SUS 띠 + EPDM 고무 클립
+hold_power_cord_rear_panel_1,M7,cots,0.032,,코드 클립 PA66 V-0
+hold_power_cord_ebox_1,M7,cots,0.032,,코드 클립
+hold_door_switch_door_catch_1,M7,cots,0.0,,스냅 혀 (걸쇠 받침 한 몸)
+hold_fire_sense_conn_front_bulkhead_1,M7,cots,0.043,,커넥터 받침 스냅
+hold_overflow_probe_hp_module_lower_1,M7,cots,0.0,,하우징 한 몸 보스
+hold_moisture_bars_lint_housing_1,M7,cots,0.0,,하우징 한 몸 보스
+hold_moisture_bars_lint_housing_2,M7,cots,0.0,,하우징 한 몸 보스
+hold_cmp_terminal_cover_compressor_R290_1,M7,cots,0.0,,단자 울 스냅 걸이 (울 한 몸)
+aux_pclip,M7,cots,0.064,,P 클립 STS+EPDM
+evap_in_stub,M7,pipe,0.764,,절단·벤딩·경납
+ntc_evap_in_clip,M7,cots,0.043,,NTC 관 집게
+base_weldnut_post_527_540,M7,cots,0.0,,조건부 너트·탭 1.3 / 살창
+base_weldnut_post_527_572,M7,cots,0.0,,조건부 너트·탭 1.3 / 살창
+base_weldnut_post_578_550,M7,cots,0.0,,조건부 너트·탭 1.3 / 살창
+base_weldnut_post_577_505,M7,cots,0.0,,조건부 너트·탭 1.3 / 살창
+bearing_cup_press,M7,sheet,3.442,,
+bearing_cup_tie,M7,sheet,1.196,,
+tie_weldnut_1,M7,cots,0.032,,
+tie_weldnut_2,M7,cots,0.032,,
+tie_weldnut_3,M7,cots,0.032,,
+ring_sleeve_447_377,M7,cots,0.032,,강 통 Ø8x5 아연
+ring_sleeve_462_394,M7,cots,0.032,,강 통 Ø8x5 아연
+ring_sleeve_462_666,M7,cots,0.032,,강 통 Ø8x5 아연
+ring_sleeve_447_683,M7,cots,0.032,,강 통 Ø8x5 아연
+체결 부품 155개,-,fastener,4.622,,와셔 20개 포함
 R290 140 g + 충전·헬륨 리크·성능 시험,M3,process,5.15,5.15,
 포장 (골판지 5겹 + EPS 완충 + PE 백),PKG,pack,5.399,5.399,
 인쇄물 (설명서·에너지 라벨·정격 라벨·경고 라벨),PKG,print,0.927,0.927,
-조립·시험 인건비 (69 분),ASM,labor,32.013,,부품 318x7 s + 나사 150x6 s + 와셔 2 s + 경납 10x35 s + 시험 6 분 + 기타 4 분
+조립·시험 인건비 (71 분),ASM,labor,33.227,,부품 336x7 s + 나사 155x6 s + 와셔 2 s + 경납 10x35 s + 시험 6 분 + 기타 4 분
+bearing_doubler_rear,,gone,0,2.002,hp2 에만 있음
+bearing_doubler,,gone,0,1.269,hp2 에만 있음
+bearing_housing,,gone,0,5.824,hp2 에만 있음
 evap_side_foam_2,,gone,0,0.054,hp2 에만 있음
 pipe_grommet_1,,gone,0,0.043,hp2 에만 있음
 pipe_grommet_2,,gone,0,0.043,hp2 에만 있음

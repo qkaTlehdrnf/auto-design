@@ -1,0 +1,1 @@
+{"D 8.5kg": {"time_min": 157.6, "energy_kWh": 1.89, "final_moist_mean_pct": -0.32, "final_moist_p95_pct": 8.1, "condensate_kg": 4.75, "Cw_pct": 92.6, "max_Tc_C": 61.1, "max_drum_in_C": 54.0, "max_Pc_bar": 21.66, "hz_mean": 47.7, "trips": [], "wall_s": 396, "drum_W": 99, "load": 8.5}}

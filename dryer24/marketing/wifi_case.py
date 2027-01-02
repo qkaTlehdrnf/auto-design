@@ -2,7 +2,7 @@
 import compete_table as t
 k, S = t.k, t.SHIFT
 C = [(u, e) for u in (1399, 1499) for e in (2, 4)]
-def rng(part=0, kk=1.0): return [k.run(16.7 - S + part, us=u, e=e, k=kk) for u, e in C]
+def rng(part=0, kk=1.0): return [k.run(t.CONF - S + part, us=u, e=e, k=kk) for u, e in C]
 import sys
 PART = float(sys.argv[1]) if len(sys.argv) > 1 else 1.2   # 실제로 빠지는 부품·인증 0.5~1.2 $/대 (구매 12-31: ESP32-S3 가 화면도 맡아 모듈이 다 안 빠짐)
 SEC = 3.0                  # 이미 고정비에 있는 판매 중 보안 (연 만 $)
@@ -17,7 +17,7 @@ sa = [n + SEC - b for n, b in zip(no, base)]; print('다의 이득: 부품·보�
 def lost(x, us_only=0):    # 판매가 x 줄 때
     r = []
     for u, e in C:
-        n, y, T = k.run(16.7 - S + PART, us=u, e=e, detail=1); y = k.run(16.7 - S + PART, us=u, e=e)
+        n, y, T = k.run(t.CONF - S + PART, us=u, e=e, detail=1); y = k.run(t.CONF - S + PART, us=u, e=e)
         r.append(y + SEC - x * sum(T[m][1] * T[m][2] for m in (('US', 'CA') if us_only else T)) / 1e4)
     return r
 for u in (0, 1):
@@ -28,4 +28,4 @@ for u in (0, 1):
             for i, (bb) in enumerate(base):
                 be.append(next((x / 1000 for x in range(0, 600) if lost(x / 1000, u)[i] - ri <= bb - ci), None))
         print('  다가 ' + nm + ' 와 같아지는 판매 감소', f'{min(be):.1%} ~ {max(be):.1%}')
-n, y, T = k.run(16.7 - S, detail=1); print({m: (round(v[1]), round(v[2])) for m, v in T.items()})
+n, y, T = k.run(t.CONF - S, detail=1); print({m: (round(v[1]), round(v[2])) for m, v in T.items()})

@@ -13,6 +13,14 @@ HP10 = os.path.join(H, '..', '..', 'hp10', 'out')
 import cost_model10 as c
 
 PRICE = {
+    'ring_sleeve_': (0.03, '강 통 Ø8x5 아연'), 'aux_pclip': (0.06, 'P 클립 STS+EPDM'), 'ntc_evap_in_clip': (0.04, 'NTC 관 집게'), 'evap_in_stub': (0.10, 'Cu 짧은 관'),  # 11판 01-01 19:49
+ 'drum_motor_cradle': (1.0, 'SAPH440 급 3.0 판 전체 레이저·절곡 (drum_motor 부분 일치 17.0 막음)'),
+ 'hold_power_cord_rear_panel_': (0.03, '코드 클립 PA66 V-0'), 'hold_power_cord_ebox_': (0.03, '코드 클립'),
+ 'hold_door_switch_door_catch_': (0.0, '스냅 혀 (걸쇠 받침 한 몸)'), 'hold_fire_sense_conn_front_bulkhead_': (0.04, '커넥터 받침 스냅'),
+ 'hold_overflow_probe_hp_module_lower_': (0.0, '하우징 한 몸 보스'), 'hold_moisture_bars_lint_housing_': (0.0, '하우징 한 몸 보스'),
+ 'hold_cmp_terminal_cover_compressor_R290_': (0.0, '단자 울 스냅 걸이 (울 한 몸)'),
+ 'drier_clip_': (0.08, 'SUS 띠 + EPDM 고무 클립'),
+ 'motor_swing_spring_legs': (0.0, '같은 스프링 다리를 따로 그린 것 (생산기술 01-01 cutdown B)'),
  'ntc_cond_out_wire': (0.06, '응축 출구 NTC 선 (모듈 공급사)'), 'ntc_cond_out_tie': (0.02, '묶음 받침 + 끈'),
  'pal_weldnut_cap_': (0.0, '모세관 묶음 +0.65 줄 안'),
  'harness_drive_sleeve': (0.15, 'PA 주름관 V-0 잘라 씀'), 'harness_drive_pclip': (0.03, 'P 클립 PA66 V-0'),
@@ -26,7 +34,7 @@ PRICE = {
  'motor_swing_spring': (0.45, 'Ø6.3 SWP-A 비틀림 스프링, 공급사 전수 힘 확인 포함'),
  'motor_swing_damper': (0.25, 'EPDM 마찰 패드 + 판 스프링'),
  'motor_swing_pin_rear': (0.12, 'Ø8 뒤 경첩 축 + E링'),
- 'harness_sensor': (0.43, '24 V 저압 묶음 5선 약 1.4 m 0.55 − 드럼 홀 배선 0.12 (extras 벨트 끊김 홀 줄에 있음)'),
+ 'harness_sensor': (0.90, '24 V 저압 묶음 12선 약 1.4 m (전장 01-01 17:06: 5선 아님) 0.75 + 전기함 공급사로 옮긴 긴 선 셋 0.27 − 드럼 홀 배선 0.12 (extras 벨트 끊김 홀 줄)'),
   # 새 표준품·기타 어림 ($/개, 해외 공급사 단가 기준, 모델이 한국 배수를 곱하지 않는 구매품)
  'overflow_probe': (0.35, 'STS 두 핀 전극 + 수지 몸통 + 끝 저항'), 'idler_stop_pin': (0.02, '리벳 스터드'),
  'hose_pump_out': (0.35, '실리콘 Ø8/5 1.26 m'), 'siphon_vent': (0.25, '우산 고무 밸브'), 'siphon_return': (0.12, '실리콘 Ø6/4'),
@@ -92,7 +100,7 @@ def main():
     sys.path.insert(0, os.path.join(H, '..'))
     HP = ('compressor_R290', 'evaporator', 'condenser', 'aux_condenser', 'pipe_', 'capillary_tube', 'filter_drier', 'hp_switch',
           'service_port', 'ntc_discharge', 'ntc_cond_out', 'ntc_evap_in', 'ntc_suction', 'cmp_grommet', 'cmp_sleeve', 'cmp_terminal_cover',
-          'aux_bracket', 'run_capacitor', 'hp_pallet', 'lp_switch', 'comp_', 'dis_pclip')
+          'aux_bracket', 'run_capacitor', 'hp_pallet', 'lp_switch', 'comp_', 'dis_pclip', 'evap_in_stub', 'aux_pclip')
     is_hp = lambda n: any(n.startswith(x) for x in HP)
     ko = {r['name']: r for r in k['rows']}; ov = {r['name']: r for r in o['rows']}
     hp_sup = sum(ov[n]['unit'] for n in ko if is_hp(n)) + ov['R290 140 g + 충전·헬륨 리크·성능 시험']['unit']
@@ -104,7 +112,7 @@ def main():
     ex_keep = sum((DROP[i] if i in DROP else v) for i, (kk, v) in enumerate(ex))
     ex_drop = sum(v - DROP[i] for i, (kk, v) in enumerate(ex) if i in DROP)
     ADJ = {'knob': -1.75, 'button_start': -1.95, 'door_ring': -0.5, 'control_skin': 0.2, 'band_control_homelip': 0.2, 'band_drawer': 0.15}
-    HAND = {'door_bowl': 1.70, 'door_trim': 0.49, 'control_skin': 1.05, 'band_control_homelip': 1.38, 'band_drawer': 0.71, 'knob': -1.12 + 1.75 - 1.75, 'button_start': -1.31, 'button_power': -0.04, 'button_opt_1': -0.04, 'button_opt_2': -0.04, 'button_opt_3': -0.04, 'kick_flap': 1.02, 'drum_motor': 0.30, 'defl_pulley_bracket': 0.15, 'drum_belt': 0.20, 'motor_swing_plate': 0.40, 'aux_fan_120': 0.10, '조립·시험 인건비 (69 분)': -2.02, 'motor_swing_wire_guard': -0.30, 'cap_hat': -0.49, 'cap_clip_post': -0.52, 'cap_clip_bar': -0.04, 'capillary_cap': -0.05, 'hp_pallet_capillary_move': 0.0, 'base_row_weldnut_8': 0.55}  # d2_10kg_hand.md 손 계산과 모델의 차 (ADJ 뒤)
+    HAND = {'door_bowl': 1.70, 'door_trim': 0.49, 'control_skin': 1.05, 'band_control_homelip': 1.38, 'band_drawer': 0.71, 'knob': -1.12 + 1.75 - 1.75, 'button_start': -1.31, 'button_power': -0.04, 'button_opt_1': -0.04, 'button_opt_2': -0.04, 'button_opt_3': -0.04, 'kick_flap': 1.02, 'drum_motor': 0.90, 'fan_motor_inner_100W (인증 250절 01-01 16:24 확정: 축 100 W 상한 + 100 W 급)': -1.25, 'dup_ui_carrier_fr_extras (인증 251절: CAD 0.47 과 extras 0.42 두 번)': -0.42, 'dup_lint_reed_in_R290_extras (인증 251절: 홀 센서로 바뀐 뒤 남은 린트 리드 몫)': -0.10, 'controller_pcb_no_wifi (사용자 01-01 16:00 와이파이 빼기, 전장 −1.3~−1.8, 구성 나오면 고침)': -1.55, 'defl_pulley_bracket': 0.15, 'drum_belt': 0.20, 'motor_swing_plate': 0.40, 'aux_fan_120': 0.10, '조립·시험 인건비 (70 분, 사람 그대로 R4: 29.99 에 맞춤)': -2.70, 'motor_swing_wire_guard': -0.42, 'cap_hat': -0.49, 'cap_clip_post': -0.52, 'cap_clip_bar': -0.04, 'capillary_cap': -0.05, 'hp_pallet_capillary_move': 0.0, 'base_row_weldnut_8': 0.55, 'bearing_cup_weld_sizing_plating (11판: 점용접 18 + 사이징 + 모자 두 번 드로잉 + 아연 니켈 둘, 모델에 없음; 7+8 순을 생산기술 −2.5 에 맞춤)': 2.92}  # d2_10kg_hand.md 손 계산과 모델의 차 (ADJ 뒤)
     for kk, vv in HAND.items(): ADJ[kk] = ADJ.get(kk, 0) + vv  # 모델의 '도장' 2.1 은 큰 문 외판 값 → 작은 부품은 면적대로; '뒤 인쇄' 는 재료 글에 있어 빠졌던 것
     direct += sum(ADJ.values())
     total = (direct + ex_keep) * 1.12 - 6.05

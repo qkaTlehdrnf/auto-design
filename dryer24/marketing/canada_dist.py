@@ -3,7 +3,7 @@
 import io, contextlib
 with contextlib.redirect_stdout(io.StringIO()):
     import stack_base as B
-V = B.V; p, b, L = V.p, V.b, V.L; P = V.P0('CA'); R = P * p.s.FX['CAD']; CUT = 16.7 - V.S; WAR = p.v.WARRANTY['CA']; QC = p.QC['CA']
+V = B.V; p, b, L = V.p, V.b, V.L; P = V.P0('CA'); R = P * p.s.FX['CAD']; CUT = V.t.CONF - V.S; WAR = p.v.WARRANTY['CA']; QC = p.QC['CA']
 D, M = b.con('CA', P, '직접', CUT), b.con('CA', P, '매장', CUT)       # 고정비 전 대당. 매장 = 유통 30 %, 광고 6 %, 배송 50, 보증 우리
 NET = 3.0                                                         # 캐나다 직접 수리망 연 만 $ (volume_scn SERVICE_FIX_YR). 유통사가 보증을 맡으면 없어짐
 HOME = (60, 80, 100)                                              # 두 사람 방 안 배송 110~150 - 이미 든 50. 유통사가 자기 몫에서 안 맡을 때, 4번 줄

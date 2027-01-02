@@ -13,6 +13,6 @@ for nm, op in (('키트 없음', (0, 0)), ('조건표로 연 뒤', (OPEN[1], OPE
     for end in (0, 1):
         L = loss(end, op[end]); q = V.Q[1399, 2]
         print(nm, '낮음' if not end else '높음', {m: f'{x:.0%} {q[m]*x:.0f}대' for m, x in L.items()}, '합', round(sum(q[m] * L[m] for m in S)))
-        for c in (16.7, 75):
+        for c in (V.t.CONF, 75):
             M = money(L, c); print('   절감', c, '미국', [round(x['US'], 1) for x in M], '나머지', [round(sum(x.values()) - x['US'], 1) for x in M], '합', [round(sum(x.values()), 1) for x in M])
-print('미국 1 % =', [round(V.Q[u, e]['US'] * .01 * V.con('US', V.P0('US', u), 16.7, 0) / 1e4, 2) for u, e in V.L.C4])
+print('미국 1 % =', [round(V.Q[u, e]['US'] * .01 * V.con('US', V.P0('US', u), V.t.CONF, 0) / 1e4, 2) for u, e in V.L.C4])

@@ -1,0 +1,149 @@
+
+************************************************************
+
+CalculiX Version 2.21, Copyright(C) 1998-2023 Guido Dhondt
+CalculiX comes with ABSOLUTELY NO WARRANTY. This is free
+software, and you are welcome to redistribute it under
+certain conditions, see gpl.htm
+
+************************************************************
+
+You are using an executable made on Sat Jul 29 10:52:01 CEST 2023
+ Decascading the MPC's
+
+ Determining the structure of the matrix:
+ Using up to 1 cpu(s) for setting up the structure of the matrix.
+ number of equations
+ 473141
+ number of nonzero lower triangular matrix elements
+ 20423476
+
+ Using up to 1 cpu(s) for setting up the structure of the matrix.
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the symmetric stiffness/mass contributions.
+
+ Factoring the system of equations using the symmetric spooles solver
+ Using up to 1 cpu(s) for spooles.
+
+ Calculating the eigenvalues and the eigenmodes
+
+U^T*M*U=1.000000 for eigenmode 1
+U^T*M*U=1.000000 for eigenmode 2
+U^T*M*U=1.000000 for eigenmode 3
+U^T*M*U=1.000000 for eigenmode 4
+U^T*M*U=1.000000 for eigenmode 5
+U^T*M*U=1.000000 for eigenmode 6
+U^T*M*U=1.000000 for eigenmode 7
+U^T*M*U=1.000000 for eigenmode 8
+U^T*M*U=1.000000 for eigenmode 9
+U^T*M*U=1.000000 for eigenmode 10
+U^T*M*U=1.000000 for eigenmode 11
+U^T*M*U=1.000000 for eigenmode 12
+U^T*M*U=1.000000 for eigenmode 13
+U^T*M*U=1.000000 for eigenmode 14
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+ Using up to 1 cpu(s) for the stress calculation.
+
+
+  The numbers below are estimated upper bounds
+
+  number of:
+
+   nodes:      2297413
+   elements:        34812
+   one-dimensional elements:            0
+   two-dimensional elements:        34800
+   integration points per element:            9
+   degrees of freedom per node:            3
+   layers per element:            1
+
+   distributed facial loads:            0
+   distributed volumetric loads:            0
+   concentrated loads:            0
+   single point constraints:      2505600
+   multiple point constraints:      4176001
+   terms in all multiple point constraints:     26726401
+   tie constraints:            0
+   dependent nodes tied by cyclic constraints:            0
+   dependent nodes in pre-tension constraints:            0
+
+   sets:           10
+   terms in all sets:        47004
+
+   materials:            4
+   constants per material and temperature:            3
+   temperature points per material:            2
+   plastic data points per material:            0
+
+   orientations:        34800
+   amplitudes:            0
+   data points in all amplitudes:            0
+   print requests:            0
+   transformations:            0
+   property cards:            0
+
+
+ STEP            1
+
+ *INFO in gen3dnor: in node           61  opposite normals are defined
+ *INFO in gen3dnor: in node           61  opposite normals are defined
+ *INFO in gen3dnor: in node           63  opposite normals are defined
+ *INFO in gen3dnor: in node           63  opposite normals are defined
+ *INFO in gen3dnor: in node           69  opposite normals are defined
+ *INFO in gen3dnor: in node           69  opposite normals are defined
+ *INFO in gen3dnor: in node           71  opposite normals are defined
+ *INFO in gen3dnor: in node           93  opposite normals are defined
+ *INFO in gen3dnor: in node           93  opposite normals are defined
+ *INFO in gen3dnor: in node           94  opposite normals are defined
+ *INFO in gen3dnor: in node           94  opposite normals are defined
+ *INFO in gen3dnor: in node          101  opposite normals are defined
+ *INFO in gen3dnor: in node          101  opposite normals are defined
+ *INFO in gen3dnor: in node          103  opposite normals are defined
+ *INFO in gen3dnor: in node          103  opposite normals are defined
+ *INFO in gen3dnor: in node         2950  opposite normals are defined
+ *INFO in gen3dnor: in node         3568  opposite normals are defined
+ *INFO in gen3dnor: in node         4055  opposite normals are defined
+ *INFO in gen3dnor: in node         4055  opposite normals are defined
+ *INFO in gen3dnor: in node         4055  opposite normals are defined
+ *INFO in gen3dnor: in node         4056  opposite normals are defined
+ *INFO in gen3dnor: in node         4057  opposite normals are defined
+ *INFO in gen3dnor: in node         4096  opposite normals are defined
+ *INFO in gen3dnor: in node         4096  opposite normals are defined
+ *INFO in gen3dnor: in node         4096  opposite normals are defined
+ *INFO in gen3dnor: in node         4097  opposite normals are defined
+ *INFO in gen3dnor: in node         4098  opposite normals are defined
+ Frequency analysis was selected
+
+
+ Job finished
+
+________________________________________
+
+Total CalculiX Time: 182.690480
+________________________________________

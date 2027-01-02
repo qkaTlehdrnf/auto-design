@@ -1,0 +1,46 @@
+--- n41_d21/rl78_app.c	2027-01-01 19:40:24.267591233 +0000
++++ n41/rl78_app.c	2027-01-01 19:41:38.175313122 +0000
+@@ -34,7 +34,7 @@
+ static int seen_2s(const App* a) { return a->pw.powered && a->pw_prev && a->m.c.state != ST_RUN && a->pw_seen; }
+ void app_new_program(App* a, uint8_t program) { if (seen_2s(a)) hp_hot_ack();   /* 켜는 순간의 기본 코스 고르기로는 안 지움 */ hp_main_init(&a->m, program); a->blow_on = a->blow_low = a->blow_dead = 0; }
+ void app_init(App* a, uint8_t program) { memset(a, 0, sizeof *a); app_new_program(a, program); press_init(&a->pr, 0.0f, 0); ml_init(&a->ml); a->moist_use = 60.0f; hp_moist_link(0); safe_init(); hp_power_init(&a->pw, RG_KR); a->prev_start = 1; a->prev_door = 1; }
+-void app_touch(App* a) { a->ae_on = 0; }
++void app_touch(App* a) { a->ae_on = 0; a->fc_p = 0; }
+ void svc_r04_text(int16_t v, char s[4]) {
+   if (v == R04_NONE) { s[0] = s[1] = s[2] = '-'; } else { const int neg = v < 0, p = neg ? (v < -99 ? 99 : -v) : v > 999 ? 999 : v; s[0] = neg ? '-' : (char)('0' + p / 100); s[1] = (char)('0' + p / 10 % 10); s[2] = (char)('0' + p % 10); }
+   s[3] = 0; }
+@@ -331,7 +331,7 @@
+     out->ver[0] = FW_VER; out->ver[1] = a->rx_ver ? a->rx_ver : 255; out->ver[2] = in->ver_panel; out->ver[3] = in->ver_comm; }
+   // H62 필터 확인 (서비스 번호, 디자인 LCD_REQ, 법률 80절): 다른 번호가 있으면 무엇이든 가리지 않고 다음 끝난 운전으로 미룸. 두 번 이어 밀리면 다음에 켤 때 5초
+   { const uint8_t cs = out->hp.state, act = cs == ST_RUN || cs == ST_CONFIRM || cs == ST_COOL || cs == ST_PREHEAT || cs == ST_PAUSE_DOOR || cs == ST_PAUSE_TANK, done = cs == ST_DONE || cs == ST_CREASE, blind = hp_filter_blind() && !in->st_level;
+-    hp_log.press_flt = a->pr.fault; out->fc_alt = out->fc_on = 0; const uint8_t k0 = app_code(out), other = (k0 && !end_icon(out, k0)) || out->hall_alt || out->aux_alt || out->hall_on || out->aux_on;
++    hp_log.press_flt = a->pr.fault; out->fc_alt = out->fc_on = out->code_blank = 0; const uint8_t k0 = app_code(out), other = (k0 && !end_icon(out, k0)) || out->hall_alt || out->aux_alt || out->hall_on || out->aux_on;
+     if (a->fc_run && !act && hp_log.h62_due) { if (done && blind && !other && out->powered) a->fc_t = t ? t : 1; else if (hp_log.h62_due < 3u) hp_log.h62_due++; }
+     a->fc_run = act; const uint8_t touch = !(h.door_closed && h.door2) || in->start_btn;
+     if (a->fc_t) { const uint32_t e = t - a->fc_t;
+@@ -341,11 +341,12 @@
+     if (!out->powered) { a->fc_pw = 0; a->fc_p = 0; }
+     else if (!a->fc_pw) { a->fc_pw = 1; if ((a->fc_late || hp_log.h62_due >= 3u) && blind) a->fc_p = t ? t : 1; a->fc_late = 0; }
+     if (a->fc_p) { const uint8_t rest = cs == ST_IDLE || cs == ST_DONE;
+-      // 앞 운전의 끝 번호 (H67·E55·H07 등) 는 다시 켜도 남아 있어 H62 를 끝없이 밀어냄 → 그 번호 5초 뒤에 H62 5초, 그리고 다시 그 번호 (번호를 고르지 않음). 멈춤·거절·물통·막기 번호는 여전히 먼저
+-      const uint8_t old = other && cs == ST_DONE && (out->hp.error == ERR_TIMEOUT || (out->hp.error == ERR_NONE && !out->hp.err_detail)) && !out->tank && !out->tank_chk && !out->prot_on && !out->ipm_fault && !out->hall_on && !out->aux_on;
++      // 앞 운전의 끝 번호 (H67·E55·H07 등) 는 다시 켜도 남아 있어 H62 를 끝없이 밀어냄 → 그 번호 5초, 빈 0.5초, H62 5초, 빈 0.5초, 다시 그 번호 (번호를 고르지 않음). 멈춤·거절·물통·막기 번호는 여전히 먼저
++      const uint8_t old = other && (cs == ST_DONE || out->hot_end) && (out->hp.error == ERR_TIMEOUT || (out->hp.error == ERR_NONE && !out->hp.err_detail)) && !out->tank && !out->tank_chk && !out->prot_on && !out->ipm_fault && !out->hall_on && !out->aux_on;
+       if (a->ae_on && other && rest && !old) a->fc_p = t ? t : 1;                // 켤 때 5초 번호 (E34, E47, E27) 가 먼저
+       const uint32_t e = t - a->fc_p;
+-      if (!rest || !blind || in->start_btn || e >= (old ? 10000u : 5000u)) a->fc_p = 0;
++      if (!rest || !blind || in->start_btn || e >= (old ? 11000u : 5000u)) a->fc_p = 0;
++      else if (old && ((e >= 5000u && e < 5500u) || e >= 10500u)) out->code_blank = 1;   // 번호가 바뀌는 사이 0.5초 비움 (디자인: H67 과 H62 는 끝 자리만 다름. 법률 80-2절: 두 번호를 잇지 않음)
+       else if (!other || (old && e >= 5000u)) { out->fc_on = old ? 2 : 1; if (hp_log.h62_due) { hp_log.h62_due = 0; if (hp_log.h62_n < 65535u) hp_log.h62_n++; } } } }
+   out->code_alt = out->ipm_fault && app_code(out) == C_IPM_FAN && out->hp.state != ST_IDLE && out->hp.state != ST_DONE && out->hp.state != ST_FAULT; }
+ uint8_t app_code(const AppOut* o) {
+--- n41_d21/rl78_app.h	2027-01-01 19:40:24.273116416 +0000
++++ n41/rl78_app.h	2027-01-01 19:40:24.321504348 +0000
+@@ -114,6 +114,7 @@
+   uint8_t dry2;      /* 최대 시간까지 안 마른 운전이 두 번 이어짐 (H07 두 번, 막지 않음). 1 = 두 번째 운전의 끝 화면, 2 = 켤 때 5초, 3 = 그 밖 (앱에만). 1 과 2 에서는 hp.error·err_detail 이 H57 을 가리킴 */
+   uint8_t end_filter; /* 1 = 정상으로 끝난 화면: 0:00 과 함께 필터 그림을 깜박임 없이. 끝난 까닭이 정상이면 늘 같음: 코스·걸린 시간·방 온도·기동 횟수로 가르지 말 것 (법률, EP2333149). 이때 온도계는 끔 */
+   uint8_t fc_alt;    /* H62 필터 확인 (초안 18, LCD_REQ): 다 마른 끝 화면에서 1 = 지금 0:00 을, 2 = 지금 H62 를 보일 차례. 필터 그림은 이것 때문에 켜지도 끄지도 말 것. 소리·깜박임 없음 */
++  uint8_t code_blank; /* 1 = 지금 숫자 칸을 비움 (초안 22: 남은 끝 번호와 H62 사이 0.5초). 그림과 소리는 그대로 없음 */
+   uint8_t fc_on;     /* 1, 2 = 켠 뒤 5초 H62 (2: 앞 운전의 끝 번호를 5초 보인 뒤라 그 번호 대신) (못 보고 꺼졌거나 두 번 이어 밀린 때 한 번만). 켤 때 5초 번호가 따로 있으면 그것이 끝난 뒤 */
+   uint8_t aux_on;    /* 1 = 화면이 켜진 뒤 5초, E27 을 깜박임 없이 (인증 82절, 고칠 때까지 켤 때마다). 코스 그림·시작 표시·조작은 평소대로 */
+   uint8_t aux_beep;  /* 1 = 이번 주기에 짧은 소리 한 번 (H05 와 같은 소리, 끝 음악 대신) */

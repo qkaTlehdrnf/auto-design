@@ -1,0 +1,7 @@
+대표 자세 사이 최대 거리(11점 합) 13.5 mm, 배수 1.2
+(5.0, 'cw_front_R', 'front_panel', 'F 0.40kg 가운데 600 10kg', 100)
+(5.7, 'cw_front_L', 'front_panel', 'F 0.40kg 가운데 600 10kg', 143)
+(6.5, 'cw_front_L', 'door_bowl', 'G 0.50kg 앞 1400 (감지 고장) 2kg', 166)
+(9.4, 'motor_pulley', 'rear_panel', 'G 0.50kg 앞 1400 (감지 고장) 2kg', 167)
+(10.2, 'cw_front_L', 'door_lock', 'G 0.50kg 앞 1400 (감지 고장) 2kg', 166)
+(11.4, 'tub_front', 'door_bowl', 'G 0.50kg 앞 1400 (감지 고장) 2kg', 166)

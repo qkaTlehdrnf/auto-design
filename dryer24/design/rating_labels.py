@@ -73,7 +73,8 @@ URL='https://www.example.com/s#'      # 주소 미정. 번호는 # 뒤 = 서버�
 assert len(URL)<=30; PAPER='#fff'; R0,R1,AN=209,232,45      # 인쇄 파일은 순백 (크림색은 종이 색, 그림에서만)
 def copy_(ax,na=0):      # 문 중심이 원점
     import numpy as np
-    a=np.radians(np.linspace(90+AN,90-AN,181)); pts=[(R1*math.cos(t),R1*math.sin(t)) for t in a]+[(R0*math.cos(t),R0*math.sin(t)) for t in a[::-1]]
+    a=np.radians(np.linspace(90+AN,90-AN,361)); mid=lambda t:abs(math.degrees(t)-90)<=11.5      # 01-02: 가운데 ±11.5도만 폭 23, 나머지는 213.5~226.5 (사발 나사 r209.5 의 60·105도, 테 나사 r230.2 의 45·75·105·135도 머리를 피함)
+    hi=[R1 if mid(t) else 226.5 for t in a]; lo=[R0 if mid(t) else 213.5 for t in a]; pts=[(r*math.cos(t),r*math.sin(t)) for r,t in zip(hi,a)]+[(r*math.cos(t),r*math.sin(t)) for r,t in zip(lo[::-1],a[::-1])]
     ax.add_patch(Polygon(pts,fc=PAPER,ec='#9a9a9a',lw=.4))
     def arc(t,cap,r,deg,b=0,anchor='c',col=INK):      # 글을 활을 따라. deg: 가운데에서 오른쪽 +
         f=lambda q:tp(q,cap,b).get_extents(); adv=lambda q:TextPath((0,0),q+'.',cap/CAP[b],prop=FB if b else FM).get_extents().x1-TextPath((0,0),'.',cap/CAP[b],prop=FB if b else FM).get_extents().x1
@@ -91,8 +92,8 @@ def copy_(ax,na=0):      # 문 중심이 원점
     if na:
         w.append(arc('Model / Modèle  _______',3.0,218.8,-14)); w.append(arc('Serial No. / N° de série  '+dash(SN('NA')),3.0,221.8,16.2)); w.append(arc('Made in Korea',3.0,221.8,36.5)); arc('Fabriqué en Corée',3.0,214.6,36.5)
         arc('Safety notices / Avis de sécurité',2.8,214.6,10.2)      # QR 이 무엇인지 (인증 206-4)
-    else: w.append(arc('Model  ____________',3.2,218.8,-15.5)); w.append(arc('Serial No.  '+dash(SN('EU')),3.2,218.8,17.5)); w.append(arc('Made in Korea',3.2,218.8,36.5)); w.append(arc('Safety notices, serial look-up  ______________________',2.4,212.6,21))      # 01-01: 번호 조회·안전 알림 주소 자리 (법률 27절)
-    if 'example' in URL: arc('주소 미정, 인쇄 금지 / NO ADDRESS YET, DO NOT PRINT',2.0,210.6,-15.5,1,'c','#c00000')
+    else: w.append(arc('Model  ____________',3.2,218.8,-15.5)); w.append(arc('Serial No.  '+dash(SN('EU')),3.2,218.8,17.5)); w.append(arc('Made in Korea',3.2,218.8,36.5)); w.append(arc('Safety notices, serial look-up  ______________________',2.3,214.3,21))      # 01-01: 번호 조회·안전 알림 주소 자리 (법률 27절)
+    if 'example' in URL: arc('주소 미정, 인쇄 금지 / NO ADDRESS YET, DO NOT PRINT',1.8,214.3,-15.5,1,'c','#c00000')
     REP.append(('사본','활 길이',round(2*math.radians(AN)*(R0+R1)/2),'글 길이 합',round(sum(w)),'QR',S,'칸',round(u,2)))
 def fig(w,h,s=1): f=plt.figure(figsize=(w/25.4*s,h/25.4*s)); ax=f.add_axes([0,0,1,1]); ax.set_aspect('equal'); ax.axis('off'); return f,ax
 O=D+'/labels_rating'; os.makedirs(O,exist_ok=True)
